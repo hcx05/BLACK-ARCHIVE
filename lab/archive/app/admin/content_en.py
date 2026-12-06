@@ -1,5 +1,5 @@
 """English content pack for the CAIRN Records Terminal. Selected at Docker
-build time (see Dockerfile ARG LANG) - admin_panel.py never branches on
+build time (see Dockerfile ARG LANG) - app.py never branches on
 language."""
 
 RECORDS = [
@@ -120,6 +120,8 @@ RECORDS = [
 ]
 
 UI = {
+    "html_lang": "en",
+    "logout": "LOG OUT",
     "login_title": "CAIRN Records Terminal",
     "classbar": "CLASSIFIED // ONI SECTION III // EYES ONLY",
     "login_seal_h1": "CAIRN RECORDS TERMINAL",
@@ -134,7 +136,7 @@ UI = {
     "status_user": "User:",
     "status_role": "Role: staging mirror (post-SPINDLE migration, transfer pending)",
     "status_decommission": "Decommission: scheduled, not completed",
-    "back_to_index": "&laquo; back to index",
+    "back_to_index": "« back to index",
     "record_not_found": "RECORD NOT FOUND / OUT OF SCOPE.",
     "access_denied": "ACCESS DENIED",
     "back_link": "Back",

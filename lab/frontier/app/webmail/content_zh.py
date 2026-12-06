@@ -1,5 +1,5 @@
 """中文版內容包（ROSTER webmail）。由 Docker build ARG LANG 在建置時選擇，
-webmail.py 完全不判斷語言。"""
+app.py 完全不判斷語言。"""
 
 EMAILS = [
     {"from": "facilities@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-17 09:12",
@@ -121,6 +121,15 @@ EMAILS = [
 ]
 
 UI = {
+    "html_lang": "zh-Hant",
+    "login_sub": "第四區郵件閘道",
+    "logout": "登出",
+    "folders_label": "郵件資料夾",
+    "empty_folder": "這個資料夾是空的。",
+    "select_message": "選一封信來閱讀。",
+    "label_from": "寄件者",
+    "label_to": "收件者",
+    "label_date": "日期",
     "page_title": "OCPA Webmail",
     "banner": "OCPA 第四區內部郵件 -- 請勿轉發至網外",
     "brand": "OCPA Mail",
@@ -132,7 +141,5 @@ UI = {
     "placeholder_user": "帳號",
     "placeholder_pass": "密碼",
     "login_button": "登入",
-    "inbox_title": "收件匣",
     "invalid_creds": "帳密錯誤，帳號：",
-    "back_link": "返回",
 }

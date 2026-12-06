@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="{{ str.html_lang|default('en') }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ str.html_title }}</title>
+    <link rel="icon" type="image/png" href="{{ asset('assets/ocpa_seal.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="{{ asset('css/roster.css') }}">
+</head>
+<body>
+{% set page = page|default(null) %}
+{% set page_title = nav[page]|default(str.page_title_not_found) %}
+<div class="topbar" role="note">{{ str.topbar }}</div>
+<div class="shell">
+    <aside class="sidebar">
+        <a class="brand" href="{{ path('dashboard') }}">
+            <img src="{{ asset('assets/unsc_insignia.png') }}" alt="">
+            <div>
+                <div class="name">{{ str.brand_name }}</div>
+                <div class="sub">{{ str.brand_sub }}</div>
+            </div>
+        </a>
+        <nav class="sidenav" aria-label="ROSTER">
+            {% for route, label in nav %}
+                <a href="{{ path(route) }}"{% if route == page %} aria-current="page"{% endif %}>{{ label }}</a>
+            {% endfor %}
+        </nav>
+        <div class="sidefoot">
+            {{ str.sidefoot_session }}<span class="cursor-blink" aria-hidden="true"></span><br>
+            {{ str.sidefoot_lastlogin }}
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="pagebar">
+            <p class="crumb">{{ str.breadcrumb_root }} <b>{{ page_title }}</b></p>
+            <h1 class="page-title">{{ page_title }}</h1>
+        </header>
+        <div class="body-row">
+            <div class="content">
+                {% block content %}{% endblock %}
+                <footer>{{ str.footer }}</footer>
+            </div>
+            <aside class="rail">
+                <section class="rail-card">
+                    <h3>{{ str.rail_regional_network }}</h3>
+                    <img src="{{ asset('assets/region_map.png') }}" alt="{{ str.rail_region_alt }}">
+                </section>
+                <section class="rail-card">
+                    <h3>{{ str.rail_system_status }}</h3>
+                    <ul class="status-list">
+                        {% for svc in services %}
+                            <li><span class="dot {{ svc.status }}" aria-hidden="true"></span>{{ svc.name }}</li>
+                        {% endfor %}
+                    </ul>
+                </section>
+                <section class="rail-card tip-card">
+                    <h3>{{ str.rail_terminal_tip }}</h3>
+                    <div class="body"><span class="tip-label">{{ str.tip_label }}</span> {{ tip }}</div>
+                </section>
+            </aside>
+        </div>
+    </main>
+</div>
+</body>
+</html>

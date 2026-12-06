@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block body_class %}centered{% endblock %}
+{% block body %}
+<main class="panel login">
+  <img class="seal" src="{{ url_for('assets', fname='oni_seal.png') }}" alt="">
+  <h1>{{ ui.login_seal_h1 }}</h1>
+  <p class="warning-text">{{ ui.login_warning }}</p>
+  {% if denied %}<p class="denied" role="alert">{{ ui.access_denied }}</p>{% endif %}
+  <form method="post" action="{{ url_for('login') }}">
+    <label class="sr" for="username">{{ ui.placeholder_user }}</label>
+    <input id="username" name="username" placeholder="{{ ui.placeholder_user }}" autocomplete="off" autofocus required>
+    <label class="sr" for="password">{{ ui.placeholder_pass }}</label>
+    <input id="password" name="password" type="password" placeholder="{{ ui.placeholder_pass }}" required>
+    <button type="submit">{{ ui.access_button }}</button>
+  </form>
+</main>
+{% endblock %}

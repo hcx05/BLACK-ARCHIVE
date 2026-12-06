@@ -9,8 +9,8 @@
 - 下一步：用委託信裡的三個名字查 Dependent Status Index
 
 ### 2. 搜尋三個名字
-- 發現：`?page=search&q=` 有真的後端資料，不是裝飾頁
-- 測試：`curl "TARGET:8080/?page=search&q=Okafor"`（Wren、Farrow 同法）
+- 發現：`/cases?q=` 有真的後端資料，不是裝飾頁
+- 測試：`curl "TARGET:8080/cases?q=Okafor"`（Wren、Farrow 同法）
 - 成功：三筆都回傳真案件卡（case_ref、colony、status），**且都多一個其他案件沒有的欄位：`Internal transfer ref: SPINDLE-7-0119`（Wren/Farrow 類推）**；另外多搜幾個名字會發現 7 筆裡有 4 筆是正常對照組，完全沒有這個欄位
 - 下一步：這個欄位自己就是異常，先去翻 Support Tickets 找脈絡，順便查這個功能能不能拿到原始 intake 資料（→ Upload）
 
@@ -27,14 +27,14 @@
 - 下一步：試試看 Upload 這個功能頁；順便試這組帳密登 webmail
 
 ### 5. Upload（拿 shell，第一個「突破後才有」的故事事實）
-- 發現：`?page=upload` 現在會擋非圖片檔（`getimagesize()` 檢查）；頁面文字明講這是案件結案後唯一還能新增/補正文件的管道，這也是玩家會想測這個功能的理由——不是單純「有上傳功能就測」
+- 發現：`/intake` 現在會擋非圖片檔（`getimagesize()` 檢查）；頁面文字明講這是案件結案後唯一還能新增/補正文件的管道，這也是玩家會想測這個功能的理由——不是單純「有上傳功能就測」
 - 測試：先傳一個純 `.php`（被擋）；再傳 GIF89a 檔頭 + PHP payload 的 polyglot
 - 成功：polyglot 上傳成功，`GET /uploads/shell.php?c=id` 回傳 `uid=33(www-data)`
-- 下一步：用這個 shell 讀 `/var/backups/roster/reyes_scratch.txt`——不在 `/notes/` 底下、LFI 式的 `?page=notes&file=` 也碰不到，只有真的拿到程式碼執行才讀得到。內容是 T. Reyes 自己把整個索引比對過一輪的私人筆記，確認 2. 看到的欄位確實只出現在這 3 筆案件上——第一個只有突破後才能確認的故事事實；接著去查 webmail
+- 下一步：用這個 shell 讀 `/var/backups/roster/reyes_scratch.txt`——不在 `/notes/` 底下、LFI 式的 `/tickets/<file>` 也碰不到，只有真的拿到程式碼執行才讀得到。內容是 T. Reyes 自己把整個索引比對過一輪的私人筆記，確認 2. 看到的欄位確實只出現在這 3 筆案件上——第一個只有突破後才能確認的故事事實；接著去查 webmail
 
 ### 6. Webmail 登入 + 收件匣
-- 發現：webmail 登入會設一個 session cookie，`/inbox` 沒有有效 cookie 一律 302 回登入頁——沒有 `/debug` 環境變數洩漏可以抄捷徑，也沒有繞過登入直接讀信箱的路，讀信箱唯一的路就是 4. 推出來的那組密碼
-- 測試：`curl -c cookie.txt -X POST TARGET:8025/login --data "user=sysadmin&pass=admin123"`，再帶著 cookie GET `/inbox`
+- 發現：webmail 登入會設一個 session cookie，`/inbox`（列表）跟 `/inbox/<n>`（單封全文）沒有有效 cookie 一律 302 回登入頁——沒有 `/debug` 環境變數洩漏可以抄捷徑，也沒有繞過登入直接讀信箱的路，讀信箱唯一的路就是 4. 推出來的那組密碼
+- 測試：`curl -c cookie.txt -X POST TARGET:8025/login --data "user=sysadmin&pass=admin123"`，再帶著 cookie GET `/inbox` 看列表、`/inbox/1`~`/inbox/18` 讀全文
 - 成功：`sysadmin/admin123` 登入成功；18 封信裡挑出關鍵的幾封：`root/S3cretDB!2024`（LEDGER sandbox）、一串多部門引言串提到 N. Okafor 跟 transfer_ref 異常、一個死線索帳號 `svc-relay`、兩封分別是殖民地行政單位問 Okafor（OCPA-R4-11902）跟 Wren（OCPA-R4-11944）案子被 Records 用幾乎同一套話打發，還提到「不是第一次問了」
 - 下一步：【推理節點 0，非必經但建立懷疑】把這兩封信跟 `welcome.txt`/`todo.txt`/"New Case Handler Onboarding"/"you're not going to believe this" 四個獨立來源的「這只是遷移假影」說法放在一起看——同一句話出現在太多互不相關的地方，而且剛好黏著 LONGSHORE 名單裡至少兩個名字、黏了好幾年，這時候還沒有證據，但應該已經不信官方說法了。這組 `sysadmin/admin123` 同時是 OS 帳號，但 RELAY 沒有映射 SSH port，得先在 FRONTIER 自己拿到一個真正互動式的 shell 才能往裡面 pivot（見 7.）
 

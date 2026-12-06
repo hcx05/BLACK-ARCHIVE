@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+    <div class="panel">
+        <p style="margin-top:0">{{ str.upload_intro }}</p>
+        <form method="post" action="{{ path('intake') }}" enctype="multipart/form-data" class="form-row">
+            <label for="file" class="visually-hidden">{{ str.upload_submit }}</label>
+            <input type="file" id="file" name="file" accept="image/*" required>
+            <button type="submit">{{ str.upload_submit }}</button>
+        </form>
+        {% if result %}
+            {% if result.status == 'indexed' %}
+                <p class="alert" role="status">{{ str.upload_indexed }} <a href="{{ asset('uploads/' ~ result.name) }}">{{ result.name }}</a></p>
+            {% elseif result.status == 'rejected' %}
+                <p class="alert warning" role="alert">{{ str.upload_rejected }}</p>
+            {% else %}
+                <p class="alert warning" role="alert">{{ str.upload_failed }}</p>
+            {% endif %}
+        {% endif %}
+    </div>
+{% endblock %}

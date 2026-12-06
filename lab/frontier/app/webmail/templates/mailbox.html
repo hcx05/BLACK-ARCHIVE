@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{% if current %}{{ current.subject }} - {% endif %}{{ ui.page_title }}{% endblock %}
+{% block body %}
+<div class="app">
+  <header class="appbar">
+    <a class="brand" href="{{ url_for('inbox') }}">
+      <img src="{{ url_for('static', filename='favicon.png') }}" alt="">
+      <span>{{ ui.brand }}</span>
+    </a>
+    <div class="account">
+      <span class="avatar small" aria-hidden="true">{{ user|initials }}</span>
+      <span class="who">{{ user }}@{{ domain }}</span>
+      <form method="post" action="{{ url_for('logout') }}"><button type="submit" class="ghost">{{ ui.logout }}</button></form>
+    </div>
+  </header>
+
+  <nav class="folders" aria-label="{{ ui.folders_label }}">
+    {% for key, label in folders %}
+      <a href="{{ url_for('folder', name=key) }}"{% if key == folder %} aria-current="page"{% endif %}>
+        <span>{{ ui[label] }}</span>
+        {% if key == 'inbox' %}<span class="count">{{ inbox_count }}</span>{% endif %}
+      </a>
+    {% endfor %}
+  </nav>
+
+  <section class="list" aria-label="{{ ui[(folders|selectattr(0, 'equalto', folder)|first)[1]] }}">
+    <h1 class="list-title">{{ ui[(folders|selectattr(0, 'equalto', folder)|first)[1]] }}</h1>
+    {% for m in messages %}
+      <a class="row{% if current and current.id == m.id %} selected{% endif %}" href="{{ url_for('message', msg_id=m.id) }}">
+        <span class="avatar" aria-hidden="true">{{ m['from']|initials }}</span>
+        <span class="row-main">
+          <span class="row-top"><span class="from">{{ m['from'] }}</span><time>{{ m.date }}</time></span>
+          <span class="subj">{{ m.subject }}</span>
+          <span class="snip">{{ m.body|snippet }}</span>
+        </span>
+      </a>
+    {% else %}
+      <p class="empty">{{ ui.empty_folder }}</p>
+    {% endfor %}
+  </section>
+
+  <article class="reader">
+    {% if current %}
+      <h2 class="subject">{{ current.subject }}</h2>
+      <div class="meta">
+        <span class="avatar" aria-hidden="true">{{ current['from']|initials }}</span>
+        <dl>
+          <div><dt>{{ ui.label_from }}</dt><dd>{{ current['from'] }}</dd></div>
+          <div><dt>{{ ui.label_to }}</dt><dd>{{ current.to }}</dd></div>
+          <div><dt>{{ ui.label_date }}</dt><dd>{{ current.date }}</dd></div>
+        </dl>
+      </div>
+      <pre class="body">{{ current.body }}</pre>
+    {% else %}
+      <p class="empty">{{ ui.select_message }}</p>
+    {% endif %}
+  </article>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+<dl>
+    <div class="field"><dt>{{ str.field_colony }}</dt> <dd>{{ record.colony }}</dd></div>
+    <div class="field"><dt>{{ str.field_case_ref }}</dt> <dd>{{ record.case_ref }}</dd></div>
+    <div class="field"><dt>{{ str.field_status }}</dt> <dd>{{ record.status }}</dd></div>
+    {% if record.transfer_ref is defined %}
+        <div class="field"><dt>{{ str.field_transfer_ref }}</dt> <dd>{{ record.transfer_ref }}</dd></div>
+    {% endif %}
+</dl>

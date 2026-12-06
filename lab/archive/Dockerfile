@@ -8,7 +8,7 @@ ARG LANG=en
 RUN apt-get update && apt-get install -y --no-install-recommends \
     samba \
     python3 \
-    python3-pip \
+    python3-venv \
     && rm -rf /var/lib/apt/lists/*
 
 COPY smb/smb.conf /etc/samba/smb.conf
@@ -48,18 +48,20 @@ COPY ssh/authorized_keys /home/sysadmin/.ssh/authorized_keys
 RUN chmod 600 /home/sysadmin/.ssh/authorized_keys \
     && chown -R sysadmin:sysadmin /home/sysadmin/.ssh
 
-COPY app/admin/admin_panel.py /opt/admin/app.py
-COPY app/admin/content_en.py app/admin/content_zh.py /opt/admin/
-COPY app/admin/assets/ /opt/admin/assets/
+# CAIRN Records Terminal: Flask app served by gunicorn from its own venv.
+COPY app/admin/ /opt/admin/
 RUN cp /opt/admin/content_${LANG}.py /opt/admin/content.py \
-    && rm -f /opt/admin/content_en.py /opt/admin/content_zh.py
-# app.py/content.py/assets stay root-owned and read-only; the directory
-# itself is group-writable (sticky bit set) only so the app - running as
-# www-data, see supervisord.conf - can create its own admin.db at first
-# startup without being able to delete or replace the protected files above.
+    && rm -f /opt/admin/content_en.py /opt/admin/content_zh.py \
+    && python3 -m venv /opt/admin/.venv \
+    && /opt/admin/.venv/bin/pip install --no-cache-dir --disable-pip-version-check -r /opt/admin/requirements.txt
+# app.py/content.py/templates/assets stay root-owned and read-only; the
+# directory itself is group-writable (sticky bit set) only so the app -
+# running as www-data, see supervisord.conf - can create its own admin.db
+# at first startup without being able to delete or replace the protected
+# files above.
 RUN chown -R root:root /opt/admin \
-    && find /opt/admin -type d -exec chmod 755 {} \; \
-    && find /opt/admin -type f -exec chmod 644 {} \; \
+    && find /opt/admin -path /opt/admin/.venv -prune -o -type d -exec chmod 755 {} \; \
+    && find /opt/admin -path /opt/admin/.venv -prune -o -type f -exec chmod 644 {} \; \
     && chown root:www-data /opt/admin \
     && chmod 1775 /opt/admin
 

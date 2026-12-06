@@ -1,0 +1,48 @@
+/* CAIRN Records Terminal */
+:root {
+  --amber: #ffb000; --amber-dim: #a37c00; --amber-line: #7a5c00;
+  --ink: #000; --panel: #0a0a05; --alert: #ff3b30; --alert-bg: #3a0000;
+  --mono: 'IBM Plex Mono', 'Consolas', monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; font-family: var(--mono); font-size: 16px; line-height: 1.6; color: var(--amber);
+  background-color: var(--ink);
+  background-image:
+    repeating-linear-gradient(180deg, rgba(255,176,0,0.022) 0px, rgba(255,176,0,0.022) 1px, transparent 1px, transparent 3px),
+    radial-gradient(ellipse at 50% 45%, rgba(255,176,0,0.05) 0%, rgba(0,0,0,0) 55%),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,0.5) 100%);
+  background-attachment: fixed;
+}
+a { color: var(--amber); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 1px solid var(--amber); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.classbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1; background: var(--alert-bg); color: var(--alert); text-align: center; padding: 8px; font-size: 0.8em; letter-spacing: 2px; border-bottom: 1px solid var(--alert); }
+
+body.centered { display: grid; place-items: center; padding: 60px 16px 16px; }
+.panel { background: var(--panel); padding: 48px; border: 1px solid var(--amber); text-align: center; max-width: 460px; width: 100%; }
+.seal { width: 100px; opacity: 0.92; margin-bottom: 14px; }
+h1 { margin: 8px 0; font-size: 1.4em; text-shadow: 0 0 6px rgba(255,176,0,0.35); }
+.warning-text { font-size: 0.85em; }
+.denied { color: var(--alert); font-weight: 600; letter-spacing: 1px; }
+input { display: block; margin: 12px 0; padding: 10px; width: 100%; background: var(--ink); border: 1px solid var(--amber-line); color: var(--amber); font-family: inherit; font-size: 1em; }
+button { padding: 12px 20px; background: #1a1200; color: var(--amber); border: 1px solid var(--amber); cursor: pointer; width: 100%; font-family: inherit; font-size: 1em; letter-spacing: 1px; }
+button:hover { background: var(--amber); color: var(--ink); }
+button.small { width: auto; padding: 6px 14px; font-size: 0.8em; }
+
+.page { padding: 70px 24px 24px; max-width: 1100px; margin: 0 auto; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--amber-line); }
+.head form { margin: 0; }
+.title { display: flex; align-items: center; gap: 16px; text-decoration: none; font-size: 1.4em; font-weight: 600; text-shadow: 0 0 6px rgba(255,176,0,0.35); }
+.title img { width: 64px; opacity: 0.92; }
+.index { font-size: 1.05em; line-height: 2; padding-left: 1.2em; }
+.rid { color: var(--amber-dim); }
+h2 { font-size: 1.1em; margin-top: 28px; }
+.box { border: 1px solid var(--amber-line); padding: 14px; background: var(--panel); font-family: var(--mono); font-size: 1em; line-height: 1.6; overflow-x: auto; }
+.box.wrap { white-space: pre-wrap; }
+.back { display: inline-block; margin-top: 18px; }
+.record-title { font-size: 1.3em; }
+.photo { display: flex; align-items: center; gap: 16px; margin: 18px 0; }
+.photo img { width: 92px; border: 1px solid var(--amber-line); filter: sepia(0.15) contrast(1.05); display: block; }
+.pname { font-size: 15px; }
+.pnote { font-size: 12.5px; color: var(--amber-dim); }

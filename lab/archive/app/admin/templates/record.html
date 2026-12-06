@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ record.title }}{% endblock %}
+{% block body %}
+<div class="page">
+  {% include "_header.html" %}
+  <main>
+    <a class="back" href="{{ url_for('dashboard') }}">{{ ui.back_to_index }}</a>
+    <h1 class="record-title">{{ record.title }}</h1>
+    {% if record.photo %}
+      <figure class="photo">
+        <a href="{{ url_for('assets', fname=record.photo[0]) }}" target="_blank" rel="noopener">
+          <img src="{{ url_for('assets', fname=record.photo[0]) }}" alt="{{ record.photo[1] }}">
+        </a>
+        <figcaption><div class="pname">{{ record.photo[1] }}</div><div class="pnote">{{ ui.photo_on_file }}</div></figcaption>
+      </figure>
+    {% endif %}
+    <pre class="box wrap">{{ record.body }}</pre>
+  </main>
+</div>
+{% endblock %}

@@ -1,5 +1,5 @@
 """English content pack for ROSTER webmail. Selected at Docker build time
-(see Dockerfile ARG LANG) - webmail.py never branches on language."""
+(see Dockerfile ARG LANG) - app.py never branches on language."""
 
 EMAILS = [
     {"from": "facilities@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-17 09:12",
@@ -145,6 +145,15 @@ EMAILS = [
 ]
 
 UI = {
+    "html_lang": "en",
+    "login_sub": "Region 4 correspondence gateway",
+    "logout": "Sign out",
+    "folders_label": "Mail folders",
+    "empty_folder": "This folder is empty.",
+    "select_message": "Select a message to read it.",
+    "label_from": "From",
+    "label_to": "To",
+    "label_date": "Date",
     "page_title": "OCPA Webmail",
     "banner": "OCPA REGION 4 INTERNAL MAIL -- DO NOT FORWARD OFF NETWORK",
     "brand": "OCPA Mail",
@@ -156,7 +165,5 @@ UI = {
     "placeholder_user": "Username",
     "placeholder_pass": "Password",
     "login_button": "Login",
-    "inbox_title": "Inbox",
     "invalid_creds": "Invalid credentials for user:",
-    "back_link": "Back",
 }

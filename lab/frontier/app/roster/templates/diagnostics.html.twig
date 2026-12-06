@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+    <p>{{ str.ping_intro }}</p>
+    <form method="post" action="{{ path('diagnostics') }}" class="form-row">
+        <label for="host" class="visually-hidden">{{ str.ping_placeholder }}</label>
+        <input type="text" id="host" name="host" placeholder="{{ str.ping_placeholder }}" value="{{ host }}" autocomplete="off" spellcheck="false">
+        <button type="submit">{{ str.ping_submit }}</button>
+    </form>
+    {% if invalid %}
+        <p class="alert warning" role="alert">{{ str.ping_invalid }}</p>
+    {% elseif output is not null %}
+        <pre style="margin-top:16px">{{ output }}</pre>
+    {% endif %}
+{% endblock %}

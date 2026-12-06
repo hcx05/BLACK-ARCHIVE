@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+    <ul class="ticket-list">
+        <li><a href="{{ path('tickets', {file: 'welcome.txt'}) }}"{% if file == 'welcome.txt' %} aria-current="page"{% endif %}>{{ str.notes_link_welcome }}</a></li>
+        <li><a href="{{ path('tickets', {file: 'todo.txt'}) }}"{% if file == 'todo.txt' %} aria-current="page"{% endif %}>{{ str.notes_link_todo }}</a></li>
+    </ul>
+    {% if show_author %}
+        <div class="author">
+            <a href="{{ asset('assets/t_reyes.jpg') }}" target="_blank" rel="noopener"><img src="{{ asset('assets/t_reyes.jpg') }}" alt="{{ str.notes_reyes_name }}"></a>
+            <div><div class="who">{{ str.notes_reyes_name }}</div><div class="dept">{{ str.notes_reyes_dept }}</div></div>
+        </div>
+    {% endif %}
+    {% if body is not null %}
+        <pre>{{ body }}</pre>
+    {% else %}
+        <p>{{ str.notes_not_found }}</p>
+    {% endif %}
+{% endblock %}

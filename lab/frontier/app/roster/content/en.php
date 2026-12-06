@@ -1,7 +1,8 @@
 <?php
 // English content pack for the ROSTER terminal. Selected at Docker build
-// time (see Dockerfile ARG LANG) - the running app never branches on
-// language, it just gets whichever content_*.php the image was built with.
+// time (see Dockerfile ARG LANG) and copied to config/roster_content.php -
+// the running app never branches on language, App\Content\RosterContent
+// just loads whichever pack the image was built with.
 
 $DEPENDENT_INDEX = array(
     array('name' => 'Eli Okafor', 'colony' => 'Eridanus II', 'case_ref' => 'OCPA-R4-11902',
@@ -24,11 +25,11 @@ $DEPENDENT_INDEX = array(
 );
 
 $NAV = array(
-    'home' => 'Dashboard',
-    'search' => 'Dependent Status Index',
-    'upload' => 'Case File Intake',
-    'ping' => 'Network Diagnostics',
-    'notes' => 'Support Tickets',
+    'dashboard' => 'Dashboard',
+    'case_index' => 'Dependent Status Index',
+    'intake' => 'Case File Intake',
+    'diagnostics' => 'Network Diagnostics',
+    'tickets' => 'Support Tickets',
 );
 
 $SERVICES = array(
@@ -46,20 +47,21 @@ $TIPS = array(
 );
 
 $STR = array(
+    'html_lang' => 'en',
     'page_title_not_found' => 'Not Found',
     'html_title' => 'ROSTER :: OCPA Regional Terminal',
-    'topbar' => 'UNSC OCPA NETWORK &mdash; AUTHORIZED PERSONNEL ONLY &mdash; ACTIVITY IS LOGGED (Reg. 4 Systems Directive 09)',
+    'topbar' => 'UNSC OCPA NETWORK — AUTHORIZED PERSONNEL ONLY — ACTIVITY IS LOGGED (Reg. 4 Systems Directive 09)',
     'brand_name' => 'ROSTER Terminal',
-    'brand_sub' => 'OCPA &middot; Region 4',
+    'brand_sub' => 'OCPA · Region 4',
     'sidefoot_session' => 'SESSION duty-terminal-04',
     'sidefoot_lastlogin' => 'LAST LOGIN 2555-03-19 07:45',
-    'breadcrumb_root' => 'OCPA &rsaquo; ROSTER &rsaquo;',
-    'footer' => 'ROSTER Terminal v2.1 &mdash; OCPA Region 4 &middot; Do not forward case material off-network.',
+    'breadcrumb_root' => 'OCPA › ROSTER ›',
+    'footer' => 'ROSTER Terminal v3.0 — OCPA Region 4 · Do not forward case material off-network.',
     'rail_regional_network' => 'Regional Network',
     'rail_region_alt' => 'OCPA Region 4 network reference',
     'rail_system_status' => 'System Status',
     'rail_terminal_tip' => 'Terminal Tip',
-    'tip_label' => 'TIP&nbsp;&mdash;',
+    'tip_label' => 'TIP —',
 
     // home
     'stat_active_cases' => 'Active dependent cases',
@@ -82,7 +84,7 @@ $STR = array(
     'quicklink_webmail' => 'Webmail',
 
     // search
-    'search_back' => '&laquo; back to Dependent Status Index',
+    'search_back' => '« back to Dependent Status Index',
     'field_colony' => 'Colony of record:',
     'field_case_ref' => 'Case reference:',
     'field_status' => 'Status:',
@@ -108,10 +110,18 @@ $STR = array(
 
     // notes
     'notes_link_welcome' => 'Onboarding Note (T. Reyes)',
-    'notes_link_todo' => 'Open Items &mdash; Systems',
+    'notes_link_todo' => 'Open Items — Systems',
     'notes_reyes_name' => 'T. Reyes',
-    'notes_reyes_dept' => 'Systems &middot; ROSTER / LEDGER',
+    'notes_reyes_dept' => 'Systems · ROSTER / LEDGER',
     'notes_not_found' => 'File not found.',
 
     'page_not_found' => 'Page not found.',
+);
+
+return array(
+    'index' => $DEPENDENT_INDEX,
+    'nav' => $NAV,
+    'services' => $SERVICES,
+    'tips' => $TIPS,
+    'str' => $STR,
 );

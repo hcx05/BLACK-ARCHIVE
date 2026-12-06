@@ -1,6 +1,7 @@
 <?php
 // 中文版內容包（ROSTER terminal）。由 Docker build ARG LANG 在建置時選擇，
-// 執行中的程式碼完全不判斷語言，只是照著建置出來的 content.php 顯示。
+// 複製成 config/roster_content.php。執行中的程式碼完全不判斷語言，
+// App\Content\RosterContent 只載入建置時放進去的那一份。
 
 $DEPENDENT_INDEX = array(
     array('name' => 'Eli Okafor', 'colony' => 'Eridanus II', 'case_ref' => 'OCPA-R4-11902',
@@ -23,11 +24,11 @@ $DEPENDENT_INDEX = array(
 );
 
 $NAV = array(
-    'home' => '主控台',
-    'search' => '被扶養人狀態索引',
-    'upload' => '案件檔案收件',
-    'ping' => '網路診斷',
-    'notes' => '支援工單',
+    'dashboard' => '主控台',
+    'case_index' => '被扶養人狀態索引',
+    'intake' => '案件檔案收件',
+    'diagnostics' => '網路診斷',
+    'tickets' => '支援工單',
 );
 
 $SERVICES = array(
@@ -45,20 +46,21 @@ $TIPS = array(
 );
 
 $STR = array(
+    'html_lang' => 'zh-Hant',
     'page_title_not_found' => '找不到頁面',
     'html_title' => 'ROSTER :: OCPA 區域終端機',
-    'topbar' => 'UNSC OCPA 網路 &mdash; 僅限授權人員 &mdash; 所有活動均予記錄（Reg. 4 系統指令 09）',
+    'topbar' => 'UNSC OCPA 網路 — 僅限授權人員 — 所有活動均予記錄（Reg. 4 系統指令 09）',
     'brand_name' => 'ROSTER Terminal',
-    'brand_sub' => 'OCPA &middot; 第四區',
+    'brand_sub' => 'OCPA · 第四區',
     'sidefoot_session' => 'SESSION duty-terminal-04',
     'sidefoot_lastlogin' => '上次登入 2555-03-19 07:45',
-    'breadcrumb_root' => 'OCPA &rsaquo; ROSTER &rsaquo;',
-    'footer' => 'ROSTER Terminal v2.1 &mdash; OCPA 第四區 &middot; 案件資料請勿轉發至網外。',
+    'breadcrumb_root' => 'OCPA › ROSTER ›',
+    'footer' => 'ROSTER Terminal v3.0 — OCPA 第四區 · 案件資料請勿轉發至網外。',
     'rail_regional_network' => '區域網路',
     'rail_region_alt' => 'OCPA 第四區網路示意圖',
     'rail_system_status' => '系統狀態',
     'rail_terminal_tip' => '終端機小提示',
-    'tip_label' => 'TIP&nbsp;&mdash;',
+    'tip_label' => 'TIP —',
 
     // home
     'stat_active_cases' => '在案被扶養人案件',
@@ -81,7 +83,7 @@ $STR = array(
     'quicklink_webmail' => 'Webmail',
 
     // search
-    'search_back' => '&laquo; 返回被扶養人狀態索引',
+    'search_back' => '« 返回被扶養人狀態索引',
     'field_colony' => '登記殖民地：',
     'field_case_ref' => '案件編號：',
     'field_status' => '狀態：',
@@ -107,10 +109,18 @@ $STR = array(
 
     // notes
     'notes_link_welcome' => '新人須知（T. Reyes）',
-    'notes_link_todo' => '待辦事項 &mdash; Systems',
+    'notes_link_todo' => '待辦事項 — Systems',
     'notes_reyes_name' => 'T. Reyes',
-    'notes_reyes_dept' => 'Systems &middot; ROSTER / LEDGER',
+    'notes_reyes_dept' => 'Systems · ROSTER / LEDGER',
     'notes_not_found' => '找不到檔案。',
 
     'page_not_found' => '找不到頁面。',
+);
+
+return array(
+    'index' => $DEPENDENT_INDEX,
+    'nav' => $NAV,
+    'services' => $SERVICES,
+    'tips' => $TIPS,
+    'str' => $STR,
 );

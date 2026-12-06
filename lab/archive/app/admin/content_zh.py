@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """中文版內容包（CAIRN Records Terminal）。由 Docker build ARG LANG 在建置時
-選擇，admin_panel.py 完全不判斷語言。這裡的關鍵引言盡量沿用
+選擇，app.py 完全不判斷語言。這裡的關鍵引言盡量沿用
 Answer/truth-zh.md 已經確立的譯法，保持全專案用詞一致。"""
 
 RECORDS = [
@@ -104,6 +104,8 @@ RECORDS = [
 ]
 
 UI = {
+    "html_lang": "zh-Hant",
+    "logout": "登出",
     "login_title": "CAIRN Records Terminal",
     "classbar": "機密 // ONI SECTION III // 限閱",
     "login_seal_h1": "CAIRN RECORDS TERMINAL",
@@ -118,7 +120,7 @@ UI = {
     "status_user": "使用者：",
     "status_role": "角色：staging mirror（SPINDLE 遷移後留下，轉移未完成）",
     "status_decommission": "除役狀態：已排定，尚未完成",
-    "back_to_index": "&laquo; 返回索引",
+    "back_to_index": "« 返回索引",
     "record_not_found": "查無此紀錄 / 超出範圍。",
     "access_denied": "存取遭拒",
     "back_link": "返回",

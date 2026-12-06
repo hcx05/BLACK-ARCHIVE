@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ ui.dashboard_title }}{% endblock %}
+{% block body %}
+<div class="page">
+  {% include "_header.html" %}
+  <main>
+    <ul class="index">
+      {% for r in records %}
+        <li><a href="{{ url_for('record', rid=r.id) }}"><span class="rid">[{{ r.id }}]</span> {{ r.title }}</a></li>
+      {% endfor %}
+    </ul>
+    <h2>{{ ui.terminal_status }}</h2>
+    <pre class="box">{{ ui.status_hostname }} {{ hostname }}
+{{ ui.status_user }} {{ username }}
+{{ ui.status_role }}
+{{ ui.status_decommission }}</pre>
+  </main>
+</div>
+{% endblock %}

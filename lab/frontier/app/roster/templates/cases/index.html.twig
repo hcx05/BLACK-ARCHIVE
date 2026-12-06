@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+    <p>{{ str.search_intro }}</p>
+    <form method="get" action="{{ path('case_index') }}" role="search" class="form-row">
+        <label for="q" class="visually-hidden">{{ str.search_placeholder }}</label>
+        <input type="search" id="q" name="q" placeholder="{{ str.search_placeholder }}" value="{{ query }}">
+        <button type="submit">{{ str.search_submit }}</button>
+    </form>
+
+    {% if query is not empty %}
+        <section class="results" aria-live="polite">
+            <p>{{ str.search_results_for }} {{ query }}</p>
+            {% for record in results %}
+                <a class="result-link" href="{{ path('case_show', {caseRef: record.case_ref}) }}">
+                    <article class="result-card">
+                        <img src="{{ asset('assets/' ~ record.image) }}" alt="">
+                        <div>
+                            <div class="name">{{ record.name }}</div>
+                            {% include 'cases/_fields.html.twig' %}
+                        </div>
+                    </article>
+                </a>
+            {% else %}
+                <p>{{ str.search_no_results }}</p>
+            {% endfor %}
+        </section>
+    {% endif %}
+{% endblock %}

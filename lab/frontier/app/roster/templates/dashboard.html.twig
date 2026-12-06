@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+    <div class="dash-grid">
+        {% for stat in stats %}
+            <div class="stat"><div class="num">{{ stat.num }}</div><div class="lbl">{{ str[stat.key] }}</div></div>
+        {% endfor %}
+    </div>
+
+    <h2>{{ str.system_notices }}</h2>
+    <ul class="board">
+        {% for key, date in notices %}
+            <li><span>{{ str[key] }}</span><time datetime="{{ date }}">{{ date }}</time></li>
+        {% endfor %}
+    </ul>
+
+    <h2>{{ str.quick_links }}</h2>
+    <div class="quicklinks">
+        <a href="{{ path('case_index') }}">{{ str.quicklink_search }}</a>
+        <a href="{{ path('intake') }}">{{ str.quicklink_upload }}</a>
+        <a href="{{ path('tickets') }}">{{ str.quicklink_notes }}</a>
+        <a href="{{ webmail_url }}">{{ str.quicklink_webmail }}</a>
+    </div>
+{% endblock %}

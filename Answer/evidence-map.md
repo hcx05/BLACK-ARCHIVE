@@ -365,3 +365,23 @@
 `story-dev/attack_chain_design.md` §1 新增原則 9，把這個標準寫成往後所有推理節點都要遵守的常設設計原則。全部改動都是純文字，沒有牽動任何遊戲機制、密碼、case_ref，不需要重建 image。
 
 更新的文件：`story-dev/attack_chain_design.md`（§1 新增原則 9；§2.6、§3.4、§4.2（training_roster 交叉引用修正 + 新增 Naomi Okafor 論證段落）、§4.4、§4.5、§4.5b 補上「為什麼」段落）、`Answer/evidence-map.md`（本節）。
+
+---
+
+## 第二十二輪：三個網站改用現代框架重寫（漏洞與線索不變）
+
+原本三個網站都是手刻的單檔程式：ROSTER 是一支 427 行、HTML/CSS/PHP 全混在一起的 `index.php`（`?page=` 分頁），webmail 跟 CAIRN 都是 Python 標準庫 `http.server` 自己拼字串回 HTML。在真實世界裡，政府/軍方的內部系統很少長這樣，打起來的手感也不像在打真的服務。這一輪把三個網站換成真實環境裡常見的框架，**攻擊鏈、帳密、所有劇情內容一個字都沒動**：
+
+1. **FRONTIER / ROSTER Terminal → Symfony 6.4 LTS + Twig**（`lab/frontier/app/roster/`）。選 6.4 LTS 是因為它支援 Ubuntu 22.04 內建的 PHP 8.1（不用另外加第三方 PHP 套件庫），而且到 2027 年 11 月都還有安全性更新。路由改成乾淨的 URL：`/`（主控台）、`/cases?q=`（Dependent Status Index）、`/cases/{case_ref}`（案件卡）、`/intake`（Case File Intake）、`/diagnostics`（ping）、`/tickets/{file}`（Support Tickets）。`composer.lock` 有 commit 進 repo，建置時用 `composer install --no-dev` 裝依賴，`APP_SECRET` 每個 image 隨機產生，`APP_ENV=prod`、`APP_DEBUG=0`。
+   - **立足點的漏洞機制完全保留，但成因更像真的**：`IntakeController` 照搬 v2 的 SEC-1188 `getimagesize()` 檢查、保留原檔名 `move()` 進 `public/uploads/`；能執行 `.php` 是因為 nginx 那段 `location ~ \.php$` 是從 v2 純 PHP 版原封不動搬過來的（Symfony 官方建議的設定只放行 `index.php`、其他 `.php` 一律 404）。「app 層換新了、web server 設定還是舊的」是真實框架移植時很常見的錯誤，比原本「單檔 PHP 本來就什麼都執行」更有說服力。`/uploads/`、`/notes/` 的 nginx autoindex 也保留。
+   - Intake 端點刻意不經過 Symfony Form/CSRF（註解說明掃描站直接 POST 過來），所以解答裡的 `curl -F` 一行指令照樣能用。
+   - `/tickets/{file}` 一樣用 `basename()` 限制在 `public/notes/` 內；`/diagnostics` 改用 Symfony Process 傳 argv 陣列，完全不經過 shell。
+2. **FRONTIER / Webmail → Flask 3 + gunicorn**（`lab/frontier/app/webmail/`），裝在獨立的 virtualenv 裡，套件版本寫死在 `requirements.txt`。介面改成真的 webmail 版面（資料夾／信件列表／閱讀窗格）：`/inbox` 是列表（寄件者、主旨、日期、摘要），`/inbox/<n>` 才是單封全文。登入一樣是 `POST /login`（`user`/`pass`），session 改用 Flask 簽章 cookie（名稱一樣叫 `roster_session`），簽章金鑰每次啟動隨機產生，不存在任何可以拿來偽造 session 的固定金鑰。登入失敗訊息原本會把帳號原樣輸出（反射型 XSS），現在由 Jinja 自動跳脫。
+3. **ARCHIVE / CAIRN Records Terminal → Flask 3 + gunicorn**（`lab/archive/app/admin/`）。路由跟原本完全一樣（`/login`、`/dashboard`、`/records/<id>`、`/assets/<file>`），登入一樣用參數化查詢比對 `admin.db`，只有 `administrator/Records!Access99` 一組帳號。登入失敗改回 401（原本是 200），session 一樣叫 `cairn_session`。
+4. **LEDGER API（relay）沒有動**：本來就是 Express，而且是純 JSON API、不是網站。
+
+**對解答的影響**：只有 ROSTER 的網址從 `?page=…` 改成上面那組路由，以及 webmail 讀信要逐封 GET `/inbox/<n>`。`Answer/solution.md`、`Answer/walkthrough.md`、`story-dev/attack_chain_design.md` 已同步更新；這份文件前面幾輪記錄裡出現的 `?page=`、`index.php`、`webmail.py`、`admin_panel.py` 都是當時的歷史狀態，不回頭改。
+
+**實測**（`docker compose` 實際建置中英文兩版）：純 `.php` 上傳會被擋；GIF89a polyglot 上傳成功，`/uploads/shell.php?c=id` 回 `uid=33(www-data)`，可以讀到 `/var/backups/roster/reyes_scratch.txt`，攻擊機需要的 `python3`/`ssh`/`ncat`/`curl` 都還在；`/tickets/` 的路徑穿越被擋；webmail 未登入時 `/inbox`、`/inbox/<n>` 都會 302，`sysadmin/admin123` 登入後看得到 18 封信，`/inbox/13` 是 LEDGER sandbox 那封；CAIRN 未登入一律 302，兩種 SQLi payload 都回 401，合法帳密登入後 record 101–106 都讀得到；中文版的 webmail 快速連結正確指到 `:18025`；從 frontier shell 打 relay `/api/cases/5`、從 relay 打 `cairn.internal:8080` 都正常。
+
+更新的文件：`lab/frontier/Dockerfile`、`lab/frontier/config/nginx.conf`、`lab/frontier/config/supervisord.conf`、`lab/frontier/app/roster/`（新增，取代 `app/portal/`）、`lab/frontier/app/webmail/`（`app.py`、`templates/`、`static/`、`requirements.txt`、`gunicorn.conf.py`，取代 `webmail.py`）、`lab/archive/Dockerfile`、`lab/archive/config/supervisord.conf`、`lab/archive/app/admin/`（`app.py`、`templates/`、`static/`、`requirements.txt`、`gunicorn.conf.py`，取代 `admin_panel.py`）、`Answer/solution.md`、`Answer/walkthrough.md`、`story-dev/attack_chain_design.md`。

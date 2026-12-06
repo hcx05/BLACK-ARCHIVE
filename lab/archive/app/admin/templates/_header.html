@@ -1,0 +1,7 @@
+<header class="head">
+  <a class="title" href="{{ url_for('dashboard') }}">
+    <img src="{{ url_for('assets', fname='oni_seal.png') }}" alt="">
+    <span>{{ ui.dashboard_h1 }}</span>
+  </a>
+  <form method="post" action="{{ url_for('logout') }}"><button type="submit" class="small">{{ ui.logout }}</button></form>
+</header>

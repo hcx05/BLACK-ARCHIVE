@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+    <a class="detail-back" href="{{ path('case_index') }}">{{ str.search_back }}</a>
+    <article class="detail-card">
+        <img src="{{ asset('assets/' ~ record.image) }}" alt="">
+        <div>
+            <h2>{{ record.name }}</h2>
+            {% include 'cases/_fields.html.twig' %}
+        </div>
+    </article>
+{% endblock %}
