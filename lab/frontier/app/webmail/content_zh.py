@@ -124,6 +124,7 @@ EMAILS = [
 ]
 
 UI = {
+    "lang": "zh-Hant",
     "page_title": "OCPA Webmail",
     "banner": "OCPA 第四區內部郵件 -- 請勿轉發至網外",
     "brand": "OCPA Mail",
@@ -136,6 +137,9 @@ UI = {
     "placeholder_pass": "密碼",
     "login_button": "登入",
     "inbox_title": "收件匣",
+    "label_from": "寄件者",
+    "label_to": "收件者",
+    "label_date": "日期",
     "invalid_creds": "帳密錯誤，帳號：",
     "back_link": "返回",
 }

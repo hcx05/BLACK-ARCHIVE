@@ -120,6 +120,7 @@ RECORDS = [
 ]
 
 UI = {
+    "lang": "en",
     "login_title": "CAIRN Records Terminal",
     "classbar": "CLASSIFIED // ONI SECTION III // EYES ONLY",
     "login_seal_h1": "CAIRN RECORDS TERMINAL",

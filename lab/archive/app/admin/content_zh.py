@@ -104,6 +104,7 @@ RECORDS = [
 ]
 
 UI = {
+    "lang": "zh-Hant",
     "login_title": "CAIRN Records Terminal",
     "classbar": "機密 // ONI SECTION III // 限閱",
     "login_seal_h1": "CAIRN RECORDS TERMINAL",

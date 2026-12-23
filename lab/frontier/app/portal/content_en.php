@@ -50,6 +50,7 @@ $TIPS = array(
 );
 
 $STR = array(
+    'lang' => 'en',
     'page_title_not_found' => 'Not Found',
     'html_title' => 'ROSTER :: OCPA Regional Terminal',
     'topbar' => 'UNSC OCPA NETWORK &mdash; AUTHORIZED PERSONNEL ONLY &mdash; ACTIVITY IS LOGGED (Reg. 4 Systems Directive 09)',
@@ -60,8 +61,9 @@ $STR = array(
     'breadcrumb_root' => 'OCPA &rsaquo; ROSTER &rsaquo;',
     'footer' => 'ROSTER Terminal v2.1 &mdash; OCPA Region 4 &middot; Do not forward case material off-network.',
     'rail_regional_network' => 'Regional Network',
-    'rail_region_alt' => 'OCPA Region 4 network reference',
     'rail_system_status' => 'System Status',
+    'status_ok' => 'ONLINE',
+    'status_degraded' => 'DEGRADED',
     'rail_terminal_tip' => 'Terminal Tip',
     'tip_label' => 'TIP&nbsp;&mdash;',
 

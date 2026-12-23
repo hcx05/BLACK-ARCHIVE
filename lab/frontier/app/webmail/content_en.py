@@ -148,6 +148,7 @@ EMAILS = [
 ]
 
 UI = {
+    "lang": "en",
     "page_title": "OCPA Webmail",
     "banner": "OCPA REGION 4 INTERNAL MAIL -- DO NOT FORWARD OFF NETWORK",
     "brand": "OCPA Mail",
@@ -160,6 +161,9 @@ UI = {
     "placeholder_pass": "Password",
     "login_button": "Login",
     "inbox_title": "Inbox",
+    "label_from": "From",
+    "label_to": "To",
+    "label_date": "Date",
     "invalid_creds": "Invalid credentials for user:",
     "back_link": "Back",
 }

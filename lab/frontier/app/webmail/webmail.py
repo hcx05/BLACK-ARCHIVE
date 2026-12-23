@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """ROSTER Webmail — OCPA Region 4 internal correspondence gateway."""
+import datetime
 import hashlib
+import html
+import re
 import secrets
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import parse_qs, urlparse
 
 from content import EMAILS, UI
@@ -32,65 +35,129 @@ def has_valid_session(handler):
     return False
 
 
-STYLE = b"""<html><head><title>OCPA Webmail</title>
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<style>
-:root {
-  --bg: #000000; --surface: #060d14; --surface-2: #0a1622; --surface-hover: #0d1c2a;
-  --border: #1a3244; --border-soft: #101f2a; --text: #7ec4e8; --text-dim: #4f89ac;
-  --text-faint: #2f5870; --accent: #bfe6f7; --accent-soft: rgba(191,230,247,0.06);
-  --danger: #d4685c; --danger-bg: #200d0b;
-  --mono: 'IBM Plex Mono', 'Consolas', monospace;
+PORTAL_ASSETS = "/var/www/html/portal/assets/"
+
+# The only files this gateway serves. Exact-match lookup: the request path is
+# never joined onto a directory.
+STATIC = {
+    "/favicon.png": (PORTAL_ASSETS + "ocpa_seal.png", "image/png"),
+    "/ui/unsc.svg": (PORTAL_ASSETS + "ui/unsc.svg", "image/svg+xml"),
+    "/ui/saira.woff2": (PORTAL_ASSETS + "ui/saira.woff2", "font/woff2"),
+    "/ui/share-tech-mono.woff2": (PORTAL_ASSETS + "ui/share-tech-mono.woff2", "font/woff2"),
+    "/ui/noto-sans-tc.woff2": (PORTAL_ASSETS + "ui/noto-sans-tc.woff2", "font/woff2"),
+    "/ui/t_reyes.jpg": (PORTAL_ASSETS + "t_reyes.jpg", "image/jpeg"),
+    "/ui/mail.css": ("/opt/webmail/mail.css", "text/css; charset=utf-8"),
+    "/ui/mail.js": ("/opt/webmail/mail.js", "text/javascript; charset=utf-8"),
 }
-* { box-sizing: border-box; }
-html { background: var(--bg); }
-body {
-  font-family: var(--mono); margin: 0; color: var(--text); font-size: 15.5px;
-  background-color: var(--bg);
-  background-image:
-    repeating-linear-gradient(180deg, rgba(191,230,247,0.016) 0px, rgba(191,230,247,0.016) 1px, transparent 1px, transparent 3px),
-    radial-gradient(ellipse at 50% 40%, rgba(191,230,247,0.02) 0%, rgba(0,0,0,0) 55%),
-    radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0,0,0,0.6) 100%);
-  background-attachment: fixed;
-}
-.banner { background: var(--danger-bg); color: var(--danger); text-align: center; padding: 7px 12px; font-size: 12px; letter-spacing: 0.6px; text-transform: uppercase; border-bottom: 1px solid #3a1d1d; }
-.shell { max-width: 960px; margin: 0 auto; border: 1px solid var(--border); border-top: none; display: flex; background: var(--bg); min-height: calc(100vh - 30px); }
-.sidebar { width: 190px; background: var(--surface); border-right: 1px solid var(--border); flex-shrink: 0; }
-.brand { display: flex; align-items: center; gap: 11px; padding: 18px 14px; border-bottom: 1px solid var(--border-soft); }
-.brand img { width: 44px; opacity: 0.95; }
-.brand div { font-weight: 600; font-size: 13.5px; }
-.folder { padding: 10px 16px; font-size: 14px; color: var(--text-dim); border-left: 3px solid transparent; }
-.folder.active { color: #051622; background: var(--text); border-left-color: var(--accent); font-weight: 600; }
-.main { flex: 1; padding: 24px 26px; min-width: 0; }
-h1 { font-size: 17px; font-weight: 600; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 12px; margin: 0 0 16px; text-shadow: 0 0 6px rgba(126,196,232,0.35); }
-input { display: block; margin: 10px 0; padding: 9px 10px; width: 260px; background: var(--bg); border: 1px solid var(--border); border-radius: 0; color: var(--text); font-family: var(--mono); font-size: 14px; }
-button { padding: 9px 18px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 0; cursor: pointer; font-family: var(--mono); font-size: 13.5px; letter-spacing: 0.4px; text-transform: uppercase; }
-button:hover { border-color: var(--text); background: var(--text); color: #051622; }
-.msg { border: 1px solid var(--border); border-radius: 0; margin: 0 0 10px; background: var(--surface); }
-.msg .hdr { display: flex; align-items: center; gap: 11px; padding: 11px 14px; border-bottom: 1px solid var(--border-soft); }
-.msg .avatar { width: 34px; height: 34px; border-radius: 0; background: var(--surface-2); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0; border: 1px solid var(--border); }
-.msg .from { font-weight: 600; color: var(--text); font-size: 14px; }
-.msg .subj { color: var(--text-dim); font-size: 14px; }
-.msg .date { margin-left: auto; color: var(--text-faint); font-size: 12px; white-space: nowrap; }
-pre { font-family: var(--mono); font-size: 13.5px; background: #030810; color: #8ed0ef; padding: 13px 14px; margin: 0; overflow-x: auto; line-height: 1.6; border-radius: 0; }
-</style></head><body>""".replace(b"OCPA Webmail", UI["page_title"].encode())
+
+# Staff with a badge photo on the directory; everyone else gets initials.
+PHOTOS = {"t.reyes@ocpa.unsc.mil": "/ui/t_reyes.jpg"}
+
 
 def initials(addr):
     name = addr.split("@")[0]
     parts = [p for p in name.replace(".", " ").split(" ") if p]
     return "".join(p[0] for p in parts[:2]).upper() or "?"
 
+
+def avatar(addr):
+    if addr in PHOTOS:
+        return f'<img class="avatar" src="{PHOTOS[addr]}" width="420" height="524" alt="">'
+    return f'<span class="avatar" aria-hidden="true">{initials(addr)}</span>'
+
+
+def page(body, cls=""):
+    return (
+        f'<!DOCTYPE html><html lang="{UI["lang"]}"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f'<title>{UI["page_title"]}</title>'
+        '<link rel="icon" type="image/png" href="/favicon.png">'
+        '<link rel="stylesheet" href="/ui/mail.css"></head>'
+        f'<body class="{cls}"><div class="banner">{UI["banner"]}</div>{body}</body></html>'
+    ).encode()
+
+
 FOLDERS = [(UI["folder_inbox"], True), (UI["folder_sent"], False), (UI["folder_drafts"], False), (UI["folder_trash"], False)]
 
+
+def activity_html():
+    """LOCAL ACTIVITY strip: one row per weekday, one bar per message, placed
+    by the hour it came in. Red marks mail from the current year."""
+    rows = [""] * 7
+    newest = EMAILS[0]["date"][:4]
+    for m in EMAILS:
+        day, _, clock = m["date"].partition(" ")
+        if clock:
+            h, mi = clock.split(":")
+            cls = ' class="new"' if day[:4] == newest else ""
+            rows[datetime.date.fromisoformat(day).weekday()] += f'<i{cls} style="left:{(int(h) * 60 + int(mi)) / 14.4:.1f}%"></i>'
+    return '<div class="activity" aria-hidden="true">' + "".join(f"<div>{r}</div>" for r in rows) + "</div>"
+
+
 def sidebar_html():
-    out = f'<div class="sidebar"><div class="brand"><img src="/favicon.png"><div>{UI["brand"]}</div></div>'
+    out = f'<div class="brand"><img src="/favicon.png" width="160" height="160" alt=""><b>{UI["brand"]}</b></div><ul class="folders">'
     for name, active in FOLDERS:
-        cls = "folder active" if active else "folder"
-        out += f'<div class="{cls}">{name}</div>'
-    out += "</div>"
-    return out
+        out += f'<li class="active">{name} <span>{len(EMAILS):02d}</span></li>' if active else f"<li>{name}</li>"
+    return f'<aside class="sidebar">{out}</ul>{activity_html()}</aside>'
+
+
+def peek(body):
+    """First couple of lines of a message as one run of text. Hard line
+    breaks become spaces, except between two CJK characters."""
+    return re.sub(r"(?<=[\u3000-\uffef])\s+(?=[\u3000-\uffef])", "", " ".join(body.split()))[:150]
+
+
+def relay_html():
+    """REG4.COMM.RELAY SYS. - the same regional chart the portal shows."""
+    try:
+        with open(PORTAL_ASSETS + "ui/region4.svg", encoding="utf-8") as f:
+            chart = f.read()
+    except OSError:
+        return ""
+    return (
+        '<section class="relay"><div class="bar"><span>REG4.COMM.RELAY SYS.</span></div>'
+        f'<div class="field"><img src="/ui/unsc.svg" width="633" height="828" alt="">{chart}</div></section>'
+    )
+
+
+def inbox_html():
+    rows, messages, month = "", "", None
+    for n, m in enumerate(EMAILS, 1):
+        day, _, clock = m["date"].partition(" ")
+        if day[:7] != month:
+            rows += f'{"</ol>" if month else ""}<h2>{day[:7]}</h2><ol>'
+            month = day[:7]
+        sender, subject, body = (html.escape(m[k]) for k in ("from", "subject", "body"))
+        stamp = f"[{clock.replace(':', '')}] " if clock else ""
+        rows += (
+            f'<li><a href="#m{n}"><span class="who">{stamp}{sender.split("@")[0]}</span><time>{day[5:]}</time>'
+            f'<b>{subject}</b><span class="peek">{peek(body)}</span></a></li>'
+        )
+        messages += (
+            f'<article class="msg" id="m{n}"><header>{avatar(m["from"])}<h2 class="subj">{subject}</h2>'
+            f'<dl><div><dt>{UI["label_from"]}</dt> <dd class="from">{sender}</dd></div>'
+            f'<div><dt>{UI["label_to"]}</dt> <dd>{html.escape(m["to"])}</dd></div>'
+            f'<div><dt>{UI["label_date"]}</dt> <dd class="date">{m["date"]}</dd></div></dl></header>'
+            f"<pre>{body}</pre></article>"
+        )
+    return (
+        f'<div class="shell">{sidebar_html()}'
+        f'<nav class="incoming" aria-label="{UI["inbox_title"]}"><div class="bar"><h1>{UI["inbox_title"]}</h1><span>REG4.COMM.INT.INCOMING</span></div><div class="rows">{rows}</ol></div></nav>'
+        f'<main class="message"><div class="bar"><span>REG4.COMM.INT.MESSAGE</span></div>{messages}{relay_html()}</main></div>'
+        '<script type="module" src="/ui/mail.js"></script>'
+    )
+
+
+def login_html(error=""):
+    return (
+        '<main class="gate"><img class="crest" src="/ui/unsc.svg" width="633" height="828" alt="">'
+        f'<section><div class="bar"><span>REG4.COMM.INT.ACCESS</span></div><h1>{UI["login_title"]}</h1>{error}'
+        '<form method="POST" action="/login">'
+        f'<label>{UI["placeholder_user"]}<input name="user" autocomplete="username" placeholder="{UI["placeholder_user"]}"></label>'
+        f'<label>{UI["placeholder_pass"]}<input name="pass" type="password" autocomplete="current-password" placeholder="{UI["placeholder_pass"]}"></label>'
+        f'<button type="submit">{UI["login_button"]}</button>'
+        "</form></section></main>"
+    )
 
 
 class WebmailHandler(BaseHTTPRequestHandler):
@@ -100,18 +167,7 @@ class WebmailHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
-            html = STYLE.decode() + (
-                f'<div class="banner">{UI["banner"]}</div>'
-                '<div class="shell">' + sidebar_html() +
-                '<div class="main">'
-                f'<h1>{UI["login_title"]}</h1>'
-                '<form method="POST" action="/login">'
-                f'<input name="user" placeholder="{UI["placeholder_user"]}"><br>'
-                f'<input name="pass" type="password" placeholder="{UI["placeholder_pass"]}"><br>'
-                f'<button type="submit">{UI["login_button"]}</button>'
-                '</form></div></div>'
-            )
-            self.wfile.write(html.encode())
+            self.wfile.write(page(login_html(), "access"))
         elif parsed.path == "/inbox":
             if not has_valid_session(self):
                 self.send_response(302)
@@ -121,26 +177,14 @@ class WebmailHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
-            html = STYLE.decode() + (
-                f'<div class="banner">{UI["banner"]}</div>'
-                '<div class="shell">' + sidebar_html() + f'<div class="main"><h1>{UI["inbox_title"]}</h1>'
-            )
-            for email in EMAILS:
-                html += '<div class="msg"><div class="hdr">'
-                html += f'<div class="avatar">{initials(email["from"])}</div>'
-                html += f'<span class="from">{email["from"]}</span>'
-                html += f'<span class="subj">{email["subject"]}</span>'
-                html += f'<span class="date">{email.get("date", "")}</span>'
-                html += '</div>'
-                html += f"<pre>{email['body']}</pre></div>"
-            html += "</div></div>"
-            self.wfile.write(html.encode())
-        elif parsed.path == "/favicon.png":
+            self.wfile.write(page(inbox_html()))
+        elif parsed.path in STATIC:
+            path, ctype = STATIC[parsed.path]
             try:
-                with open("/var/www/html/portal/assets/ocpa_seal.png", "rb") as f:
+                with open(path, "rb") as f:
                     data = f.read()
                 self.send_response(200)
-                self.send_header("Content-Type", "image/png")
+                self.send_header("Content-Type", ctype)
                 self.end_headers()
                 self.wfile.write(data)
             except OSError:
@@ -169,10 +213,11 @@ class WebmailHandler(BaseHTTPRequestHandler):
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
                 self.end_headers()
-                self.wfile.write(f"<html><body><p>{UI['invalid_creds']} {user}</p><a href='/'>{UI['back_link']}</a></body></html>".encode())
+                denied = f"<div class='denied' role='alert'><p>{UI['invalid_creds']} {user}</p><a href='/'>{UI['back_link']}</a></div>"
+                self.wfile.write(page(login_html(denied), "access"))
 
 
 if __name__ == "__main__":
-    server = HTTPServer(("0.0.0.0", 8025), WebmailHandler)
+    server = ThreadingHTTPServer(("0.0.0.0", 8025), WebmailHandler)
     print("ROSTER webmail running on port 8025")
     server.serve_forever()

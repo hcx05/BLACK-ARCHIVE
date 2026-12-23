@@ -4,7 +4,7 @@ import os
 import pwd
 import secrets
 import sqlite3
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import parse_qs, urlparse
 
 from content import RECORDS, UI
@@ -56,39 +56,77 @@ RECORD_PHOTOS = {
 }
 
 
+ASSET_TYPES = {
+    ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp",
+    ".css": "text/css; charset=utf-8", ".woff2": "font/woff2",
+}
+
+
+def page(title, body, cls=""):
+    return (
+        f'<!DOCTYPE html><html lang="{UI["lang"]}"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f'<title>{title}</title>'
+        '<link rel="icon" type="image/webp" href="/assets/oni_seal.webp">'
+        '<link rel="stylesheet" href="/assets/cairn.css"></head>'
+        f'<body class="{cls}"><div class="classbar">{UI["classbar"]}</div>{body}</body></html>'
+    ).encode()
+
+
+def masthead(heading):
+    return (
+        '<header class="masthead"><img src="/assets/oni_seal.webp" width="480" height="480" alt="Office of Naval Intelligence">'
+        f'<div><p>{UI["login_title"]}</p><h1>{heading}</h1></div></header>'
+    )
+
+
+def login_page(notice=""):
+    return page(UI["login_title"], (
+        '<main class="gate"><section>'
+        '<img class="seal" src="/assets/oni_seal.webp" width="480" height="480" alt="Office of Naval Intelligence">'
+        f'<h1>{UI["login_seal_h1"]}</h1><p>{UI["login_warning"]}</p>{notice}'
+        '<form method="POST" action="/login">'
+        f'<label>{UI["placeholder_user"]}<input name="username" autocomplete="username" placeholder="{UI["placeholder_user"]}"></label>'
+        f'<label>{UI["placeholder_pass"]}<input name="password" type="password" autocomplete="current-password" placeholder="{UI["placeholder_pass"]}"></label>'
+        f'<button type="submit">{UI["access_button"]}</button>'
+        "</form></section></main>"
+    ), "door")
+
+
+def record_links(current=None):
+    out = ""
+    for rid, title, _ in RECORDS:
+        here = ' aria-current="page"' if rid == current else ""
+        out += f'<li><a href="/records/{rid}"{here}><span>[{rid}]</span> {title}</a></li>'
+    return out
+
+
+def record_page(record):
+    rid, title, text = record
+    subject = ""
+    if rid in RECORD_PHOTOS:
+        fname, pname = RECORD_PHOTOS[rid]
+        subject = (
+            f'<figure class="subject"><a href="/assets/{fname}" target="_blank" rel="noopener"><img src="/assets/{fname}" alt=""></a>'
+            f'<figcaption><b>{pname}</b> {UI["photo_on_file"]}</figcaption></figure>'
+        )
+    return page(title, (
+        f'{masthead(title)}<div class="file"><aside><a class="back" href="/dashboard">{UI["back_to_index"]}</a>{subject}'
+        f'<nav><ul>{record_links(rid)}</ul></nav></aside><main><pre>{text}</pre></main></div>'
+    ))
+
+
 class AdminHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         parsed = urlparse(self.path)
         if parsed.path == "/" or parsed.path == "/login":
             self.send_response(200)
-            self.send_header("Content-Type", "text/html")
+            self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
-            login_html = ("""<html><head><title>{login_title}</title>
-            <link rel="icon" type="image/png" href="/assets/oni_seal.png">
-            <link rel="preconnect" href="https://fonts.googleapis.com">
-            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-            <style>
-            body{{font-family:'IBM Plex Mono','Consolas',monospace;color:#ffb000;font-size:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0;background-color:#000;background-image:repeating-linear-gradient(180deg,rgba(255,176,0,0.022) 0px,rgba(255,176,0,0.022) 1px,transparent 1px,transparent 3px),radial-gradient(ellipse at 50% 45%,rgba(255,176,0,0.05) 0%,rgba(0,0,0,0) 55%),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,0.5) 100%)}}
-            .classbar{{position:fixed;top:0;left:0;right:0;background:#3a0000;color:#ff3b30;text-align:center;padding:8px;font-size:0.8em;letter-spacing:2px;border-bottom:1px solid #ff3b30}}
-            .panel{{background:#0a0a05;padding:48px;border:1px solid #ffb000;text-align:center}}
-            .seal{{width:100px;opacity:0.92;margin-bottom:14px}}
-            h1{{margin:8px 0;font-size:1.4em;text-shadow:0 0 6px rgba(255,176,0,0.35)}}
-            input{{display:block;margin:12px 0;padding:10px;width:240px;background:#000;border:1px solid #7a5c00;color:#ffb000;font-family:inherit;font-size:1em}}
-            button{{padding:12px 20px;background:#1a1200;color:#ffb000;border:1px solid #ffb000;cursor:pointer;width:100%;font-family:inherit;font-size:1em;letter-spacing:1px}}
-            button:hover{{background:#ffb000;color:#000}}
-            </style></head>
-            <body><div class="classbar">{classbar}</div>
-            <div class="panel"><img class="seal" src="/assets/oni_seal.png"><h1>{login_seal_h1}</h1>
-            <p style="font-size:0.85em">{login_warning}</p>
-            <form method="POST" action="/login">
-            <input name="username" placeholder="{placeholder_user}">
-            <input name="password" type="password" placeholder="{placeholder_pass}">
-            <button type="submit">{access_button}</button>
-            </form></div></body></html>""").format(**UI)
-            self.wfile.write(login_html.encode())
+            self.wfile.write(login_page())
         elif parsed.path.startswith("/assets/"):
             fname = os.path.basename(parsed.path)
-            ctype = "image/jpeg" if fname.lower().endswith((".jpg", ".jpeg")) else "image/png"
+            ctype = ASSET_TYPES.get(os.path.splitext(fname)[1].lower(), "application/octet-stream")
             try:
                 with open(f"/opt/admin/assets/{fname}", "rb") as f:
                     data = f.read()
@@ -106,23 +144,17 @@ class AdminHandler(BaseHTTPRequestHandler):
                 self.end_headers()
                 return
             self.send_response(200)
-            self.send_header("Content-Type", "text/html")
+            self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
-            html = f"""<html><head><title>{UI['dashboard_title']}</title>
-            <link rel="icon" type="image/png" href="/assets/oni_seal.png"></head>
-            <body style="background-color:#000;background-image:repeating-linear-gradient(180deg,rgba(255,176,0,0.022) 0px,rgba(255,176,0,0.022) 1px,transparent 1px,transparent 3px),radial-gradient(ellipse at 50% 45%,rgba(255,176,0,0.05) 0%,rgba(0,0,0,0) 55%),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,0.5) 100%);color:#ffb000;font-family:'IBM Plex Mono','Consolas',monospace;font-size:16px;line-height:1.6;padding:70px 24px 24px">
-            <div style="position:fixed;top:0;left:0;right:0;background:#3a0000;color:#ff3b30;text-align:center;padding:8px;font-size:0.8em;letter-spacing:2px;border-bottom:1px solid #ff3b30">{UI['classbar']}</div>
-            <div style="display:flex;align-items:center;gap:16px"><img src="/assets/oni_seal.png" width="64" style="opacity:0.92"><h1 style="margin:0;font-size:1.4em;text-shadow:0 0 6px rgba(255,176,0,0.35)">{UI['dashboard_h1']}</h1></div>
-            <ul style="font-size:1.05em;line-height:2">"""
-            for rid, title, _ in RECORDS:
-                html += f'<li><a style="color:#ffb000" href="/records/{rid}">[{rid}] {title}</a></li>'
-            html += f"</ul><h2>{UI['terminal_status']}</h2><pre style=\"border:1px solid #7a5c00;padding:14px;background:#0a0a05;font-size:1em\">"
-            html += f"{UI['status_hostname']} {os.uname().nodename}\n"
-            html += f"{UI['status_user']} {pwd.getpwuid(os.getuid()).pw_name}\n"
-            html += f"{UI['status_role']}\n"
-            html += f"{UI['status_decommission']}\n"
-            html += "</pre></body></html>"
-            self.wfile.write(html.encode())
+            self.wfile.write(page(UI["dashboard_title"], (
+                f'{masthead(UI["dashboard_h1"])}<div class="index"><main><ul class="records">{record_links()}</ul></main>'
+                f'<aside><h2>{UI["terminal_status"]}</h2><pre class="backend">'
+                f"{UI['status_hostname']} {os.uname().nodename}\n"
+                f"{UI['status_user']} {pwd.getpwuid(os.getuid()).pw_name}\n"
+                f"{UI['status_role']}\n"
+                f"{UI['status_decommission']}\n"
+                "</pre></aside></div>"
+            ), "hall"))
         elif parsed.path.startswith("/records/"):
             if not has_valid_session(self):
                 self.send_response(302)
@@ -135,27 +167,15 @@ class AdminHandler(BaseHTTPRequestHandler):
                 rid = -1
             record = record_by_id(rid)
             self.send_response(200)
-            self.send_header("Content-Type", "text/html")
+            self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
             if record:
-                photo_html = ""
-                if record[0] in RECORD_PHOTOS:
-                    fname, pname = RECORD_PHOTOS[record[0]]
-                    photo_html = (
-                        f'<div style="display:flex;align-items:center;gap:16px;margin:18px 0">'
-                        f'<a href="/assets/{fname}" target="_blank" rel="noopener">'
-                        f'<img src="/assets/{fname}" width="92" style="border:1px solid #7a5c00;filter:sepia(0.15) contrast(1.05)"></a>'
-                        f'<div><div style="font-size:15px;color:#ffb000">{pname}</div>'
-                        f'<div style="font-size:12.5px;color:#a37c00">{UI["photo_on_file"]}</div></div></div>'
-                    )
-                html = f"""<html><head><title>{record[1]}</title></head>
-                <body style="background-color:#000;background-image:repeating-linear-gradient(180deg,rgba(255,176,0,0.022) 0px,rgba(255,176,0,0.022) 1px,transparent 1px,transparent 3px),radial-gradient(ellipse at 50% 45%,rgba(255,176,0,0.05) 0%,rgba(0,0,0,0) 55%),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,0.5) 100%);color:#ffb000;font-family:'IBM Plex Mono','Consolas',monospace;font-size:16px;line-height:1.6;padding:70px 24px 24px">
-                <div style="position:fixed;top:0;left:0;right:0;background:#3a0000;color:#ff3b30;text-align:center;padding:8px;font-size:0.8em;letter-spacing:2px;border-bottom:1px solid #ff3b30">{UI['classbar']}</div>
-                <a style="color:#ffb000" href="/dashboard">{UI['back_to_index']}</a>
-                <h1 style="font-size:1.3em;text-shadow:0 0 6px rgba(255,176,0,0.35)">{record[1]}</h1>{photo_html}<pre style="white-space:pre-wrap;border:1px solid #7a5c00;padding:14px;background:#0a0a05;font-size:1em;line-height:1.6">{record[2]}</pre></body></html>"""
+                self.wfile.write(record_page(record))
             else:
-                html = f"<html><body style=\"background:#000;color:#ff3b30;font-family:'IBM Plex Mono',monospace;padding:20px\">{UI['record_not_found']}</body></html>"
-            self.wfile.write(html.encode())
+                self.wfile.write(page(UI["login_title"], (
+                    f'{masthead(UI["dashboard_h1"])}<p class="denied" role="alert">{UI["record_not_found"]}</p>'
+                    f'<a class="back" href="/dashboard">{UI["back_to_index"]}</a>'
+                )))
         else:
             self.send_response(404)
             self.end_headers()
@@ -181,14 +201,14 @@ class AdminHandler(BaseHTTPRequestHandler):
                 self.end_headers()
             else:
                 self.send_response(200)
-                self.send_header("Content-Type", "text/html")
+                self.send_header("Content-Type", "text/html; charset=utf-8")
                 self.end_headers()
-                denied_html = f"<html><body style=\"background:#000;color:#ff3b30;font-family:'IBM Plex Mono',monospace;text-align:center;padding:50px\"><h2>{UI['access_denied']}</h2><a href='/' style='color:#ffb000'>{UI['back_link']}</a></body></html>"
-                self.wfile.write(denied_html.encode())
+                denied = f"<div class='denied' role='alert'><h2>{UI['access_denied']}</h2><a href='/'>{UI['back_link']}</a></div>"
+                self.wfile.write(login_page(denied))
 
 
 if __name__ == "__main__":
     init_db()
-    server = HTTPServer(("0.0.0.0", 8080), AdminHandler)
+    server = ThreadingHTTPServer(("0.0.0.0", 8080), AdminHandler)
     print("CAIRN records terminal running on port 8080")
     server.serve_forever()

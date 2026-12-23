@@ -1,0 +1,29 @@
+<svg class="starmap" viewBox="0 0 600 600" role="img" aria-labelledby="starmap-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="starmap-t">OCPA Region 4 network reference</title>
+  <g class="sm-ring" fill="none">
+    <circle cx="300" cy="300" r="286" class="sm-ticks"/>
+    <circle cx="300" cy="300" r="278"/>
+    <circle cx="300" cy="300" r="262" class="sm-dim"/>
+  </g>
+  <g class="sm-plane" fill="none">
+    <ellipse cx="300" cy="352" rx="262" ry="66"/>
+    <ellipse cx="300" cy="352" rx="196" ry="49"/>
+    <ellipse cx="300" cy="352" rx="130" ry="33"/>
+    <ellipse cx="300" cy="352" rx="64" ry="16"/>
+    <path d="M300 38V562" class="sm-axis"/>
+  </g>
+  <g class="sm-drop">
+    <path d="M262 112V340M152 238V348M446 196V350M206 446V366M392 392V356"/>
+  </g>
+  <g class="sm-link" fill="none">
+    <path d="M392 392L262 112"/><path d="M392 392L152 238"/><path d="M392 392L446 196"/><path d="M392 392L206 446"/>
+    <path d="M262 112L152 238"/><path d="M262 112L446 196"/>
+  </g>
+  <g class="sm-node">
+    <g transform="translate(262 112)"><path d="M0-8L8 0 0 8-8 0Z"/><text x="16" y="-8">REACH RELAY</text></g>
+    <g transform="translate(152 238)"><path d="M0-8L8 0 0 8-8 0Z"/><text x="-14" y="-16" text-anchor="middle">ERIDANUS II</text></g>
+    <g transform="translate(446 196)"><path d="M0-8L8 0 0 8-8 0Z"/><text x="4" y="-18" text-anchor="middle">MADRIGAL</text></g>
+    <g transform="translate(206 446)"><path d="M0-8L8 0 0 8-8 0Z"/><text x="0" y="28" text-anchor="middle">SKOPJE</text></g>
+    <g transform="translate(392 392)" class="sm-hq"><circle r="22"/><path d="M0-12L12 0 0 12-12 0Z"/><text x="0" y="42" text-anchor="middle">REGION 4 HQ</text></g>
+  </g>
+</svg>

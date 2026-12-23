@@ -49,6 +49,7 @@ $TIPS = array(
 );
 
 $STR = array(
+    'lang' => 'zh-Hant',
     'page_title_not_found' => '找不到頁面',
     'html_title' => 'ROSTER :: OCPA 區域終端機',
     'topbar' => 'UNSC OCPA 網路 &mdash; 僅限授權人員 &mdash; 所有活動均予記錄（Reg. 4 系統指令 09）',
@@ -59,8 +60,9 @@ $STR = array(
     'breadcrumb_root' => 'OCPA &rsaquo; ROSTER &rsaquo;',
     'footer' => 'ROSTER Terminal v2.1 &mdash; OCPA 第四區 &middot; 案件資料請勿轉發至網外。',
     'rail_regional_network' => '區域網路',
-    'rail_region_alt' => 'OCPA 第四區網路示意圖',
     'rail_system_status' => '系統狀態',
+    'status_ok' => '上線',
+    'status_degraded' => '降級',
     'rail_terminal_tip' => '終端機小提示',
     'tip_label' => 'TIP&nbsp;&mdash;',
 
