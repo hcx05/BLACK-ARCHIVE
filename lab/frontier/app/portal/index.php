@@ -10,7 +10,16 @@ $page = isset($_GET['page']) ? $_GET['page'] : 'home';
 // on other systems entirely.
 require __DIR__ . '/content.php';
 
-$page_title = isset($NAV[$page]) ? $NAV[$page] : $STR['page_title_not_found'];
+// Pages that still route but aren't in the sidebar ($UNLISTED, from
+// content.php) - the intake form was pulled from navigation after SEC-1188
+// but Records staff still reach it from old bookmarks.
+if (isset($NAV[$page])) {
+    $page_title = $NAV[$page];
+} elseif (isset($UNLISTED[$page])) {
+    $page_title = $UNLISTED[$page];
+} else {
+    $page_title = $STR['page_title_not_found'];
+}
 $tip = $TIPS[intval(date('j')) % count($TIPS)];
 ?>
 <!DOCTYPE html>
@@ -254,7 +263,6 @@ switch($page) {
         echo '<h2>' . htmlspecialchars($STR['quick_links']) . '</h2>';
         echo '<div class="quicklinks">';
         echo '<a href="?page=search">' . htmlspecialchars($STR['quicklink_search']) . '</a>';
-        echo '<a href="?page=upload">' . htmlspecialchars($STR['quicklink_upload']) . '</a>';
         echo '<a href="?page=notes">' . htmlspecialchars($STR['quicklink_notes']) . '</a>';
         $request_host = explode(':', $_SERVER['HTTP_HOST'])[0];
         $webmail_port = getenv('WEBMAIL_PORT') ?: '8025';
@@ -335,10 +343,15 @@ switch($page) {
         echo '<p style="margin-top:0">' . htmlspecialchars($STR['upload_intro']) . '</p>';
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['file'])) {
             $target = '/var/www/html/portal/uploads/' . basename($_FILES['file']['name']);
-            // Post-finding patch (SEC-1188): reject anything that isn't a
-            // decodable image. Still no extension allowlist or rename -
-            // that part of the finding was marked "won't fix" (see todo.txt).
-            if (@getimagesize($_FILES['file']['tmp_name']) === false) {
+            // Post-finding patch (SEC-1188), round two: block the script
+            // extensions the scanner report listed, then reject anything that
+            // isn't a decodable image. Still a denylist, not an allowlist, and
+            // still no rename - that part was marked "won't fix" (see todo.txt).
+            $ext = strtolower(pathinfo($_FILES['file']['name'], PATHINFO_EXTENSION));
+            $blocked_ext = array('php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phps', 'pht', 'phtml', 'shtml', 'cgi', 'pl', 'py', 'sh', 'htaccess');
+            if (in_array($ext, $blocked_ext, true)) {
+                echo "<p class='warning'>" . htmlspecialchars($STR['upload_blocked_ext']) . "</p>";
+            } elseif (@getimagesize($_FILES['file']['tmp_name']) === false) {
                 echo "<p class='warning'>" . htmlspecialchars($STR['upload_rejected']) . "</p>";
             } elseif (move_uploaded_file($_FILES['file']['tmp_name'], $target)) {
                 echo "<p>" . htmlspecialchars($STR['upload_indexed']) . " <a href='/uploads/" . basename($_FILES['file']['name']) . "'>" . htmlspecialchars($_FILES['file']['name']) . "</a></p>";
@@ -382,7 +395,7 @@ switch($page) {
         // basename() strips any directory component, so ../ traversal
         // collapses to a lookup inside notes/ instead of escaping it.
         $filepath = '/var/www/html/portal/notes/' . basename($file);
-        $reyes_files = array('welcome.txt', 'todo.txt', 'credential_rotation_status.txt', 't_reyes_annual_review_2546.txt');
+        $reyes_files = array('welcome.txt', 'todo.txt', 'accounts.txt', 't_reyes_annual_review_2546.txt');
         if (in_array($file, $reyes_files, true)) {
             echo '<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">';
             echo '<a href="assets/t_reyes.jpg" target="_blank" rel="noopener"><img src="assets/t_reyes.jpg" width="60" style="border-radius:0;border:1px solid var(--border)"></a>';

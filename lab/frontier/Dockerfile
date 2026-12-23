@@ -17,10 +17,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # need to hardcode a version-specific socket name. Also disable clear_env -
 # php-fpm strips the container's environment from workers by default, which
 # would silently break getenv('WEBMAIL_PORT') (used by the portal's own
-# webmail quicklink) and any future env-based config.
+# webmail quicklink) and any future env-based config. limit_extensions is
+# widened to match the legacy handler list in nginx.conf (.php/.phtml/.phar),
+# otherwise fpm would refuse the non-.php ones even though nginx routes them.
 RUN PHP_INI_DIR=$(ls -d /etc/php/*/fpm | head -n1) \
     && sed -i 's|^listen = .*|listen = /run/php/php-fpm.sock|' "$PHP_INI_DIR/pool.d/www.conf" \
-    && sed -i 's|^;clear_env = no|clear_env = no|' "$PHP_INI_DIR/pool.d/www.conf"
+    && sed -i 's|^;clear_env = no|clear_env = no|' "$PHP_INI_DIR/pool.d/www.conf" \
+    && sed -i 's|^;security.limit_extensions = .*|security.limit_extensions = .php .phtml .phar|' "$PHP_INI_DIR/pool.d/www.conf"
 
 # ROSTER terminal (public portal) + webmail
 COPY app/portal/ /var/www/html/portal/
@@ -60,11 +63,13 @@ RUN chown -R root:root /var/www/html/portal /opt/webmail /var/backups/roster /et
 
 # Intentional misconfiguration (carried over from legacy ROSTER deployment):
 # uploads/ has to stay writable by www-data for the intake form to work at
-# all, and there's no extension allowlist/rename on top of that - that's
-# the one deliberate foothold this host has. No local-root privesc lives
+# all, and the only extension check on top of that is a denylist (see
+# index.php) that misses .phar - which the legacy nginx/fpm handler list
+# still executes. That gap is the one deliberate foothold this host has. No local-root privesc lives
 # here: root on this box wouldn't unlock anything past what the foothold
 # already gives, so there isn't one to find.
 RUN chmod -R 777 /var/www/html/portal/uploads
+
 
 # Host-published webmail port, so the portal's own "Webmail" quicklink
 # points somewhere that actually resolves - the container only knows its

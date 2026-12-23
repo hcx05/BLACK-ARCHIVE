@@ -24,7 +24,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # ships a system "backup" account with no shell/home; remove it first so
 # our login-capable version can take the name.
 RUN userdel -r backup 2>/dev/null; \
-    useradd -m -s /bin/bash backup && echo "backup:backup" | chpasswd
+    useradd -m -s /bin/bash backup && echo "backup:bkp_9Vq2-Lr7Tz" | chpasswd
+
+# This host's own duty login. Different from the webmail password on
+# frontier and from the SMB password on archive - the only place it is
+# written down is the SYS-4419 mail in frontier's webmail inbox.
+RUN echo "sysadmin:Ldgr-Duty#4471" | chpasswd
 
 COPY app/api/ /opt/relay/api/
 COPY sql/init.sql /opt/relay/sql/init.sql

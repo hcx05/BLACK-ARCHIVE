@@ -110,9 +110,12 @@ EMAILS = [
      "subject": "LEDGER Terminal Access (old creds, deprecated?)",
      "body": ("Whoever's on duty — I still see a stale note floating around for a\n"
               "'svc-relay' account on the LEDGER gateway. I don't think that account\n"
-              "exists anymore, or it was never provisioned properly. If someone needs\n"
-              "in, use your own duty credentials against the gateway SSH, same as\n"
-              "always. Don't go hunting for svc-relay / R3lay!Access9, it's not real.\n"
+              "exists anymore, or it was never provisioned properly. Don't go hunting\n"
+              "for svc-relay / R3lay!Access9, it's not real.\n\n"
+              "Also: since SYS-4419 split the gateway's SSH realm off from ROSTER, the\n"
+              "terminal/webmail password no longer works on the gateway at all. The\n"
+              "shared duty login there (same username, sysadmin) was reset to a\n"
+              "temporary one: Ldgr-Duty#4471. Change it once you're on. Nobody will.\n"
               "Host: relay.internal, port 22.")},
     {"from": "records@ocpa.unsc.mil", "to": "j.brandt@colonial-admin.mdg", "date": "2547-01-15",
      "subject": "RE: Follow-up - dependent case OCPA-R4-11944",

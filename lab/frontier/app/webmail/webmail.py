@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 """ROSTER Webmail — OCPA Region 4 internal correspondence gateway."""
+import hashlib
 import secrets
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from urllib.parse import parse_qs, urlparse
 
 from content import EMAILS, UI
 
+# Account store migrated from the old provisioning script after the last
+# audit: passwords are no longer kept in plaintext, only as MD5 digests
+# (unsalted - the migration script just hashed whatever was there).
+# sysadmin never went through first-login rotation, so its digest is still
+# the provisioning template default; devuser was rotated in 2546-11.
 USERS = {
-    "sysadmin": "admin123",
+    "sysadmin": "7c6fcedd3e8c1b6e7f52391ed9aaa4d9",
+    "devuser": "09c22362404c714872bd726ab42a6bef",
 }
 
 # In-memory session store, same pattern as the CAIRN Records Terminal on
@@ -151,7 +158,7 @@ class WebmailHandler(BaseHTTPRequestHandler):
             user = params.get("user", [""])[0]
             pw = params.get("pass", [""])[0]
             # Vulnerable: no rate limiting, no account lockout
-            if user in USERS and USERS[user] == pw:
+            if user in USERS and USERS[user] == hashlib.md5(pw.encode()).hexdigest():
                 token = secrets.token_hex(16)
                 VALID_SESSIONS.add(token)
                 self.send_response(302)

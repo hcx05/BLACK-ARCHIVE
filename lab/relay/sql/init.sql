@@ -37,8 +37,8 @@ CREATE TABLE service_accounts (
 );
 
 INSERT INTO service_accounts (service_name, username, password, host, notes) VALUES
-('CAIRN Fileshare', 'sysadmin', 'admin123', 'cairn.internal', 'Same login as the gateway account (reused, never rotated per-service)'),
-('Gateway Maintenance SSH', 'backup', 'backup', 'relay.internal', 'Used for automated backups'),
+('CAIRN Fileshare', 'sysadmin', '094a00b344f30bd97254e4626887f893', 'cairn.internal', 'Per-host password since SYS-4419 (not the gateway one). Stored as the NT hash the sync job pulls from the CAIRN passdb - plaintext no longer kept here after the audit.'),
+('Gateway Maintenance SSH', 'backup', 'bkp_9Vq2-Lr7Tz', 'relay.internal', 'Used for automated backups'),
 ('Floor Print Server', 'printsvc', 'printsvc', 'printsvc.internal:9100', 'Decommissioned with the old floor plan, host no longer answers'),
 ('Conference Room Booking', 'booking-svc', 'B00king2019', 'roombook.internal:80', 'Outdated - Region 4 moved to the calendar app two years ago, nobody decommissioned this'),
 ('Vending Machine Telemetry', 'vendtel', 'vendtel', 'vendtel.internal:8081', 'Reports stock levels to Facilities. Not connected to anything of interest.');

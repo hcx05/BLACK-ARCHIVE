@@ -22,9 +22,8 @@ onboarding packet:
     pass: S3cretDB!2024
   (This is the sandbox copy only. Don't use it against anything live.)
 - Every new terminal/webmail account still gets provisioned from the same
-  account-setup template until someone forces a rotation on it. Standard
-  temp password out of that template is admin123 - if an account you're
-  looking at hasn't gone through first-login rotation yet, that's what
-  it's still sitting on.
+  account-setup template until someone forces a rotation on it. I'm not
+  writing the template default in a note again after last audit - if you
+  need it, you're supposed to get it from Systems in person.
 
 — T.R.

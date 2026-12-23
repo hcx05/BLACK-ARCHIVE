@@ -26,9 +26,13 @@ $DEPENDENT_INDEX = array(
 $NAV = array(
     'home' => 'Dashboard',
     'search' => 'Dependent Status Index',
-    'upload' => 'Case File Intake',
     'ping' => 'Network Diagnostics',
     'notes' => 'Support Tickets',
+);
+
+// Routed but not in the sidebar - see index.php.
+$UNLISTED = array(
+    'upload' => 'Case File Intake',
 );
 
 $SERVICES = array(
@@ -95,6 +99,7 @@ $STR = array(
 
     // upload
     'upload_intro' => 'Submit or resubmit intake material for a case file - scanned correspondence, medical transfer notes, or amended closure documentation. This is the only way anything gets added to a case record once it has been closed.',
+    'upload_blocked_ext' => 'Intake rejected: file type not permitted.',
     'upload_rejected' => "Intake rejected: file does not appear to be a valid scanned image.",
     'upload_indexed' => 'File indexed:',
     'upload_failed' => 'Intake failed.',

@@ -25,9 +25,13 @@ $DEPENDENT_INDEX = array(
 $NAV = array(
     'home' => '主控台',
     'search' => '被扶養人狀態索引',
-    'upload' => '案件檔案收件',
     'ping' => '網路診斷',
     'notes' => '支援工單',
+);
+
+// Routed but not in the sidebar - see index.php.
+$UNLISTED = array(
+    'upload' => '案件檔案收件',
 );
 
 $SERVICES = array(
@@ -94,6 +98,7 @@ $STR = array(
 
     // upload
     'upload_intro' => '提交或補件既有案件的收件資料——掃描信件、醫療轉移紀錄，或補正結案文件。案件一旦結案，唯一能新增資料的方式就是透過這裡。',
+    'upload_blocked_ext' => '收件被拒：不允許的檔案類型。',
     'upload_rejected' => '收件被拒：這個檔案看起來不是有效的掃描影像。',
     'upload_indexed' => '檔案已建檔：',
     'upload_failed' => '收件失敗。',

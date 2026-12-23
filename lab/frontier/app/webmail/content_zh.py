@@ -93,8 +93,11 @@ EMAILS = [
      "subject": "LEDGER 終端機存取（舊帳密，已停用？）",
      "body": ("值班的人請注意——我還看到一份舊筆記在流傳，提到 LEDGER gateway 上\n"
               "有個 'svc-relay' 帳號。我認為這個帳號已經不存在了，或者從來沒有\n"
-              "正確建立過。如果有人需要存取，請用自己的值班帳密登入 gateway 的\n"
-              "SSH，跟平常一樣。不要再去找 svc-relay / R3lay!Access9，那不是真的。\n"
+              "正確建立過。不要再去找 svc-relay / R3lay!Access9，那不是真的。\n\n"
+              "另外：SYS-4419 把 gateway 的 SSH 認證跟 ROSTER 拆開之後，終端機/webmail\n"
+              "的密碼在 gateway 上已經完全不能用了。那邊共用的值班登入（帳號一樣是\n"
+              "sysadmin）被重設成一組暫時密碼：Ldgr-Duty#4471。登進去之後記得改掉。\n"
+              "反正不會有人改。\n"
               "Host: relay.internal, port 22。")},
     {"from": "records@ocpa.unsc.mil", "to": "j.brandt@colonial-admin.mdg", "date": "2547-01-15",
      "subject": "RE: 後續追蹤 - 被扶養人案件 OCPA-R4-11944",
