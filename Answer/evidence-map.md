@@ -8,8 +8,8 @@
 |---|---|---|
 | frontier `notes/welcome.txt` | T.R. onboarding note | 建立人物（T. Reyes）、首次出現「SPINDLE」代號、暗示 LEDGER 需要特定憑證 |
 | frontier `notes/todo.txt` | T.R. 待辦清單 | 暗示異常案件被系統性地忽略／壓下（"probably nothing... probably a batch import artifact"）——建立第一層懷疑 |
-| frontier `notes/credential_rotation_status.txt`（不在導覽列，只能靠 `/notes/` 目錄列出或 LFI 猜到） | T.R. 帳號輪替狀態表：`sysadmin` 未輪替、`devuser` 已輪替（死線索）、`deploy` 已停用（死線索） | 指出哪個帳號還在用 provisioning 範本預設值，但**不再直接寫出密碼本身**——要跟 `welcome.txt` 的範本預設值合起來看，才能推出 `sysadmin/admin123`（第十六輪把單一文件直接倒出密碼的設計拆成兩份獨立文件） |
-| frontier `notes/welcome.txt` 追加段落 | 通用 provisioning 政策說明（範本預設密碼 `admin123`，跟特定帳號無關） | `credential_rotation_status.txt` 的另一半——單獨看兩份文件都不會直接给出「`sysadmin/admin123`」這行字，玩家要自己把「哪個帳號沒輪替」跟「範本預設是什麼」接起來 |
+| frontier `notes/accounts.txt`（不在導覽列，且 `/notes/` 本身回 403，要靠 ffuf 猜檔名或 LFI 才讀得到；第二十二輪從 `credential_rotation_status.txt` 改名） | T.R. 帳號輪替狀態表：`sysadmin` 未輪替、`devuser` 已輪替（死線索）、`deploy` 已停用（死線索） | 指出哪個帳號還在用 provisioning 範本預設值。第二十二輪後**這條不再是任何一關的必經憑證來源**——relay SSH 密碼改由 webmail 的 SYS-4419 信給（見下），這份文件連同 `welcome.txt` 只剩「辦公室雜物／死線索」的訊噪比作用，範本預設值也改寫過，不再是會真的登入成功的 `admin123` |
+| frontier `notes/welcome.txt` 追加段落 | 通用 provisioning 政策說明（範本預設密碼已改寫，不再是 `admin123`） | 跟 `accounts.txt` 配對的另一半。第二十二輪把兩份文件都改成死線索：就算玩家把「哪個帳號沒輪替」跟「範本預設是什麼」接起來，推出來的那組密碼對 SSH 也是無效的（審計稽核用的紅鯡魚），真正的 relay 立足點憑證在別處 |
 | frontier 案件卡（`?page=search`，僅 Okafor/Wren/Farrow 三筆） | `Internal transfer ref: SPINDLE-7-0119`（等）欄位 | 玩家自己在查詢委託信給的三個名字時就會親眼看到的第一手異常——其他 4 筆對照組完全沒有這個欄位，不需要先讀 Support Tickets 才知道「這裡有問題」；`todo.txt`／`reyes_scratch.txt` 之後只是確認同一件事，不是第一次告知 |
 | frontier `/var/backups/roster/reyes_scratch.txt`（不在 webroot 底下，只有拿到程式碼執行才讀得到） | T.R. 自己把整個索引比對過一輪的私人筆記，確認只有這 3 筆已結案案件帶 `transfer_ref` | 玩家拿到第一個 shell 後幾秒內就能讀到的「突破後才確認得到」的故事事實——形成正回饋，而不是純技術立足點；內容仍只是「確認異常存在」，不解答異常是什麼 |
 | frontier webmail Inbox #1 | LEDGER access note | 紅鯡魚帳密（svc-relay），但正確指出目標主機，訓練玩家「不是每個線索都直接可用」 |
@@ -18,11 +18,11 @@
 | relay API `/api/cases/:id` (IDOR) | 候選人案件記錄（含 transfer_ref 異常） | 證明先前假設（死亡紀錄有問題）成立；引入「候選人」概念 |
 | relay API record id 5 | LEDGER-CAIRN sync 服務帳號 | 首次讓玩家知道存在 CAIRN，但不直接說「archive」；這筆記錄現在會在 `/etc/ledger/sync.conf`（見下）得到真正的憑證印證，而不是自己就直接給密碼 |
 | relay `dependent_case_index` 表 | 背景案件資料 | 提供更多同模式案例（Samuel Voight），強化「這不是單一個案」 |
-| relay `service_accounts` 表 | CAIRN Fileshare（密碼重用印證）+ Redis + relay 自身備份帳號 + 印表機死線索 | lateral movement 的一部分，但**不再是「SELECT * 拿到下一關全部鑰匙」**——CAIRN Records Terminal 的帳密已經移出這張表，改成要在 relay 檔案系統找 `/etc/ledger/sync.conf` 才能拿到（見下方 bug 修正） |
+| relay `service_accounts` 表 | CAIRN Fileshare（存 SMB 的 **NT hash**，非明文）+ relay 自身備份帳號（`backup/bkp_9Vq2-Lr7Tz`）+ 印表機死線索 | lateral movement 的一部分，但**不再是「SELECT * 拿到下一關全部鑰匙」**——CAIRN Records Terminal 的帳密已移出這張表（改到 `/etc/ledger/sync.conf`），且 CAIRN Fileshare 這列第二十二輪改成只存 NT hash（`094a00b344f30bd97254e4626887f893`），玩家要嘛離線用 hashcat -m 1000 + rockyou 還原成 `microfilm`，要嘛直接拿這個 hash 對 SMB 做 pass-the-hash；backup 帳號密碼也改掉了，不再是 `backup/backup` |
 | relay `/etc/ledger/sync.conf`（檔案系統，非 DB） | `ledger-cairn-sync` 服務的真實設定檔，內含 CAIRN Records Terminal 的帳密 | 把「下一關鑰匙」從一次乾淨的 SQL SELECT 改成「environment relationship → 找 config 檔 → 才發現憑證」，更貼近真實 pentest 的 credential discovery，也呼應 API record id 5 已經先告訴玩家這個 sync 服務存在 |
 | relay `system_migration_log` 表 | SPINDLE 退役紀錄 | 第一次點名 ONI Section III / Cmdr. Petrov，把「資料異常」升級成「classified operation」 |
 | archive Samba `public/welcome.txt` | CAIRN 使用須知 | 建立場景真實感，非關鍵 |
-| archive Samba `confidential/legacy_service_credentials.txt` | 舊帳密清單 | 對照 base 帳號，強化「憑證重複使用」主題 |
+| archive Samba `confidential/legacy_service_credentials.txt` | 舊帳密清單（`admin123`/`devuser2024`/`backup`/`deploy!` 等） | 第二十二輪後這些值**全部失效**，整份改成稽核軌跡／紅鯡魚：呈現「這批帳號曾經共用弱密碼、後來才各自輪替」的歷史，強化主題但不再提供任何可用登入；玩家若照抄會全部失敗 |
 | archive Samba `confidential/acquisition_directive_excerpt.txt` | 2517 徵召指令 | **SPARTAN-II 名稱正式出現**；揭露原始動機（殖民地叛亂風險，非星盟） |
 | archive Samba `backups/casualty_log_partial.txt` | augmentation 傷亡紀錄（意外留在 backups） | **只有 case_ref，沒有姓名也沒有 Spartan 編號**（第十九輪拿掉）——玩家要用自己在 Act I/II 記下的 case_ref↔姓名對照表才能認出這四筆分別是誰；示範「不安全備份習慣」 |
 | archive Samba `confidential/spartan_designation_crosscheck.txt`（新增） | 法定保留審查比對備忘 | **主動推理節點**：兩筆 case_ref 對現役 Spartan 編號的比對結果，同樣沒有姓名，且刻意放在存取權限比 `casualty_log_partial.txt` 更高的 confidential share——要把這份文件、`casualty_log_partial.txt` 的結果、玩家自己的 case_ref↔姓名對照表三者放在一起看，才能拼出「Talia Wren = Spartan-108、Samuel Voight = Spartan-128」，見下方第十九輪紀錄 |
@@ -365,3 +365,23 @@
 `story-dev/attack_chain_design.md` §1 新增原則 9，把這個標準寫成往後所有推理節點都要遵守的常設設計原則。全部改動都是純文字，沒有牽動任何遊戲機制、密碼、case_ref，不需要重建 image。
 
 更新的文件：`story-dev/attack_chain_design.md`（§1 新增原則 9；§2.6、§3.4、§4.2（training_roster 交叉引用修正 + 新增 Naomi Okafor 論證段落）、§4.4、§4.5、§4.5b 補上「為什麼」段落）、`Answer/evidence-map.md`（本節）。
+
+## 第二十二輪：攻擊鏈補強——移除「一把密碼走天下」，加入雜湊破解與窄 sudo 提權
+
+使用者的標準：把靶機從「典型 easy box」再往上拉一階，五個節點各自補強，讓每一關都需要一個獨立技巧，不能再靠「拿到 `admin123` 就重用到底」一路通關。這一輪**動到了遊戲內容/程式碼**（靶機檔案在工作分支 `claude/project-thread-a5jq70` commit `76ca7ac`），所以所有解答文件都要照新版重寫，密碼與 payload 一律從實際檔案讀出，不沿用舊值。
+
+五處補強（解答文件一律以此為準）：
+
+1. **上傳**：frontier 上傳功能加了副檔名黑名單（`php`/`phtml`/`pht`/`phps`/`php8`/大小寫變體等全擋），**只有 `.phar` 繞得過**；`getimagesize()` magic-byte 檢查仍然在，所以 payload 必須是 `GIF89a` 開頭的多型檔 + `.phar`。nginx handler 改成 `\.(php|phtml|phar)$`、fpm `security.limit_extensions = .php .phtml .phar`。舊的 `shell.php` 一律改成 `shell.phar`。
+2. **密碼去重用**：webmail／SSH／SMB 不再是同一把 `admin123`，各自一組獨立憑證——webmail `sysadmin/sierra117`、relay SSH `sysadmin/Ldgr-Duty#4471`、archive SMB `sysadmin/microfilm`；relay `backup` 帳號也從 `backup/backup` 改成 `backup/bkp_9Vq2-Lr7Tz`。
+3. **雜湊破解**：webmail 的帳密在 `/opt/webmail/webmail.py` 裡存成**無鹽 MD5**（`sierra117` → `7c6fcedd3e8c1b6e7f52391ed9aaa4d9`），DB `service_accounts` 的 CAIRN Fileshare 那列存成 **NT hash**（`microfilm` → `094a00b344f30bd97254e4626887f893`）。兩者都要先合法拿到雜湊、再離線 rockyou+hashcat 還原（`-m 0` / `-m 1000`），SMB 那組也可以直接拿 NT hash 做 pass-the-hash（`smbclient --pw-nt-hash`），不需要先還原明文。這是離線破解既有雜湊，不是對服務線上猜密碼，屬預期路徑（見 attack_chain_design §1 原則 4 補充）。
+4. **列舉**：`/notes/` 與 `/uploads/` 都回 **403**（不再能直接列目錄），上傳頁從導覽列**藏起來**，要用 ffuf 掃 `?page=FUZZ` 才找得到 `upload`；輪替文件從 `credential_rotation_status.txt` **改名 `accounts.txt`**；`welcome.txt` 的範本預設密碼與 onboarding 提示信都改寫過，推出來的值對 SSH 一律無效（死線索）。真正的 relay SSH 憑證改由 webmail 一封 SYS-4419「LEDGER Terminal Access」信給出。
+5. **提權**：archive 的 root 提權**移除舊的 cron PATH-hijack**，改成一條只允許 `tar` 的 sudo 規則：`sysadmin ALL=(root) NOPASSWD: /usr/bin/tar -czf /var/backups/cairn/records-*.tgz /srv/share/*`。sudoers 的 `*` 連空白都匹配，所以在來源參數後面接 GTFOBins 的 `--checkpoint=1 --checkpoint-action=exec=<script>` 就能以 root 執行任意指令。考點是「看懂窄 sudo 規則為什麼不窄」，不是單一 world-writable 捷徑。
+
+攻擊順序連帶變動：第一個 shell（上傳 `.phar`）現在排在拿到 webmail 明文**之前**——玩家要先有 shell 才讀得到 `webmail.py` 裡的 MD5，破解後才拿到 webmail 登入。
+
+本輪已對 running containers 逐項 live 驗證（上傳僅 `.phar` 可執行、webmail MD5→`sierra117`、`/notes/` 與 `/uploads/`→403、ffuf 找到 `upload`、relay SSH `Ldgr-Duty#4471`／`backup` 新密碼、NT hash→`microfilm`、SMB 明文登入＋pass-the-hash 皆成功、archive `PasswordAuthentication no`、sudo tar 萬用字元注入拿到 `uid=0`、CAIRN Records Terminal `administrator/Records!Access99`），全部 PASS。
+
+凍結不動：`story-dev/legacy-mechanics.md`（VulnCastle 歷史凍結記錄）；`Answer/truth-en.md`、`Answer/truth-zh.md`（純劇情，無密碼/payload）；本文件第二至二十一輪歷史記錄。
+
+更新的文件：`Answer/solution.md`、`Answer/walkthrough.md`、`story-dev/timeline.md`、`story-dev/player-knowledge-states.md`、`story-dev/attack_chain_design.md`（§1 原則 4 補充、§2.3/§2.4/§2.5、inbox 關鍵信、§3.1/§3.3、§4.1/§4.2/§4.2b/§4.6、附錄 A/B）、`Answer/evidence-map.md`（上方表格第 11/12/21/25 列 + 本節）、新增 `writeup/payloads.md` 與 `writeup/htb-easy-comparison.md`（中英對照）。
