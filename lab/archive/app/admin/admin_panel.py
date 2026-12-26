@@ -137,7 +137,8 @@ class AdminHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
-            self.wfile.write(page("record.html", record=record, photo=RECORD_PHOTOS.get(rid)))
+            self.wfile.write(page("record.html", record=record, photo=RECORD_PHOTOS.get(rid),
+                                  prev=record_by_id(rid - 1), next=record_by_id(rid + 1)))
         else:
             self.send_response(404)
             self.end_headers()

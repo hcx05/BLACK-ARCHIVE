@@ -2,18 +2,84 @@
 webmail.py 完全不判斷語言。"""
 
 EMAILS = [
+    {"from": "facilities@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-20 08:02", "unread": True,
+     "subject": "裝卸碼頭攝影機 - 斷訊前最後一張畫面",
+     "body": ("附件是 9 號攝影機斷訊前傳回的最後一張畫面，廠商要的。如果有人看得出\n"
+              "這是什麼，我們也想知道。\n"
+              "\n"
+              "修好之前：請按門鈴，不要對著鏡頭揮手。"),
+     "files": [{"name": "cam09_0540.webp", "url": "/ui/cam09_0540.webp", "size": "60 KB"}]},
+    {"from": "cafeteria@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-20 07:41", "unread": True,
+     "subject": "今天只有湯",
+     "body": ("1100 開始深度清潔，在那之前供應湯跟冷三明治。\n"
+              "二樓、四樓的販賣機都補好貨了。二樓那台還是會先收錢，再考慮一下。")},
+    {"from": "security@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-19 16:25", "unread": True,
+     "subject": "訪客掛繩：藍色的還在到處出現",
+     "body": ("這週收回十一條藍色掛繩，當初發出去四十條。\n"
+              "現在只有綠色有效。如果你拿藍色的去掛鑰匙，我們還是想要回來。")},
+    {"from": "mailroom@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-19 11:08", "unread": True,
+     "subject": "寄給「Records 那個高個子」的包裹",
+     "body": ("地址就只有這樣。裡面有一點滴答聲，保全看過，說是時鐘。\n"
+              "週五前請到地下室領取，不然就掛到 2B 會議室，那裡正好缺一個準的。")},
+    {"from": "systems@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-18 15:50",
+     "subject": "週日 0200-0400：終端機可能斷線",
+     "body": ("例行維護，請在週六先存好工作。如果週一終端機還停在載入畫面，\n"
+              "關掉再開。如果這樣就好了，請不用特地開工單告訴我們。")},
     {"from": "facilities@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-17 09:12",
      "subject": "下週二樓新印表機到貨",
      "body": ("二樓印表機的替換機台星期四會到貨。沒錯，就是那台常常缺深色碳粉匣的\n"
               "那台。IT 會負責架設，樓層這邊不用做任何事。")},
+    {"from": "travel@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-16 10:30",
+     "subject": "Tribute 訪視：收據",
+     "body": ("目前收到十九份報支、四張收據。\n"
+              "收據的照片不是收據。買收據列印機的收據算是收據，但我們有問題想問。")},
     {"from": "hr@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-15 08:30",
      "subject": "提醒：Q1 費用報告請於週五前送出",
      "body": ("逾期送出的報告會併入下一季批次處理，審核時間也會拉長。如果缺收據，\n"
               "請用標準例外表單，不要因此壓著整份報告不送。")},
+    {"from": "facilities@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-13 09:14",
+     "subject": "RE: RE: RE: 2B 那張椅子",
+     "body": ("週二換掉的，週三它又回來了。我們沒有生氣，只是想知道它是怎麼\n"
+              "上樓的。\n"
+              "\n"
+              "> 2555-03-12，HR 寫道：\n"
+              "> 坐起來很舒服，直到它不舒服為止。\n"
+              ">\n"
+              "> > 2555-03-11，設施寫道：\n"
+              "> > 2B 那張舊椅子在 Building 2 後面的廢棄物箱裡，請讓它留在那裡。")},
     {"from": "security@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-10 13:05",
      "subject": "Building 4 消防演習 - 週四 1400",
      "body": ("標準年度演習，這次不測試設備。請到 Building 2 後面的平常集合地點，\n"
-              "大約十五分鐘結束。")},
+              "大約十五分鐘結束。"),
+     "files": [{"name": "assembly_points.svg", "url": "/ui/assembly_points.svg", "size": "2 KB"}]},
+    {"from": "payroll@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-06 12:00",
+     "subject": "薪資單上的日期是明天",
+     "body": ("這個月薪資單上的日期是 Tribute 時間。金額跟幣別都正確。\n"
+              "你沒有提早領到薪水。")},
+    {"from": "hr@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-02-27 08:45",
+     "subject": "綠線接駁車",
+     "body": ("綠線每一班都晚六分鐘。我們向業者反映，業者確認每一班都晚六分鐘。\n"
+              "請自行預留六分鐘。")},
+    {"from": "security@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2554-11-12 14:10",
+     "subject": "失物清理",
+     "body": ("超過九十天無人認領：雨傘 3 把、靴子 1 隻（左腳）、觸控筆 14 支、\n"
+              "某人家狗的裱框照片。狗可以留在櫃台，其他 30 日清掉。")},
+    {"from": "hr@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2553-06-03 09:00",
+     "subject": "週五 1100：一分鐘",
+     "body": ("第四區將於週五當地時間 1100 與其他區處同步默哀一分鐘，該分鐘內電話\n"
+              "會關閉。那天早上想待在別處的同仁，不需要說明理由。")},
+    {"from": "systems@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2551-09-08 10:22",
+     "subject": "郵件空間已用 94%",
+     "body": ("大部分是同一個蛋糕的同一張照片，寄給全體同仁，再加上所有人的回覆。\n"
+              "請把蛋糕刪掉。")},
+    {"from": "ops@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2549-04-22 13:37",
+     "subject": "碳粉：兩箱、一個櫃子、沒有鑰匙",
+     "body": ("碳粉到貨了，放在文具櫃裡。文具櫃的鑰匙也在文具櫃裡。\n"
+              "設施已經知道了。")},
+    {"from": "facilities@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2548-07-15 08:00",
+     "subject": "C 停車場路面整修，第一期",
+     "body": ("週一開工，工期兩週，請改用 A 或 B 停車場。\n"
+              "第二期時間等第一期完工後公告。")},
     {"from": "hr@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2547-02-19 08:03",
      "subject": "年度強制合規訓練 - 本月底截止",
      "body": ("這是第二次提醒。第四區目前完成率僅 41%。這個課程大約需要 25 分鐘，\n"
@@ -123,6 +189,12 @@ EMAILS = [
               "Records, OCPA 第四區")},
 ]
 
+# Arrives while the inbox is open (see mail.js).
+LATE_MAIL = {"from": "facilities@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-20", "unread": True,
+             "subject": "是誰把貨運滑橇停在 3 號候車區",
+             "body": ("綠線進不來，現在改從別的地方準時誤點發車。\n"
+                      "請過來把它移走。")}
+
 UI = {
     "lang": "zh-Hant",
     "page_title": "OCPA Webmail",
@@ -150,4 +222,28 @@ UI = {
     "previous": "上一封",
     "next": "下一封",
     "back_to_list": "返回列表",
+    "compose": "寫信",
+    "reply": "回覆",
+    "star": "加星號",
+    "delete": "刪除",
+    "restore": "移回收件匣",
+    "subject": "主旨",
+    "message": "內文",
+    "send": "寄出",
+    "save_draft": "存成草稿",
+    "discard": "捨棄",
+    "edit": "編輯",
+    "attachments": "附件",
+    "open": "開啟",
+    "close": "關閉",
+    "unread": "未讀",
+    "folder_starred": "已加星號",
+    "new_mail": "新郵件，寄件者",
+    "saved": "草稿已儲存。",
+    "sent": "已寄出。",
+    "deleted": "已移到垃圾桶。",
+    "quote": "%d，%s 寫道：",
+    "no_subject": "（無主旨）",
+    "bounce_subject": "未送達：%s",
+    "bounce_body": "你寄給 %s 的郵件未送達。\n\n550 5.7.1 sender sysadmin: shared duty account is receive-only on this gateway\n\n這是自動回覆，這個地址沒有人看。",
 }

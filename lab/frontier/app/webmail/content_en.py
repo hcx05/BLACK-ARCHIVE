@@ -2,21 +2,96 @@
 (see Dockerfile ARG LANG) - webmail.py never branches on language."""
 
 EMAILS = [
+    {"from": "facilities@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-20 08:02", "unread": True,
+     "subject": "Loading dock camera - last picture before it went",
+     "body": ("Attached is the last thing camera 09 sent before it gave up. The vendor\n"
+              "asked for it. If anyone can tell what we are looking at, so would we.\n"
+              "\n"
+              "Until it is fixed: ring the bell. Do not wave at the camera."),
+     "files": [{"name": "cam09_0540.webp", "url": "/ui/cam09_0540.webp", "size": "60 KB"}]},
+    {"from": "cafeteria@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-20 07:41", "unread": True,
+     "subject": "Today is soup",
+     "body": ("Deep clean starts at 1100. Soup and cold sandwiches until then.\n"
+              "The vending machines on 2 and 4 have been filled. The one on 2 still\n"
+              "takes the money first and thinks about it.")},
+    {"from": "security@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-19 16:25", "unread": True,
+     "subject": "Visitor lanyards: blue ones are still turning up",
+     "body": ("Eleven blue lanyards came back this week. Forty were issued.\n"
+              "Green is the only valid colour. If you are using a blue one to hold\n"
+              "your keys, we would still like it back.")},
+    {"from": "mailroom@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-19 11:08", "unread": True,
+     "subject": "Parcel for \"the tall one in Records\"",
+     "body": ("That is the whole address. It ticks a little. Security has looked and\n"
+              "says it is a clock. Collect from the basement by Friday or it goes\n"
+              "up in conference room 2B, which could use one.")},
+    {"from": "systems@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-18 15:50",
+     "subject": "Sunday 0200-0400: terminals may drop",
+     "body": ("Routine maintenance. Save your work on Saturday. If a terminal is still\n"
+              "showing the loading bar on Monday, turn it off and on. If that works,\n"
+              "please do not open a ticket to tell us.")},
     {"from": "facilities@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-17 09:12",
      "subject": "New printer arriving 2nd floor next week",
      "body": ("The replacement for the 2nd floor printer ships Thursday. Yes, the\n"
               "same one that's been out of the darker toner cartridge on and off\n"
               "for as long as anyone can remember. IT will handle setup, no action\n"
               "needed from the floor.")},
+    {"from": "travel@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-16 10:30",
+     "subject": "Tribute site visit: receipts",
+     "body": ("We have received nineteen claims and four receipts.\n"
+              "Photos of receipts are not receipts. A receipt for a receipt printer\n"
+              "is a receipt, but we have questions about it.")},
     {"from": "hr@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-15 08:30",
      "subject": "Reminder: submit Q1 expense reports by Friday",
      "body": ("Late submissions roll to next quarter's batch and take longer to\n"
               "process. If you're missing a receipt, use the standard exception\n"
               "form instead of holding the whole report.")},
+    {"from": "facilities@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-13 09:14",
+     "subject": "RE: RE: RE: the chair in 2B",
+     "body": ("It was replaced on Tuesday. It was back on Wednesday. We are not angry,\n"
+              "we would just like to know how it is getting up the stairs.\n"
+              "\n"
+              "> On 2555-03-12, HR wrote:\n"
+              "> It is comfortable until it isn't.\n"
+              ">\n"
+              "> > On 2555-03-11, Facilities wrote:\n"
+              "> > The old chair from 2B is in the skip behind Building 2. Please leave\n"
+              "> > it there.")},
     {"from": "security@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-10 13:05",
      "subject": "Building 4 fire drill - Thursday 1400",
      "body": ("Standard annual drill, no equipment testing this cycle. Assemble at\n"
-              "the usual lot behind Building 2. Should take about fifteen minutes.")},
+              "the usual lot behind Building 2. Should take about fifteen minutes."),
+     "files": [{"name": "assembly_points.svg", "url": "/ui/assembly_points.svg", "size": "2 KB"}]},
+    {"from": "payroll@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-06 12:00",
+     "subject": "Pay slips dated tomorrow",
+     "body": ("The dates on this month's slips are in Tribute time. The amounts are in\n"
+              "the right currency and are correct. You have not been paid early.")},
+    {"from": "hr@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-02-27 08:45",
+     "subject": "Green line shuttle",
+     "body": ("The green line leaves six minutes late every time. We raised it with the\n"
+              "operator, who confirmed that it leaves six minutes late every time.\n"
+              "Please plan for six minutes.")},
+    {"from": "security@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2554-11-12 14:10",
+     "subject": "Lost property clear-out",
+     "body": ("Unclaimed after ninety days: 3 umbrellas, 1 boot (left), 14 styluses,\n"
+              "a framed picture of somebody's dog. The dog can stay on the front desk.\n"
+              "Everything else goes on the 30th.")},
+    {"from": "hr@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2553-06-03 09:00",
+     "subject": "Friday 1100: one minute",
+     "body": ("Region 4 will observe a minute's silence on Friday at 1100 local, with\n"
+              "the other regional offices. Phones will be off for that minute. Staff\n"
+              "who would rather be elsewhere that morning do not need to give a reason.")},
+    {"from": "systems@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2551-09-08 10:22",
+     "subject": "Mail storage is 94% full",
+     "body": ("Most of it is the same photo of the same cake, sent to all staff, with\n"
+              "replies. Please delete the cake.")},
+    {"from": "ops@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2549-04-22 13:37",
+     "subject": "Toner: two boxes, one closet, no key",
+     "body": ("The toner has arrived. It is in the supply closet. The key to the supply\n"
+              "closet is in the supply closet. Facilities is aware.")},
+    {"from": "facilities@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2548-07-15 08:00",
+     "subject": "Lot C resurfacing, phase one",
+     "body": ("Work starts Monday and will take two weeks. Use Lot A or B.\n"
+              "Phase two will be announced when phase one is finished.")},
     {"from": "hr@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2547-02-19 08:03",
      "subject": "Mandatory Annual Compliance Training - Due End of Month",
      "body": ("This is your second reminder. Records show 41% completion for Region 4.\n"
@@ -147,6 +222,12 @@ EMAILS = [
               "Records, OCPA Region 4")},
 ]
 
+# Arrives while the inbox is open (see mail.js).
+LATE_MAIL = {"from": "facilities@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-20", "unread": True,
+             "subject": "Whoever left a cargo sled in shuttle bay 3",
+             "body": ("The green line cannot get in. It is now on time to leave late from\n"
+                      "somewhere else. Please come and move it.")}
+
 UI = {
     "lang": "en",
     "page_title": "OCPA Webmail",
@@ -174,4 +255,28 @@ UI = {
     "previous": "Previous",
     "next": "Next",
     "back_to_list": "Back to list",
+    "compose": "Compose",
+    "reply": "Reply",
+    "star": "Star",
+    "delete": "Delete",
+    "restore": "Move to inbox",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send",
+    "save_draft": "Save draft",
+    "discard": "Discard",
+    "edit": "Edit",
+    "attachments": "Attachments",
+    "open": "Open",
+    "close": "Close",
+    "unread": "Unread",
+    "folder_starred": "Starred",
+    "new_mail": "New mail from",
+    "saved": "Draft saved.",
+    "sent": "Sent.",
+    "deleted": "Moved to trash.",
+    "quote": "On %d, %s wrote:",
+    "no_subject": "(no subject)",
+    "bounce_subject": "Not delivered: %s",
+    "bounce_body": "Your message to %s was not delivered.\n\n550 5.7.1 sender sysadmin: shared duty account is receive-only on this gateway\n\nThis is an automatic reply. Nobody reads this address.",
 }

@@ -48,7 +48,7 @@
 3. **資安 ≠ 唯一難度來源**：這一輪修正後，加入了三個純粹靠推理才能解開的節點（見第 3.3、4.4、5.4 節），不是打完漏洞就結束。
 4. **不要 brute force 當主要 progression**：每一組要用到的密碼都有合法的發現管道，見附錄 B。第二十二輪補充：這裡禁的是「對登入頁／SSH 一直猜密碼」這種線上暴力破解——那仍然不是任何一關的預期解。但 webmail 的無鹽 MD5 跟 DB 裡那列 SMB 的 NT hash，是玩家先透過合法管道拿到雜湊（讀 `webmail.py`、讀 `service_accounts` 列）之後，再離線用 rockyou/hashcat 還原，這屬於預期攻擊路徑。離線破解既有雜湊 ≠ 對服務猜密碼，兩者不要混為一談。
 5. **Flag 不是 `FLAG{}`**：每個原本的 flag 節點都換成一份真的文件（memo / DB 列 / SMB 檔案 / admin panel 紀錄）。
-6. **這不是一個「為了被駭而存在」的環境，是一個真環境，玩家只是恰好在調查它**：這一輪特別加強了訊噪比——搜尋索引從 3 筆加到 7 筆（另外 4 筆是普通對照組）、`/notes/` 從 3 個檔案加到 6 個、webmail 從 3 封信加到 11 封、`service_accounts` 加了 2 筆死線索、SMB 三個分享都各加了 1 份純填充文件。這些新增內容**全部跟劇情/漏洞無關**，目的是讓玩家自己分辨「這個值得看」跟「這只是辦公室的日常雜物」，而不是每個列出來的東西都注定是線索。下面每一節看到「純填充」「死線索」字樣的地方，都是刻意加入的噪音，不是漏改的殘留內容。
+6. **這不是一個「為了被駭而存在」的環境，是一個真環境，玩家只是恰好在調查它**：這一輪特別加強了訊噪比——搜尋索引從 3 筆加到 7 筆（另外 4 筆是普通對照組；第二十四輪再加 18 筆，現在公開 25 筆）、`/notes/` 從 3 個檔案加到 6 個、webmail 從 3 封信加到 11 封、`service_accounts` 加了 2 筆死線索、SMB 三個分享都各加了 1 份純填充文件。這些新增內容**全部跟劇情/漏洞無關**，目的是讓玩家自己分辨「這個值得看」跟「這只是辦公室的日常雜物」，而不是每個列出來的東西都注定是線索。下面每一節看到「純填充」「死線索」字樣的地方，都是刻意加入的噪音，不是漏改的殘留內容。
 7. **一條攻擊鏈，不要多餘的漏洞**（第十三輪起）：每個 host 只保留一條通到下一關的必經路徑；「多選一」的立足點/提權分支、跟主線拿到同一份東西的第二條路、以及打穿也不會給你任何額外資訊的漏洞（純示範用的 SSRF/command injection/path traversal、無認證但完全沒東西可拿的 Redis），一律砍掉，不當「反正留著也沒差」的裝飾。判斷標準：**兩個漏洞如果拿到一樣的東西，只留一個；一個漏洞如果拿完之後沒有任何新資訊、也不是往下一關的必經路，直接砍**。FRONTIER、RELAY 現在都沒有本機 root 提權——兩台的 root 本來就解鎖不了任何東西，留著只是「反正可以打」的兔子洞。細節見 `../Answer/evidence-map.md` 第十三輪。
 8. **玩家該是因為在追查才去打漏洞，不是因為看到漏洞形狀就該測**（第十六輪起）：漏洞機制本身不因這條原則而改變，改變的是玩家抵達每個漏洞的理由——案件卡自己露出異常、Case File Intake 被框成案件文件的唯一入口、密碼線索拆成兩份文件讓玩家自己推論、第一次 shell 後立刻有故事回饋而不是只有技術進度。盲測標準：玩過的人如果被問「你為什麼決定測這個」，答案應該是調查動機，不是「反正這是 CTF，有這功能就該測」。細節見 `../Answer/evidence-map.md` 第十六輪。
 9. **每個推理節點都要能回答「為什麼是這樣」跟「為什麼不是別的答案」，不能只靠語感**（第二十一輪起）：每個推理節點在這份文件裡都要寫清楚兩件事——(a) 支持結論的具體證據是什麼；(b) 最可能的替代解釋為什麼站不住腳，不能只寫「所以答案是 X」就結束。如果證據真的不足以排除替代解釋，這個節點就必須誠實標成「目前無法確定，需要更多證據」（像 Farrow 的結局、3.4 節的官方稽核矛盾那樣），不能為了讓遊戲看起來「都有答案」硬做出一個實際上站不住腳的結論。細節見 `../Answer/evidence-map.md` 第二十一輪，逐一節點的具體寫法見 4.5 節跟下方 LONGSHORE 身分鏈段落。
@@ -70,7 +70,7 @@ nmap -sC -sV -p- TARGET
 # 這正是重點：從攻擊機的視角，一開始只有一台 server、兩個 port，
 # 「這裡還有別的host」是要靠攻破 frontier 之後才會發現的事，不是掃描就送出來的。
 ```
-逛 `http://TARGET:8080/`，導覽列有 Home / Dependent Status Index / Case File Intake / Network Diagnostics / Support Tickets。
+逛 `http://TARGET:8080/`，導覽列有 Home / Dependent Status Index / Network Diagnostics / Support Tickets / Building Services（最後一個是純填充：攝影機、接駁車、菜單、分機表）。Case File Intake 不在導覽列上，要自己找出來。
 
 ### 2.2 用 LONGSHORE 給的名字做真正的 recon（不是裝飾用頁面）
 ```bash
@@ -83,7 +83,7 @@ curl "http://TARGET:8080/?page=search&q=Farrow"
 - Talia Wren — Madrigal — `OCPA-R4-11944` — Case Closed, Deceased (age 6)
 - Dominic Farrow — Skopje — `OCPA-R4-11887` — Case Closed, Deceased (age 6)
 
-`$DEPENDENT_INDEX` 這個搜尋後端其實有 **7 筆**公開可查的紀錄，不只 LONGSHORE 給的這 3 筆：另外 4 筆（Priya Anand / Marcus Webb / Dana Song / Theo Alvarez）是刻意放進去的對照組——都是普通、平凡的案件，狀態各自是 Active / Active / Active / Closed-relocated，沒有任何異常欄位。玩家如果好奇多搜尋幾個名字，看到的應該是「大部分紀錄都很正常」，這樣 3 筆有問題的紀錄才顯得異常，而不是讓玩家覺得「這整個系統都是為了劇情設計的」。relay 的 MariaDB 裡還有 2 筆（Nadia Oyelaran / Kenji Park）**只存在 DB 裡，這個公開搜尋介面查不到**，屬於 Act II 才會看到的背景資料，見 3.3 節。
+`$DEPENDENT_INDEX` 這個搜尋後端其實有 **25 筆**公開可查的紀錄，不只 LONGSHORE 給的這 3 筆：另外 22 筆是刻意放進去的對照組（最早的 4 筆是 Priya Anand / Marcus Webb / Dana Song / Theo Alvarez，第二十四輪再加 18 筆）——都是普通、平凡的案件，狀態多半是 Active 或搬遷、成年等平凡的結案，沒有任何異常欄位。首頁的「Cases by colony」可以依殖民地瀏覽。玩家如果好奇多搜尋幾個名字，看到的應該是「大部分紀錄都很正常」，這樣 3 筆有問題的紀錄才顯得異常，而不是讓玩家覺得「這整個系統都是為了劇情設計的」。relay 的 MariaDB 裡還有 2 筆（Nadia Oyelaran / Kenji Park）**只存在 DB 裡，這個公開搜尋介面查不到**，屬於 Act II 才會看到的背景資料，見 3.3 節。
 
 **這一輪新增**：LONGSHORE 給的這 3 筆案件卡（搜尋結果列表跟詳細頁都有）現在多一個 `Internal transfer ref:` 欄位（`SPINDLE-7-0119` / `-0142` / `-0087`），其他 4 筆對照組完全沒有這個欄位。玩家不需要先去翻 Support Tickets 才知道「有異常」——只要查過這 3 個名字，自己就會在案件卡上看到一個其他案件都沒有的欄位，這是玩家自己觀察到的第一手異常，不是被 T. Reyes 的工單告知的。todo.txt（見 2.4 節）現在講的是同一件事的精確版本：「這 3 筆是整個索引裡唯一這欄還有值的已結案案件」，用來確認玩家自己看到的東西不是巧合，而不是第一次告知這個事實。
 
@@ -150,7 +150,7 @@ curl -c cookie.txt -X POST http://TARGET:8025/login --data "user=sysadmin&pass=s
 
 **早先清掉的兩條冗餘旁路**：webmail 原本有 `/debug` 洩漏 env var、以及 `/inbox` 完全沒 session 驗證兩條「不用密碼讀信箱」的路，第十七輪已經移除/補上 session cookie。現在讀信箱唯一的路就是破出來的 `sierra117`。
 
-登入後看 `/inbox`（**共 18 封信**）。18 封裡有 **7 封跟劇情/漏洞有關**，剩下 11 封是刻意加的填充信件（合規訓練提醒、停水通知、電梯維修、印表機耗材、印表機抱怨、午餐訂購閒聊、patch window 通知、物料補貨、門禁卡停用，加上 3 封 2555 年的近期信件——新印表機、Q1 費用報告、消防演習——確保這個信箱看起來是「現在還在用」，不是一個停在 2547 年的歷史快照）——玩家要自己從一堆無聊的辦公室信件裡認出哪幾封重要，這是這輪特別加強的「訊噪比」設計，不是隨便塞信件湊數。
+登入後看 `/inbox`（**共 32 封信**，信箱開著約半分鐘後會再進來 1 封填充信）。其中有 **7 封跟劇情/漏洞有關**，其他都是刻意加的填充信件（合規訓練提醒、停水通知、電梯維修、印表機耗材、印表機抱怨、午餐訂購閒聊、patch window 通知、物料補貨、門禁卡停用，加上 3 封 2555 年的近期信件——新印表機、Q1 費用報告、消防演習——確保這個信箱看起來是「現在還在用」，不是一個停在 2547 年的歷史快照；第二十四輪再加 15 封，日期分布在 2548 到 2555 年）——玩家要自己從一堆無聊的辦公室信件裡認出哪幾封重要，這是這輪特別加強的「訊噪比」設計，不是隨便塞信件湊數。
 
 七封關鍵信（依收件時間混雜在其他信件中間，不會排在一起）：
 1. "LEDGER Terminal Access" — 先丟一個死線索帳號 `svc-relay / R3lay!Access9`（信裡自己就說不存在、別找），但同一封信接著交代 **SYS-4419**：gateway 的 SSH 認證跟 ROSTER 拆開後，RELAY 上共用的值班登入 `sysadmin` 被重設成臨時密碼 **`Ldgr-Duty#4471`**——這才是進 RELAY 的鑰匙，跟 webmail 的 `sierra117` 不是同一組（第二十二輪：各主機密碼不再重用）。也正確指出目標是 `relay.internal`。
@@ -165,7 +165,7 @@ curl -c cookie.txt -X POST http://TARGET:8025/login --data "user=sysadmin&pass=s
 
 這是這一輪為了平衡「資安 vs 推理」比重新增的節點——Act I 原本純粹是技術性的 enumeration（找立足點、找密碼），沒有任何需要玩家自己下判斷的推理節點，跟 Act II（3.4 節）、Act III（4.4/4.5/4.5b 三個節點）的密度不成比例。這裡的推理不需要任何 Act II/III 才有的資料，純粹用 Act I 自己已經給的三組獨立線索：
 
-1. **搜尋結果的比例本身就是異常**：7 筆公開搜尋結果裡，剛好只有 LONGSHORE 給的這 3 筆是「Case Closed - Deceased (age 6)」，其他 4 筆是 Active 或平凡的搬遷結案——玩家如果多搜幾個名字，會自己注意到這 3 筆在統計上就是格格不入。
+1. **搜尋結果的比例本身就是異常**：25 筆公開紀錄裡，剛好只有 LONGSHORE 給的這 3 筆是「Case Closed - Deceased (age 6)」，其他 22 筆是 Active 或平凡的結案——玩家如果多搜幾個名字，會自己注意到這 3 筆在統計上就是格格不入。
 2. **官方說法異常統一**：`welcome.txt`、`todo.txt`、webmail 的 "New Case Handler Onboarding" 這三個完全獨立的來源（給新人的口頭傳承、系統人員的私人待辦、Records 對全體 handler 的正式公告），對同一件事給出幾乎逐字相同的說法——「這只是 SPINDLE 遷移留下的假影，不用管」。T. Reyes 自己在私人信裡（"you're not going to believe this"）直接點出這個異常：他跟主管反映同一件事，得到的答案「跟複製貼上一樣，一字不改」——這句話本身就是在提示玩家「這個一致性不是巧合，是有人在統一口徑」。
 3. **這個「假影」剛好黏著 LONGSHORE 名單裡的其中兩個案子，而且黏了很多年**：兩封殖民地行政單位的公文（Dumont / Brandt）分別在詢問 Okafor 跟 Wren 的案子，兩邊都被 Records 用幾乎一樣的公式化語言打發，而且都明確提到「這不是第一次問了」「已經持續好幾年」。如果 SPINDLE 遷移的資料異常真的只是隨機的批次匯入雜訊，不會剛好是 LONGSHORE 名單裡的名字持續吸引外部單位跨年詢問——第三個名字（Farrow）這裡沒有對應的公文，玩家看到的是「三筆裡至少兩筆」這種不完美但仍然顯著的統計訊號，不是刻意湊好的三對三。
 
@@ -238,7 +238,7 @@ SELECT * FROM service_accounts;
 `service_accounts` 共 **5 筆**，後三筆是純填充死線索。**第二十二輪硬化重點**：CAIRN Fileshare 這一筆的密碼欄現在存的是 archive passdb 的 **NT hash**（`094a…`），不是明文（備註寫「稽核後 plaintext 不再留在這裡，crack 它、或 pass-the-hash——legacy SMBv1 的 NTLM 認證還開著」）。要拿到可用的 SMB 密碼，得 `hashcat -m 1000 rockyou` 破出 `microfilm`，或直接拿 NT hash 做 pass-the-hash（見 4.2）。這組密碼**跟 webmail（`sierra117`）、RELAY SSH（`Ldgr-Duty#4471`）都不一樣**——各主機一組，不再是「同一組密碼到處重複用」。Gateway Maintenance SSH 那筆是 `backup / bkp_9Vq2-Lr7Tz`（第二十二輪也從 `backup/backup` 改掉），明文，是獨立的次要 SSH 路徑。**這張表不給 CAIRN Records Terminal 的帳密**——那組要在下一步的 `sync.conf` 找。（第十三輪移除了原本的「CAIRN Cache」Redis 一筆。）
 
 ```sql
-SELECT * FROM dependent_case_index;   -- 背景資料，共 10 筆：Act I 公開搜尋能查到的 7 筆全部都在這裡，
+SELECT * FROM dependent_case_index;   -- 背景資料，共 28 筆：Act I 公開搜尋能查到的 25 筆全部都在這裡，
                                        -- 加上 3 筆只存在 DB 裡的（Samuel Voight 帶異常模式；
                                        -- Nadia Oyelaran / Kenji Park 純填充，無 transfer_ref）
 SELECT * FROM system_migration_log ORDER BY entry_date;
@@ -372,7 +372,7 @@ proxychains4 curl -i -c cairn_cookies.txt -X POST http://cairn.internal:8080/log
 **`/dashboard`、`/records/*` 現在有真的 session 檢查**（`admin_panel.py` 的 `VALID_SESSIONS`/`has_valid_session`），沒帶登入時拿到的 `cairn_session` cookie 一律 302 回首頁——**一定要用 `-b` 帶上面 `-c` 存下來的 cookie**，不能像沒有這個檢查時那樣直接裸 curl：
 ```bash
 proxychains4 curl -b cairn_cookies.txt http://cairn.internal:8080/dashboard
-# 列出 [101]~[106] 六份文件
+# 列出 [101]~[106] 六份劇情文件，加上 [107]~[111] 五份庫房雜務（純填充）
 ```
 | # | 標題 | 內容重點 |
 |---|---|---|

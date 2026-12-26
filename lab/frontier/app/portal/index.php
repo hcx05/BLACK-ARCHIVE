@@ -8,6 +8,10 @@ declare(strict_types=1);
 
 const VIEWS = '/opt/roster/views';
 
+// The day it is at Region 4; the page clock adds the reader's time of day.
+const STATION_DATE = '2555-03-20';
+const STATION_WEEKDAY = 3; // Thursday, as an index into $MENU
+
 // Dependent Status Index - real (if limited) backing data, not a static
 // placeholder. This is the same batch of closed cases OCPA can legally
 // disclose the existence of; internal transfer/disposition detail lives
@@ -31,6 +35,13 @@ function render(string $view, array $vars): string {
     return ob_get_clean();
 }
 
+// Public cases per colony, for the chart on the home page and the search page.
+function colonies(array $index): array {
+    $counts = array_count_values(array_column($index, 'colony'));
+    ksort($counts);
+    return $counts;
+}
+
 $page = param($_GET, 'page', 'home');
 $is_post = $_SERVER['REQUEST_METHOD'] === 'POST';
 
@@ -50,6 +61,8 @@ switch ($page) {
         $vars['services'] = $SERVICES;
         $vars['notices'] = $NOTICES;
         $vars['stats'] = $STATS;
+        $vars['cameras'] = array_slice($CAMERAS, 0, 2);
+        $vars['colonies'] = colonies($DEPENDENT_INDEX);
         $vars['tip'] = $TIPS[intval(date('j')) % count($TIPS)];
         break;
 
@@ -80,7 +93,7 @@ switch ($page) {
                 }
             }
         }
-        $vars += compact('query', 'hits');
+        $vars += compact('query', 'hits') + array('colonies' => colonies($DEPENDENT_INDEX));
         break;
 
     case 'upload':
@@ -135,7 +148,12 @@ switch ($page) {
         $reyes_files = array('welcome.txt', 'todo.txt', 'accounts.txt', 't_reyes_annual_review_2546.txt');
         $by_reyes = in_array($file, $reyes_files, true);
         $text = is_file($filepath) ? file_get_contents($filepath) : null;
-        $vars += compact('file', 'by_reyes', 'text');
+        $vars += compact('file', 'by_reyes', 'text') + array('tickets' => $TICKETS);
+        break;
+
+    case 'services':
+        $view = 'services';
+        $vars += array('cameras' => $CAMERAS, 'shuttles' => $SHUTTLES, 'menu' => $MENU, 'directory' => $DIRECTORY);
         break;
 
     default:

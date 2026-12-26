@@ -20,3 +20,20 @@
 <?php endif ?>
   </article>
 </div>
+<section class="part queue">
+  <h2><?= e($STR['queue_heading']) ?></h2>
+  <label class="check"><input type="checkbox"> <?= e($STR['queue_only_open']) ?></label>
+  <div class="folds">
+<?php foreach ($tickets as $t): ?>
+    <details data-state="<?= e($t['state']) ?>">
+      <summary><span><?= e($t['id']) ?></span> <span><?= e($t['title']) ?></span> <span class="<?= $t['state'] === 'open' ? 'degraded' : 'empty' ?>"><?= e($STR['queue_' . $t['state']]) ?></span></summary>
+      <p class="empty"><?= e($t['date']) ?>, <?= e($t['team']) ?></p>
+      <dl class="log">
+<?php foreach ($t['log'] as $entry): ?>
+        <div><dt><?= e($entry['who']) ?></dt> <dd><?= e($entry['text']) ?></dd></div>
+<?php endforeach ?>
+      </dl>
+    </details>
+<?php endforeach ?>
+  </div>
+</section>

@@ -7,5 +7,5 @@
 <?php if ($error !== null): ?>
 <p class="message error" role="alert"><?= e($error) ?></p>
 <?php elseif ($output !== null): ?>
-<pre class="output" tabindex="0"><?= e($output) ?></pre>
+<pre class="output stream" tabindex="0"><?= e($output) ?></pre>
 <?php endif ?>

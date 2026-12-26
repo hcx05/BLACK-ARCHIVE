@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, urlparse
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from content import EMAILS, UI
+from content import EMAILS, LATE_MAIL, UI
 
 # Account store migrated from the old provisioning script after the last
 # audit: passwords are no longer kept in plaintext, only as MD5 digests
@@ -46,6 +46,8 @@ STATIC = {
     "/ui/noto-sans-tc.woff2": (PORTAL_ASSETS / "ui/noto-sans-tc.woff2", "font/woff2"),
     "/ui/t_reyes.jpg": (PORTAL_ASSETS / "t_reyes.jpg", "image/jpeg"),
     "/ui/icons.svg": (HERE / "icons.svg", "image/svg+xml"),
+    "/ui/assembly_points.svg": (HERE / "files/assembly_points.svg", "image/svg+xml"),
+    "/ui/cam09_0540.webp": (HERE / "files/cam09_0540.webp", "image/webp"),
     "/ui/mail.css": (HERE / "mail.css", "text/css; charset=utf-8"),
     "/ui/mail.js": (HERE / "mail.js", "text/javascript; charset=utf-8"),
 }
@@ -102,7 +104,7 @@ class WebmailHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
-            self.wfile.write(page("inbox.html", emails=EMAILS, photos=PHOTOS))
+            self.wfile.write(page("inbox.html", emails=EMAILS + [LATE_MAIL], late=LATE_MAIL, photos=PHOTOS))
         elif parsed.path in STATIC:
             path, ctype = STATIC[parsed.path]
             try:

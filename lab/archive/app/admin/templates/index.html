@@ -3,6 +3,10 @@
 {% block main %}
 <main>
   <h1>{{ ui.dashboard_h1 }}</h1>
+  <search hidden>
+    <label for="filter">{{ ui.filter }}</label>
+    <input type="search" id="filter" autocomplete="off">
+  </search>
   <table class="records">
     <thead><tr><th scope="col">{{ ui.column_id }}</th><th scope="col">{{ ui.column_title }}</th><th scope="col">{{ ui.column_date }}</th></tr></thead>
     <tbody>
@@ -11,13 +15,25 @@
       {% endfor %}
     </tbody>
   </table>
-  <section>
-    <h2>{{ ui.terminal_status }}</h2>
-    <dl>
-      {% for label, value in status %}
-      <div><dt>{{ label }}</dt> <dd>{{ value }}</dd></div>
-      {% endfor %}
-    </dl>
-  </section>
+  <p id="no-match" hidden>{{ ui.no_match }}</p>
+  <div class="pair">
+    <section>
+      <h2>{{ ui.terminal_status }}</h2>
+      <dl>
+        {% for label, value in status %}
+        <div><dt>{{ label }}</dt> <dd>{{ value }}</dd></div>
+        {% endfor %}
+        <div id="uptime" hidden><dt>{{ ui.uptime }}</dt> <dd></dd></div>
+      </dl>
+    </section>
+    <section class="climate" hidden>
+      <h2>{{ ui.climate }}</h2>
+      <dl>
+        <div data-base="18.1" data-swing="0.35" data-unit=" °C"><dt>{{ ui.temperature }}</dt> <dd></dd></div>
+        <div data-base="34" data-swing="1.4" data-unit="%"><dt>{{ ui.humidity }}</dt> <dd></dd></div>
+      </dl>
+      <p>{{ ui.climate_note }}</p>
+    </section>
+  </div>
 </main>
 {% endblock %}

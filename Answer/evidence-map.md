@@ -35,7 +35,7 @@
 | archive Samba `backups/training_roster_fragment.txt` | 訓練代號對照表（只有代號+殖民地+年齡，沒有姓名） | 逼玩家做真正的跨文件身分還原（代號 → 殖民地/年齡 → 交叉比對 relay 的 case index → 還原成真名），而不是單純複製貼上同一個字串；年齡已修正為 6-7 歲區間（貼近 canon「約六歲」設定） |
 | archive `/root/cairn_disposition_review.txt`（root only，已改名+**大幅改寫**，見下方 bug 修正） | 最終處置決定書（Petrov 親筆） | **不再重講整個陰謀**，只回答「ONI 為什麼沒有銷毀這批資料」——這是 root 之後唯一新增的資訊，acquisition/flash-clone/augmentation 結果玩家此時應該已經從其他文件自己拼出來了 |
 | relay `system_migration_log` 新增一列（2540 稽核回應） | Records Compliance Office 的官方結案回應 | **主動推理節點**：玩家已經從 API IDOR 親眼看過 transfer_ref 異常，這裡卻是官方「查過了，沒問題，是批次匯入的假影」的正式結論——玩家要自己判斷這份官方紀錄是失職還是刻意淡化，遊戲不給答案 |
-| frontier `?page=search`（改版） | 真正查得到資料的 Dependent Status Index（現為 7 筆：3 筆異常 + 4 筆對照組，均帶對應照片欄位圖片，見下方第六輪雜訊擴充） | 修正「網站內容只是為了塞漏洞存在」的問題：查 LONGSHORE 信裡給的名字會回傳真的案件卡（含 case_ref，供之後跨系統比對），查不到的名字（如 Voight）也會誠實回「查無資料」，不再是萬用的假回應 |
+| frontier `?page=search`（改版） | 真正查得到資料的 Dependent Status Index（現為 25 筆：3 筆異常 + 22 筆對照組，均帶對應照片欄位圖片，見下方第六輪雜訊擴充） | 修正「網站內容只是為了塞漏洞存在」的問題：查 LONGSHORE 信裡給的名字會回傳真的案件卡（含 case_ref，供之後跨系統比對），查不到的名字（如 Voight）也會誠實回「查無資料」，不再是萬用的假回應 |
 | frontier / archive 圖片（`assets/*.png`、`acquisition_directive_scan.pdf`、`disposition_order_2547-014.pdf`） | 案件卡（照片欄位標示「IMAGE CORRUPTED」）、OCPA 徽記、掃描版徵召指令、Petrov 簽署的處置令掃描件 | 補上真實感缺口：舊系統的照片欄位損毀是合理的世界觀理由，避免需要生成兒童肖像這種不恰當的內容，同時掃描版文件讓「這是紙本舊紀錄」的設定更可信 |
 | LONGSHORE 開場委託信（Claude Artifact，`https://claude.ai/artifact/3Wy9d8TySzLM5yFcqMnK8t`） | LONGSHORE 開場委託信的正式版本 | 一個風格化的「加密通訊擷取」頁面（深色終端機美術風格，JetBrains Mono + Chakra Petch）。**先試過 PDF（Pillow 生圖轉 PDF），使用者覺得效果不好，改成 HTML**；後續改版把本機 `briefing/` 目錄整個移除，委託信改成只存在於這個線上 artifact——玩家先看到一個「接受委託」的閘門頁（含 README 原本的作品介紹），按下 accept 才會看到真正的 LONGSHORE 通訊記錄，結尾附上 repo 連結。 |
 
@@ -396,3 +396,18 @@
 - 字體由 `lab/tools/build_fonts.py` 重新產生，全部離線自帶。
 
 驗證範圍：用一般請求比對改版前後的狀態碼、轉址、欄位名稱與內容，並確認上傳、ping、notes 的處理程式碼沒有變動。這一輪沒有從頭到尾重跑整條攻擊鏈。
+
+## 第二十四輪：暗色介面、動態素材、更多雜訊
+
+使用者的要求：統一 OCPA 全名、網站改成暗色、加入互動與動態素材、增加雜訊與真實感。漏洞、帳密、路由、既有劇情內容都沒有改。
+
+- **OCPA 全名**：統一為 **Office of Colonial Population Affairs**。案件卡原本就用這個名稱，只有徽章寫成 "Personnel"，已重畫。原圖留在 `lab/tools/ocpa_seal_source.png`。
+- **ROSTER**：首頁影片、可拖曳的殖民地圖、站內攝影機、系統狀態折線、可篩選的公告。新增 `?page=services`（攝影機、接駁車、菜單、分機表）與工單列表，都是純填充。公開案件增為 25 筆，relay 的 `dependent_case_index` 同步增為 28 筆。
+- **webmail**：增為 32 封，信箱開著約半分鐘後再進來 1 封。可以回覆、寫信、存草稿、加星號、刪除，這些都只存在瀏覽器裡，不會送出任何請求；寄出的信會收到「值班帳號只能收信」的退信。
+- **CAIRN Records Terminal**：文件改用微縮膠片閱讀機顯示（正負片、對焦、燈光、縮放、顆粒），文字仍可選取。新增 107-111 五份庫房雜務紀錄，101-106 沒有改。
+- **雜訊的界線**：只有 Okafor、Wren、Farrow 有 `transfer_ref`，也只有這三筆是「Deceased (medical, age 6)」；Skopje 仍然只有一筆；新內容不含帳密，也沒有新的具名劇情人物；`?page=upload` 仍然沒有任何連結指向它。
+- 影片、案件卡與徽章由 `lab/tools/build_media.py` 產生，全部離線自帶。系統設定「減少動態效果」時影片不會自動播放，頁面上也有暫停鈕。
+
+更新時三台主機的映像檔都要重建，因為 relay 的資料庫內容也變了。
+
+驗證範圍：比對改版前後一般請求的狀態碼、轉址、欄位名稱與內容，並在中英文版各操作一次所有互動功能。這一輪沒有從頭到尾重跑整條攻擊鏈。

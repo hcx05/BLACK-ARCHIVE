@@ -7,7 +7,11 @@
 <?php endforeach ?>
   </dl>
   <figure>
-    <a href="assets/<?= e($rec['image']) ?>"><img src="assets/<?= e($rec['image']) ?>" width="560" height="620" alt="<?= e($STR['file_card']) ?>"></a>
+    <div class="scan">
+      <a href="assets/<?= e($rec['image']) ?>"><img src="assets/<?= e($rec['image']) ?>" width="560" height="620" alt="<?= e($STR['file_card']) ?>"></a>
+    </div>
     <figcaption><?= e($STR['file_card']) ?></figcaption>
+    <button type="button" id="reread" data-ref="<?= e($rec['case_ref']) ?>" data-reading="<?= e($STR['scan_reading']) ?>" data-failed="<?= e($STR['scan_failed']) ?>" hidden><?= e($STR['scan_reread']) ?></button>
+    <p id="reread-state" role="status"></p>
   </figure>
 </article>

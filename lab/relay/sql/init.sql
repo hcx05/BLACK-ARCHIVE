@@ -24,7 +24,25 @@ INSERT INTO dependent_case_index (name, colony, dob, status, case_ref, guardian_
 ('Dana Song', 'Coral', '2514-09-03', 'Active', 'OCPA-R4-12608', 'l.song@colonial-mail.cor'),
 ('Theo Alvarez', 'Eridanus II', '2512-11-17', 'Closed - Family relocated off-colony', 'OCPA-R4-12439', 'unreachable - forwarding expired'),
 ('Nadia Oyelaran', 'Madrigal', '2515-02-28', 'Active', 'OCPA-R4-12719', 'p.oyelaran@colonial-mail.mad'),
-('Kenji Park', 'Tribute', '2509-12-05', 'Closed - Aged out of dependent status', 'OCPA-R4-09982', 'k.park@colonial-mail.trb');
+('Kenji Park', 'Tribute', '2509-12-05', 'Closed - Aged out of dependent status', 'OCPA-R4-09982', 'k.park@colonial-mail.trb'),
+('Ines Halloran', 'Tribute', '2541-07-08', 'Active', 'OCPA-R4-18204', 'd.halloran@colonial-mail.trb'),
+('Tobias Renner', 'Cascade', '2543-02-17', 'Active', 'OCPA-R4-18366', 'a.renner@colonial-mail.csc'),
+('Mei-Lin Tran', 'Emerald Cove', '2536-10-30', 'Closed - Aged out of dependent status', 'OCPA-R4-17212', 'h.tran@colonial-mail.emc'),
+('Yusuf Adeyemi', 'Sedra', '2546-05-11', 'Active', 'OCPA-R4-19027', 'f.adeyemi@colonial-mail.sed'),
+('Clara Nilsen', 'Concord', '2539-12-02', 'Active - Guardian change pending', 'OCPA-R4-17730', 'e.nilsen@colonial-mail.con'),
+('Oskar Lindqvist', 'Talitsa', '2535-03-26', 'Closed - Aged out of dependent status', 'OCPA-R4-16894', 'unreachable - forwarding expired'),
+('Amara Diallo', 'Gao', '2548-08-19', 'Active', 'OCPA-R4-19555', 's.diallo@colonial-mail.gao'),
+('Rafael Quiroga', 'Gao', '2545-01-05', 'Closed - Duplicate file, handled by Region 2', 'OCPA-R4-18811', 'm.quiroga@colonial-mail.gao'),
+('Hana Kobayashi', 'Tribute', '2550-04-14', 'Active', 'OCPA-R4-20318', 'r.kobayashi@colonial-mail.trb'),
+('Jonah Pruitt', 'Coral', '2537-06-21', 'Closed - Family relocated off-colony', 'OCPA-R4-17306', 'unreachable - forwarding expired'),
+('Sadia Rahman', 'Cascade', '2549-11-09', 'Active', 'OCPA-R4-20077', 'n.rahman@colonial-mail.csc'),
+('Leif Andersson', 'Emerald Cove', '2544-09-27', 'Active', 'OCPA-R4-18642', 'b.andersson@colonial-mail.emc'),
+('Noor Haddad', 'Sedra', '2551-02-03', 'Active', 'OCPA-R4-20744', 'y.haddad@colonial-mail.sed'),
+('Victor Salinas', 'Concord', '2542-03-15', 'Closed - Guardian reinstated', 'OCPA-R4-18290', 'c.salinas@colonial-mail.con'),
+('Grace Ellery', 'Talitsa', '2547-07-31', 'Active', 'OCPA-R4-19312', 't.ellery@colonial-mail.tal'),
+('Emre Yildiz', 'Gao', '2538-05-18', 'Active - Address verification overdue', 'OCPA-R4-17488', 'unreachable - mail returned twice'),
+('Lucia Ferrante', 'Coral', '2552-10-12', 'Active', 'OCPA-R4-21163', 'g.ferrante@colonial-mail.cor'),
+('Daniel Achterberg', 'Tribute', '2534-08-08', 'Closed - Aged out of dependent status', 'OCPA-R4-16577', 'w.achterberg@colonial-mail.trb');
 
 -- Internal service credentials (lateral movement target)
 CREATE TABLE service_accounts (

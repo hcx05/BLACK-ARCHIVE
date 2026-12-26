@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" font-family="Roboto, Arial, sans-serif" font-size="17" fill="#dfe3e6">
+  <rect width="900" height="600" fill="#1d2225"/>
+  <path d="M0 505h900M560 0v505" stroke="#343c41" stroke-width="34" fill="none"/>
+  <path d="M0 505h900M560 0v505" stroke="#59636a" stroke-width="1.5" stroke-dasharray="14 12" fill="none"/>
+  <g fill="#2b3338" stroke="#6b7880" stroke-width="2">
+    <path d="M70 70h190v110H70zM70 250h190v170h-90v-60H70zM330 70h170v150H330z"/>
+    <path d="M330 290h170v130H330z" stroke="#e0a94a"/>
+    <path d="M630 60h210v170H630zM630 290h210v150H630z" stroke-dasharray="7 6"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="165" y="131">Building 1</text><text x="190" y="310">Building 2</text>
+    <text x="415" y="151">Building 3</text><text x="415" y="361">Building 4</text>
+    <text x="735" y="151">Lot A</text><text x="735" y="371">Lot B</text>
+  </g>
+  <g fill="none" stroke="#e0a94a" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"><path d="M330 355h-35v98H165"/></g>
+  <circle cx="140" cy="453" r="21" fill="#3f9d6c"/><path d="M130 453h20M140 443v20" stroke="#fff" stroke-width="4"/>
+  <text x="30" y="555">Building 4 drill, Thursday 1400. Assemble behind Building 2 (green). Leave the lifts alone.</text>
+  <text x="30" y="580" font-size="13" fill="#9aa5ab">Facilities, Region 4. Not to scale. Building 1 is closed.</text>
+</svg>

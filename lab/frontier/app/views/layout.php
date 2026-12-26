@@ -3,20 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark">
   <title><?= e($title) ?> | <?= e($STR['html_title']) ?></title>
   <link rel="icon" type="image/png" href="assets/ocpa_seal.png">
   <link rel="stylesheet" href="assets/ui/roster.css">
+  <script type="module" src="assets/ui/roster.js"></script>
 </head>
 <body>
 <a class="skip" href="#main"><?= e($STR['skip']) ?></a>
 <p class="notice-bar"><?= e($STR['topbar']) ?></p>
 <header class="site">
   <a class="brand" href="?page=home">
-    <img src="assets/ocpa_seal.png" width="160" height="160" alt="">
+    <img src="assets/ocpa_seal.png" width="480" height="480" alt="">
     <span><strong><?= e($STR['brand_name']) ?></strong> <?= e($STR['brand_sub']) ?></span>
   </a>
   <ul class="session">
+    <li id="clock" data-date="<?= e(STATION_DATE) ?>" hidden><?= e($STR['topclock']) ?> <time></time></li>
     <li><?= e($STR['session']) ?></li>
     <li><?= e($STR['last_login']) ?></li>
     <li><a href="<?= e($webmail_url) ?>"><?= e($STR['quicklink_webmail']) ?></a></li>

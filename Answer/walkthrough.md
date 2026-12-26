@@ -5,13 +5,13 @@
 ### 1. 全端口掃描
 - 發現：`nmap -sC -sV -p- TARGET` → 只有 8080/tcp http、8025/tcp http 兩個 port，沒有其他東西——relay、archive 都沒有映射任何 host port，這次掃描完全看不到
 - 測試：直接瀏覽 `http://TARGET:8080/`
-- 成功：ROSTER Terminal 首頁，導覽列有 Home / Search / Ping / Notes（**沒有 Upload**——上傳頁這一輪從側欄拿掉了，要自己掃出來，見 3.）
+- 成功：ROSTER Terminal 首頁，導覽列有 Home / Dependent Status Index / Network Diagnostics / Support Tickets / Building Services（**沒有 Upload**——上傳頁這一輪從側欄拿掉了，要自己掃出來，見 3.）
 - 下一步：用委託信裡的三個名字查 Dependent Status Index
 
 ### 2. 搜尋三個名字
 - 發現：`?page=search&q=` 有真的後端資料，不是裝飾頁
 - 測試：`curl "TARGET:8080/?page=search&q=Okafor"`（Wren、Farrow 同法）
-- 成功：三筆都回傳真案件卡（case_ref、colony、status），**且都多一個其他案件沒有的欄位：`Internal transfer ref: SPINDLE-7-0119`（Wren/Farrow 類推）**；另外多搜幾個名字會發現 7 筆裡有 4 筆是正常對照組，完全沒有這個欄位
+- 成功：三筆都回傳真案件卡（case_ref、colony、status），**且都多一個其他案件沒有的欄位：`Internal transfer ref: SPINDLE-7-0119`（Wren/Farrow 類推）**；另外多搜幾個名字會發現 25 筆裡有 22 筆是正常對照組，完全沒有這個欄位
 - 下一步：這個欄位自己就是異常，先去翻 Support Tickets 找脈絡，順便查這個功能能不能拿到原始 intake 資料（→ Upload）
 
 ### 3. 列舉：目錄列表關了，上傳頁藏起來了
@@ -35,7 +35,7 @@
 ### 6. 破 webmail 密碼 + 登入 + 收件匣
 - 發現：`webmail.py` 的 `USERS` 這一輪不存明文、改存**無鹽 MD5**：`sysadmin` = `7c6fcedd3e8c1b6e7f52391ed9aaa4d9`（`devuser` 的 digest 是死線索，已輪替）；登入檢查是 `md5(pw)==digest`
 - 測試：`hashcat -m 0 -a 0 h.txt rockyou.txt`（或 `john --format=raw-md5`）→ `7c6fcedd…:sierra117`；再 `curl -c cookie.txt -X POST TARGET:8025/login --data "user=sysadmin&pass=sierra117"`，帶 cookie GET `/inbox`（`/inbox` 沒有效 cookie 一律 302，沒有 `/debug` 或裸讀信箱的捷徑）
-- 成功：`sysadmin/sierra117` 登入成功（**這組只開 webmail，各主機密碼不再重用**）；18 封信裡挑出關鍵的幾封：**"LEDGER Terminal Access"（SYS-4419）給 RELAY 的值班 SSH `sysadmin/Ldgr-Duty#4471`**（同一封信先丟一個死線索 `svc-relay/R3lay!Access9`）、`root/S3cretDB!2024`（LEDGER sandbox DB）、多部門引言串提到 N. Okafor 跟 transfer_ref 異常、兩封殖民地行政單位問 Okafor（OCPA-R4-11902）跟 Wren（OCPA-R4-11944）案子被 Records 用幾乎同一套話打發、還提到「不是第一次問了」
+- 成功：`sysadmin/sierra117` 登入成功（**這組只開 webmail，各主機密碼不再重用**）；32 封信裡挑出關鍵的幾封：**"LEDGER Terminal Access"（SYS-4419）給 RELAY 的值班 SSH `sysadmin/Ldgr-Duty#4471`**（同一封信先丟一個死線索 `svc-relay/R3lay!Access9`）、`root/S3cretDB!2024`（LEDGER sandbox DB）、多部門引言串提到 N. Okafor 跟 transfer_ref 異常、兩封殖民地行政單位問 Okafor（OCPA-R4-11902）跟 Wren（OCPA-R4-11944）案子被 Records 用幾乎同一套話打發、還提到「不是第一次問了」
 - 下一步：【推理節點 0，非必經但建立懷疑】把這幾封信跟 `welcome.txt`/`todo.txt`/"New Case Handler Onboarding"/"you're not going to believe this" 的「這只是遷移假影」說法放在一起看——同一句話出現在太多互不相關的地方、剛好黏著 LONGSHORE 名單裡至少兩個名字、黏了好幾年，這時候還沒有鐵證，但應該已經不信官方說法。拿 `Ldgr-Duty#4471` 往 RELAY pivot，但 RELAY 沒映射 SSH port，得先在 FRONTIER 把 webshell 升級成互動式 shell（見 7.）
 
 ---
@@ -57,7 +57,7 @@
 ### 9. MariaDB（要調參數才連得上）
 - 發現：預設 client 遠端連線會被要求 TLS（`ERROR 2026 ... SSL is required`）；另外不要省略 `-h` 或用 `localhost`——不帶 `-h`（或用 `localhost`）預設會走 local Unix socket，MariaDB 的 `unix_socket` 認證外掛可能讓本機使用者直接免密碼登入，不會真的驗證到這組密碼
 - 測試：`mariadb -h 127.0.0.1 -u root -p'S3cretDB!2024' --skip-ssl ledger`（用 `-h 127.0.0.1` 或加 `--protocol=tcp` 強制走 TCP，才是真的驗證到這組密碼，不是撿到 unix socket 的免密碼捷徑）
-- 成功：加 `--skip-ssl` 之後連上，`SELECT * FROM service_accounts` 拿到：CAIRN Fileshare / sysadmin / cairn.internal——密碼欄是 **NT hash** `094a00b344f30bd97254e4626887f893`（不是明文，備註寫「crack 它，或 pass-the-hash」）；Gateway Maintenance SSH / backup / `bkp_9Vq2-Lr7Tz`（明文，次要路徑，已不是 backup/backup）；三筆死線索。另有 `dependent_case_index`（10 筆背景資料）、`system_migration_log`（第一次點名 ONI Section III / Cmdr. Petrov）
+- 成功：加 `--skip-ssl` 之後連上，`SELECT * FROM service_accounts` 拿到：CAIRN Fileshare / sysadmin / cairn.internal——密碼欄是 **NT hash** `094a00b344f30bd97254e4626887f893`（不是明文，備註寫「crack 它，或 pass-the-hash」）；Gateway Maintenance SSH / backup / `bkp_9Vq2-Lr7Tz`（明文，次要路徑，已不是 backup/backup）；三筆死線索。另有 `dependent_case_index`（28 筆背景資料）、`system_migration_log`（第一次點名 ONI Section III / Cmdr. Petrov）
 - 下一步：破 CAIRN Fileshare 的 NT hash（`hashcat -m 1000 rockyou` → `microfilm`）或留著 pass-the-hash；`service_accounts` 沒有 CAIRN Records Terminal 的帳密，去查檔案系統
 
 ### 10. sync.conf
@@ -117,7 +117,7 @@
 - 成功：302 + `Set-Cookie: cairn_session=...`，存進 `cairn_cookies.txt`
 - 下一步：帶著這個 cookie 讀 dashboard
 
-### 19. 讀六份 CAIRN 文件
+### 19. 讀六份 CAIRN 文件（101-106；107-111 是庫房雜務，跟劇情無關）
 - 測試：`proxychains4 curl -b cairn_cookies.txt cairn.internal:8080/dashboard`，再逐一 `proxychains4 curl -b cairn_cookies.txt .../records/101~106`
 - 成功：101 Disposition Order、102 Castel 自白「事後審核簽核了三份」（**沒寫是哪三份**——她是 ONI 端醫療督導，不是到場簽署的人）、103 Halsey 書信、104 Kade 備忘錄（追加「07-B」線索）、105 Medical Cert Log（102 只說三份、沒寫哪三份，這裡列出四筆並分「當地簽署醫師」跟「ONI 檔案審核」兩欄，要自己數才知道第四份的 ONI 端審核是 Achebe 而非 Castel）、106 07-B 低溫轉移授權
 - 下一步：四個推理節點——(0) 17. 已經做過的案件結果/編號重建；(1) 102 說三份、沒寫哪三份 vs 105 列出四筆，要自己數出少了哪一筆、誰簽的；(2) 用 16. 的訓練名冊把 07-B 代號還原成 Farrow（Skopje 只有一筆），發現 Kade 說的跟官方紀錄矛盾；(3) 106 給出第三個互相矛盾的版本，遊戲不解答哪個真——都做完之後去提權
