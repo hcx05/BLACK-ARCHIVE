@@ -7,11 +7,11 @@
 | 位置 | 證據 | 功能 |
 |---|---|---|
 | frontier `notes/welcome.txt` | T.R. onboarding note | 建立人物（T. Reyes）、首次出現「SPINDLE」代號、暗示 LEDGER 需要特定憑證 |
-| frontier `notes/todo.txt` | T.R. 待辦清單 | 暗示異常案件被系統性地忽略／壓下（"probably nothing... probably a batch import artifact"）——建立第一層懷疑 |
+| frontier `notes/todo.txt` | T.R. 待辦清單 | 提到「有些已結案案件還留著 transfer reference，可能是批次匯入假影」，接著一條「不要再把最後一項講出來了」——建立第一層懷疑，不說是哪幾筆 |
 | frontier `notes/accounts.txt`（不在導覽列，且 `/notes/` 本身回 403，要靠 ffuf 猜檔名或 LFI 才讀得到；第二十二輪從 `credential_rotation_status.txt` 改名） | T.R. 帳號輪替狀態表：`sysadmin` 未輪替、`devuser` 已輪替（死線索）、`deploy` 已停用（死線索） | 指出哪個帳號還在用 provisioning 範本預設值。第二十二輪後**這條不再是任何一關的必經憑證來源**——relay SSH 密碼改由 webmail 的 SYS-4419 信給（見下），這份文件連同 `welcome.txt` 只剩「辦公室雜物／死線索」的訊噪比作用，範本預設值也改寫過，不再是會真的登入成功的 `admin123` |
 | frontier `notes/welcome.txt` 追加段落 | 通用 provisioning 政策說明（範本預設密碼已改寫，不再是 `admin123`） | 跟 `accounts.txt` 配對的另一半。第二十二輪把兩份文件都改成死線索：就算玩家把「哪個帳號沒輪替」跟「範本預設是什麼」接起來，推出來的那組密碼對 SSH 也是無效的（審計稽核用的紅鯡魚），真正的 relay 立足點憑證在別處 |
 | frontier 案件卡（`?page=search`，僅 Okafor/Wren/Farrow 三筆） | `Internal transfer ref: SPINDLE-7-0119`（等）欄位 | 玩家自己在查詢委託信給的三個名字時就會親眼看到的第一手異常——其他 4 筆對照組完全沒有這個欄位，不需要先讀 Support Tickets 才知道「這裡有問題」；`todo.txt`／`reyes_scratch.txt` 之後只是確認同一件事，不是第一次告知 |
-| frontier `/var/backups/roster/reyes_scratch.txt`（不在 webroot 底下，只有拿到程式碼執行才讀得到） | T.R. 自己把整個索引比對過一輪的私人筆記，確認只有這 3 筆已結案案件帶 `transfer_ref` | 玩家拿到第一個 shell 後幾秒內就能讀到的「突破後才確認得到」的故事事實——形成正回饋，而不是純技術立足點；內容仍只是「確認異常存在」，不解答異常是什麼 |
+| frontier `/var/backups/roster/reyes_scratch.txt`（不在 webroot 底下，只有拿到程式碼執行才讀得到） | T.R. 的私人筆記：三筆案件編號、各自的 `transfer_ref`，和三次一模一樣的「已知的遷移假影」。不下結論，也不說只有這 3 筆 | 玩家拿到第一個 shell 後幾秒內就能讀到的「突破後才確認得到」的故事事實——形成正回饋，而不是純技術立足點；內容仍只是「確認異常存在」，不解答異常是什麼 |
 | frontier webmail Inbox #1 | LEDGER access note | 紅鯡魚帳密（svc-relay），但正確指出目標主機，訓練玩家「不是每個線索都直接可用」 |
 | frontier webmail Inbox #2 | Sandbox DB migration note | 與 relay DB 的 root 密碼互相驗證（多來源交叉確認同一組密碼） |
 | frontier webmail Inbox #3 | 新人上工信 | 定調「異常紀錄是正常的」官方說法，建立後續反差 |
@@ -27,13 +27,13 @@
 | archive Samba `backups/casualty_log_partial.txt` | augmentation 傷亡紀錄（意外留在 backups） | **只有 case_ref，沒有姓名也沒有 Spartan 編號**（第十九輪拿掉）——玩家要用自己在 Act I/II 記下的 case_ref↔姓名對照表才能認出這四筆分別是誰；示範「不安全備份習慣」 |
 | archive Samba `confidential/spartan_designation_crosscheck.txt`（新增） | 法定保留審查比對備忘 | **主動推理節點**：兩筆 case_ref 對現役 Spartan 編號的比對結果，同樣沒有姓名，且刻意放在存取權限比 `casualty_log_partial.txt` 更高的 confidential share——要把這份文件、`casualty_log_partial.txt` 的結果、玩家自己的 case_ref↔姓名對照表三者放在一起看，才能拼出「Talia Wren = Spartan-108、Samuel Voight = Spartan-128」，見下方第十九輪紀錄 |
 | archive CAIRN record 101 (admin panel) | Disposition Order 2547-014 | 解釋 LEDGER/CAIRN 分層的官方理由；确认 Petrov 的角色 |
-| archive CAIRN record 102 | Medical Annex（Dr. Castel） | 解釋 flash-clone 掩蓋機制；Castel 自白「審核簽核了三份」但**不寫是哪三份**（第十九輪拿掉原本直接列出的三組 case_ref）——要跟 record 105 對表才知道 |
+| archive CAIRN record 102 | Substitution Protocol 規格表（Dr. Castel） | 掩蓋機制只有規格，不寫用途，也不出現 flash clone；Castel 手寫「我簽了其中三份」但**不寫是哪三份**（第十九輪拿掉原本直接列出的三組 case_ref）——要跟 record 105 對表才知道 |
 | archive CAIRN record 103 | Halsey 書信片段 | 呈現道德複雜性，非反派台詞 |
 | archive CAIRN record 104 | CPO Kade 備忘錄 | 人性視角：訓練者本人的矛盾情感；**追加段落引入「07-B」訓練代號**，需要玩家自己跟 backups share 的訓練名冊交叉比對才能還原成 Dominic Farrow，並發現他跟官方 casualty log 的紀錄互相矛盾 |
-| archive CAIRN record 105 | Medical Certification Log Fragment | **主動推理節點**：解答「Castel 說審核簽核了三份，但案件有四份」的落差——當地簽署醫師另有其人（不知情），第四份的 ONI 端審核是 Dr. Achebe，證明涉入審核的醫療人員不只 Castel 一人 |
-| archive CAIRN record 106（新增） | Cryogenic Recovery Transfer Authorization - Subject 07-B | Farrow 矛盾的**第三個來源**：官方 casualty log 說「殘障除役」、Kade 說「我看他死了」、這份 2525 年的轉移授權說「臨床無法存活、轉入低溫懸置、之後無追蹤紀錄」——三份都不完整也互相牴觸，遊戲永遠不解答，讓矛盾從「兩份資料一真一假」升級成真正的 forensic ambiguity |
+| archive CAIRN record 105 | Medical Certification Log Fragment | 附整批 75 人的殖民地統計（Skopje 1 人），用來確定 07-B = Farrow；**主動推理節點**：解答「Castel 說審核簽核了三份，但案件有四份」的落差——當地簽署醫師另有其人（不知情），第四份的 ONI 端審核是 Dr. Achebe，證明涉入審核的醫療人員不只 Castel 一人 |
+| archive CAIRN record 106（新增） | Cryogenic Recovery Transfer Authorization - Subject 07-B | Farrow 矛盾的**第三個來源**：官方 casualty log 說「殘障除役」、Kade 說「我在強化艙裡，聽見他們報了時間」、這份 2525 年的轉移授權說「臨床無法存活、轉入低溫懸置、之後無追蹤紀錄」——三份都不完整也互相牴觸，遊戲永遠不解答，讓矛盾從「兩份資料一真一假」升級成真正的 forensic ambiguity |
 | archive Samba `backups/training_roster_fragment.txt` | 訓練代號對照表（只有代號+殖民地+年齡，沒有姓名） | 逼玩家做真正的跨文件身分還原（代號 → 殖民地/年齡 → 交叉比對 relay 的 case index → 還原成真名），而不是單純複製貼上同一個字串；年齡已修正為 6-7 歲區間（貼近 canon「約六歲」設定） |
-| archive `/root/cairn_disposition_review.txt`（root only，已改名+**大幅改寫**，見下方 bug 修正） | 最終處置決定書（Petrov 親筆） | **不再重講整個陰謀**，只回答「ONI 為什麼沒有銷毀這批資料」——這是 root 之後唯一新增的資訊，acquisition/flash-clone/augmentation 結果玩家此時應該已經從其他文件自己拼出來了 |
+| archive `/root/cairn_disposition_review.txt`（root only，已改名+**大幅改寫**，見下方 bug 修正） | 07-B 保管狀態審查表 CR-2547-0031（系統開立，未完成；背面有 Petrov 手寫） | **不解釋任何事**：小組未召集、授權空白、七次提醒未回，加上三種互相矛盾的說法。玩家要對照保存排程、存取紀錄與 101 自己推出 2547 年發生了什麼（見 `solution.md` 第 14 節） |
 | relay `system_migration_log` 新增一列（2540 稽核回應） | Records Compliance Office 的官方結案回應 | **主動推理節點**：玩家已經從 API IDOR 親眼看過 transfer_ref 異常，這裡卻是官方「查過了，沒問題，是批次匯入的假影」的正式結論——玩家要自己判斷這份官方紀錄是失職還是刻意淡化，遊戲不給答案 |
 | frontier `?page=search`（改版） | 真正查得到資料的 Dependent Status Index（現為 25 筆：3 筆異常 + 22 筆對照組，均帶對應照片欄位圖片，見下方第六輪雜訊擴充） | 修正「網站內容只是為了塞漏洞存在」的問題：查 LONGSHORE 信裡給的名字會回傳真的案件卡（含 case_ref，供之後跨系統比對），查不到的名字（如 Voight）也會誠實回「查無資料」，不再是萬用的假回應 |
 | frontier / archive 圖片（`assets/*.png`、`acquisition_directive_scan.pdf`、`disposition_order_2547-014.pdf`） | 案件卡（照片欄位標示「IMAGE CORRUPTED」）、OCPA 徽記、掃描版徵召指令、Petrov 簽署的處置令掃描件 | 補上真實感缺口：舊系統的照片欄位損毀是合理的世界觀理由，避免需要生成兒童肖像這種不恰當的內容，同時掃描版文件讓「這是紙本舊紀錄」的設定更可信 |
@@ -470,4 +470,16 @@
 
 錯誤假說沿用既有文件支持，每一個都有遊戲內反證，見 `solution.md` 第 14 節。
 
-`truth-zh.md`／`truth-en.md` 是作者視角的完整故事，其中引用的 Petrov、Castel、Kade 原話是改版前的文字，事件本身沒有改變。本文件較早的各輪紀錄同樣保留當時的寫法。
+本文件較早的各輪紀錄保留當時的寫法，檔名、指令與引文以當時為準。
+
+## 第二十九輪：文件與靶機重新對齊
+
+靶機內容、漏洞、帳密都沒有改，只改文件與啟動方式。
+
+- **啟動方式**：`start.sh`、`stop.sh` 併入 `lab.sh`，兩個 compose 檔移到 `lab/`。上面各輪提到的 `start.sh` 與根目錄的 `docker-compose.yml` 是舊位置。
+- **SMB 指令**：原本寫 `smbclient -m NT1` 是必要的，實測相反：smbclient 4.19 加了會報 `NT_STATUS_INVALID_PARAMETER_MIX`，不加可以直接連。第十八輪「維持原樣」的結論已不適用。pass-the-hash 改寫成 `-U 'sysadmin%<hash>' --pw-nt-hash`，原本的寫法配 `-L` 會失敗。
+- **`writeup/payloads.md`**：從 FRONTIER 連 RELAY 的位址由 `10.10.0.12` 改成 `172.20.1.12`，前者從 DMZ 連不到。
+- **推理節點 0**：文件原本說三份來源「幾乎逐字相同」，與現在的文字不符，改成實際逐字重複的那幾處。
+- **`truth-zh.md`／`truth-en.md`**：Castel、Kade 的引文換成現行文字；Petrov 的私人記述已不存在於遊戲中，改寫成那張未完成的審查表。
+
+驗證範圍：SMB 指令與 FRONTIER 到 RELAY 的連線在英文版 container 上實測。這一輪沒有從頭到尾重跑整條攻擊鏈。

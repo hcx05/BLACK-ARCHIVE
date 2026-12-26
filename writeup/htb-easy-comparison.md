@@ -18,7 +18,7 @@ Each row gives the English note first, then the Traditional-Chinese note.
 | Upload bypass | extension **denylist** (not allowlist) + `getimagesize()`; only `.phar` passes, via a `GIF89a` polyglot | classic "upload a web shell" — easy boxes usually block `.php` and expect `.phtml`/`.phar`/`.pht`; here only `.phar` is left open |
 | Credential handling | **unsalted MD5** in webmail source → crack with rockyou (`-m 0`) | offline hash cracking is a textbook easy-box skill |
 | Lateral creds | per-host passwords, read from a webmail note / DB row, **no reuse** | easy boxes often reuse one password; this removes that shortcut (see §2) |
-| SMB | SMB1/NT1 share, NT hash in DB → crack (`-m 1000`) **or** pass-the-hash | PtH and `smbclient` are standard; offering both paths is slightly above baseline |
+| SMB | SMB share (SMB1 still enabled), NT hash in DB → crack (`-m 1000`) **or** pass-the-hash | PtH and `smbclient` are standard; offering both paths is slightly above baseline |
 | Privesc | sudo rule for `tar` + wildcard → GTFOBins `--checkpoint-action` | sudo-GTFOBins is the single most common easy-box root; `tar` is a canonical entry |
 
 ---

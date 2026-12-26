@@ -18,7 +18,7 @@
 - 知道的資訊量：中等。知道系統層面的異常（重複的 transfer reference、SPINDLE 這個名字），但不知道 SPINDLE/SPARTAN-II 的完整意義。
 
 ## Dr. Miriam Castel — ONI Section III 醫療督導
-- 出現在 archive 的 CAIRN record 102（Flash-Clone Substitution Protocol — Medical Annex）。
+- 出現在 archive 的 CAIRN record 102（Substitution Protocol — Medical Annex）。
 - 角色是計畫端的醫療督導：在當地醫師結案之後事後審核案件檔案，確認替代結果經得起查核，並不親自到場、也不親手簽署死亡證明——實際簽署人是各殖民地不知情的當地醫師（見下方候選人表）。她事後審核並簽核了其中至少三份案件檔案。
 - 態度：不是主謀，事後有悔意但沒有否認自己的責任（"I am not going to pretend I didn't have a choice."）。
 
@@ -39,7 +39,7 @@
 
 ## Dr. R. Achebe — UNSC 醫療官（僅文件署名，不展開角色）
 - 只出現在 archive CAIRN record 105（Medical Certification Log Fragment）的一行署名：Samuel Voight（case_ref OCPA-R4-10733）的死亡證明是他/她簽的，不是 Dr. Castel。
-- 存在目的：讓玩家發現「Castel 說她審核簽核了三份，但案件明明有四份」的落差有一個具體、可查證的解答——不只 Castel 一個人涉入 ONI 端審核，這件事牽涉的醫療人員比她的自白信讓人以為的更多。
+- 存在目的：讓玩家發現「Castel 說她審核簽核了三份，但案件明明有四份」的落差有一個具體、可查證的解答——不只 Castel 一個人涉入 ONI 端審核，這件事牽涉的醫療人員比她那段手寫附註讓人以為的更多。
 - 不需要展開背景故事，維持「一個名字」的份量即可，避免人物數量膨脹。
 
 ## 候選人／失蹤兒童（案件核心，四人在 2517 徵召時皆約 6 歲，貼近 canon 設定；這批一共 75 人，四人是其中尚未被正史詳細描述的候選人，不是額外的第 76、77 人）

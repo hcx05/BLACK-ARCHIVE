@@ -21,7 +21,7 @@
 - 下一步：讀這幾份 notes，再去打 upload 頁
 
 ### 4. 讀 notes：密碼不在裡面
-- 發現：`accounts.txt` 說 `sysadmin` 從沒 first-login 輪替、還在用「字典單字＋幾個數字」的範本預設值（devuser 已輪替、deploy 已停用，死線索），但**不寫密碼值**；`welcome.txt` 這一輪連範本預設值都不寫了（「需要的話親自來 Systems 拿」）；`todo.txt` 確認 2. 看到的 transfer_ref 欄位是整個索引裡唯一還有值的已結案案件
+- 發現：`accounts.txt` 說 `sysadmin` 從沒 first-login 輪替、還在用「字典單字＋幾個數字」的範本預設值（devuser 已輪替、deploy 已停用，死線索），但**不寫密碼值**；`welcome.txt` 這一輪連範本預設值都不寫了（「需要的話親自來 Systems 拿」）；`todo.txt` 只說「有些已結案案件還留著 transfer reference，可能是批次匯入假影」，不說是哪幾筆，也不說只有那幾筆，要靠 2. 的搜尋結果自己對
 - 測試：讀完三份——得到「要找的帳號是 `sysadmin`、密碼是字典字+數字」，但沒有任何一份給出明文
 - 成功：確認密碼不是從文件直接讀到的，要靠後面拿到 webmail 原始碼裡的 hash 來破（見 6.）
 - 下一步：先打 upload 頁拿 shell
@@ -36,7 +36,7 @@
 - 發現：`webmail.py` 的 `USERS` 這一輪不存明文、改存**無鹽 MD5**：`sysadmin` = `7c6fcedd3e8c1b6e7f52391ed9aaa4d9`（`devuser` 的 digest 是死線索，已輪替）；登入檢查是 `md5(pw)==digest`
 - 測試：`hashcat -m 0 -a 0 h.txt rockyou.txt`（或 `john --format=raw-md5`）→ `7c6fcedd…:sierra117`；再 `curl -c cookie.txt -X POST TARGET:8025/login --data "user=sysadmin&pass=sierra117"`，帶 cookie GET `/inbox`（`/inbox` 沒有效 cookie 一律 302，沒有 `/debug` 或裸讀信箱的捷徑）
 - 成功：`sysadmin/sierra117` 登入成功（**這組只開 webmail，各主機密碼不再重用**）；32 封信裡挑出關鍵的幾封：**"LEDGER Terminal Access"（SYS-4419）給 RELAY 的值班 SSH `sysadmin/Ldgr-Duty#4471`**（同一封信先丟一個死線索 `svc-relay/R3lay!Access9`）、`root/S3cretDB!2024`（LEDGER sandbox DB）、多部門引言串提到 N. Okafor 跟 transfer_ref 異常、兩封殖民地行政單位問 Okafor（OCPA-R4-11902）跟 Wren（OCPA-R4-11944）案子被 Records 用幾乎同一套話打發、還提到「不是第一次問了」
-- 下一步：【推理節點 0，非必經但建立懷疑】把這幾封信跟 `welcome.txt`/`todo.txt`/"New Case Handler Onboarding"/"you're not going to believe this" 的「這只是遷移假影」說法放在一起看——同一句話出現在太多互不相關的地方、剛好黏著 LONGSHORE 名單裡至少兩個名字、黏了好幾年，這時候還沒有鐵證，但應該已經不信官方說法。拿 `Ldgr-Duty#4471` 往 RELAY pivot，但 RELAY 沒映射 SSH port，得先在 FRONTIER 把 webshell 升級成互動式 shell（見 7.）
+- 下一步：【推理節點 0，非必經但建立懷疑】把這幾封信跟 `welcome.txt`/`todo.txt`/"New Case Handler Onboarding"/"you're not going to believe this" 的「這只是遷移假影」說法放在一起看——同一種說法出現在太多互不相關的地方，其中「已知的遷移假影」連字句都一樣、剛好黏著 LONGSHORE 名單裡至少兩個名字、黏了好幾年，這時候還沒有鐵證，但應該已經不信官方說法。拿 `Ldgr-Duty#4471` 往 RELAY pivot，但 RELAY 沒映射 SSH port，得先在 FRONTIER 把 webshell 升級成互動式 shell（見 7.）
 
 ---
 
@@ -77,20 +77,20 @@
 - 下一步：接下來攻擊機自己的工具都用 `proxychains4` 包著打（設定檔指向 `socks5 127.0.0.1 1080`），先掃 SMB
 
 ### 12. SMB 列分享
-- 發現：預設 smbclient（SMB3）連不上；密碼用 9. 破出來的 `microfilm`（或直接 pass-the-hash），不是 webmail/SSH 那兩組
-- 測試：`proxychains4 smbclient -L //cairn.internal/ -U sysadmin%microfilm -m NT1`；不破密碼就 `-U sysadmin --pw-nt-hash 094a00b344f30bd97254e4626887f893 -m NT1`
-- 成功：加 `-m NT1` 之後列出 `public / confidential / backups` 三個分享（新版 smbclient 若報 `INVALID_PARAMETER_MIX`，改用 `--option='client min protocol=NT1' --option='client max protocol=NT1'`）
+- 發現：密碼用 9. 破出來的 `microfilm`（或直接 pass-the-hash），不是 webmail/SSH 那兩組
+- 測試：`proxychains4 smbclient -L //cairn.internal/ -U sysadmin%microfilm`；不破密碼就 `-U 'sysadmin%094a00b344f30bd97254e4626887f893' --pw-nt-hash`
+- 成功：列出 `public / confidential / backups` 三個分享。不要加 `-m NT1`，新版 smbclient 會報 `NT_STATUS_INVALID_PARAMETER_MIX`；伺服器收 SMBv1 到 SMB3，預設參數就能連
 - 下一步：三個分享都掃一遍
 
 ### 13. public（guest 可讀寫）
 - 發現：不需要密碼
-- 測試：`proxychains4 smbclient //cairn.internal/public -U guest% -m NT1 -c "ls"`
+- 測試：`proxychains4 smbclient //cairn.internal/public -U guest% -c "ls"`
 - 成功：拿到 `records_retention_schedule.txt`（解釋 2547 年為什麼一堆舊案被翻出來）、其餘是填充
 - 下一步：查 confidential（要密碼）
 
 ### 14. confidential
 - 發現：`valid users = sysadmin`
-- 測試：`proxychains4 smbclient //cairn.internal/confidential -U sysadmin%microfilm -m NT1 -c "ls"`
+- 測試：`proxychains4 smbclient //cairn.internal/confidential -U sysadmin%microfilm -c "ls"`
 - 成功：拿到 acquisition directive（SPARTAN-II 名稱正式出現，只講「為什麼帶走、怎麼掩蓋」，不講「後來怎麼了」）、disposition order 掃描件、`cairn_access_log_extract.txt`（Petrov 在 2547-02-11 對 07-B 做過一次 `CUSTODY_STATUS_SET`）、`spartan_designation_crosscheck.txt`（兩筆 case_ref 對現役 Spartan 編號的比對，完全沒有姓名）、**`cairn_backup_key`（真的 SSH 私鑰）**
 - 下一步：這台的 SSH 密碼認證被關掉了，用這把 key
 
@@ -101,7 +101,7 @@
 - 下一步：先把 CAIRN Records Terminal 的文件讀完，再做提權
 
 ### 16. backups（guest 可讀寫）
-- 測試：`proxychains4 smbclient //cairn.internal/backups -U guest% -m NT1 -c "ls"`
+- 測試：`proxychains4 smbclient //cairn.internal/backups -U guest% -c "ls"`
 - 成功：拿到 `casualty_log_partial.txt`（四筆 augmentation 結果，**只有 case_ref，沒有姓名也沒有 Spartan 編號**）、`training_roster_fragment.txt`（只有代號+殖民地+年齡）、`foia_review_2553.txt`（N. Okafor 2553 年正規申請被駁回，內部備註她的名字跟遷移事務員同名）、`n.okafor_badge_photo.jpg`
 - 下一步：訓練代號要自己還原成真名（見推理節點）；`casualty_log_partial.txt` 也要靠自己的對照表還原，見 17.
 
