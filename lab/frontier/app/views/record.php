@@ -8,7 +8,7 @@
 </div>
 <div class="record">
   <div>
-    <section class="card">
+    <section class="card seal">
       <h2><?= e($STR['case_details']) ?></h2>
       <dl class="fields">
 <?php foreach (array('field_case_ref' => 'case_ref', 'field_colony' => 'colony', 'field_status' => 'status', 'field_transfer_ref' => 'transfer_ref') as $label => $key): ?>
@@ -21,7 +21,7 @@
         <div><dt><?= e($STR['case_changed']) ?></dt> <dd><?= e($rec['changed']) ?></dd></div>
       </dl>
     </section>
-    <section class="card">
+    <section class="card contours teal">
       <h2><?= e($STR['case_history']) ?></h2>
       <ol class="timeline">
 <?php foreach (array_reverse($rec['log']) as [$date, $code]): ?>
@@ -32,7 +32,7 @@
       <p class="small"><?= e($STR['case_history_note']) ?></p>
 <?php endif ?>
     </section>
-    <section class="card">
+    <section class="card rosette">
       <h2><?= e($STR['case_letters']) ?></h2>
 <?php $on_file = array_reverse(array_filter($rec['log'], fn($entry) => isset($leaves[$entry[1]]))); ?>
 <?php if (!$on_file): ?>
@@ -52,7 +52,7 @@
 <?php endif ?>
     </section>
   </div>
-  <figure class="card">
+  <figure class="card weave">
     <h2><?= e($STR['file_card']) ?></h2>
     <div class="scan">
       <a href="assets/<?= e($rec['image']) ?>"><img src="assets/<?= e($rec['image']) ?>" width="560" height="620" alt="<?= e($STR['file_card']) ?>"></a>

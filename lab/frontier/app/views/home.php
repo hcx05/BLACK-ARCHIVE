@@ -43,7 +43,7 @@
   <div class="bar"><h2><?= e($STR['news_heading']) ?></h2><a class="more" href="?page=notices"><?= e($STR['notices_all']) ?><?= icon('arrow-right') ?></a></div>
   <ul class="news">
 <?php foreach ($news as $i => $n): ?>
-    <li>
+    <li<?= $i ? '' : ' class="eagle"' ?>>
       <div class="zoom" data-photo="<?= e($n['ref']) ?>"><?= photo(array_key_first($n['photos']), $i ? '(width >= 64rem) 28rem, 170vw' : '(width >= 64rem) 75vw, 170vw') ?></div>
       <div>
         <time datetime="<?= e($n['date']) ?>"><?= e($n['date']) ?></time>
@@ -67,13 +67,13 @@
 
 <div class="columns">
   <div>
-    <section class="card">
+    <section class="card seal">
       <div class="bar"><h2><?= e($STR['system_notices']) ?></h2><a href="?page=notices"><?= e($STR['notices_all']) ?></a></div>
       <?= render('notice_list', compact('STR', 'notices')) ?>
     </section>
   </div>
   <aside>
-    <section class="card">
+    <section class="card eagle teal">
       <h2><?= e($STR['side_followed']) ?></h2>
       <ul class="people">
 <?php foreach ($followed as $rec): ?>
@@ -81,7 +81,7 @@
 <?php endforeach ?>
       </ul>
     </section>
-    <section class="card">
+    <section class="card weave">
       <h2><?= e($STR['rail_system_status']) ?></h2>
       <dl class="services" data-label="<?= e($STR['latency']) ?>">
 <?php foreach ($services as $svc): ?>
@@ -96,7 +96,7 @@
   <h2><?= e($STR['leaders_heading']) ?></h2>
   <ul class="leaders">
 <?php foreach ($leaders as $i => $who): ?>
-    <li>
+    <li<?= $i ? '' : ' class="laurel"' ?>>
       <div class="zoom"><img src="assets/photos/<?= $who['photo'] ?>-640.webp" width="640" height="800" alt="" loading="lazy"></div>
       <div>
         <h3><?= e($who['role']) ?></h3>
@@ -122,13 +122,13 @@
       </div>
       <?= render('colonies', compact('STR', 'colonies')) ?>
     </section>
-    <section class="card">
+    <section class="card slate">
       <div class="bar"><h2><?= e($STR['cams_heading']) ?></h2><a href="?page=services#cameras"><?= e($STR['cams_all']) ?></a></div>
       <?= render('cameras', compact('STR', 'cameras')) ?>
     </section>
   </div>
   <aside>
-    <section class="card">
+    <section class="card routes">
       <div class="bar"><h2><?= e($STR['next_shuttles']) ?></h2></div>
       <ul class="departures" data-in="<?= e($STR['shuttle_in']) ?>" data-every="<?= e($STR['shuttle_every_n']) ?>">
 <?php foreach ($shuttles as $s): ?>
@@ -136,7 +136,7 @@
 <?php endforeach ?>
       </ul>
     </section>
-    <section class="card">
+    <section class="card meal">
       <h2><?= e($STR['today_menu']) ?></h2>
       <ul class="dishes">
 <?php foreach ($dishes as $dish): ?>
@@ -144,7 +144,7 @@
 <?php endforeach ?>
       </ul>
     </section>
-    <section class="card tip">
+    <section class="card tip rosette">
       <h2 class="with-icon"><?= icon('circle-help') ?> <?= e($STR['rail_terminal_tip']) ?></h2>
       <p><?= e($tip) ?></p>
     </section>

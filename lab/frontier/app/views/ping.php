@@ -1,4 +1,4 @@
-<section class="card">
+<section class="card weave">
 <p><?= e($STR['ping_intro']) ?></p>
 <form method="POST" class="inline">
   <label for="host"><?= e($STR['ping_label']) ?></label>

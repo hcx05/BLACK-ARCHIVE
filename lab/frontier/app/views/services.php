@@ -1,9 +1,9 @@
 <p><?= e($STR['services_intro']) ?></p>
-<section class="card" id="cameras">
+<section class="card slate" id="cameras">
   <div class="bar"><h2><?= e($STR['cams_heading']) ?></h2><button type="button" class="motion chip" data-play="<?= e($STR['play_motion']) ?>" hidden><?= icon('pause') ?><span><?= e($STR['pause_motion']) ?></span></button></div>
   <?= render('cameras', compact('STR', 'cameras')) ?>
 </section>
-<section class="card" id="shuttles">
+<section class="card routes" id="shuttles">
   <h2><?= e($STR['shuttle_heading']) ?></h2>
   <table class="results shuttles" data-in="<?= e($STR['shuttle_in']) ?>" data-boarding="<?= e($STR['shuttle_boarding']) ?>" data-ontime="<?= e($STR['shuttle_ontime']) ?>" data-late="<?= e($STR['shuttle_late']) ?>">
     <thead>
@@ -24,7 +24,7 @@
   </table>
 </section>
 <div class="columns">
-  <section class="card" id="directory">
+  <section class="card eagle teal" id="directory">
     <h2><?= e($STR['dir_heading']) ?></h2>
     <search class="inline" hidden>
       <label for="dir"><?= e($STR['dir_filter']) ?></label>
@@ -40,7 +40,7 @@
     </table>
     <p class="empty" id="dir-none" hidden><?= e($STR['dir_none']) ?></p>
   </section>
-  <section class="card" id="cafeteria">
+  <section class="card meal" id="cafeteria">
     <h2><?= e($STR['menu_heading']) ?></h2>
     <div class="folds">
 <?php $i = 0; foreach ($menu as $day => $dishes): ?>

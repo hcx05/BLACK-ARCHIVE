@@ -1,4 +1,4 @@
-<article class="card letter">
+<article class="card letter <?= isset($n['photos']) ? 'seal' : 'eagle' ?>">
 <?php if (isset($n['photos'])): $lead = array_key_first($n['photos']) ?>
   <figure class="lead">
     <a class="zoom" href="assets/photos/<?= $lead ?>-1920.webp" data-photo="<?= e($n['ref']) ?>" title="<?= e($STR['photo_enlarge']) ?>"><?= photo($lead, '(width >= 64rem) 64rem, 100vw', $n['photos'][$lead], 'fetchpriority="high"') ?></a>

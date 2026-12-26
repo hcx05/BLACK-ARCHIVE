@@ -1,4 +1,4 @@
-<section class="card">
+<section class="card seal">
   <fieldset class="chips">
     <legend><?= e($STR['notice_filter']) ?></legend>
 <?php foreach (array('all', 'facilities', 'systems', 'hr', 'security', 'records', 'press') as $from): ?>

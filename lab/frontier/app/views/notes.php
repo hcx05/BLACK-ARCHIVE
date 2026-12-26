@@ -1,5 +1,5 @@
 <?php $who = fn(string $key): string => $STR["nf_$key"] ?? $STR["who_$key"]; ?>
-<section class="card queue" id="queue">
+<section class="card queue weave" id="queue">
   <div class="bar">
     <h2><?= e($STR['queue_heading']) ?></h2>
     <label class="check"><span><?= e($STR['queue_only_open']) ?></span><input type="checkbox" class="switch"></label>
@@ -27,7 +27,7 @@
 <?php endforeach ?>
   </div>
 </section>
-<section class="card tickets">
+<section class="card tickets rosette">
   <nav aria-labelledby="shared">
     <h2 id="shared"><?= e($STR['shared_notes']) ?></h2>
     <ul>

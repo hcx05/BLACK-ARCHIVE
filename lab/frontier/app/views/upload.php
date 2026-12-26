@@ -1,4 +1,4 @@
-<section class="card">
+<section class="card rosette">
 <p><?= e($STR['upload_intro']) ?></p>
 <?php if ($error !== null): ?>
 <p class="message error" role="alert"><?= e($error) ?></p>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520"><g fill="none" stroke-width="9" stroke-linecap="round">
+<path d="M-20 60H150q30 0 51 21l98 98q21 21 51 21H620" stroke="#5b9be8"/>
+<path d="M-20 250H120q30 0 51-21l98-98q21-21 51-21H420q30 0 51-21l110-110" stroke="#4fbf86"/>
+<path d="M240 540V270q0-30 21-51l40-40" stroke="#9a9da3"/>
+<path d="M480 540V290q0-30-21-51l-39-39" stroke="#d8ad54"/>
+<circle cx="60" cy="60" r="8" fill="#12161d" stroke="#e6e8ec" stroke-width="4"/>
+<circle cx="150" cy="60" r="8" fill="#12161d" stroke="#e6e8ec" stroke-width="4"/>
+<circle cx="60" cy="250" r="8" fill="#12161d" stroke="#e6e8ec" stroke-width="4"/>
+<circle cx="250" cy="130" r="8" fill="#12161d" stroke="#e6e8ec" stroke-width="4"/>
+<circle cx="250" cy="150" r="8" fill="#12161d" stroke="#e6e8ec" stroke-width="4"/>
+<circle cx="301" cy="179" r="8" fill="#12161d" stroke="#e6e8ec" stroke-width="4"/>
+<circle cx="420" cy="200" r="8" fill="#12161d" stroke="#e6e8ec" stroke-width="4"/>
+<circle cx="540" cy="200" r="8" fill="#12161d" stroke="#e6e8ec" stroke-width="4"/>
+<circle cx="400" cy="110" r="8" fill="#12161d" stroke="#e6e8ec" stroke-width="4"/>
+<circle cx="240" cy="340" r="8" fill="#12161d" stroke="#e6e8ec" stroke-width="4"/>
+<circle cx="480" cy="340" r="8" fill="#12161d" stroke="#e6e8ec" stroke-width="4"/>
+</g></svg>
