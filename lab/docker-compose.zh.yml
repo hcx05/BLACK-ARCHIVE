@@ -13,7 +13,7 @@ name: black-archive-zh
 services:
   frontier:
     build:
-      context: ./lab/frontier
+      context: ./frontier
       dockerfile: Dockerfile
       args:
         LANG: zh
@@ -31,7 +31,7 @@ services:
 
   relay:
     build:
-      context: ./lab/relay
+      context: ./relay
       dockerfile: Dockerfile
       args:
         LANG: zh
@@ -52,7 +52,7 @@ services:
 
   archive:
     build:
-      context: ./lab/archive
+      context: ./archive
       dockerfile: Dockerfile
       args:
         LANG: zh
