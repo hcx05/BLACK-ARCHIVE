@@ -11,7 +11,7 @@ chmod +x lab.sh
 ./lab.sh setup      # 第一次：裝 Docker + Compose v2（apt 系統，裝完要重新登入 shell）
 ```
 
-第一次啟動要抓套件、裝 nginx/php/mariadb/samba，會花幾分鐘。下面的 `[target_ip]` 指跑 lab 那台受害機的 IP；在同一台上操作時就是 `localhost`。
+第一次啟動會花幾分鐘。
 
 ## 英文版
 
