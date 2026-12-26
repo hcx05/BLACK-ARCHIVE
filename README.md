@@ -84,4 +84,14 @@ Runs both stacks together, each on its own ports.
 > - Do not use these techniques against systems you are not authorized to test.
 > - Use it only in an isolated, controlled environment.
 
+## License
+
+The code and original text are released under the [MIT License](LICENSE). Parts of the lab are derived from [VulnCastle](https://github.com/0x6d61/vulncastle) by 0x6d61, also MIT.
+
+The MIT License does not cover third-party material in this repository:
+
+- **Halo artwork, names and emblems** belong to Microsoft. This is an unofficial fan project, not affiliated with or endorsed by Microsoft or Halo Studios.
+- **Fonts** are under the SIL Open Font License 1.1. The license texts sit next to the font files.
+- **Icons** are from [Lucide](https://lucide.dev), under the ISC License.
+
 <img src="docs/images/foot.webp" alt="" width="100%">
