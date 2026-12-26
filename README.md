@@ -1,6 +1,8 @@
 # BLACK ARCHIVE
 
-刻意設計的漏洞靶場。所有操作都收在一支 `lab.sh`，在要跑 lab 的那台機器（受害機）、repo 根目錄底下執行。
+## 架設
+
+架設在目標電腦 Repo 根目錄執行
 
 ```bash
 git clone https://github.com/hcx05/BLACK-ARCHIVE.git
