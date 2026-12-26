@@ -4,7 +4,7 @@
 @font-face{font-family:'LS Mono';font-weight:700;font-display:swap;src:url(fonts/JetBrainsMono_700Bold.woff2) format('woff2');}
 @font-face{font-family:'LS Display';font-weight:800;font-display:swap;src:url(fonts/BigShouldersDisplay_800ExtraBold.woff2) format('woff2');}
 @font-face{font-family:'LS Dash';font-weight:400;font-display:swap;src:url(fonts/Dash_NotoSansTC_400Regular.woff2) format('woff2');}
-@font-face{font-family:'LS TC';font-weight:400;font-display:swap;src:url(fonts/NotoSansTC_400Regular.woff2) format('woff2');}
+@font-face{font-family:'LS TC';font-weight:400;font-display:swap;src:url(fonts/NotoSansTC_400Regular.woff2?v=e5ac2ec2) format('woff2');}
 @font-face{font-family:'LS TC';font-weight:700;font-display:swap;src:url(fonts/NotoSansTC_700Bold.woff2) format('woff2');}
 @font-face{font-family:'LS TC';font-weight:900;font-display:swap;src:url(fonts/NotoSansTC_900Black.woff2) format('woff2');}
 
