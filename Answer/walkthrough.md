@@ -30,7 +30,7 @@
 - 發現：`?page=upload` 有副檔名黑名單（`php/php3/php4/php5/php7/php8/phps/pht/phtml/shtml/cgi/pl/py/sh/htaccess` 全擋），`getimagesize()` 檢查還在；頁面文字明講這是案件結案後唯一還能補件的管道
 - 測試：純 `.php`（擋）、各種變形（`.phtml`/`.pht`/`.php8` 擋；`.phtm`/`.inc`/`.php.jpg` 能上傳但 nginx 當靜態檔不執行）；最後用 GIF89a 檔頭 + PHP payload 的 polyglot 存成 **`.phar`**——黑名單漏了它，而 nginx handler `\.(php|phtml|phar)$` 會交給 php-fpm 執行
 - 成功：`GET /uploads/shell.phar?c=id` 回傳 `uid=33(www-data)`
-- 下一步：用這個 shell 讀兩樣東西——(a) `/var/backups/roster/reyes_scratch.txt`（不在 webroot、LFI 的 `basename()` 碰不到，只有 RCE 讀得到；T. Reyes 把索引比對過一輪的私人筆記，確認 transfer_ref 只出現在這 3 筆，第一個「突破後才確認得到」的故事事實）；(b) `cat /opt/webmail/webmail.py`，拿裡面存的密碼 hash
+- 下一步：用這個 shell 讀兩樣東西——(a) `/var/backups/roster/reyes_scratch.txt`（不在 webroot、LFI 的 `basename()` 碰不到，只有 RCE 讀得到；T. Reyes 的私人筆記，只有三筆編號跟三次一樣的回答；是否只有這 3 筆有 transfer_ref，要自己搜尋驗證）；(b) `cat /opt/webmail/webmail.py`，拿裡面存的密碼 hash
 
 ### 6. 破 webmail 密碼 + 登入 + 收件匣
 - 發現：`webmail.py` 的 `USERS` 這一輪不存明文、改存**無鹽 MD5**：`sysadmin` = `7c6fcedd3e8c1b6e7f52391ed9aaa4d9`（`devuser` 的 digest 是死線索，已輪替）；登入檢查是 `md5(pw)==digest`
@@ -119,8 +119,8 @@
 
 ### 19. 讀六份 CAIRN 文件（101-106；107-111 是庫房雜務，跟劇情無關）
 - 測試：`proxychains4 curl -b cairn_cookies.txt cairn.internal:8080/dashboard`，再逐一 `proxychains4 curl -b cairn_cookies.txt .../records/101~106`
-- 成功：101 Disposition Order、102 Castel 自白「事後審核簽核了三份」（**沒寫是哪三份**——她是 ONI 端醫療督導，不是到場簽署的人）、103 Halsey 書信、104 Kade 備忘錄（追加「07-B」線索）、105 Medical Cert Log（102 只說三份、沒寫哪三份，這裡列出四筆並分「當地簽署醫師」跟「ONI 檔案審核」兩欄，要自己數才知道第四份的 ONI 端審核是 Achebe 而非 Castel）、106 07-B 低溫轉移授權
-- 下一步：四個推理節點——(0) 17. 已經做過的案件結果/編號重建；(1) 102 說三份、沒寫哪三份 vs 105 列出四筆，要自己數出少了哪一筆、誰簽的；(2) 用 16. 的訓練名冊把 07-B 代號還原成 Farrow（Skopje 只有一筆），發現 Kade 說的跟官方紀錄矛盾；(3) 106 給出第三個互相矛盾的版本，遊戲不解答哪個真——都做完之後去提權
+- 成功：101 Disposition Order、102 替代協議規格表（不寫明用途，要自己推）＋ Castel 手寫「簽了其中三份」（**沒寫是哪三份**——她是 ONI 端醫療督導，不是到場簽署的人）、103 Halsey 書信、104 Kade 備忘錄（追加「07-B」線索）、105 Medical Cert Log（102 只說三份、沒寫哪三份，這裡列出四筆並分「當地簽署醫師」跟「ONI 檔案審核」兩欄，要自己數才知道第四份的 ONI 端審核是 Achebe 而非 Castel）、106 07-B 低溫轉移授權
+- 下一步：四個推理節點——(0) 17. 已經做過的案件結果/編號重建；(1) 102 說三份、沒寫哪三份 vs 105 列出四筆，要自己數出少了哪一筆、誰簽的；(2) 用 16. 的訓練名冊把 07-B 代號還原成 Farrow（名冊是片段，要用 105 的批次統計「Skopje 1」排除第二人），發現 Kade 說的跟官方紀錄矛盾；(3) 106 給出第三個互相矛盾的版本，遊戲不解答哪個真——都做完之後去提權
 
 ### 20. 本機提權（sudo tar 萬用字元 + GTFOBins）
 - 發現：沒有 cron / PATH hijack / world-writable 腳本。`sudo -l` 顯示一條規則：`(root) NOPASSWD: /usr/bin/tar -czf /var/backups/cairn/records-*.tgz /srv/share/*`——binary/flag/路徑都釘死，但用了 sudoers 的 `*`，而 `*` 連空白都匹配，所以能在後面再掛額外的 tar 選項
@@ -130,5 +130,5 @@
 
 ### 21. 最終文件
 - 測試：`cat /root/cairn_disposition_review.txt`
-- 成功：讀到 Petrov 的私人記述——SPINDLE 除役檢查把 07-B 列入審查清單，他在審查觸發前私自把保管狀態改成「繼續、無需處理」，跳過審查，未經授權；07-B 的三份矛盾來源依然沒有標準答案
+- 成功：讀到一張未完成的保管狀態審查表，不附解釋。要對照保存排程、存取紀錄與 101，自己推出「審查為何開立、誰跳過、有沒有授權、為什麼」（推論見 `solution.md` 第 14 節）；07-B 的三份矛盾來源依然沒有標準答案
 - 下一步：（無，案件結束——但完整真相見 `truth-zh.md` / `truth-en.md`）

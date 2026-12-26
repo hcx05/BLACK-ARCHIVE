@@ -22,30 +22,25 @@ RECORDS = [
      "completion. Do not treat this system as production infrastructure.\n\n"
      "This order does not authorize destruction of the material. Retention only."),
 
-    (102, "Flash-Clone Substitution Protocol - Medical Annex",
+    (102, "Substitution Protocol - Medical Annex",
      "//CLASSIFIED - ONI SECTION III - EYES ONLY//\n"
-     "MEDICAL ANNEX - FLASH-CLONE SUBSTITUTION PROTOCOL\n"
+     "MEDICAL ANNEX - SUBSTITUTION PROTOCOL\n"
      "REVIEWED BY: Dr. M. Castel, ONI Section III Medical Oversight\n"
      "RE: Candidate acquisition - case closure procedure\n\n"
-     "Standard procedure for candidate acquisition required a substitute\n"
-     "biological record to close the originating case file without raising\n"
-     "family or colonial-administration inquiry. Substitutes were full-body\n"
-     "flash clones - accelerated-growth constructs with a known, inherent\n"
-     "limit on viability, not a purpose-built defect. Left to run their\n"
-     "course, they fail within a short window in a way that reads as an\n"
-     "ordinary natural/medical death to any attending physician. That\n"
-     "existing limitation was the point: the local physician closing each\n"
-     "case would have no reason to suspect anything and no need to be read\n"
-     "into the program.\n\n"
-     "This office's role was limited to program-side medical oversight:\n"
-     "reviewing each case file after local closure to confirm the substitution\n"
-     "held up under normal scrutiny, and maintaining the clone specification\n"
-     "records. This office did not attend any closure in person.\n\n"
-     "Cross-reference note (added later, different hand): I reviewed and\n"
-     "signed off on three of these case files after the fact, confirming\n"
-     "each closure was clean. I did that before I understood what I was\n"
-     "actually confirming. I am not proud of that, and I am not going to\n"
-     "pretend I didn't have a choice.\n"
+     "  Issue            one construct per acquisition\n"
+     "  Specification    full-body, accelerated growth\n"
+     "  Source sample    vaccination program, by case ref\n"
+     "  Duration         limited. Not extendable.\n"
+     "  Presentation     progressive organ failure, no single cause\n"
+     "  Program staff    not to attend, not to treat\n"
+     "  Local physician  not on distribution\n\n"
+     "AFTER LOCAL CLOSURE, ONI FILE REVIEW CONFIRMS:\n"
+     "  1. certificate issued through the ordinary local channel\n"
+     "  2. no post-mortem requested\n"
+     "  3. no open inquiry, family or colonial administration\n\n"
+     "(added later, different hand)\n"
+     "I signed off on three of these. I asked to see the specification after\n"
+     "the third one, not before the first. Nobody stopped me from asking.\n"
      "- M.C."),
 
     (103, "Correspondence Fragment - C. Halsey to Section III, 2517",
@@ -86,9 +81,8 @@ RECORDS = [
      "One more thing, since this is going in the sealed file and not a report\n"
      "anyone reviews. I still think about 07-B. Skopje kid, angriest six-year-old\n"
      "I ever met, best reflexes in the whole cohort by the second year. The\n"
-     "official log on that one reads as a medical discharge. That is not what\n"
-     "I watched happen in the augmentation bay, and I was standing right there.\n"
-     "I did not write it up that way. I don't know who did, or why.\n\n"
+     "official log on that one reads as a medical discharge. I was in the bay.\n"
+     "I heard them call the time. I did not write that log.\n\n"
      "- M. Kade, CPO"),
 
     (105, "Medical Certification Log Fragment - Case Closures 2517",
@@ -100,8 +94,8 @@ RECORDS = [
      "  OCPA-R4-11944    Dr. A. Petrides (Madrigal)       M. Castel\n"
      "  OCPA-R4-11887    Dr. T. Marlow (Skopje)           M. Castel\n"
      "  OCPA-R4-10733    Dr. H. Idowu (Eridanus II)       R. Achebe\n\n"
-     "Local certifying physicians had no access to acquisition-program\n"
-     "material and certified each closure as an ordinary case, per design.\n"
+     "Batch tally by colony: Eridanus II 9, Madrigal 6, Skopje 1,\n"
+     "all others 59. Total 75.\n\n"
      "Log fragment only - remaining entries lost in the SPINDLE migration."),
 
     (106, "Cryogenic Recovery Transfer Authorization - Subject 07-B",

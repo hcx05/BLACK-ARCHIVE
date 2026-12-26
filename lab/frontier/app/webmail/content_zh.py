@@ -243,9 +243,8 @@ EMAILS = [
               "等幾天。這幾天先用休息室旁邊那台。抱歉。")},
     {"from": "t.reyes@ocpa.unsc.mil", "to": "k.torres@ocpa.unsc.mil", "date": "2547-02-15 17:52",
      "subject": "你不會相信這個",
-     "body": ("又跟主管提了一次 transfer_ref 的事（對，又一次），得到一字不差的\n"
-              "「已知的遷移假影，不用開工單」的答案，跟複製貼上一樣。八成真的是\n"
-              "複製貼上的。\n\n"
+     "body": ("又跟主管提了一次 transfer_ref 的事。「已知的遷移假影，不用開工單。」\n"
+              "就這樣。\n\n"
               "對了，星期五要不要喝一杯？")},
     {"from": "t.reyes@ocpa.unsc.mil", "to": "duty.admin@ocpa.unsc.mil", "date": "2547-02-13 16:20",
      "subject": "RE: RE: SPINDLE 除役 - 最終簽核清單",

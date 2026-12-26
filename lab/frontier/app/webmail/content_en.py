@@ -262,10 +262,8 @@ EMAILS = [
               "Use the one by the break room until then. Sorry.")},
     {"from": "t.reyes@ocpa.unsc.mil", "to": "k.torres@ocpa.unsc.mil", "date": "2547-02-15 17:52",
      "subject": "you're not going to believe this",
-     "body": ("Told my supervisor about the transfer_ref thing again (yes, again) and\n"
-              "got the exact same \"it's a known migration artifact, don't open a\n"
-              "ticket\" answer, word for word, like it's copy-pasted. Which it probably\n"
-              "is.\n\n"
+     "body": ("Told my supervisor about the transfer_ref thing again. \"Known migration\n"
+              "artifact, don't open a ticket.\" So that's that.\n\n"
               "Anyway. Drinks Friday?")},
     {"from": "t.reyes@ocpa.unsc.mil", "to": "duty.admin@ocpa.unsc.mil", "date": "2547-02-13 16:20",
      "subject": "RE: RE: SPINDLE decommission - final sign-off checklist",

@@ -26,7 +26,7 @@
 - 在 relay 的 `system_migration_log` 表與 archive 的 CAIRN record 101（Disposition Order 2547-014）出現。
 - 負責 SPINDLE 系統退役後的資料處置授權，決定「保留但列為限閱」而非銷毀。
 - 態度：程序性、謹慎，代表 ONI 對這段歷史「不销毁但不公開」的官方立場。
-- **root-only 文件的真正作者**：`cairn_disposition_review.txt` 現在是他對 07-B（Farrow）個案的私人揭露——SPINDLE 除役檔案檢查把 07-B 的低溫懸置單位列入審查清單時，他在正式審查觸發前私自改寫保管狀態、跳過審查，並在文件裡承認自己沒有這個授權。這是他個人道德立場（「我沒有資格決定」）第一次不再是抽象的行政哲學，而是一個具體、他自己承認越權的個人行為——也是整個遊戲的最終答案。
+- **root-only 文件**：`cairn_disposition_review.txt` 是系統自動開立、未完成的 07-B 保管狀態審查表。他直接把狀態改成「繼續，無待辦事項」，沒有召集小組，也沒有填授權編號，背面留了幾行手寫字。他的動機不寫明，由玩家推論。
 
 ## CPO M. Kade — 訓練教官（Chief Mendez 麾下訓練幹部，原創姓名）
 - 出現在 archive 的 CAIRN record 104（Internal Memo）。
