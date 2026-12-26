@@ -22,13 +22,7 @@ FRONTIER 對外開在：
 - `http://[target_ip]:8080` — portal
 - `http://[target_ip]:8025` — webmail
 
-RELAY 與 ARCHIVE 不映射任何 host port，從外部打不到——要先在 FRONTIER 拿到 shell 再 pivot。
-
 ## 中文版
-
-內容（漏洞機制、密碼、案件編號、攻擊鏈）跟英文版完全一樣，只是網站/文件/信件換成中文。與英文版是各自獨立的 container/network，用不同 port，互不干擾。
-
-只跑中文版：
 
 ```bash
 ./lab.sh start zh
@@ -37,7 +31,9 @@ RELAY 與 ARCHIVE 不映射任何 host port，從外部打不到——要先在 
 - `http://[target_ip]:18080` — portal
 - `http://[target_ip]:18025` — webmail
 
-中英文同時跑（兩套一起啟動，各用各的 port）：
+## 中英文同時跑
+
+兩套一起啟動，各用各的 port。
 
 ```bash
 ./lab.sh start both
@@ -54,8 +50,6 @@ RELAY 與 ARCHIVE 不映射任何 host port，從外部打不到——要先在 
 ./lab.sh logs  [en|zh] [frontier|relay|archive]  # 服務起不來時看日誌除錯
 ./lab.sh help               # 指令一覽
 ```
-
-`start.sh` / `stop.sh` 仍可用，只是轉呼叫 `lab.sh`。
 
 ## 免責聲明
 
