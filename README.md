@@ -9,7 +9,7 @@ chmod +x lab.sh
 ./lab.sh setup      # 第一次：裝 Docker + Compose v2（apt 系統，裝完要重新登入 shell）
 ```
 
-第一次啟動要抓套件、裝 nginx/php/mariadb/samba，會花幾分鐘。從另一台攻擊機打時，把 `localhost` 換成受害機 IP。
+第一次啟動要抓套件、裝 nginx/php/mariadb/samba，會花幾分鐘。下面的 `[target_ip]` 指跑 lab 那台受害機的 IP；在同一台上操作時就是 `localhost`。
 
 ## 英文版
 
@@ -19,8 +19,8 @@ chmod +x lab.sh
 
 FRONTIER 對外開在：
 
-- `http://localhost:8080` — portal
-- `http://localhost:8025` — webmail
+- `http://[target_ip]:8080` — portal
+- `http://[target_ip]:8025` — webmail
 
 RELAY 與 ARCHIVE 不映射任何 host port，從外部打不到——要先在 FRONTIER 拿到 shell 再 pivot。
 
@@ -34,8 +34,8 @@ RELAY 與 ARCHIVE 不映射任何 host port，從外部打不到——要先在 
 ./lab.sh start zh
 ```
 
-- `http://localhost:18080` — portal
-- `http://localhost:18025` — webmail
+- `http://[target_ip]:18080` — portal
+- `http://[target_ip]:18025` — webmail
 
 中英文同時跑（兩套一起啟動，各用各的 port）：
 
