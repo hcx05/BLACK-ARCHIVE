@@ -199,6 +199,15 @@ body.lang-zh .aside{max-width:34em;}
 }
 body.lang-zh .wrap{line-height:1.85;}
 html.terminal,.terminal body{background:#000;}
+.terminal body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:url(unsc.svg) center/auto min(76vh,110vw) no-repeat;
+  opacity:.11;
+  pointer-events:none;
+}
+.terminal .wrap{position:relative;}
 .terminal .lang-switch{--text:#949494;--bright:#fff;--accent:#fff;font-family:var(--mono);}
 .terminal .lang-switch button{font:400 15px/1 var(--mono);}
 .wrap ::selection{background:#fff;color:#000;}
