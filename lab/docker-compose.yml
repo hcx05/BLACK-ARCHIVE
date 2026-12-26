@@ -6,6 +6,8 @@
 # DO NOT expose to the internet.
 ###############################################################################
 
+name: black-archive
+
 services:
   # ==========================================================================
   # DMZ Network (172.20.1.0/24) - Attacker-accessible
@@ -13,7 +15,7 @@ services:
 
   frontier:
     build:
-      context: ./lab/frontier
+      context: ./frontier
       dockerfile: Dockerfile
     container_name: ba-frontier
     hostname: frontier
@@ -28,7 +30,7 @@ services:
   # Dual-homed: pivot point between DMZ and Internal (LEDGER gateway + case API + DB)
   relay:
     build:
-      context: ./lab/relay
+      context: ./relay
       dockerfile: Dockerfile
     container_name: ba-relay
     hostname: relay
@@ -51,7 +53,7 @@ services:
 
   archive:
     build:
-      context: ./lab/archive
+      context: ./archive
       dockerfile: Dockerfile
     container_name: ba-archive
     hostname: cairn

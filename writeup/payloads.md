@@ -14,7 +14,7 @@ Each section gives the English note first, then the Traditional-Chinese note. Co
 
 ## 0. Targets / 目標
 
-| Host | Role | English stack | ZH stack (`docker-compose.zh.yml`) |
+| Host | Role | English stack | ZH stack (`lab/docker-compose.zh.yml`) |
 |---|---|---|---|
 | FRONTIER | public portal + webmail | `http://localhost:8080`, webmail `:8025` | `http://localhost:18080`, webmail `:18025` |
 | RELAY | DMZ gateway + MariaDB + SMB sync | `172.20.1.12` / internal `10.10.0.12`, no host port | `172.21.*` / `10.11.*` |

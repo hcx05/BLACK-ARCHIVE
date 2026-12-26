@@ -20,9 +20,9 @@ msg(){ echo -e "${YELLOW}[*]${NC} $*"; }
 ok(){ echo -e "${GREEN}[+]${NC} $*"; }
 err(){ echo -e "${RED}[ERROR]${NC} $*" >&2; }
 
-# en = default compose project; zh = separate project via -f, own ports/network
+# en and zh are separate compose projects with their own ports and networks
 compose_args(){ # $1 = en|zh
-    if [ "$1" = zh ]; then echo "-f docker-compose.zh.yml"; else echo ""; fi
+    if [ "$1" = zh ]; then echo "-f lab/docker-compose.zh.yml"; else echo "-f lab/docker-compose.yml"; fi
 }
 ports_of(){ # $1 = en|zh  -> "portal_port webmail_port"
     if [ "$1" = zh ]; then echo "18080 18025"; else echo "8080 8025"; fi
