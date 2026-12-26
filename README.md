@@ -26,26 +26,34 @@ RELAY 與 ARCHIVE 不映射任何 host port，從外部打不到——要先在 
 
 ## 中文版
 
-內容（漏洞機制、密碼、案件編號、攻擊鏈）跟英文版完全一樣，只是網站/文件/信件換成中文，用不同 port、可同時跑：
+內容（漏洞機制、密碼、案件編號、攻擊鏈）跟英文版完全一樣，只是網站/文件/信件換成中文。與英文版是各自獨立的 container/network，用不同 port，互不干擾。
+
+只跑中文版：
 
 ```bash
-./lab.sh start zh    # portal 18080 / webmail 18025，與英文版獨立
-./lab.sh start both  # 中英文一起跑
+./lab.sh start zh
+```
+
+- `http://localhost:18080` — portal
+- `http://localhost:18025` — webmail
+
+中英文同時跑（兩套一起啟動，各用各的 port）：
+
+```bash
+./lab.sh start both
 ```
 
 ## 指令
 
 ```bash
-./lab.sh setup              # 裝 Docker + Compose v2（apt 系統）
-./lab.sh start [en|zh|both] # 建置並啟動（預設 en）
-./lab.sh stop  [en|zh|both] # 停止
-./lab.sh reset [en|zh|both] # 不重建、只把 container 重置成乾淨狀態
-./lab.sh status [en|zh]     # 看 container 與對外 port 狀態
-./lab.sh logs  [en|zh] [frontier|relay|archive]
-./lab.sh help
+./lab.sh setup              # 第一次用：裝 Docker + Compose v2（apt 系統）
+./lab.sh start [en|zh|both] # 建置並啟動；改過程式碼後也用這個重新 build
+./lab.sh stop  [en|zh|both] # 關掉 lab、釋放 port
+./lab.sh reset [en|zh|both] # 沒改程式碼、只想把狀態清乾淨重來；不重建 image，比 start 快
+./lab.sh status [en|zh]     # 查三台 container 在不在、對外 port 通不通
+./lab.sh logs  [en|zh] [frontier|relay|archive]  # 服務起不來時看日誌除錯
+./lab.sh help               # 指令一覽
 ```
-
-改過程式碼後用 `./lab.sh start` 重新 build；沒改程式碼只想重置用 `./lab.sh reset`。
 
 `start.sh` / `stop.sh` 仍可用，只是轉呼叫 `lab.sh`。
 
