@@ -168,3 +168,27 @@ const base = +tickets.textContent;
 const total = () => { tickets.textContent = base + recall('tickets', []).length; };
 document.addEventListener('tickets', total);
 total();
+
+/* ---- a news photograph travels between its card and its page ---- */
+// Either address may name the item: the one being left or the one opened.
+const photoOf = (...urls) => {
+  for (const url of urls) {
+    const ref = url && new URL(url).searchParams.get('n');
+    const found = ref && $$('[data-photo]').find((el) => {
+      const box = el.getBoundingClientRect();
+      return el.dataset.photo === ref && box.bottom > 0 && box.top < innerHeight && box.right > 0 && box.left < innerWidth;
+    });
+    if (found) return found;
+  }
+};
+const carry = (transition, el) => {
+  if (!el) return;
+  el.style.viewTransitionName = 'photo';
+  transition.finished.finally(() => { el.style.viewTransitionName = ''; }).catch(() => {});
+};
+addEventListener('pageswap', (event) => {
+  if (event.viewTransition) carry(event.viewTransition, photoOf(event.activation?.entry.url, location.href));
+});
+addEventListener('pagereveal', (event) => {
+  if (event.viewTransition) carry(event.viewTransition, photoOf(location.href, navigation.activation?.from?.url));
+});

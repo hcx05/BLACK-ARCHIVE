@@ -34,6 +34,7 @@ const pauseLabel = $('span', switches[0]).textContent;
 const onMotion = [];
 function setMotion(on) {
   moving = on;
+  document.documentElement.classList.toggle('still', !on);
   for (const video of $$('video')) on ? video.play().catch(() => {}) : video.pause();
   for (const button of switches) $('span', button).textContent = on ? pauseLabel : button.dataset.play;
   for (const run of onMotion) run();
@@ -45,7 +46,148 @@ for (const button of switches) {
     localStorage.setItem('motion', moving ? 'on' : 'off');
   });
 }
+document.documentElement.classList.toggle('still', !moving);
 calm.addEventListener('change', () => setMotion(!calm.matches));
+
+/* ---- home: the large pictures ---- */
+// The track scrolls and snaps natively; this adds the buttons. A bar fills
+// over the current picture (CSS), and its end moves the track on, so whatever
+// pauses the bar - the switch, the pointer, the keyboard - stops the show.
+const hero = $('.hero');
+if (hero) {
+  const track = $('.track', hero);
+  const slides = [...track.children];
+  const dots = $$('.dots button', hero);
+  const count = slides.length;
+  let shown = 0;      // where the track last came to rest
+  let target = null;  // where a button is taking it
+  let queued = 0;     // a step asked for on the way
+  let asked = false;  // by the reader, so worth announcing
+  const away = (slide) => Math.abs(slide.offsetLeft - track.scrollLeft);
+  const nearest = () => slides.reduce((best, slide, i) => (away(slide) < away(slides[best]) ? i : best), 0);
+  const mark = (i) => {
+    if (dots[i].hasAttribute('aria-current')) return;
+    for (const dot of dots) dot.removeAttribute('aria-current');
+    dots[i].setAttribute('aria-current', 'true');
+    slides[i].classList.add('on');
+    $('.counter b', hero).textContent = pad(i + 1);
+  };
+  // So that it can go round, the picture at the far end is moved next to the
+  // current one, in the same moment that the scroll position makes up for it.
+  const arrange = (i, first, last) => {
+    if (+slides[0].style.order === first && +slides[count - 1].style.order === last) return;
+    const before = slides[i].offsetLeft;
+    track.style.scrollSnapType = 'none';
+    slides[0].style.order = first;
+    slides[count - 1].style.order = last;
+    track.scrollBy({ left: slides[i].offsetLeft - before, behavior: 'instant' });
+    track.style.scrollSnapType = '';
+  };
+  const park = (i) => arrange(i, i >= count - 2 ? 1 : 0, i <= 1 ? -1 : 0);
+  const go = (i) => {
+    if (i === shown && target === null) return;
+    target = i;
+    mark(i);
+    track.scrollTo({ left: slides[i].offsetLeft });
+  };
+  const step = (way) => {
+    if (target !== null) queued = way;
+    else go((shown + way + count) % count);
+  };
+  const settle = () => {
+    const i = nearest();
+    if (target !== null && i !== target) return;
+    target = null;
+    mark(i);
+    if (i !== shown && asked) $('[role="status"]', hero).textContent = `${slides[i].getAttribute('aria-label')}: ${$('h2', slides[i]).textContent}`;
+    asked = false;
+    shown = i;
+    slides.forEach((slide, n) => slide.classList.toggle('on', n === i));
+    park(i);
+    if (queued) {
+      const way = queued;
+      queued = 0;
+      step(way);
+    }
+  };
+  let frame = 0;
+  let resting;
+  track.addEventListener('scroll', () => {
+    if (!('onscrollend' in window)) {
+      clearTimeout(resting);
+      resting = setTimeout(settle, 120);
+    }
+    if (target === null) frame ||= requestAnimationFrame(() => { frame = 0; if (target === null) mark(nearest()); });
+  });
+  track.addEventListener('scrollend', settle);
+  // A hand on the track overrules a button.
+  for (const type of ['pointerdown', 'wheel', 'touchstart']) track.addEventListener(type, () => { target = null; asked = true; }, { passive: true });
+  dots.forEach((dot, i) => dot.addEventListener('click', () => {
+    asked = true;
+    queued = 0;
+    // Direct jumps run through the pictures in their written order.
+    if (i !== shown) arrange(target ?? shown, 0, 0);
+    go(i);
+  }));
+  for (const button of $$('[data-step]', hero)) button.addEventListener('click', () => { asked = true; step(+button.dataset.step); });
+  $('.dots', hero).addEventListener('animationend', (event) => { if (event.animationName === 'fill') step(1); });
+  new ResizeObserver(() => { if (target === null) track.scrollTo({ left: slides[shown].offsetLeft, behavior: 'instant' }); }).observe(track);
+  $('.controls', hero).hidden = false;
+  track.scrollTo({ left: 0, behavior: 'instant' });
+  mark(0);
+  park(0);
+}
+
+/* ---- home: figures count up when they come into view ---- */
+if (moving) {
+  const counting = new IntersectionObserver((entries) => {
+    for (const { target: el, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      counting.unobserve(el);
+      const end = +el.textContent;
+      const start = performance.now();
+      const run = (now) => {
+        const t = Math.min(1, Math.max(0, now - start) / 1100);
+        el.textContent = Math.round(end * (1 - (1 - t) ** 3));
+        if (t < 1) requestAnimationFrame(run);
+      };
+      run(start);
+    }
+  }, { threshold: 1 });
+  for (const el of $$('.stats strong')) counting.observe(el);
+}
+
+/* ---- news: photographs over the whole window ---- */
+const viewer = $('#viewer');
+if (viewer) {
+  const links = $$('.letter .zoom');
+  const image = $('img', viewer);
+  let at = 0;
+  const show = (i) => {
+    at = (i + links.length) % links.length;
+    image.src = links[at].href;
+    image.alt = $('img', links[at]).alt;
+    $('b', viewer).textContent = links.length > 1 ? `${at + 1} / ${links.length}` : '';
+    $('p span', viewer).textContent = image.alt;
+    if (moving) image.animate([{ opacity: 0, scale: 0.985 }, { opacity: 1, scale: 1 }], { duration: 220, easing: 'ease-out' });
+  };
+  links.forEach((link, i) => link.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    show(i);
+    viewer.showModal();
+  }));
+  for (const button of $$('[data-step]', viewer)) {
+    button.hidden = links.length < 2;
+    button.addEventListener('click', () => show(at + +button.dataset.step));
+  }
+  viewer.addEventListener('keydown', (event) => {
+    const way = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (way && links.length > 1) show(at + way);
+  });
+  // The dialog fills the window, so a click beside the picture lands on it.
+  viewer.addEventListener('click', (event) => { if (event.target === viewer) viewer.close(); });
+}
 
 /* ---- camera feeds ---- */
 for (const feed of $$('.feed:not(.down)')) {
@@ -249,7 +391,7 @@ if (chart && matchMedia('(width >= 48rem)').matches) {
 }
 
 /* ---- greeting ---- */
-const greeting = $('.banner h1');
+const greeting = $('.greet h1');
 if (greeting) {
   const hour = new Date().getHours();
   greeting.textContent = greeting.dataset[hour < 5 || hour >= 18 ? 'evening' : hour < 12 ? 'morning' : 'afternoon'];

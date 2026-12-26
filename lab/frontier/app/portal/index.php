@@ -41,6 +41,16 @@ function icon(string $name): string {
     return '<svg class="icon" aria-hidden="true"><use href="assets/ui/icons.svg#' . $name . '"/></svg>';
 }
 
+// Where to look when a photograph is cropped to a tall shape, if not the middle.
+const PHOTO_FOCUS = array('mast' => '27%', 'city' => '78%', 'airfield' => '62%', 'court' => '55%');
+
+// A press photograph. All of them are 12:5; $sizes is how wide it is shown.
+function photo(string $name, string $sizes, string $alt = '', string $attributes = 'loading="lazy"'): string {
+    return "<img src=\"assets/photos/$name-960.webp\" srcset=\"assets/photos/$name-960.webp 960w, assets/photos/$name-1920.webp 1920w\" sizes=\"$sizes\""
+        . ' width="1920" height="800" alt="' . e($alt) . '"'
+        . (isset(PHOTO_FOCUS[$name]) ? ' style="object-position: ' . PHOTO_FOCUS[$name] . '"' : '') . " $attributes>";
+}
+
 // Round badge with a person's initials, in a colour that stays the same for them.
 function avatar(string $name): string {
     preg_match_all('/\b\p{Lu}/u', $name, $m);
@@ -84,9 +94,14 @@ switch ($page) {
     case 'home':
         $view = 'home';
         $vars['services'] = $SERVICES;
-        // Pinned first, then the newest.
-        $pinned = array_filter($NOTICES, fn($n) => isset($n['pinned']));
-        $vars['notices'] = array_slice(array_merge($pinned, array_filter($NOTICES, fn($n) => !isset($n['pinned']))), 0, 7);
+        // News with photographs has its own places. Below it, the routine
+        // notices: pinned first, then the newest.
+        $vars['featured'] = array_values(array_filter($NOTICES, fn($n) => isset($n['featured'])));
+        $vars['news'] = array_values(array_filter($NOTICES, fn($n) => isset($n['photos']) && !isset($n['featured'])));
+        $routine = array_filter($NOTICES, fn($n) => !isset($n['photos']));
+        $pinned = array_filter($routine, fn($n) => isset($n['pinned']));
+        $vars['notices'] = array_slice(array_merge($pinned, array_filter($routine, fn($n) => !isset($n['pinned']))), 0, 7);
+        $vars += array('leaders' => $LEADERS, 'buildings' => $BUILDINGS, 'desks' => array_column($DIRECTORY, 'name', 'ext'));
         $states = array_count_values(array_column($index, 'state'));
         $vars['stats'] = array(
             array('id-card', 'stat_listed', count($index), '?page=search'),

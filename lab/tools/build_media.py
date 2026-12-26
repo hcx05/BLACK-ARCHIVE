@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Build the ROSTER pictures and video loops that are made from source art.
 
-    python3 build_media.py ART_DIR FONT_DIR [seal|cards|hero|cams ...]
+    python3 build_media.py ART_DIR FONT_DIR [seal|cards|hero|cams|photos ...]
 
-ART_DIR holds the Halo concept art (Halopedia file names, every run of
-non-word characters turned into "_"); FONT_DIR holds BarlowCondensed-SemiBold
+ART_DIR holds the Halo concept art and film stills (Halopedia file names, every
+run of non-word characters turned into "_"); FONT_DIR holds BarlowCondensed-SemiBold
 and IBMPlexMono-Medium from github.com/google/fonts. Needs numpy, Pillow and
 ffmpeg. The lab networks have no internet, so the results are committed.
 """
@@ -277,11 +277,68 @@ def cam(key):
     Image.fromarray((next(frames()).clip(0, 1) * 255).astype("uint8")).save(out / f"{key}.webp", quality=70, method=6)
 
 
+# ---- press photographs ------------------------------------------------------
+
+# Film stills: name -> (source, crop as left, top, width in source pixels).
+# Wide ones are 12:5, portraits 4:5. The crops also leave out studio marks.
+WIDE = {
+    "parade": ("HTVS2_ReachAwardsAudience.png", (72, 0, 1776)),
+    "council": ("HTV_Unbound_SecurityCouncil.jpg", (0, 110, 1920)),
+    "hall": ("FUD_CAMS_mess.jpg", (0, 0, 1917)),
+    "mast": ("FUD_CAMS_view_2.jpg", (0, 0, 1917)),
+    "campus": ("FUD_CAMS_overview.jpg", (180, 40, 1700)),
+    "steps": ("FUD_CAMS_stairs.jpg", (0, 0, 1917)),
+    "terrace": ("FUD_CorbuloStairs.jpg", (0, 130, 1280)),
+    "court": ("CAMS_ext2.jpg", (0, 0, 1917)),
+    "mural": ("H4FUD_CAMS_Stylized_ODST_Mural.jpg", (0, 0, 1917)),
+    "valley": ("CirciniusIVMountainValley.png", (0, 0, 3560)),
+    "lake": ("Nightfall_Sedran_forest.jpg", (0, 8, 1280)),
+    "airfield": ("HTV_Unbound_D77410.jpg", (0, 90, 1920)),
+    "hangar": ("Nightfall_ColonialPelican.png", (0, 0, 1276)),
+    "city": ("HTV_Unbound_Reachpretty.jpg", (0, 20, 1920)),
+}
+PORTRAITS = {
+    "director": ("H4FUD_ColonelMehaffey.jpg", (110, 0, 488)),
+    "cases": ("HTV_Unbound_H4Navyuniform.jpg", (1455, 60, 460)),
+    "records": ("Nightfall_Wisner_Second_Story.jpg", (165, 0, 441)),
+    "facilities": ("Nightfall_Hundley.png", (155, 10, 448)),
+}
+
+
+def photo(name):
+    """One still, graded so that shots from four productions look like the
+    work of one press office: less colour, neutral greys, the same grain."""
+    wide = name in WIDE
+    source, (x, y, w) = (WIDE if wide else PORTRAITS)[name]
+    ratio = 5 / 12 if wide else 5 / 4
+    im = Image.open(ART / source).convert("RGB").crop((x, y, x + w, y + round(w * ratio)))
+    full = (1920, 800) if wide else (640, 800)
+    px = np.asarray(im.resize(full, Image.LANCZOS), np.float32) / 255
+    grey = px @ np.float32([.2126, .7152, .0722])
+    # take most of the cast out of the middle tones, keep the light
+    cast = px.reshape(-1, 3).mean(0)
+    px = px * (grey.mean() / cast) ** (.55 if wide else .85)
+    grey = px @ np.float32([.2126, .7152, .0722])
+    px = grey[..., None] + (px - grey[..., None]) * (.82 if wide else .5)
+    low, high = np.percentile(px, (.5, 99.5))
+    px = ((px - low * .8) / (high - low * .8)).clip(0, 1)
+    px = px ** (math.log(.4) / math.log(max(.12, float(px.mean())))) ** .5
+    rng = np.random.default_rng(len(name) * 97)
+    px = px + rng.normal(0, .013, (*px.shape[:2], 1))
+    im = Image.fromarray((px.clip(0, 1) * 255).astype("uint8"))
+    out = ASSETS / "photos"
+    out.mkdir(exist_ok=True)
+    for width in ((1920, 960) if wide else (640,)):
+        im.resize((width, round(width * ratio)), Image.LANCZOS).save(out / f"{name}-{width}.webp", quality=76, method=6)
+
+
 if __name__ == "__main__":
-    wanted = sys.argv[3:] or ["seal", "cards", "hero", "cams"]
+    wanted = sys.argv[3:] or ["seal", "cards", "hero", "cams", "photos"]
     with ProcessPoolExecutor(4) as pool:
         jobs = [pool.submit(fn) for name, fn in (("seal", seal), ("cards", cards), ("hero", hero)) if name in wanted]
         if "cams" in wanted:
             jobs += [pool.submit(cam, key) for key in CAMS]
+        if "photos" in wanted:
+            jobs += [pool.submit(photo, name) for name in (*WIDE, *PORTRAITS)]
         for job in jobs:
             job.result()

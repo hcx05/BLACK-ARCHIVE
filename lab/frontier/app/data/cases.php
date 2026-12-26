@@ -49,4 +49,4 @@ const EVENT_ICONS = array(
     'guardian_back' => 'file-text', 'reinstated' => 'circle-check', 'duplicate' => 'layers', 'school' => 'school',
     'interpreter' => 'message-square', 'medical' => 'id-card',
 );
-const TEAM_ICONS = array('facilities' => 'wrench', 'systems' => 'monitor-cog', 'hr' => 'users', 'security' => 'shield', 'records' => 'archive');
+const TEAM_ICONS = array('facilities' => 'wrench', 'systems' => 'monitor-cog', 'hr' => 'users', 'security' => 'shield', 'records' => 'archive', 'press' => 'newspaper');

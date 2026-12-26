@@ -1,40 +1,75 @@
-<section class="banner">
-  <video src="assets/ui/elysium_city.webm" poster="assets/ui/elysium_city.webp" width="1600" height="560" autoplay muted loop playsinline aria-hidden="true"></video>
+<section class="hero" aria-roledescription="carousel" aria-label="<?= e($STR['hero_label']) ?>">
+  <div class="track" tabindex="0" role="group" aria-label="<?= e($STR['hero_label']) ?>">
+<?php foreach ($featured as $i => $n): ?>
+    <article class="slide" role="group" aria-roledescription="<?= e($STR['slide']) ?>" aria-label="<?= e(sprintf($STR['slide_of'], $i + 1, count($featured))) ?>">
+      <div class="frame" data-photo="<?= e($n['ref']) ?>"><?= photo(array_key_first($n['photos']), '(width >= 64rem) 75vw, 170vw', '', $i ? 'fetchpriority="low"' : 'fetchpriority="high"') ?></div>
+      <div class="caption">
+        <p class="small"><?= e($STR['nf_press']) ?> <time datetime="<?= e($n['date']) ?>"><?= e($n['date']) ?></time></p>
+        <h2><a href="?page=notices&amp;n=<?= e($n['ref']) ?>"><?= e($n['title']) ?></a></h2>
+        <p><?= e($n['body'][0]) ?></p>
+        <span class="more" aria-hidden="true"><?= e($STR['read_more']) ?><?= icon('arrow-right') ?></span>
+      </div>
+    </article>
+<?php endforeach ?>
+  </div>
+  <div class="controls" hidden>
+    <p class="counter" aria-hidden="true"><b>01</b> / <?= sprintf('%02d', count($featured)) ?></p>
+    <div class="dots">
+<?php foreach ($featured as $i => $n): ?>
+      <button type="button" aria-label="<?= e(sprintf($STR['slide_of'], $i + 1, count($featured))) ?>: <?= e($n['title']) ?>"></button>
+<?php endforeach ?>
+    </div>
+    <button type="button" class="motion round" data-play="<?= e($STR['play_motion']) ?>" hidden><?= icon('pause') ?><?= icon('play') ?><span><?= e($STR['pause_motion']) ?></span></button>
+    <button type="button" class="round" data-step="-1" aria-label="<?= e($STR['previous']) ?>"><?= icon('chevron-left') ?></button>
+    <button type="button" class="round" data-step="1" aria-label="<?= e($STR['next']) ?>"><?= icon('chevron-right') ?></button>
+  </div>
+  <p class="unseen" role="status"></p>
+</section>
+
+<section class="greet">
   <div>
     <h1 data-morning="<?= e($STR['good_morning']) ?>" data-afternoon="<?= e($STR['good_afternoon']) ?>" data-evening="<?= e($STR['good_evening']) ?>"><?= e($STR['account_name']) ?></h1>
     <p class="with-icon"><?= icon('cloud-snow') ?> <?= e($STR['weather']) ?></p>
-    <p class="pills">
-      <a href="?page=search"><?= icon('folder-search') ?><?= e($STR['q_index']) ?></a>
-      <a href="?page=notes#queue"><?= icon('ticket') ?><?= e($STR['quicklink_notes']) ?></a>
-      <a href="?page=services#shuttles"><?= icon('bus') ?><?= e($STR['q_shuttles']) ?></a>
-      <a href="?page=services#directory"><?= icon('contact') ?><?= e($STR['q_directory']) ?></a>
-    </p>
   </div>
-  <button type="button" class="motion chip" data-play="<?= e($STR['play_motion']) ?>" hidden><?= icon('pause') ?><span><?= e($STR['pause_motion']) ?></span></button>
+  <p class="pills">
+    <a href="?page=search"><?= icon('folder-search') ?><?= e($STR['q_index']) ?></a>
+    <a href="?page=notes#queue"><?= icon('ticket') ?><?= e($STR['quicklink_notes']) ?></a>
+    <a href="?page=services#shuttles"><?= icon('bus') ?><?= e($STR['q_shuttles']) ?></a>
+    <a href="?page=services#directory"><?= icon('contact') ?><?= e($STR['q_directory']) ?></a>
+  </p>
 </section>
 
-<ul class="stats">
-<?php foreach ($stats as [$icon, $label, $number, $href]): ?>
-  <li><a href="<?= e($href) ?>"><span class="tile"><?= icon($icon) ?></span><strong><?= e($number) ?></strong> <span><?= e($STR[$label]) ?></span></a></li>
+<section class="reveal">
+  <div class="bar"><h2><?= e($STR['news_heading']) ?></h2><a class="more" href="?page=notices"><?= e($STR['notices_all']) ?><?= icon('arrow-right') ?></a></div>
+  <ul class="news">
+<?php foreach ($news as $i => $n): ?>
+    <li>
+      <div class="zoom" data-photo="<?= e($n['ref']) ?>"><?= photo(array_key_first($n['photos']), $i ? '(width >= 64rem) 28rem, 170vw' : '(width >= 64rem) 75vw, 170vw') ?></div>
+      <div>
+        <time datetime="<?= e($n['date']) ?>"><?= e($n['date']) ?></time>
+        <h3><a href="?page=notices&amp;n=<?= e($n['ref']) ?>"><?= e($n['title']) ?></a></h3>
+        <p><?= e($n['body'][0]) ?></p>
+      </div>
+    </li>
 <?php endforeach ?>
-</ul>
+  </ul>
+</section>
+
+<section class="band reveal">
+  <?= photo('lake', '(width >= 64rem) 75vw, 170vw') ?>
+  <h2><?= e($STR['stats_heading']) ?></h2>
+  <ul class="stats">
+<?php foreach ($stats as [$icon, $label, $number, $href]): ?>
+    <li><a href="<?= e($href) ?>"><?= icon($icon) ?><strong><?= e($number) ?></strong> <span><?= e($STR[$label]) ?></span></a></li>
+<?php endforeach ?>
+  </ul>
+</section>
 
 <div class="columns">
   <div>
     <section class="card">
       <div class="bar"><h2><?= e($STR['system_notices']) ?></h2><a href="?page=notices"><?= e($STR['notices_all']) ?></a></div>
       <?= render('notice_list', compact('STR', 'notices')) ?>
-    </section>
-    <section class="card colonies">
-      <div>
-        <h2><?= e($STR['map_heading']) ?></h2>
-        <p><?= e($STR['map_help']) ?></p>
-      </div>
-      <?= render('colonies', compact('STR', 'colonies')) ?>
-    </section>
-    <section class="card">
-      <div class="bar"><h2><?= e($STR['cams_heading']) ?></h2><a href="?page=services#cameras"><?= e($STR['cams_all']) ?></a></div>
-      <?= render('cameras', compact('STR', 'cameras')) ?>
     </section>
   </div>
   <aside>
@@ -54,6 +89,45 @@
 <?php endforeach ?>
       </dl>
     </section>
+  </aside>
+</div>
+
+<section class="reveal">
+  <h2><?= e($STR['leaders_heading']) ?></h2>
+  <ul class="leaders">
+<?php foreach ($leaders as $i => $who): ?>
+    <li>
+      <div class="zoom"><img src="assets/photos/<?= $who['photo'] ?>-640.webp" width="640" height="800" alt="" loading="lazy"></div>
+      <div>
+        <h3><?= e($who['role']) ?></h3>
+        <p><?= e($who['text']) ?></p>
+<?php if ($i === 0): ?>
+        <blockquote><?= e($STR['leader_quote']) ?></blockquote>
+        <a class="more" href="?page=notices&amp;n=<?= e($news[0]['ref']) ?>"><?= e($STR['leader_link']) ?><?= icon('arrow-right') ?></a>
+<?php else: ?>
+        <a class="more" href="?page=services#ext-<?= e($who['ext']) ?>"><?= e(sprintf($STR['extension'], $who['ext'])) ?><?= icon('arrow-right') ?></a>
+<?php endif ?>
+      </div>
+    </li>
+<?php endforeach ?>
+  </ul>
+</section>
+
+<div class="columns">
+  <div>
+    <section class="card colonies">
+      <div>
+        <h2><?= e($STR['map_heading']) ?></h2>
+        <p><?= e($STR['map_help']) ?></p>
+      </div>
+      <?= render('colonies', compact('STR', 'colonies')) ?>
+    </section>
+    <section class="card">
+      <div class="bar"><h2><?= e($STR['cams_heading']) ?></h2><a href="?page=services#cameras"><?= e($STR['cams_all']) ?></a></div>
+      <?= render('cameras', compact('STR', 'cameras')) ?>
+    </section>
+  </div>
+  <aside>
     <section class="card">
       <div class="bar"><h2><?= e($STR['next_shuttles']) ?></h2></div>
       <ul class="departures" data-in="<?= e($STR['shuttle_in']) ?>" data-every="<?= e($STR['shuttle_every_n']) ?>">
@@ -76,3 +150,19 @@
     </section>
   </aside>
 </div>
+
+<section class="reveal">
+  <h2><?= e($STR['buildings_heading']) ?></h2>
+  <ul class="buildings">
+<?php foreach ($buildings as $b): ?>
+    <li class="zoom">
+      <?= photo($b['photo'], '(width >= 64rem) 28rem, 170vw') . "\n" ?>
+      <div>
+        <h3><?= e($b['name']) ?></h3>
+        <p><?= e($b['text']) ?></p>
+        <p class="pills"><?php foreach ($b['ext'] as $ext): ?><a href="?page=services#ext-<?= e($ext) ?>"><?= e($desks[$ext]) ?></a><?php endforeach ?></p>
+      </div>
+    </li>
+<?php endforeach ?>
+  </ul>
+</section>

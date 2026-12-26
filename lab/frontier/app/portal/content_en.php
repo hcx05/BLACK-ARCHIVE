@@ -89,6 +89,8 @@ $TIPS = array(
 );
 
 // pinned: stays on the home page. body: one entry per paragraph.
+// photos: press photographs with their captions, the first one leads. featured:
+// shown in the large pictures at the top of the home page.
 $NOTICES = array(
     array('date' => '2555-03-20', 'from' => 'facilities', 'ref' => 'FAC-2555-041', 'for' => 'Building 2, Mail room', 'title' => 'Loading dock camera offline',
           'body' => array(
@@ -101,6 +103,13 @@ $NOTICES = array(
               'Badge photographs for the 2555/56 period will be taken from Monday 24 to Friday 28 March, 0900-1130 and 1330-1600, at the Facilities desk, Building 2.',
               'Staff whose badge number ends in 0 to 4 should attend on Monday or Tuesday. Staff whose badge number ends in 5 to 9 should attend on Wednesday or Thursday. Friday is reserved for staff who were on leave.',
               'Badges with a photograph older than 36 months will stop opening doors on 1 May.',
+          )),
+    array('date' => '2555-03-19', 'from' => 'press', 'ref' => 'PA-2555-012', 'for' => 'All staff', 'title' => 'Regional directors review first-quarter caseload',
+          'photos' => array('council' => 'The council room on the top floor of Building 2 during the opening session, 18 March.'),
+          'body' => array(
+              'Directors of the colonial regions met at Region 4 on 18 March for the first-quarter review. It was the first of these meetings held in Elysium City since 2551.',
+              'Region 4 reported a shorter wait for a first reply: nine working days on average, down from thirteen a year ago. Most of the difference comes from the interpreting desk, which has had two more colleagues since the autumn.',
+              'The second-quarter review takes place on Tribute in June.',
           )),
     array('date' => '2555-03-18', 'from' => 'systems', 'ref' => 'SYS-2555-027', 'for' => 'All staff', 'title' => 'Scheduled maintenance, Sunday 0200-0400',
           'body' => array(
@@ -124,11 +133,25 @@ $NOTICES = array(
               'The cafeteria in Building 2 will close at 1100 on Thursday 20 March for a scheduled deep clean and will reopen on Friday at 0630.',
               'Soup and cold sandwiches are available until 1100. Vending machines on the 2nd and 4th floors are not affected.',
           )),
+    array('date' => '2555-03-14', 'from' => 'press', 'ref' => 'PA-2555-011', 'for' => 'All staff', 'title' => 'North mast back in service after winter repairs', 'featured' => true,
+          'photos' => array('mast' => 'The mast and the east dish on the first clear morning after the repairs.', 'campus' => 'The site from the survey aircraft. The mast stands at the northern edge of the courtyard.'),
+          'body' => array(
+              'The north mast returned to service on 13 March. Ice had damaged two of its guy cables in January, and calls to Tribute and Gao have gone through the city exchange since then.',
+              'Crews replaced both cables and realigned the east dish. The voice delay to Tribute is back to its usual level.',
+              'The access road to the mast stays closed to private vehicles until the end of March.',
+          )),
     array('date' => '2555-03-13', 'from' => 'security', 'ref' => 'SEC-2555-011', 'for' => 'All staff', 'title' => 'Use of badges at the Lot C turnstile',
           'body' => array(
               'Spot checks in February recorded 61 instances of more than one person passing the Lot C turnstile on a single badge.',
               'Each person must use their own badge on entry and exit. This includes colleagues known to one another. Staff who have forgotten their badge should report to the Security desk for a day pass.',
               'Checks will continue through April.',
+          )),
+    array('date' => '2555-03-12', 'from' => 'press', 'ref' => 'PA-2555-010', 'for' => 'All staff, visitors', 'title' => 'Building 2 east steps open again',
+          'photos' => array('steps' => 'Shift change on the east steps, the morning they reopened.', 'terrace' => 'The upper terrace. The new ramp starts behind the planter on the right.'),
+          'body' => array(
+              'The covered steps between Building 2 and the courtyard reopened on 12 March after five weeks of repairs. Frost had loosened the edges of forty treads.',
+              'The handrails were renewed on both sides, and a ramp now connects the upper terrace with the lobby.',
+              'The temporary path past the mail room is closed.',
           )),
     array('date' => '2555-03-11', 'from' => 'facilities', 'ref' => 'FAC-2555-036', 'for' => 'Building 3', 'title' => 'Building 3 elevator inspection',
           'body' => array(
@@ -139,6 +162,13 @@ $NOTICES = array(
           'body' => array(
               'Water to all floors of Building 4 will be shut off on Tuesday 0600-0900 to replace a valve on the third floor.',
               'Toilets and the kitchen in Building 2 remain available. For follow-up see Support Tickets.',
+          )),
+    array('date' => '2555-03-10', 'from' => 'press', 'ref' => 'PA-2555-008', 'for' => 'All staff', 'title' => 'Field team completes address visits in the northern valley', 'featured' => true,
+          'photos' => array('valley' => 'The upper valley. The last nine households on the route can only be reached on foot.', 'lake' => 'The lake settlement seen from the south shore, 5 March.'),
+          'body' => array(
+              'A team of six from Case Services spent 4 to 7 March in the settlements north of Elysium City, where there has been no regular postal round since the autumn.',
+              'The team reached 84 of 91 households. Confirmed addresses were entered the same evening. The other seven will be visited in April.',
+              'No case is closed or changed because nobody was at home.',
           )),
     array('date' => '2555-03-07', 'from' => 'records', 'ref' => 'REC-2555-009', 'for' => 'Case Services', 'title' => 'Address verification, Gao: letters sent',
           'body' => array(
@@ -156,19 +186,54 @@ $NOTICES = array(
               'The wall clock in conference room 2B is eleven minutes fast. It is not connected to the network and cannot be corrected centrally.',
               'Facilities has been asked to replace it. Please use the time shown on the booking panel.',
           )),
+    array('date' => '2555-03-03', 'from' => 'press', 'ref' => 'PA-2555-007', 'for' => 'All staff', 'title' => 'Region 4 marks two years since the ceasefire', 'featured' => true,
+          'photos' => array('parade' => 'The parade ground shortly before the minute\'s silence, 3 March.', 'mural' => 'The memorial wall on the upper terrace, where the wreath will stay until the end of the month.'),
+          'body' => array(
+              'Staff of Region 4 joined the ceremony at the Elysium City parade ground on 3 March, two years after the ceasefire. About nine thousand people attended.',
+              'A minute\'s silence was held at 1100. Offices in Buildings 2 to 4 were closed from 1000 to 1300; the Case Services line stayed open throughout.',
+              'Two colleagues from Records laid the wreath for Region 4.',
+          )),
     array('date' => '2555-02-27', 'from' => 'records', 'ref' => 'REC-2555-007', 'for' => 'Case Services, Records', 'title' => 'Adding documents to an existing case', 'pinned' => true,
           'body' => array(
               'Reminder: Case File Intake is the only channel for adding or amending documentation on an existing case. Records cannot act on paperwork received any other way.',
+          )),
+    array('date' => '2555-02-26', 'from' => 'press', 'ref' => 'PA-2555-005', 'for' => 'All staff', 'title' => 'Quarterly all-hands: parking, heating, terminals',
+          'photos' => array('hall' => 'The main hall of Building 3 before the start, 25 February.'),
+          'body' => array(
+              'About three hundred colleagues came to the all-hands in the main hall of Building 3 on 25 February.',
+              'Parking, the heating in Building 4 and the age of the terminals took up most of the question time. Facilities expects to finish work on Lot C in early March. There is no date for new terminals.',
+              'The next all-hands is planned for 27 May.',
           )),
     array('date' => '2555-02-24', 'from' => 'security', 'ref' => 'SEC-2555-008', 'for' => 'All staff, visitors', 'title' => 'Visitor lanyards from 1 March',
           'body' => array(
               'Visitor lanyards will be green from 1 March. Blue lanyards are no longer valid after that date.',
               'Hand in blue lanyards at the front desk of Building 2 or Building 4.',
           )),
+    array('date' => '2555-02-20', 'from' => 'press', 'ref' => 'PA-2555-004', 'for' => 'All staff', 'title' => 'Courtyard pool filled again',
+          'photos' => array('court' => 'The courtyard on 20 February, looking towards Building 4.'),
+          'body' => array(
+              'The courtyard pool has been refilled. It was drained in December after frost cracked the basin.',
+              'The statue was cleaned at the same time.',
+              'Please do not throw coins into the water. The pump had to be opened three times last year.',
+          )),
     array('date' => '2555-02-19', 'from' => 'hr', 'ref' => 'HR-2555-012', 'for' => 'All staff', 'title' => 'Quarterly all-hands moved to 25 February',
           'body' => array(
               'The Region 4 quarterly all-hands has been moved from 24 to 25 February. The time (1000) and room (Building 3, main hall) are unchanged.',
               'Calendar invitations have been updated. Sections that cannot release all staff should send at least one representative.',
+          )),
+    array('date' => '2555-02-18', 'from' => 'press', 'ref' => 'PA-2555-003', 'for' => 'Staff travelling to Sedra', 'title' => 'Weekly connection to Sedra resumes', 'featured' => true,
+          'photos' => array('airfield' => 'Boarding for the first flight at the spaceport, 17 February.', 'hangar' => 'The Sedra Colonial Guard crew during loading.'),
+          'body' => array(
+              'The weekly connection to Sedra resumed on 17 February. It leaves the spaceport on Mondays at 2140.',
+              'The Sedra Colonial Guard flies the first leg, up to the orbital station. Seats are booked through Travel and claims, extension 4618.',
+              'Case documents still travel by courier and may not be carried in hand luggage.',
+          )),
+    array('date' => '2555-02-12', 'from' => 'press', 'ref' => 'PA-2555-002', 'for' => 'All staff', 'title' => 'Green shuttle runs to the waterfront at weekends', 'featured' => true,
+          'photos' => array('city' => 'Elysium City and the ferry channel from the observation deck.'),
+          'body' => array(
+              'Since 8 February the Green shuttle has continued from Elysium City centre to the waterfront on Saturdays and Sundays. The extra leg takes fourteen minutes.',
+              'The stop is next to the ferry pier, below the observation deck. A staff badge is valid as a ticket.',
+              'Weekday times are listed under Building Services.',
           )),
 );
 
@@ -213,6 +278,20 @@ $DIRECTORY = array(
     array('name' => 'Cafeteria', 'ext' => '4450', 'where' => 'Building 2, 1st floor', 'hours' => '0630-1430'),
     array('name' => 'Medical room', 'ext' => '4700', 'where' => 'Building 3, ground floor', 'hours' => '0800-1700'),
     array('name' => 'Interpreting', 'ext' => '4180', 'where' => 'Building 4, 1st floor', 'hours' => '0900-1700'),
+);
+
+// The first one speaks for the region; the others lead to their desk.
+$LEADERS = array(
+    array('photo' => 'director', 'role' => 'Regional Director', 'text' => 'Region 4, Office of Colonial Population Affairs'),
+    array('photo' => 'cases', 'role' => 'Head of Case Services', 'text' => 'Enquiries, address checks, interpreting', 'ext' => '4100'),
+    array('photo' => 'records', 'role' => 'Head of Records', 'text' => 'Index, filing, disclosure', 'ext' => '4120'),
+    array('photo' => 'facilities', 'role' => 'Head of Facilities', 'text' => 'Buildings, parking, mail room', 'ext' => '4400'),
+);
+
+$BUILDINGS = array(
+    array('photo' => 'terrace', 'name' => 'Building 2', 'text' => 'Front lobby, helpdesk and cafeteria', 'ext' => array('4301', '4500', '4450', '4440')),
+    array('photo' => 'mural', 'name' => 'Building 3', 'text' => 'Main hall, staff matters and medical room', 'ext' => array('4610', '4615', '4618', '4700')),
+    array('photo' => 'campus', 'name' => 'Building 4', 'text' => 'Case Services and Records', 'ext' => array('4100', '4120', '4180', '4300')),
 );
 
 $TICKETS = array(
@@ -542,6 +621,24 @@ $STR = array(
     'notice_newer' => 'Newer',
     'notice_older' => 'Older',
     'notice_foot' => 'Questions about this notice go to the issuing section, not to the helpdesk. Notices are kept for twelve months.',
+    // home, press
+    'nf_press' => 'Public Affairs',
+    'hero_label' => 'Highlights',
+    'slide' => 'slide',
+    'slide_of' => '%d of %d',
+    'previous' => 'Previous',
+    'next' => 'Next',
+    'read_more' => 'Read more',
+    'news_heading' => 'News',
+    'leaders_heading' => 'Regional leadership',
+    'leader_quote' => 'Behind every line in the index is somebody who is waiting for a letter. Our work is to make sure that it is sent, and that it is right.',
+    'leader_link' => 'First-quarter review',
+    'extension' => 'Extension %s',
+    'buildings_heading' => 'Where to find us',
+    'photo_credit' => 'Photo: Public Affairs, Region 4',
+    'photo_enlarge' => 'Enlarge photo',
+    'foot_label' => 'Site map',
+    'foot_services' => 'On site',
     'next_shuttles' => 'Next shuttles',
     'today_menu' => 'Cafeteria today',
     'follow' => 'Follow',

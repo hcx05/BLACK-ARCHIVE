@@ -88,6 +88,8 @@ $TIPS = array(
 );
 
 // pinned: stays on the home page. body: one entry per paragraph.
+// photos: press photographs with their captions, the first one leads. featured:
+// shown in the large pictures at the top of the home page.
 $NOTICES = array(
     array('date' => '2555-03-20', 'from' => 'facilities', 'ref' => 'FAC-2555-041', 'for' => 'Building 2、收發室', 'title' => '裝卸碼頭攝影機停用中',
           'body' => array(
@@ -100,6 +102,13 @@ $NOTICES = array(
               '2555/56 年度識別證照片將於 3 月 24 日（一）至 28 日（五）0900-1130、1330-1600 在 Building 2 設施服務台拍攝。',
               '識別證號末碼 0 至 4 者請於週一或週二前往，末碼 5 至 9 者請於週三或週四前往。週五保留給當週請假的同仁。',
               '照片超過 36 個月的識別證，5 月 1 日起將無法開門。',
+          )),
+    array('date' => '2555-03-19', 'from' => 'press', 'ref' => 'PA-2555-012', 'for' => '全體同仁', 'title' => '各區主任檢討第一季案件量',
+          'photos' => array('council' => '3 月 18 日開幕時的 Building 2 頂樓會議廳。'),
+          'body' => array(
+              '各殖民區域主任 3 月 18 日在第四區召開第一季檢討會議，這是 2551 年以來首次在 Elysium City 舉行。',
+              '第四區首次回覆的平均等候時間為九個工作日，去年同期為十三個工作日。縮短的主因是口譯組自去年秋季起增加兩名同仁。',
+              '第二季檢討會議將於 6 月在 Tribute 舉行。',
           )),
     array('date' => '2555-03-18', 'from' => 'systems', 'ref' => 'SYS-2555-027', 'for' => '全體同仁', 'title' => '排定維護，週日 0200-0400',
           'body' => array(
@@ -123,11 +132,25 @@ $NOTICES = array(
               'Building 2 員工餐廳將於 3 月 20 日（四）1100 起進行排定深度清潔，週五 0630 恢復供餐。',
               '1100 前供應湯品與冷三明治。二樓與四樓自動販賣機不受影響。',
           )),
+    array('date' => '2555-03-14', 'from' => 'press', 'ref' => 'PA-2555-011', 'for' => '全體同仁', 'title' => '北側天線塔冬季維修完成，恢復運作', 'featured' => true,
+          'photos' => array('mast' => '維修後第一個晴朗早晨的天線塔與東側天線盤。', 'campus' => '測量機拍攝的園區全景，天線塔位於中庭北緣。'),
+          'body' => array(
+              '北側天線塔已於 3 月 13 日恢復運作。1 月結冰造成兩條拉索受損，此後往 Tribute 與 Gao 的通話改由市區交換機轉接。',
+              '工程人員已更換兩條拉索，並重新校正東側天線盤。與 Tribute 通話的延遲已恢復正常。',
+              '通往天線塔的道路至 3 月底前仍不開放自用車輛通行。',
+          )),
     array('date' => '2555-03-13', 'from' => 'security', 'ref' => 'SEC-2555-011', 'for' => '全體同仁', 'title' => 'C 停車場閘門識別證使用規定',
           'body' => array(
               '2 月抽查發現，C 停車場閘門有 61 次一張識別證通過超過一人的情形。',
               '進出時每人均須使用自己的識別證，彼此認識的同仁亦同。忘記攜帶者請至保全櫃台領取當日通行證。',
               '抽查將持續至 4 月底。',
+          )),
+    array('date' => '2555-03-12', 'from' => 'press', 'ref' => 'PA-2555-010', 'for' => '全體同仁、訪客', 'title' => 'Building 2 東側階梯重新開放',
+          'photos' => array('steps' => '重新開放當天早上，東側階梯的交班人潮。', 'terrace' => '上層露台，新坡道的起點在右側花台後方。'),
+          'body' => array(
+              'Building 2 與中庭之間的有頂階梯經五週維修，已於 3 月 12 日重新開放。先前因霜凍造成四十階邊緣鬆動。',
+              '兩側扶手均已更新，上層露台與大廳之間新增無障礙坡道。',
+              '收發室旁的臨時通道已封閉。',
           )),
     array('date' => '2555-03-11', 'from' => 'facilities', 'ref' => 'FAC-2555-036', 'for' => 'Building 3', 'title' => 'Building 3 電梯檢查',
           'body' => array(
@@ -138,6 +161,13 @@ $NOTICES = array(
           'body' => array(
               'Building 4 全棟於週二 0600-0900 停水，以更換三樓閥件。',
               'Building 2 的洗手間與茶水間可正常使用。後續情形請見支援工單。',
+          )),
+    array('date' => '2555-03-10', 'from' => 'press', 'ref' => 'PA-2555-008', 'for' => '全體同仁', 'title' => '外勤小組完成北部河谷地址訪查', 'featured' => true,
+          'photos' => array('valley' => '河谷上游。路線上最後九戶只能步行抵達。', 'lake' => '3 月 5 日從南岸拍攝的湖邊聚落。'),
+          'body' => array(
+              '案件服務六人小組於 3 月 4 日至 7 日走訪 Elysium City 以北的聚落。當地自去年秋季起沒有定期郵務。',
+              '91 戶中已訪查 84 戶，確認的地址均於當晚登錄。其餘 7 戶將於 4 月再訪。',
+              '不會因為無人在家而結案或變更案件。',
           )),
     array('date' => '2555-03-07', 'from' => 'records', 'ref' => 'REC-2555-009', 'for' => '案件服務', 'title' => 'Gao 地址查證：信件已寄出',
           'body' => array(
@@ -155,19 +185,54 @@ $NOTICES = array(
               '2B 會議室壁鐘快十一分鐘。該時鐘未連網，無法由系統統一校正。',
               '已請設施更換，更換前請以預約面板顯示的時間為準。',
           )),
+    array('date' => '2555-03-03', 'from' => 'press', 'ref' => 'PA-2555-007', 'for' => '全體同仁', 'title' => '第四區紀念停火兩週年', 'featured' => true,
+          'photos' => array('parade' => '3 月 3 日默哀前的閱兵場。', 'mural' => '上層露台的紀念牆，花圈將擺放至月底。'),
+          'body' => array(
+              '停火屆滿兩年，第四區同仁於 3 月 3 日參加 Elysium City 閱兵場的紀念儀式，約九千人到場。',
+              '1100 全場默哀一分鐘。Building 2 至 4 的辦公室於 1000 至 1300 暫停服務，案件服務專線全程維持接聽。',
+              '第四區的花圈由兩位 Records 同仁代表獻上。',
+          )),
     array('date' => '2555-02-27', 'from' => 'records', 'ref' => 'REC-2555-007', 'for' => '案件服務、Records', 'title' => '既有案件新增文件', 'pinned' => true,
           'body' => array(
               '提醒：案件檔案收件是唯一能為既有案件新增或補正文件的管道。Records 不會受理透過其他管道收到的文件。',
+          )),
+    array('date' => '2555-02-26', 'from' => 'press', 'ref' => 'PA-2555-005', 'for' => '全體同仁', 'title' => '季度全體會議：停車、暖氣與終端機',
+          'photos' => array('hall' => '2 月 25 日會議開始前的 Building 3 大會議廳。'),
+          'body' => array(
+              '2 月 25 日的全體會議在 Building 3 大會議廳舉行，約三百名同仁出席。',
+              '提問時間多集中在停車、Building 4 的暖氣，以及老舊的終端機。設施組預計 3 月上旬完成 C 停車場工程，終端機汰換則尚無時程。',
+              '下次全體會議預定於 5 月 27 日舉行。',
           )),
     array('date' => '2555-02-24', 'from' => 'security', 'ref' => 'SEC-2555-008', 'for' => '全體同仁、訪客', 'title' => '3 月 1 日起訪客掛繩更換',
           'body' => array(
               '訪客掛繩自 3 月 1 日起改為綠色，藍色掛繩同日失效。',
               '藍色掛繩請交回 Building 2 或 Building 4 前台。',
           )),
+    array('date' => '2555-02-20', 'from' => 'press', 'ref' => 'PA-2555-004', 'for' => '全體同仁', 'title' => '中庭水池重新注水',
+          'photos' => array('court' => '2 月 20 日的中庭，朝 Building 4 方向拍攝。'),
+          'body' => array(
+              '中庭水池已重新注水。池底去年 12 月因霜凍龜裂，當時將水排空。',
+              '雕像也在同一期間完成清潔。',
+              '請勿向池中投擲硬幣，去年抽水機因此拆開檢修三次。',
+          )),
     array('date' => '2555-02-19', 'from' => 'hr', 'ref' => 'HR-2555-012', 'for' => '全體同仁', 'title' => '季度全體會議改至 2 月 25 日',
           'body' => array(
               '第四區季度全體會議由 2 月 24 日改至 25 日，時間（1000）與地點（Building 3 大會議廳）不變。',
               '行事曆邀請已更新。無法全員出席的單位請至少派一名代表。',
+          )),
+    array('date' => '2555-02-18', 'from' => 'press', 'ref' => 'PA-2555-003', 'for' => '赴 Sedra 同仁', 'title' => '往 Sedra 的每週班次恢復', 'featured' => true,
+          'photos' => array('airfield' => '2 月 17 日首航班次在太空港登機。', 'hangar' => 'Sedra 殖民地衛隊機組人員裝載貨物。'),
+          'body' => array(
+              '往 Sedra 的每週班次已於 2 月 17 日恢復，每週一 2140 由太空港出發。',
+              '前往軌道站的第一段由 Sedra 殖民地衛隊執飛。訂位請洽差旅報支，分機 4618。',
+              '案件文件仍由專人遞送，不得放入手提行李。',
+          )),
+    array('date' => '2555-02-12', 'from' => 'press', 'ref' => 'PA-2555-002', 'for' => '全體同仁', 'title' => '綠線接駁車週末延駛至水岸', 'featured' => true,
+          'photos' => array('city' => '從觀景台眺望 Elysium City 與渡輪航道。'),
+          'body' => array(
+              '自 2 月 8 日起，綠線接駁車每週六、日由 Elysium City 市中心延駛至水岸，增加的路程為十四分鐘。',
+              '站牌位於渡輪碼頭旁，觀景台下方。員工識別證可當車票使用。',
+              '平日班次請見「大樓服務」。',
           )),
 );
 
@@ -212,6 +277,20 @@ $DIRECTORY = array(
     array('name' => '員工餐廳', 'ext' => '4450', 'where' => 'Building 2 二樓', 'hours' => '0630-1430'),
     array('name' => '醫務室', 'ext' => '4700', 'where' => 'Building 3 一樓', 'hours' => '0800-1700'),
     array('name' => '口譯', 'ext' => '4180', 'where' => 'Building 4 一樓', 'hours' => '0900-1700'),
+);
+
+// The first one speaks for the region; the others lead to their desk.
+$LEADERS = array(
+    array('photo' => 'director', 'role' => '區域主任', 'text' => '殖民地人口事務處第四區'),
+    array('photo' => 'cases', 'role' => '案件服務主管', 'text' => '查詢、地址查證、口譯', 'ext' => '4100'),
+    array('photo' => 'records', 'role' => 'Records 主管', 'text' => '索引、歸檔、資訊公開', 'ext' => '4120'),
+    array('photo' => 'facilities', 'role' => '設施主管', 'text' => '大樓、停車、收發室', 'ext' => '4400'),
+);
+
+$BUILDINGS = array(
+    array('photo' => 'terrace', 'name' => 'Building 2', 'text' => '大廳、服務台與員工餐廳', 'ext' => array('4301', '4500', '4450', '4440')),
+    array('photo' => 'mural', 'name' => 'Building 3', 'text' => '大會議廳、人事業務與醫務室', 'ext' => array('4610', '4615', '4618', '4700')),
+    array('photo' => 'campus', 'name' => 'Building 4', 'text' => '案件服務與 Records', 'ext' => array('4100', '4120', '4180', '4300')),
 );
 
 $TICKETS = array(
@@ -541,6 +620,24 @@ $STR = array(
     'notice_newer' => '較新',
     'notice_older' => '較舊',
     'notice_foot' => '對本公告有疑問請洽發布單位，勿洽服務台。公告保留十二個月。',
+    // home, press
+    'nf_press' => '公共事務',
+    'hero_label' => '重點報導',
+    'slide' => '投影片',
+    'slide_of' => '第 %d 張，共 %d 張',
+    'previous' => '上一張',
+    'next' => '下一張',
+    'read_more' => '閱讀全文',
+    'news_heading' => '最新消息',
+    'leaders_heading' => '區域主管',
+    'leader_quote' => '索引裡的每一行，背後都有人在等一封信。我們的工作，是確定信寄出去了，而且寫得沒有錯。',
+    'leader_link' => '第一季檢討會議',
+    'extension' => '分機 %s',
+    'buildings_heading' => '各大樓位置',
+    'photo_credit' => '照片：第四區公共事務',
+    'photo_enlarge' => '放大照片',
+    'foot_label' => '網站導覽',
+    'foot_services' => '園區服務',
     'next_shuttles' => '即將發車',
     'today_menu' => '今日餐點',
     'follow' => '追蹤',

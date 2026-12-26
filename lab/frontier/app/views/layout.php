@@ -100,6 +100,19 @@
 <?= $main ?>
   </main>
   <footer class="site-foot">
+    <nav aria-label="<?= e($STR['foot_label']) ?>">
+      <ul>
+<?php foreach ($NAV as $key => $label): ?>
+        <li><a href="?page=<?= e($key) ?>"><?= e($label) ?></a></li>
+<?php endforeach ?>
+        <li><a href="<?= e($webmail_url) ?>"><?= e($STR['quicklink_webmail']) ?></a></li>
+      </ul>
+      <ul aria-label="<?= e($STR['foot_services']) ?>">
+<?php foreach (array('cameras' => 'cams_heading', 'shuttles' => 'shuttle_heading', 'directory' => 'dir_heading', 'cafeteria' => 'menu_heading') as $id => $label): ?>
+        <li><a href="?page=services#<?= $id ?>"><?= e($STR[$label]) ?></a></li>
+<?php endforeach ?>
+      </ul>
+    </nav>
     <img src="assets/ui/unsc.svg" width="633" height="828" alt="UNSC">
     <img src="assets/ui/ueg.webp" width="200" height="200" alt="UEG">
     <p><strong><?= e($STR['footer_version']) ?></strong> <?= e($STR['footer']) ?></p>
