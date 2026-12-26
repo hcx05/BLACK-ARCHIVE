@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the ROSTER pictures and video loops that are made from source art.
 
-    python3 build_media.py ART_DIR FONT_DIR [seal|cards|hero|cams|photos ...]
+    python3 build_media.py ART_DIR FONT_DIR [seal|cards|cams|photos ...]
 
 ART_DIR holds the Halo concept art and film stills (Halopedia file names, every
 run of non-word characters turned into "_"); FONT_DIR holds BarlowCondensed-SemiBold
@@ -130,21 +130,6 @@ def art(name, size, box=None):
     return np.asarray(im.crop((x, y, x + w, y + h)), np.float32) / 255
 
 
-def clouds(w, h, seed, octaves=5, base=3):
-    """Smooth noise that tiles left to right, 0..1."""
-    rng = np.random.default_rng(seed)
-    out = np.zeros((h, w), np.float32)
-    for o in range(octaves):
-        gx, gy = base * 2 ** o, max(2, base * 2 ** o * h // w + 2)
-        grid = rng.random((gy, gx)).astype(np.float32)
-        grid = np.concatenate([grid[:, -2:], grid, grid[:, :2]], 1)
-        big = Image.fromarray(grid).resize((round(w * (gx + 4) / gx), h), Image.BICUBIC)
-        pad = round(w * 2 / gx)
-        out += np.asarray(big)[:, pad:pad + w] * .5 ** o
-    out -= out.min()
-    return out / out.max()
-
-
 def blur(plane, radius):
     """Gaussian blur of a 2-D float array (Pillow only filters 8-bit ones)."""
     top = max(float(plane.max()), 1e-6)
@@ -169,55 +154,6 @@ def grade(img, tint, gain, contrast=1.0, sat=1.0):
     grey = img @ np.array((.3, .59, .11), np.float32)
     img = grey[..., None] * (1 - sat) + img * sat
     return ((img - .5) * contrast + .5).clip(0, 1) * np.array(tint, np.float32) * gain
-
-
-def hero():
-    """Elysium City after dark: lit windows, drifting cloud, two aircraft."""
-    w, h, fps, seconds = 1600, 560, 24, 12
-    total = fps * seconds
-    day = art("TFoR_AS_Elysium_City.jpg", (w, h))
-    night = grade(day, (.52, .68, 1.0), .5, 1.15, .55)
-    yy, xx = np.mgrid[:h, :w].astype(np.float32)
-    # Windows go on the brightest details of the built-up area.
-    grey = day.mean(2)
-    detail = grey - blur(grey, 6)
-    city = np.exp(-(((xx - w * .44) / (w * .21)) ** 2 + ((yy - h * .73) / (h * .2)) ** 2) * 1.5)
-    rng = np.random.default_rng(11)
-    odds = (np.clip(detail, .008, .12) ** 1.5 * city ** 1.4).ravel().astype(float)
-    ys, xs = np.unravel_index(rng.choice(h * w, 2100, replace=False, p=odds / odds.sum()), (h, w))
-    tone = np.where(rng.random((len(ys), 1)) < .8, (1.0, .74, .42), (.75, .87, 1.0)).astype(np.float32)
-    power = rng.uniform(.2, 1.0, len(ys))[:, None]
-    phase, speed = rng.random(len(ys))[:, None] * TAU, rng.integers(1, 7, len(ys))[:, None]
-    flicker = np.where(rng.random((len(ys), 1)) < .3, .45, .06)
-    fog, high = clouds(w, h, 3), clouds(w, h, 8, 4, 2)
-    low = np.clip((yy / h - .45) * 1.7, 0, 1) * (1 - city * .75)
-    sky = np.clip((.42 - yy / h) * 2.4, 0, 1)
-
-    def frames():
-        for f in range(total):
-            t = f / total
-            img = night.copy()
-            glow = np.zeros((h, w, 3), np.float32)
-            np.add.at(glow, (ys, xs), tone * power * (1 + flicker * np.sin(TAU * speed * t + phase)))
-            soft = np.stack([blur(glow[..., c], 5) for c in range(3)], 2)
-            img += glow + soft * 6
-            drift = np.roll(fog, -round(t * w), 1)
-            haze = (np.clip(drift - .42, 0, 1) * 1.5 * low + np.clip(np.roll(high, round(t * w), 1) - .45, 0, 1) * .8 * sky)[..., None]
-            img = img * (1 - haze * .8) + np.array((.17, .22, .31), np.float32) * haze
-            for start, y0, y1, way in ((.0, .30, .22, 1), (.45, .17, .25, -1)):
-                p = (t - start) % 1 / .75
-                if p < 1:
-                    x = (p if way > 0 else 1 - p) * (w + 80) - 40
-                    y = h * (y0 + (y1 - y0) * p)
-                    beat = 1.0 if (f % 24) < 3 else .28
-                    for off, colour in ((0, (1, .95, .9)), (-7 * way, (1, .25, .2))):
-                        blob = np.exp(-((xx - x - off) ** 2 + (yy - y) ** 2) / 3.2)
-                        img += blob[..., None] * np.array(colour, np.float32) * (beat if off else .8)
-            yield img
-
-    out = ASSETS / "ui"
-    encode(out / "elysium_city.webm", frames(), w, h, fps, 33)
-    Image.fromarray((next(frames()).clip(0, 1) * 255).astype("uint8")).save(out / "elysium_city.webp", quality=80, method=6)
 
 
 # Building cameras: a wide still, a slow pan-tilt-zoom path over it, weather or
@@ -333,9 +269,9 @@ def photo(name):
 
 
 if __name__ == "__main__":
-    wanted = sys.argv[3:] or ["seal", "cards", "hero", "cams", "photos"]
+    wanted = sys.argv[3:] or ["seal", "cards", "cams", "photos"]
     with ProcessPoolExecutor(4) as pool:
-        jobs = [pool.submit(fn) for name, fn in (("seal", seal), ("cards", cards), ("hero", hero)) if name in wanted]
+        jobs = [pool.submit(fn) for name, fn in (("seal", seal), ("cards", cards)) if name in wanted]
         if "cams" in wanted:
             jobs += [pool.submit(cam, key) for key in CAMS]
         if "photos" in wanted:
