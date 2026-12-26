@@ -1,5 +1,8 @@
 FROM black-archive-base:latest
 
+# Selects which language content pack gets built into this image. The app
+# code never branches on language at runtime - each language is a separate
+# built image (see docker-compose.zh.yml), picked at build time here.
 ARG LANG=en
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -11,20 +14,35 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     python3-jinja2 \
     && rm -rf /var/lib/apt/lists/*
 
+# Normalize the fpm socket path across PHP versions so nginx.conf doesn't
+# need to hardcode a version-specific socket name. Also disable clear_env -
+# php-fpm strips the container's environment from workers by default, which
+# would silently break getenv('WEBMAIL_PORT') (used by the portal's own
+# webmail quicklink) and any future env-based config. limit_extensions is
+# widened to match the legacy handler list in nginx.conf (.php/.phtml/.phar),
+# otherwise fpm would refuse the non-.php ones even though nginx routes them.
 RUN PHP_INI_DIR=$(ls -d /etc/php/*/fpm | head -n1) \
     && sed -i 's|^listen = .*|listen = /run/php/php-fpm.sock|' "$PHP_INI_DIR/pool.d/www.conf" \
     && sed -i 's|^;clear_env = no|clear_env = no|' "$PHP_INI_DIR/pool.d/www.conf" \
     && sed -i 's|^;security.limit_extensions = .*|security.limit_extensions = .php .phtml .phar|' "$PHP_INI_DIR/pool.d/www.conf"
 
+# ROSTER terminal (public portal) + webmail
+# Page templates sit outside the web root: nginx would run any .php under it.
 COPY app/portal/ /var/www/html/portal/
 COPY app/views/ /opt/roster/views/
 COPY app/data/ /opt/roster/data/
 COPY app/webmail/ /opt/webmail/
 COPY config/nginx.conf /etc/nginx/sites-available/default
 
+# A stray personal note, left on a backups mount that was never web-served
+# and isn't reachable through the notes/ page's basename()-restricted
+# lookup either - only readable once a foothold gives real file access,
+# not through anything exposed over HTTP.
 COPY private/ /var/backups/roster/
 COPY private-zh/ /var/backups/roster-zh/
 
+# Select the content pack for this build's LANG and drop the other one -
+# index.php just requires content.php, it has no idea which language it is.
 RUN cp /var/www/html/portal/content_${LANG}.php /var/www/html/portal/content.php \
     && rm -f /var/www/html/portal/content_en.php /var/www/html/portal/content_zh.php \
     && cp /opt/webmail/content_${LANG}.py /opt/webmail/content.py \
@@ -38,13 +56,29 @@ RUN cp /var/www/html/portal/content_${LANG}.php /var/www/html/portal/content.php
        fi \
     && rm -rf /var/backups/roster-en /var/backups/roster-zh
 
+# COPY preserves whatever mode these files had in the build context, which
+# depends on the umask of whoever ran the build - not something to rely on
+# for security. Lock everything down to sane defaults regardless, then
+# re-loosen only the specific paths that are supposed to be loose below.
 RUN chown -R root:root /var/www/html/portal /opt/roster /opt/webmail /var/backups/roster /etc/nginx/sites-available/default \
     && find /var/www/html/portal /opt/roster /opt/webmail /var/backups/roster -type d -exec chmod 755 {} \; \
     && find /var/www/html/portal /opt/roster /opt/webmail /var/backups/roster -type f -exec chmod 644 {} \; \
     && chmod 644 /etc/nginx/sites-available/default
 
+# Intentional misconfiguration (carried over from legacy ROSTER deployment):
+# uploads/ has to stay writable by www-data for the intake form to work at
+# all, and the only extension check on top of that is a denylist (see
+# index.php) that misses .phar - which the legacy nginx/fpm handler list
+# still executes. That gap is the one deliberate foothold this host has. No local-root privesc lives
+# here: root on this box wouldn't unlock anything past what the foothold
+# already gives, so there isn't one to find.
 RUN chmod -R 777 /var/www/html/portal/uploads
 
+
+# Host-published webmail port, so the portal's own "Webmail" quicklink
+# points somewhere that actually resolves - the container only knows its
+# own internal port (8025), not which host port a given compose file
+# publishes it as. Override per-deployment in docker-compose*.yml.
 ENV WEBMAIL_PORT=8025
 
 COPY config/supervisord.conf /etc/supervisor/conf.d/frontier.conf

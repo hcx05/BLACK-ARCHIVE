@@ -1,5 +1,8 @@
 FROM black-archive-base:latest
 
+# Selects which language content pack gets built into this image. The app
+# code never branches on language at runtime - each language is a separate
+# built image (see docker-compose.zh.yml), picked at build time here.
 ARG LANG=en
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -11,18 +14,35 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     npm \
     && rm -rf /var/lib/apt/lists/*
 
+# This node is dual-homed (DMZ + Internal) - LEDGER gateway + case API + DB
+# socat installed for pivoting exercises
+
+# Gateway maintenance account, specific to this host's own story (its
+# credentials live in the service_accounts table, a discovery path
+# independent of the notes-based sysadmin one) - not something every
+# host needs, so it's created here rather than in the base image. Ubuntu
+# ships a system "backup" account with no shell/home; remove it first so
+# our login-capable version can take the name.
 RUN userdel -r backup 2>/dev/null; \
     useradd -m -s /bin/bash backup && echo "backup:bkp_9Vq2-Lr7Tz" | chpasswd
 
+# This host's own duty login. Different from the webmail password on
+# frontier and from the SMB password on archive - the only place it is
+# written down is the SYS-4419 mail in frontier's webmail inbox.
 RUN echo "sysadmin:Ldgr-Duty#4471" | chpasswd
 
 COPY app/api/ /opt/relay/api/
 COPY sql/init.sql /opt/relay/sql/init.sql
 COPY scripts/run-mariadb.sh /opt/relay/scripts/run-mariadb.sh
 
+# Select the content pack for this build's LANG and drop the other one -
+# server.js just requires ./content.js, it has no idea which language it is.
 RUN cp /opt/relay/api/content_${LANG}.js /opt/relay/api/content.js \
     && rm -f /opt/relay/api/content_en.js /opt/relay/api/content_zh.js
 
+# COPY preserves whatever mode these had in the build context (depends on
+# the build host's umask) - lock down to sane defaults before re-marking
+# the one script that actually needs +x.
 RUN chown -R root:root /opt/relay \
     && find /opt/relay -type d -exec chmod 755 {} \; \
     && find /opt/relay -type f -exec chmod 644 {} \; \
@@ -31,6 +51,8 @@ RUN chown -R root:root /opt/relay \
 
 RUN mkdir -p /run/mysqld && chown mysql:mysql /run/mysqld
 
+# ledger-cairn-sync service config (backs the account referenced in the
+# API's system record and by the sync service itself, not a bare DB dump)
 RUN mkdir -p /etc/ledger
 COPY etc-ledger/ /etc/ledger/
 COPY etc-ledger-zh/ /etc/ledger-zh/

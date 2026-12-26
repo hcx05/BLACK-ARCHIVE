@@ -1,7 +1,12 @@
-# BLACK ARCHIVE - A Halo Cyber Investigation
-# Derived from VulnCastle (https://github.com/0x6d61/vulncastle, MIT License)
-# by 0x6d61. Educational use only. DO NOT expose to the internet.
-# Chinese version. Runs next to the English one on its own ports.
+###############################################################################
+# BLACK ARCHIVE - Chinese content build
+# Same images, same Dockerfiles, same vulnerability mechanics as
+# docker-compose.yml - only difference is ARG LANG=zh, which selects the
+# Chinese content_*.php/py/notes-zh/etc. files at build time instead of the
+# English ones. Runs as a fully separate stack (own network, own ports,
+# own container names) so it can coexist with the English deployment.
+# DO NOT expose to the internet.
+###############################################################################
 
 name: black-archive-zh
 

@@ -13,8 +13,6 @@ RE: 待辦事項
 - [x] 把 webmail 那台的 /debug 端點拔掉。晚了一年，但終於拔了。順手
       發現 /inbox 也需要補一個真的 session 驗證。
 - [ ] 再一次輪替 sandbox DB 密碼。
-- [ ] 問一下 records 為什麼三個不同殖民地的「已結案」被扶養人案件，
-      是整個索引裡唯一 internal transfer reference 欄位還有值的已結案
-      案件。其他已結案案件這欄全部是空的，跟在案案件一樣。可能沒什麼。
-      可能只是 SPINDLE 時期的批次匯入假影。
+- [ ] 問一下 records，有些已結案的被扶養人案件還留著 transfer
+      reference 是什麼原因。可能只是批次匯入假影。
 - [ ] 不要再把最後一項講出來了。

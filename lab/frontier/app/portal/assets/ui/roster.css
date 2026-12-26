@@ -367,7 +367,7 @@
   .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: .875rem; align-content: start; padding: 1.125rem 1.25rem 1.25rem; border-radius: var(--round); }
 
   /* What a card is made of: a tint, and a watermark pressed into it. The art
-     is a mask, so tint and strength are set here; it
+     (tools/build_art.py) is a mask, so tint and strength are set here; it
      catches a little light near the pointer (roster.js sets --x and --y). */
   .card, .news li, .leaders li {
     --wash: 258;

@@ -165,6 +165,7 @@ class WebmailHandler(BaseHTTPRequestHandler):
         if self.path == "/login":
             user = params.get("user", [""])[0]
             pw = params.get("pass", [""])[0]
+            # Vulnerable: no rate limiting, no account lockout
             if user in USERS and USERS[user] == hashlib.md5(pw.encode()).hexdigest():
                 token = secrets.token_hex(16)
                 VALID_SESSIONS.add(token)

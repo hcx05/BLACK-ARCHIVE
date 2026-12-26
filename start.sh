@@ -41,7 +41,11 @@ docker compose up -d --build
 
 echo ""
 echo -e "${YELLOW}[*] Waiting for host-exposed ports to come up...${NC}"
-# A container can be "Up" while a service inside it is not, so check the ports.
+# `docker compose ps` showing "Up" only means the container's process (supervisord)
+# is alive - each host runs several services under it, and one of them can be
+# crash-looping while the container itself stays Up. Check the ports that are
+# actually exposed to this machine; anything internal-only can't be smoke
+# tested from here without a pivot, which is the point of the lab.
 check_port() {
     local host="$1" port="$2" name="$3" tries=20
     while ! (exec 3<>"/dev/tcp/$host/$port") 2>/dev/null; do
