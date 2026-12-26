@@ -1,7 +1,3 @@
 #!/bin/bash
-###############################################################################
-# BLACK ARCHIVE - Lab Shutdown Script (Linux / macOS / WSL)
-###############################################################################
-echo "[*] Stopping BLACK ARCHIVE lab..."
-docker compose down
-echo "[+] Lab stopped."
+# Back-compat shim. Real entry point is ./lab.sh
+exec "$(dirname "$0")/lab.sh" stop "$@"
