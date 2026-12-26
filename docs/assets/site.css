@@ -161,6 +161,20 @@ body.lang-zh .aside{max-width:34em;}
 .cloud{--span:2200px;--time:150s;top:-14%;height:66%;opacity:.6;}
 .fog.far{--span:1500px;--time:75s;top:36%;height:42%;opacity:.6;}
 .fog.near{--span:1900px;--time:58s;top:52%;height:52%;opacity:.5;}
+/* slide 2: a burned colony from orbit, dimmed behind the words */
+.planet{
+  position:absolute;
+  inset:0;
+  background:url(planet.webp?v=f81c3784) 100% 0/cover no-repeat;
+}
+.planet::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(180deg,rgba(9,14,19,.55) 0,rgba(9,14,19,0) 130px,rgba(9,14,19,0) 78%,var(--bg)),
+    linear-gradient(90deg,rgba(9,14,19,.62) 0,rgba(9,14,19,.8) 30%,rgba(9,14,19,.58) 48%,rgba(9,14,19,.42) 62%);
+}
 .slide > .content{position:relative;z-index:1;}
 #screen-intro-1 .scan{color:var(--bright);}
 .colonies{display:flex;max-width:760px;margin-top:36px;padding:0;list-style:none;}
@@ -275,6 +289,10 @@ html.terminal,.terminal body{background:#000;}
 .notes p + p{margin-top:1.7em;}
 .sig{display:flex;flex-wrap:wrap;gap:0 2.4em;}
 
+#screen-intro-2 .scan,#screen-intro-2 .kicker,#screen-intro-2 .aside,#screen-intro-2 .ends,#screen-intro-2 .skip{color:#d3dce2;}
+#screen-intro-2 .scan,#screen-intro-2 .text,#screen-intro-2 .war p,#screen-intro-2 .ends{text-shadow:0 0 3px rgba(9,14,19,.9),0 0 10px rgba(9,14,19,.85),0 0 18px rgba(9,14,19,.6);}
+#screen-intro-2 .go{text-shadow:none;}
+#screen-intro-2 .skip:hover{color:var(--bright);}
 @media (max-width:860px){
   .slide{justify-content:flex-start;padding:88px var(--pad) 48px;}
   .split{grid-template-columns:minmax(0,1fr);gap:36px;}
@@ -291,6 +309,8 @@ html.terminal,.terminal body{background:#000;}
   .war .track,.war .ends{grid-column:1/-1;}
   .sheet{gap:14px;font-size:16px;}
   .station{height:56vh;background-position:74% 0;}
+  .planet{background:url(planet-small.webp?v=fd88bf72) 40% 0/auto min(100%,900px) no-repeat;}
+  .planet::after{background:linear-gradient(180deg,rgba(9,14,19,.66) 0,rgba(9,14,19,.74) 60%,var(--bg) min(100%,900px));}
   #screen-intro-1{padding-top:min(34vh,300px);}
   #screen-intro-1 .kicker{color:var(--text);}
   .station::after{background:linear-gradient(180deg,rgba(9,14,19,0) 40%,rgba(9,14,19,.8) 78%);}
