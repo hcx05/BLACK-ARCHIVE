@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="{{ ui.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{% block title %}{% endblock %}{{ ui.login_title }}</title>
+  <link rel="icon" type="image/webp" href="/assets/oni_seal.webp">
+  <link rel="stylesheet" href="/assets/cairn.css">
+  <script type="module" src="/assets/cairn.js"></script>
+</head>
+<body>
+<p class="marking">{{ ui.classbar }}</p>
+<header>
+  <img src="/assets/oni_seal.webp" width="480" height="480" alt="">
+  <p><strong>{{ ui.login_title }}</strong> {{ ui.owner }}</p>
+  {% block session %}<button type="button" id="sign-out" hidden>{{ ui.sign_out }}</button>{% endblock %}
+</header>
+{% block main %}{% endblock %}
+<p class="marking">{{ ui.classbar }}</p>
+</body>
+</html>

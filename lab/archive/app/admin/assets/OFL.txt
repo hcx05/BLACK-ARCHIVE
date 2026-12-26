@@ -1,14 +1,9 @@
-Saira, Share Tech Mono, Noto Sans TC: SIL Open Font License 1.1
+IBM Plex Sans, Courier Prime, Noto Sans TC, Noto Serif TC: SIL Open Font License 1.1
 
-Copyright 2020 The Saira Project Authors (https://github.com/Omnibus-Type/Saira)
-
-
-
-Copyright (c) 2012, Carrois Type Design, Ralph du Carrois (post@carrois.com www.carrois.com), with Reserved Font Name 'Share'
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-
-Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+IBM Plex Sans: Copyright 2019 IBM Corp. All rights reserved.
+Courier Prime: Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime).
+Noto Sans TC: (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Noto Serif TC: (c) 2017-2024 Adobe (http://www.adobe.com/).
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 

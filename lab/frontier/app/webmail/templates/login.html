@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body %}
+<body class="login">
+  <main>
+    <img src="/favicon.png" width="160" height="160" alt="">
+    <h1>{{ ui.login_title }}</h1>
+    {% if failed_user is not none %}
+    <p class="error" role="alert">{{ ui.invalid_creds }} {{ failed_user }}</p>
+    {% endif %}
+    <form method="POST" action="/login">
+      <label for="user">{{ ui.placeholder_user }}</label>
+      <input id="user" name="user" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+      <label for="pass">{{ ui.placeholder_pass }}</label>
+      <input id="pass" name="pass" type="password" autocomplete="current-password" required>
+      <button type="submit">{{ ui.login_button }}</button>
+    </form>
+    <p class="banner">{{ ui.banner }}</p>
+  </main>
+</body>
+{% endblock %}

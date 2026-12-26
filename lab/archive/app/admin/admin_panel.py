@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """CAIRN Records Terminal — restricted disposition archive (internal only)."""
 import os
+import pathlib
 import pwd
+import re
 import secrets
 import sqlite3
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import parse_qs, urlparse
+
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from content import RECORDS, UI
 
@@ -41,8 +45,8 @@ def init_db():
 
 
 def record_by_id(rid):
-    for r in RECORDS:
-        if r[0] == rid:
+    for r in CATALOGUE:
+        if r["id"] == rid:
             return r
     return None
 
@@ -58,62 +62,29 @@ RECORD_PHOTOS = {
 
 ASSET_TYPES = {
     ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp",
-    ".css": "text/css; charset=utf-8", ".woff2": "font/woff2",
+    ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".woff2": "font/woff2",
 }
 
 
-def page(title, body, cls=""):
-    return (
-        f'<!DOCTYPE html><html lang="{UI["lang"]}"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f'<title>{title}</title>'
-        '<link rel="icon" type="image/webp" href="/assets/oni_seal.webp">'
-        '<link rel="stylesheet" href="/assets/cairn.css"></head>'
-        f'<body class="{cls}"><div class="classbar">{UI["classbar"]}</div>{body}</body></html>'
-    ).encode()
+templates = Environment(
+    loader=FileSystemLoader(pathlib.Path(__file__).resolve().parent / "templates"),
+    autoescape=True, trim_blocks=True, lstrip_blocks=True, undefined=StrictUndefined,
+)
 
 
-def masthead(heading):
-    return (
-        '<header class="masthead"><img src="/assets/oni_seal.webp" width="480" height="480" alt="Office of Naval Intelligence">'
-        f'<div><p>{UI["login_title"]}</p><h1>{heading}</h1></div></header>'
-    )
+def fields(text):
+    """The "LABEL: value" lines from the head of a document (everything above
+    its first blank line)."""
+    return re.findall(r"^([A-Z][A-Z ]*): (.+)$", text.split("\n\n")[0], re.M)
 
 
-def login_page(notice=""):
-    return page(UI["login_title"], (
-        '<main class="gate"><section>'
-        '<img class="seal" src="/assets/oni_seal.webp" width="480" height="480" alt="Office of Naval Intelligence">'
-        f'<h1>{UI["login_seal_h1"]}</h1><p>{UI["login_warning"]}</p>{notice}'
-        '<form method="POST" action="/login">'
-        f'<label>{UI["placeholder_user"]}<input name="username" autocomplete="username" placeholder="{UI["placeholder_user"]}"></label>'
-        f'<label>{UI["placeholder_pass"]}<input name="password" type="password" autocomplete="current-password" placeholder="{UI["placeholder_pass"]}"></label>'
-        f'<button type="submit">{UI["access_button"]}</button>'
-        "</form></section></main>"
-    ), "door")
+# The index lists each document with the date it gives for itself, if any.
+CATALOGUE = [{"id": rid, "title": title, "fields": fields(text), "date": dict(fields(text)).get("DATE", ""), "text": text}
+             for rid, title, text in RECORDS]
 
 
-def record_links(current=None):
-    out = ""
-    for rid, title, _ in RECORDS:
-        here = ' aria-current="page"' if rid == current else ""
-        out += f'<li><a href="/records/{rid}"{here}><span>[{rid}]</span> {title}</a></li>'
-    return out
-
-
-def record_page(record):
-    rid, title, text = record
-    subject = ""
-    if rid in RECORD_PHOTOS:
-        fname, pname = RECORD_PHOTOS[rid]
-        subject = (
-            f'<figure class="subject"><a href="/assets/{fname}" target="_blank" rel="noopener"><img src="/assets/{fname}" alt=""></a>'
-            f'<figcaption><b>{pname}</b> {UI["photo_on_file"]}</figcaption></figure>'
-        )
-    return page(title, (
-        f'{masthead(title)}<div class="file"><aside><a class="back" href="/dashboard">{UI["back_to_index"]}</a>{subject}'
-        f'<nav><ul>{record_links(rid)}</ul></nav></aside><main><pre>{text}</pre></main></div>'
-    ))
+def page(name, **values):
+    return templates.get_template(name).render(ui=UI, records=CATALOGUE, **values).encode()
 
 
 class AdminHandler(BaseHTTPRequestHandler):
@@ -123,7 +94,7 @@ class AdminHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
-            self.wfile.write(login_page())
+            self.wfile.write(page("login.html", denied=False))
         elif parsed.path.startswith("/assets/"):
             fname = os.path.basename(parsed.path)
             ctype = ASSET_TYPES.get(os.path.splitext(fname)[1].lower(), "application/octet-stream")
@@ -146,15 +117,12 @@ class AdminHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
-            self.wfile.write(page(UI["dashboard_title"], (
-                f'{masthead(UI["dashboard_h1"])}<div class="index"><main><ul class="records">{record_links()}</ul></main>'
-                f'<aside><h2>{UI["terminal_status"]}</h2><pre class="backend">'
-                f"{UI['status_hostname']} {os.uname().nodename}\n"
-                f"{UI['status_user']} {pwd.getpwuid(os.getuid()).pw_name}\n"
-                f"{UI['status_role']}\n"
-                f"{UI['status_decommission']}\n"
-                "</pre></aside></div>"
-            ), "hall"))
+            self.wfile.write(page("index.html", status=[
+                (UI["status_hostname"], os.uname().nodename),
+                (UI["status_user"], pwd.getpwuid(os.getuid()).pw_name),
+                (UI["status_role"], UI["status_role_value"]),
+                (UI["status_decommission"], UI["status_decommission_value"]),
+            ]))
         elif parsed.path.startswith("/records/"):
             if not has_valid_session(self):
                 self.send_response(302)
@@ -169,13 +137,7 @@ class AdminHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
-            if record:
-                self.wfile.write(record_page(record))
-            else:
-                self.wfile.write(page(UI["login_title"], (
-                    f'{masthead(UI["dashboard_h1"])}<p class="denied" role="alert">{UI["record_not_found"]}</p>'
-                    f'<a class="back" href="/dashboard">{UI["back_to_index"]}</a>'
-                )))
+            self.wfile.write(page("record.html", record=record, photo=RECORD_PHOTOS.get(rid)))
         else:
             self.send_response(404)
             self.end_headers()
@@ -203,8 +165,7 @@ class AdminHandler(BaseHTTPRequestHandler):
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
                 self.end_headers()
-                denied = f"<div class='denied' role='alert'><h2>{UI['access_denied']}</h2><a href='/'>{UI['back_link']}</a></div>"
-                self.wfile.write(login_page(denied))
+                self.wfile.write(page("login.html", denied=True))
 
 
 if __name__ == "__main__":

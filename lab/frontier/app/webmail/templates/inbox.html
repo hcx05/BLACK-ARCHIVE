@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% macro icon(name) %}<svg class="icon" aria-hidden="true"><use href="/ui/icons.svg#{{ name }}"/></svg>{% endmacro %}
+{% block title %}{{ ui.folder_inbox }} | {% endblock %}
+{% block body %}
+<body class="mail">
+  <header class="menu">
+    <img src="/favicon.png" width="160" height="160" alt="">
+    <a href="/inbox" aria-current="page">{{ icon("mail") }}<span>{{ ui.brand }}</span></a>
+    <button type="button" id="sign-out" hidden>{{ icon("logout") }}<span>{{ ui.sign_out }}</span></button>
+  </header>
+
+  <nav class="folders" aria-label="{{ ui.folders }}">
+    <p class="account">sysadmin</p>
+    <ul>
+      <li><button type="button" data-folder="inbox" aria-pressed="true">{{ icon("mail") }}{{ ui.folder_inbox }}</button></li>
+      <li><button type="button" data-folder="drafts" aria-pressed="false">{{ icon("edit") }}{{ ui.folder_drafts }}</button></li>
+      <li><button type="button" data-folder="sent" aria-pressed="false">{{ icon("send") }}{{ ui.folder_sent }}</button></li>
+      <li><button type="button" data-folder="trash" aria-pressed="false">{{ icon("delete") }}{{ ui.folder_trash }}</button></li>
+    </ul>
+    <p class="banner">{{ ui.banner }}</p>
+  </nav>
+
+  <section class="list" aria-labelledby="folder-name">
+    <h1 id="folder-name">{{ ui.folder_inbox }}</h1>
+    <search hidden><input type="search" id="filter" aria-label="{{ ui.filter }}" placeholder="{{ ui.filter }}"></search>
+    <ol id="messages">
+      {% for m in emails %}
+      <li><a href="#m{{ loop.index }}">
+        <span class="from">{{ m.from.split("@")[0] }}</span>
+        <time datetime="{{ m.date }}">{{ m.date }}</time>
+        <span class="subject">{{ m.subject }}</span>
+      </a></li>
+      {% endfor %}
+    </ol>
+    <p id="nothing" data-empty="{{ ui.empty_folder }}" data-no-match="{{ ui.no_match }}" hidden></p>
+    <p class="count">{{ ui.messages }}: <output id="count">{{ emails | length }}</output></p>
+  </section>
+
+  <main>
+    <div class="blank"><img src="/favicon.png" width="160" height="160" alt=""></div>
+    {% for m in emails %}
+    <article id="m{{ loop.index }}" tabindex="-1" aria-labelledby="s{{ loop.index }}">
+      <div class="toolbar">
+        <a class="back" href="#messages">{{ icon("arrow_back") }}<span class="label">{{ ui.back_to_list }}</span></a>
+        <button type="button" class="print" hidden>{{ icon("print") }}<span class="label">{{ ui.print }}</span></button>
+        <span class="gap"></span>
+        {% if not loop.first %}<a href="#m{{ loop.index - 1 }}">{{ icon("navigate_before") }}<span class="label">{{ ui.previous }}</span></a>{% endif %}
+        {% if not loop.last %}<a href="#m{{ loop.index + 1 }}">{{ icon("navigate_next") }}<span class="label">{{ ui.next }}</span></a>{% endif %}
+      </div>
+      <header>
+        <h2 id="s{{ loop.index }}">{{ m.subject }}</h2>
+        {% if m.from in photos %}
+        <img class="avatar" src="{{ photos[m.from] }}" width="420" height="524" alt="">
+        {% else %}
+        <span class="avatar" aria-hidden="true">{{ m.from | initials }}</span>
+        {% endif %}
+        <dl>
+          <div><dt>{{ ui.label_from }}</dt> <dd>{{ m.from }}</dd></div>
+          <div><dt>{{ ui.label_to }}</dt> <dd>{{ m.to }}</dd></div>
+          <div><dt>{{ ui.label_date }}</dt> <dd>{{ m.date }}</dd></div>
+        </dl>
+      </header>
+      <div class="body">
+        {% for depth, text in m.body | quote_runs %}
+        <div class="run" data-quote="{{ depth }}">{{ text }}</div>
+        {% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+  </main>
+  <script type="module" src="/ui/mail.js"></script>
+</body>
+{% endblock %}

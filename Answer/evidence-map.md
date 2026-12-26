@@ -385,3 +385,14 @@
 凍結不動：`story-dev/legacy-mechanics.md`（VulnCastle 歷史凍結記錄）；`Answer/truth-en.md`、`Answer/truth-zh.md`（純劇情，無密碼/payload）；本文件第二至二十一輪歷史記錄。
 
 更新的文件：`Answer/solution.md`、`Answer/walkthrough.md`、`story-dev/timeline.md`、`story-dev/player-knowledge-states.md`、`story-dev/attack_chain_design.md`（§1 原則 4 補充、§2.3/§2.4/§2.5、inbox 關鍵信、§3.1/§3.3、§4.1/§4.2/§4.2b/§4.6、附錄 A/B）、`Answer/evidence-map.md`（上方表格第 11/12/21/25 列 + 本節）、新增 `writeup/payloads.md` 與 `writeup/htb-easy-comparison.md`（中英對照）。
+
+## 第二十三輪：三個網站的前端重寫
+
+使用者的標準：三個網站要像真實網站，結構與寫法依最新的實作資料，不使用 Halo 的遊戲介面；可以參考的是遊戲世界裡的網站。漏洞、帳密、路由、劇情內容都沒有改。
+
+- **ROSTER**：`index.php` 只留請求處理，畫面移到 webroot 外的 `lab/frontier/app/views/`（容器內 `/opt/roster/views/`）。結構參考 USWDS 3.14，字體 Public Sans。搜尋結果改成表格，`Internal transfer ref` 欄只在有資料時出現。
+- **webmail**：改用 Jinja2 模板，四欄版面參考 Roundcube Elastic，字體 Roboto。18 封信都在 `/inbox` 的 HTML 裡，用 curl 也讀得到。登入失敗訊息裡的帳號現在會跳脫（原本是沒有寫進設計的反射型 XSS）。
+- **CAIRN Records Terminal**：改用 Jinja2 模板，紀錄索引、麵包屑與欄位資料參考 ArchivesSpace，字體 IBM Plex Sans，文件本文 Courier Prime。
+- 字體由 `lab/tools/build_fonts.py` 重新產生，全部離線自帶。
+
+驗證範圍：用一般請求比對改版前後的狀態碼、轉址、欄位名稱與內容，並確認上傳、ping、notes 的處理程式碼沒有變動。這一輪沒有從頭到尾重跑整條攻擊鏈。

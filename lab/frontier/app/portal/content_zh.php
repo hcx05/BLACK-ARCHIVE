@@ -23,13 +23,13 @@ $DEPENDENT_INDEX = array(
 );
 
 $NAV = array(
-    'home' => '主控台',
+    'home' => '首頁',
     'search' => '被扶養人狀態索引',
     'ping' => '網路診斷',
     'notes' => '支援工單',
 );
 
-// Routed but not in the sidebar - see index.php.
+// Routed but not in the navigation - see index.php.
 $UNLISTED = array(
     'upload' => '案件檔案收件',
 );
@@ -48,52 +48,63 @@ $TIPS = array(
     '掃描檔超過 25MB 上傳可能會逾時。大型案件檔案請先拆分再送出。',
 );
 
+$NOTICES = array(
+    '2555-03-19' => '年度識別證重拍週 - 報名表在 Building 2 設施服務台。',
+    '2555-03-18' => '排定維護時段，週日 0200-0400 - 終端機可能短暫無法使用。',
+    '2555-03-14' => '員工餐廳週四 1100-1400 深度清潔暫停開放。二樓、四樓自動販賣機不受影響。',
+    '2555-03-11' => 'Building 3 電梯檢查，週三 0800-1200 - 該時段請改走東側樓梯。',
+    '2555-03-09' => 'Building 4 停水，週二 0600-0900 - 詳情請見支援工單。',
+    '2555-03-06' => 'C 停車場路面整修完工。標準核可停車證即日恢復使用。',
+    '2555-02-27' => '提醒：案件檔案收件是唯一能為既有案件新增或補正文件的管道。Records 不會受理透過其他管道收到的文件。',
+    '2555-02-19' => '第四區季度全體會議改到 25 日，時間地點不變。',
+);
+
+$STATS = array(
+    '在案被扶養人案件' => 142,
+    '本季結案數' => 38,
+    '待審核案件' => 6,
+    '未結支援工單' => 3,
+);
+
 $STR = array(
     'lang' => 'zh-Hant',
-    'page_title_not_found' => '找不到頁面',
-    'html_title' => 'ROSTER :: OCPA 區域終端機',
-    'topbar' => 'UNSC OCPA 網路 &mdash; 僅限授權人員 &mdash; 所有活動均予記錄（Reg. 4 系統指令 09）',
-    'brand_name' => 'ROSTER Terminal',
-    'brand_sub' => 'OCPA &middot; 第四區',
-    'sidefoot_session' => 'SESSION duty-terminal-04',
-    'sidefoot_lastlogin' => '上次登入 2555-03-19 07:45',
-    'breadcrumb_root' => 'OCPA &rsaquo; ROSTER &rsaquo;',
-    'footer' => 'ROSTER Terminal v2.1 &mdash; OCPA 第四區 &middot; 案件資料請勿轉發至網外。',
-    'rail_regional_network' => '區域網路',
-    'rail_system_status' => '系統狀態',
-    'status_ok' => '上線',
+    'html_title' => 'ROSTER，OCPA 第四區',
+    'topbar' => 'UNSC OCPA 網路。僅限授權人員使用，所有活動均予記錄（Reg. 4 系統指令 09）。',
+    'skip' => '跳至主要內容',
+    'nav_label' => '主選單',
+    'crumbs_label' => '目前位置',
+    'crumb_root' => 'ROSTER',
+    'session' => '工作階段：duty-terminal-04',
+    'last_login' => '上次登入：2555-03-19 07:45',
+    'footer_version' => 'ROSTER Terminal v2.1',
+    'footer' => 'OCPA 第四區。案件資料請勿轉發至網外。',
+    'stats_heading' => '案件統計',
+    'status_ok' => '正常',
     'status_degraded' => '降級',
+    'field_name' => '姓名',
+    'file_card' => '檔案卡',
+    'search_label' => '姓名、殖民地或案件編號',
+    'upload_label' => '掃描文件',
+    'ping_label' => '主機名稱或 IP',
+    'page_title_not_found' => '找不到頁面',
+    'brand_name' => 'ROSTER Terminal',
+    'brand_sub' => 'OCPA · 第四區',
+    'rail_system_status' => '系統狀態',
     'rail_terminal_tip' => '終端機小提示',
-    'tip_label' => 'TIP&nbsp;&mdash;',
 
     // home
-    'stat_active_cases' => '在案被扶養人案件',
-    'stat_closed_quarter' => '本季結案數',
-    'stat_pending_review' => '待審核案件',
-    'stat_open_tickets' => '未結支援工單',
     'system_notices' => '系統公告',
-    'notice_1' => '年度識別證重拍週 - 報名表在 Building 2 設施服務台。',
-    'notice_2' => '排定維護時段，週日 0200-0400 - 終端機可能短暫無法使用。',
-    'notice_3' => '員工餐廳週四 1100-1400 深度清潔暫停開放。二樓、四樓自動販賣機不受影響。',
-    'notice_4' => 'Building 3 電梯檢查，週三 0800-1200 - 該時段請改走東側樓梯。',
-    'notice_5' => 'Building 4 停水，週二 0600-0900 - 詳情請見支援工單。',
-    'notice_6' => 'C 停車場路面整修完工。標準核可停車證即日恢復使用。',
-    'notice_7' => '提醒：案件檔案收件是唯一能為既有案件新增或補正文件的管道。Records 不會受理透過其他管道收到的文件。',
-    'notice_8' => '第四區季度全體會議改到 25 日，時間地點不變。',
     'quick_links' => '快速連結',
     'quicklink_search' => '被扶養人狀態索引',
-    'quicklink_upload' => '案件檔案收件',
     'quicklink_notes' => '支援工單',
     'quicklink_webmail' => 'Webmail',
 
     // search
-    'search_back' => '&laquo; 返回被扶養人狀態索引',
-    'field_colony' => '登記殖民地：',
-    'field_case_ref' => '案件編號：',
-    'field_status' => '狀態：',
-    'field_transfer_ref' => '內部轉移參照：',
+    'field_colony' => '登記殖民地',
+    'field_case_ref' => '案件編號',
+    'field_status' => '狀態',
+    'field_transfer_ref' => '內部轉移參照',
     'search_intro' => '可依被扶養人姓名、登記殖民地或案件編號查詢。',
-    'search_placeholder' => '搜尋紀錄...',
     'search_submit' => '搜尋',
     'search_results_for' => '搜尋結果：',
     'search_no_results' => '目前索引裡查無符合條件的紀錄。',
@@ -108,15 +119,14 @@ $STR = array(
 
     // ping
     'ping_intro' => 'ROSTER 舊系統遷移時留下的工具。如果異常請聯絡 Systems。',
-    'ping_placeholder' => '輸入主機名稱或 IP',
     'ping_submit' => 'Ping',
     'ping_invalid' => '主機名稱或 IP 格式不正確。',
 
     // notes
     'notes_link_welcome' => '新人須知（T. Reyes）',
-    'notes_link_todo' => '待辦事項 &mdash; Systems',
+    'notes_link_todo' => '待辦事項 — Systems',
     'notes_reyes_name' => 'T. Reyes',
-    'notes_reyes_dept' => 'Systems &middot; ROSTER / LEDGER',
+    'notes_reyes_dept' => 'Systems · ROSTER / LEDGER',
     'notes_not_found' => '找不到檔案。',
 
     'page_not_found' => '找不到頁面。',

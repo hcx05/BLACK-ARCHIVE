@@ -1,40 +1,76 @@
-// Turns the stacked inbox into list + reading pane. Without script every
-// message is simply printed one after another.
-const links = [...document.querySelectorAll('.incoming a')];
-const messages = [...document.querySelectorAll('.msg')];
-const pane = document.querySelector('.message');
+// Reading mail works without this file: rows link to #m1, #m2, ... and CSS
+// shows the one that is targeted. This adds what needs a script.
+const $ = (selector) => document.querySelector(selector);
+const rows = [...document.querySelectorAll('#messages li')];
+const folders = [...document.querySelectorAll('[data-folder]')];
+const filter = $('#filter');
+const nothing = $('#nothing');
+const baseTitle = document.title;
+let folder = 'inbox';
 
-function show(n, focus) {
-  const swap = () => {
-    messages.forEach((m, i) => { m.hidden = i !== n; });
-    links.forEach((a, i) => a.toggleAttribute('aria-current', i === n));
-    pane.scrollTop = 0;
-  };
-  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(swap).ready.catch(() => {}); // skipped transitions are fine
-  else swap();
-  if (focus) links[n].focus({ preventScroll: true });
-  links[n].scrollIntoView({ block: 'nearest' });
+// What a row is matched against: its message's full text.
+const text = new Map(rows.map((row) => [row, $(row.firstElementChild.hash).textContent.toLowerCase()]));
+
+function refresh() {
+  const query = filter.value.trim().toLowerCase();
+  let shown = 0;
+  for (const row of rows) {
+    row.hidden = folder !== 'inbox' || !text.get(row).includes(query);
+    if (!row.hidden) shown++;
+  }
+  nothing.hidden = shown > 0;
+  nothing.textContent = folder === 'inbox' ? nothing.dataset.noMatch : nothing.dataset.empty;
+  $('#count').value = shown;
 }
 
-const fromHash = () => Math.max(0, messages.findIndex((m) => `#${m.id}` === location.hash));
-let current = fromHash();
-document.documentElement.classList.add('reader');
-messages.forEach((m, i) => { m.hidden = i !== current; });
-links.forEach((a, i) => a.toggleAttribute('aria-current', i === current));
+function select() {
+  const open = document.querySelector('article:target');
+  for (const { firstElementChild: link } of rows) {
+    if (open && link.hash === `#${open.id}`) {
+      link.setAttribute('aria-current', 'true');
+      link.scrollIntoView({ block: 'nearest' });
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  }
+  document.title = open ? `${open.querySelector('h2').textContent} | ${baseTitle}` : baseTitle;
+}
 
-links.forEach((a, i) => a.addEventListener('click', (e) => {
-  e.preventDefault();
-  history.replaceState(null, '', a.hash);
-  show(current = i);
-  if (matchMedia('(width < 900px)').matches) pane.scrollIntoView();
-}));
-addEventListener('keydown', (e) => {
-  const step = { j: 1, ArrowDown: 1, k: -1, ArrowUp: -1 }[e.key];
-  if (!step || e.ctrlKey || e.metaKey || e.altKey) return;
-  // Arrow keys only move the selection while the list has focus.
-  if (e.key.startsWith('Arrow') && !e.target.closest('.incoming')) return;
-  e.preventDefault();
-  current = Math.min(links.length - 1, Math.max(0, current + step));
-  history.replaceState(null, '', links[current].hash);
-  show(current, true);
+filter.closest('search').hidden = false;
+filter.addEventListener('input', refresh);
+
+for (const button of folders) {
+  button.addEventListener('click', () => {
+    folder = button.dataset.folder;
+    for (const b of folders) b.setAttribute('aria-pressed', b === button);
+    $('#folder-name').textContent = button.textContent.trim();
+    filter.value = '';
+    location.hash = 'messages';
+    refresh();
+  });
+}
+
+$('#messages').addEventListener('keydown', (event) => {
+  const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+  const visible = rows.filter((row) => !row.hidden);
+  const next = visible[visible.indexOf(event.target.closest('li')) + step];
+  if (!step || !next) return;
+  event.preventDefault();
+  next.firstElementChild.focus();
+  location.replace(next.firstElementChild.hash);
 });
+
+for (const button of document.querySelectorAll('.print')) {
+  button.hidden = false;
+  button.addEventListener('click', () => print());
+}
+
+const signOut = $('#sign-out');
+signOut.hidden = false;
+signOut.addEventListener('click', () => {
+  document.cookie = 'roster_session=; Path=/; Max-Age=0';
+  location.assign('/');
+});
+
+addEventListener('hashchange', select);
+select();

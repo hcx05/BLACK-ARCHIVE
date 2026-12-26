@@ -11,6 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     php-mysql \
     php-xml \
     php-curl \
+    python3-jinja2 \
     && rm -rf /var/lib/apt/lists/*
 
 # Normalize the fpm socket path across PHP versions so nginx.conf doesn't
@@ -26,7 +27,9 @@ RUN PHP_INI_DIR=$(ls -d /etc/php/*/fpm | head -n1) \
     && sed -i 's|^;security.limit_extensions = .*|security.limit_extensions = .php .phtml .phar|' "$PHP_INI_DIR/pool.d/www.conf"
 
 # ROSTER terminal (public portal) + webmail
+# Page templates sit outside the web root: nginx would run any .php under it.
 COPY app/portal/ /var/www/html/portal/
+COPY app/views/ /opt/roster/views/
 COPY app/webmail/ /opt/webmail/
 COPY config/nginx.conf /etc/nginx/sites-available/default
 
@@ -56,9 +59,9 @@ RUN cp /var/www/html/portal/content_${LANG}.php /var/www/html/portal/content.php
 # depends on the umask of whoever ran the build - not something to rely on
 # for security. Lock everything down to sane defaults regardless, then
 # re-loosen only the specific paths that are supposed to be loose below.
-RUN chown -R root:root /var/www/html/portal /opt/webmail /var/backups/roster /etc/nginx/sites-available/default \
-    && find /var/www/html/portal /opt/webmail /var/backups/roster -type d -exec chmod 755 {} \; \
-    && find /var/www/html/portal /opt/webmail /var/backups/roster -type f -exec chmod 644 {} \; \
+RUN chown -R root:root /var/www/html/portal /opt/roster /opt/webmail /var/backups/roster /etc/nginx/sites-available/default \
+    && find /var/www/html/portal /opt/roster /opt/webmail /var/backups/roster -type d -exec chmod 755 {} \; \
+    && find /var/www/html/portal /opt/roster /opt/webmail /var/backups/roster -type f -exec chmod 644 {} \; \
     && chmod 644 /etc/nginx/sites-available/default
 
 # Intentional misconfiguration (carried over from legacy ROSTER deployment):

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ ui.dashboard_h1 }} | {% endblock %}
+{% block main %}
+<main>
+  <h1>{{ ui.dashboard_h1 }}</h1>
+  <table class="records">
+    <thead><tr><th scope="col">{{ ui.column_id }}</th><th scope="col">{{ ui.column_title }}</th><th scope="col">{{ ui.column_date }}</th></tr></thead>
+    <tbody>
+      {% for r in records %}
+      <tr><td>{{ r.id }}</td><th scope="row"><a href="/records/{{ r.id }}">{{ r.title }}</a></th><td>{{ r.date }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <section>
+    <h2>{{ ui.terminal_status }}</h2>
+    <dl>
+      {% for label, value in status %}
+      <div><dt>{{ label }}</dt> <dd>{{ value }}</dd></div>
+      {% endfor %}
+    </dl>
+  </section>
+</main>
+{% endblock %}

@@ -9,6 +9,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     samba \
     python3 \
     python3-pip \
+    python3-jinja2 \
     && rm -rf /var/lib/apt/lists/*
 
 COPY smb/smb.conf /etc/samba/smb.conf
@@ -52,6 +53,7 @@ RUN chmod 600 /home/sysadmin/.ssh/authorized_keys \
 COPY app/admin/admin_panel.py /opt/admin/app.py
 COPY app/admin/content_en.py app/admin/content_zh.py /opt/admin/
 COPY app/admin/assets/ /opt/admin/assets/
+COPY app/admin/templates/ /opt/admin/templates/
 RUN cp /opt/admin/content_${LANG}.py /opt/admin/content.py \
     && rm -f /opt/admin/content_en.py /opt/admin/content_zh.py
 # app.py/content.py/assets stay root-owned and read-only; the directory

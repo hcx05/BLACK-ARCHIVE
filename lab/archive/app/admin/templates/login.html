@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block session %}{% endblock %}
+{% block main %}
+<main class="login">
+  <p class="warning">{{ ui.login_warning }}</p>
+  {% if denied %}
+  <p class="denied" role="alert">{{ ui.access_denied }}</p>
+  {% endif %}
+  <form method="POST" action="/login">
+    <label for="username">{{ ui.placeholder_user }}</label>
+    <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="password">{{ ui.placeholder_pass }}</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">{{ ui.access_button }}</button>
+  </form>
+</main>
+{% endblock %}
