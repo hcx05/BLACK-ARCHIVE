@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.webp" alt="BLACK ARCHIVE: an intentionally vulnerable multi-host lab" width="100%">
+  <img src="docs/images/banner.webp" alt="BLACK ARCHIVE: a cyber investigation game" width="100%">
 </p>
 
 <p align="center">
