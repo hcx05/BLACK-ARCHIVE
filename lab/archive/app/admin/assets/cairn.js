@@ -56,12 +56,16 @@ if (filter) {
   for (const row of $$('.climate dl div')) {
     const { base, swing, unit } = row.dataset;
     const N = 45;
-    let drift = 0;
-    const next = () => {
-      drift = drift * 0.86 + (Math.random() - 0.5) * swing * 0.7;
-      return +base + drift;
+    const STEP = 4000;
+    // A reading depends only on its time slot, so the history is the same
+    // after a reload.
+    const wave = (slot, period, shift) => Math.sin((slot / period + shift) * 2 * Math.PI);
+    const reading = (slot) => +base + swing * (0.4 * wave(slot, 53, base / 7) + 0.25 * wave(slot, 17.3, 0.2) + 0.15 * wave(slot, 5.1, 0.6));
+    const history = () => {
+      const last = Math.floor(Date.now() / STEP);
+      return Array.from({ length: N }, (_, i) => reading(last - N + 1 + i));
     };
-    const points = Array.from({ length: N }, next);
+    let points = history();
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 120 28');
     svg.setAttribute('preserveAspectRatio', 'none');
@@ -80,7 +84,7 @@ if (filter) {
     });
     svg.addEventListener('pointerleave', () => { hover = null; draw(); });
     draw();
-    setInterval(() => { if (!document.hidden) { points.push(next()); points.shift(); draw(); } }, 4000);
+    setInterval(() => { if (!document.hidden) { points = history(); draw(); } }, STEP);
   }
 }
 
@@ -94,8 +98,8 @@ if (film) {
   $('.controls', film).hidden = false;
 
   const swap = (button) => {
-    const text = button.textContent;
-    button.textContent = button.dataset.other;
+    const label = $('span', button), text = label.textContent;
+    label.textContent = button.dataset.other;
     button.dataset.other = text;
   };
   const polarity = $('#polarity');

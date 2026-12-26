@@ -3,6 +3,7 @@
 import hashlib
 import pathlib
 import secrets
+import zlib
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import parse_qs, urlparse
 
@@ -56,6 +57,41 @@ STATIC = {
 PHOTOS = {"t.reyes@ocpa.unsc.mil": "/ui/t_reyes.jpg"}
 
 
+# Labels are filed by sender. Personal mail stays without one.
+LABELS = {
+    "facilities": ("facilities", "cafeteria", "mailroom"),
+    "systems": ("systems", "t.reyes"),
+    "hr": ("hr", "payroll", "travel"),
+    "security": ("security",),
+    "records": ("records",),
+}
+
+
+def label(addr):
+    sender = addr.split("@")[0]
+    return next((name for name, senders in LABELS.items() if sender in senders), "")
+
+
+def hue(addr):
+    return zlib.crc32(addr.encode()) % 360
+
+
+def short_date(date):
+    """Time for today's mail, no year for this year's, as in the list of
+    any mail client."""
+    if date.startswith("2555-03-20 "):
+        return date[11:]
+    return date[5:10] if date.startswith("2555") else date[:10]
+
+
+def snippet(body):
+    """The start of a message as one line, without the greeting."""
+    parts = [p for p in body.split("\n\n") if p.strip() and not p.startswith(">")]
+    if len(parts) > 1 and len(parts[0]) < 24:
+        parts = parts[1:]
+    return " ".join(" ".join(parts).split())[:160]
+
+
 def initials(addr):
     parts = addr.split("@")[0].split(".")
     return "".join(p[0] for p in parts[:2] if p).upper()
@@ -80,7 +116,8 @@ templates = Environment(
     loader=FileSystemLoader(HERE / "templates"),
     autoescape=True, trim_blocks=True, lstrip_blocks=True, undefined=StrictUndefined,
 )
-templates.filters.update(initials=initials, quote_runs=quote_runs)
+templates.filters.update(
+    initials=initials, quote_runs=quote_runs, label=label, hue=hue, short_date=short_date, snippet=snippet)
 
 
 def page(name, **values):
@@ -104,7 +141,7 @@ class WebmailHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
-            self.wfile.write(page("inbox.html", emails=EMAILS + [LATE_MAIL], late=LATE_MAIL, photos=PHOTOS))
+            self.wfile.write(page("inbox.html", emails=EMAILS + [LATE_MAIL], late=LATE_MAIL, photos=PHOTOS, labels=list(LABELS)))
         elif parsed.path in STATIC:
             path, ctype = STATIC[parsed.path]
             try:

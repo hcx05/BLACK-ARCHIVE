@@ -5,6 +5,14 @@ const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const fill = (text, ...values) => values.reduce((t, v) => t.replace('%d', v), text);
 const pad = (n) => String(n).padStart(2, '0');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const toast = $('#toast');
+let hide;
+function say(text) {
+  toast.textContent = text;
+  toast.showPopover();
+  clearTimeout(hide);
+  hide = setTimeout(() => toast.hidePopover(), 4000);
+}
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
 /* ---- clock: Region 4's date, the reader's time of day ---- */
@@ -22,12 +30,12 @@ tick();
 /* ---- motion switch: one state for video, chart and static ---- */
 let moving = !calm.matches && localStorage.getItem('motion') !== 'off';
 const switches = $$('.motion');
-const pauseLabel = switches[0]?.textContent;
+const pauseLabel = $('span', switches[0]).textContent;
 const onMotion = [];
 function setMotion(on) {
   moving = on;
   for (const video of $$('video')) on ? video.play().catch(() => {}) : video.pause();
-  for (const button of switches) button.textContent = on ? pauseLabel : button.dataset.play;
+  for (const button of switches) $('span', button).textContent = on ? pauseLabel : button.dataset.play;
   for (const run of onMotion) run();
 }
 for (const button of switches) {
@@ -72,12 +80,24 @@ for (const canvas of $$('.feed.down canvas')) {
 const services = $('.services');
 if (services) {
   const N = 40;
+  const STEP = 3000;
   const NS = 'http://www.w3.org/2000/svg';
+  // A sample depends only on its time slot, so the history is still there
+  // after a reload or on another page.
+  const noise = (slot, salt) => {
+    let h = Math.imul(slot ^ salt * 0x9e3779b1, 0x85ebca6b);
+    h = Math.imul(h ^ h >>> 13, 0xc2b2ae35);
+    return ((h ^ h >>> 16) >>> 0) / 2 ** 32;
+  };
   for (const row of $$('[data-latency]', services)) {
     const base = +row.dataset.latency;
     const rough = $('.degraded', row) ? 0.55 : 0.16;
-    const next = () => Math.round(base * (1 + (Math.random() - 0.4) * rough) * (Math.random() < 0.06 ? 1.7 : 1));
-    const points = Array.from({ length: N }, next);
+    const sample = (slot) => Math.round(base * (1 + (noise(slot, base) - 0.4) * rough) * (noise(slot, base + 1) < 0.06 ? 1.7 : 1));
+    const history = () => {
+      const last = Math.floor(Date.now() / STEP);
+      return Array.from({ length: N }, (_, i) => sample(last - N + 1 + i));
+    };
+    let points = history();
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', '0 0 120 28');
     svg.setAttribute('preserveAspectRatio', 'none');
@@ -106,10 +126,9 @@ if (services) {
     draw();
     setInterval(() => {
       if (document.hidden) return;
-      points.push(next());
-      points.shift();
+      points = history();
       draw();
-    }, 3000);
+    }, STEP);
   }
 }
 
@@ -229,7 +248,32 @@ if (chart && matchMedia('(width >= 48rem)').matches) {
   for (const type of ['pointerup', 'pointercancel']) canvas.addEventListener(type, () => { held = null; });
 }
 
+/* ---- greeting ---- */
+const greeting = $('.banner h1');
+if (greeting) {
+  const hour = new Date().getHours();
+  greeting.textContent = greeting.dataset[hour < 5 || hour >= 18 ? 'evening' : hour < 12 ? 'morning' : 'afternoon'];
+}
+
 /* ---- shuttles ---- */
+// Minutes until the next departure, and the time it leaves.
+function departure({ every, offset, late }) {
+  const now = new Date();
+  const minute = now.getHours() * 60 + now.getMinutes();
+  const wait = ((+offset + +late - minute) % every + +every) % every;
+  const leaves = (minute + wait) % 1440;
+  return [wait, `${pad(leaves / 60 | 0)}:${pad(leaves % 60)}`];
+}
+const departures = $('.departures');
+if (departures) {
+  const update = () => {
+    const rows = $$('li', departures).map((row) => [row, ...departure(row.dataset)]).sort((a, b) => a[1] - b[1]);
+    for (const [row, wait, at] of rows) $('b', row).textContent = `${at} (${fill(departures.dataset.in, wait)})`;
+    departures.replaceChildren(...rows.map(([row]) => row));
+  };
+  update();
+  setInterval(update, 5000);
+}
 const shuttles = $('.shuttles');
 if (shuttles) {
   for (const cell of $$('.live', shuttles)) cell.hidden = false;
@@ -240,16 +284,13 @@ if (shuttles) {
     if (moving) cell.animate([{ opacity: 0, translate: '0 -.4em' }, { opacity: 1, translate: '0 0' }], { duration: 260, easing: 'ease-out' });
   };
   const update = () => {
-    const now = new Date();
-    const minute = now.getHours() * 60 + now.getMinutes();
     for (const row of $$('tbody tr', shuttles)) {
-      const every = +row.dataset.every, late = +row.dataset.late;
-      const wait = ((+row.dataset.offset + late - minute) % every + every) % every;
-      const leaves = (minute + wait) % 1440;
-      show($('.next', row), `${pad(leaves / 60 | 0)}:${pad(leaves % 60)} (${fill(words.in, wait)})`);
-      const state = $('.state', row);
+      const late = +row.dataset.late;
+      const [wait, at] = departure(row.dataset);
+      show($('.next', row), `${at} (${fill(words.in, wait)})`);
+      const state = row.cells[row.cells.length - 1];
       show(state, wait <= 1 ? words.boarding : late ? fill(words.late, late) : words.ontime);
-      state.className = `live state ${wait <= 1 ? 'ok' : late ? 'degraded' : ''}`;
+      state.className = `live state ${wait <= 1 ? 'ok' : late ? 'degraded' : 'active'}`;
     }
   };
   update();
@@ -289,6 +330,80 @@ for (const table of $$('.sortable')) {
       const text = (row) => row.cells[column].textContent;
       body.append(...[...body.rows].sort((a, b) => text(a).localeCompare(text(b)) * (down ? -1 : 1)));
     });
+  });
+}
+
+/* ---- tickets: opened from a link, or written here ---- */
+const queue = $('#tickets');
+if (queue) {
+  const form = $('#ticket-form');
+  const mine = JSON.parse(localStorage.getItem('tickets') ?? '[]');
+  const names = Object.fromEntries($$('option', form).map((option) => [option.value, option]));
+  // Same shape as the rows the server sends; text only ever goes in as text.
+  const add = (ticket) => {
+    const model = $('details[data-state="open"]', queue) ?? $('details', queue);
+    const row = model.cloneNode(true);
+    const [tile, words] = $$('summary > span', row);
+    row.id = ticket.id;
+    row.open = false;
+    row.dataset.state = 'open';
+    $('.high', row)?.remove();
+    tile.className = `tile ${ticket.team}`;
+    $('use', tile).setAttribute('href', `assets/ui/icons.svg#${names[ticket.team].dataset.icon}`);
+    $('strong', words).textContent = ticket.title;
+    $('small', words).textContent = `${ticket.id}, ${names[ticket.team].textContent}, ${clock.dataset.date}`;
+    const entry = $('.log li', row);
+    const log = [[form.dataset.you, ticket.text], [names[ticket.team].textContent, form.dataset.auto]].map(([who, text]) => {
+      const item = entry.cloneNode(true);
+      $('strong', item).textContent = who;
+      $('time', item).textContent = ticket.when;
+      $('p', item).textContent = text;
+      return item;
+    });
+    $('.log', row).replaceChildren(...log);
+    queue.prepend(row);
+    return row;
+  };
+  for (const ticket of mine) add(ticket);
+  $('#ticket-new').hidden = false;
+  form.addEventListener('close', () => {
+    if (form.returnValue !== 'send') return;
+    const [title, team, text] = ['#t-title', '#t-team', '#t-text'].map((id) => $(id).value);
+    const now = new Date();
+    const ticket = { id: `SUP-${3319 + mine.length}`, title, team, text, when: `${clock.dataset.date.slice(5)} ${pad(now.getHours())}:${pad(now.getMinutes())}` };
+    mine.push(ticket);
+    localStorage.setItem('tickets', JSON.stringify(mine));
+    add(ticket).open = true;
+    $('form', form).reset();
+    form.returnValue = '';
+    document.dispatchEvent(new CustomEvent('tickets'));
+    say(form.dataset.done.replace('%s', ticket.id));
+  });
+  const reveal = () => {
+    const target = location.hash.startsWith('#SUP-') && document.getElementById(location.hash.slice(1));
+    if (target) { target.open = true; target.scrollIntoView({ block: 'center' }); }
+  };
+  addEventListener('hashchange', reveal);
+  reveal();
+}
+
+/* ---- copy a case reference ---- */
+const copy = $('#copy');
+if (copy) {
+  copy.addEventListener('click', async () => {
+    const { text, done } = copy.dataset;
+    // The clipboard API needs https, which these terminals do not have.
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const field = Object.assign(document.createElement('textarea'), { value: text });
+      copy.after(field);
+      field.select();
+      document.execCommand('copy');
+      field.remove();
+      copy.focus();
+    }
+    say(done);
   });
 }
 

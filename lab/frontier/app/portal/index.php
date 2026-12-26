@@ -7,6 +7,7 @@
 declare(strict_types=1);
 
 const VIEWS = '/opt/roster/views';
+const DATA = '/opt/roster/data';
 
 // The day it is at Region 4; the page clock adds the reader's time of day.
 const STATION_DATE = '2555-03-20';
@@ -17,6 +18,7 @@ const STATION_WEEKDAY = 3; // Thursday, as an index into $MENU
 // disclose the existence of; internal transfer/disposition detail lives
 // on other systems entirely.
 require __DIR__ . '/content.php';
+require DATA . '/cases.php';
 
 function e(string|int $text): string {
     return htmlspecialchars((string) $text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -33,6 +35,24 @@ function render(string $view, array $vars): string {
     ob_start();
     require VIEWS . "/$view.php";
     return ob_get_clean();
+}
+
+function icon(string $name): string {
+    return '<svg class="icon" aria-hidden="true"><use href="assets/ui/icons.svg#' . $name . '"/></svg>';
+}
+
+// Round badge with a person's initials, in a colour that stays the same for them.
+function avatar(string $name): string {
+    preg_match_all('/\b\p{Lu}/u', $name, $m);
+    return '<span class="avatar" aria-hidden="true" style="--hue:' . crc32($name) % 360 . '">' . e(implode('', array_slice($m[0], 0, 2))) . '</span>';
+}
+
+// An index entry together with its working file.
+function with_file(array $rec, array $files): array {
+    $rec += $files[$rec['case_ref']];
+    $rec['log'] = array_map(fn($line) => explode(' ', $line), $rec['log']);
+    $rec['changed'] = end($rec['log'])[0];
+    return $rec;
 }
 
 // Public cases per colony, for the chart on the home page and the search page.
@@ -53,17 +73,49 @@ $title = $NAV[$page] ?? $UNLISTED[$page] ?? $STR['page_title_not_found'];
 $request_host = explode(':', $_SERVER['HTTP_HOST'] ?? '')[0];
 $webmail_url = "http://$request_host:" . (getenv('WEBMAIL_PORT') ?: '8025');
 
-$vars = compact('STR', 'NAV', 'page', 'title', 'webmail_url') + array('crumbs' => array());
+$index = array_map(fn($rec) => with_file($rec, $CASES), $DEPENDENT_INDEX);
+$followed = array_values(array_filter($index, fn($rec) => in_array($rec['case_ref'], $FOLLOWED, true)));
+usort($followed, fn($a, $b) => strcmp($b['changed'], $a['changed']));
+$open_tickets = count(array_filter($TICKETS, fn($t) => $t['state'] === 'open'));
+
+$vars = compact('STR', 'NAV', 'page', 'title', 'webmail_url', 'followed', 'open_tickets') + array('crumbs' => array(), 'alerts' => $ALERTS);
 
 switch ($page) {
     case 'home':
         $view = 'home';
         $vars['services'] = $SERVICES;
-        $vars['notices'] = $NOTICES;
-        $vars['stats'] = $STATS;
+        // Pinned first, then the newest.
+        $pinned = array_filter($NOTICES, fn($n) => isset($n['pinned']));
+        $vars['notices'] = array_slice(array_merge($pinned, array_filter($NOTICES, fn($n) => !isset($n['pinned']))), 0, 7);
+        $states = array_count_values(array_column($index, 'state'));
+        $vars['stats'] = array(
+            array('id-card', 'stat_listed', count($index), '?page=search'),
+            array('users', 'stat_active', $states['active'] + $states['follow'], '?page=search'),
+            array('mail-warning', 'stat_follow', $states['follow'], '?page=search'),
+            array('ticket', 'stat_tickets', $open_tickets, '?page=notes#queue'),
+        );
+        $vars['shuttles'] = $SHUTTLES;
+        $vars['dishes'] = array_values($MENU)[STATION_WEEKDAY];
         $vars['cameras'] = array_slice($CAMERAS, 0, 2);
         $vars['colonies'] = colonies($DEPENDENT_INDEX);
         $vars['tip'] = $TIPS[intval(date('j')) % count($TIPS)];
+        break;
+
+    case 'notices':
+        $view = 'notices';
+        $vars['notices'] = $NOTICES;
+        $ref = param($_GET, 'n');
+        foreach ($NOTICES as $i => $n) {
+            if ($n['ref'] === $ref) {
+                $view = 'notice';
+                $vars['n'] = $n;
+                $vars['newer'] = $NOTICES[$i - 1] ?? null;
+                $vars['older'] = $NOTICES[$i + 1] ?? null;
+                $vars['crumbs'] = array('?page=notices' => $title);
+                $vars['title'] = $n['title'];
+                break;
+            }
+        }
         break;
 
     case 'search':
@@ -71,10 +123,11 @@ switch ($page) {
         // (no filesystem/DB access, no substring match) - safe regardless
         // of what's in $_GET['case'].
         $detail_ref = param($_GET, 'case');
-        foreach ($DEPENDENT_INDEX as $rec) {
+        foreach ($index as $rec) {
             if ($rec['case_ref'] === $detail_ref) {
                 $view = 'record';
                 $vars['rec'] = $rec;
+                $vars += array('events' => $EVENTS, 'letters' => $LETTERS, 'leaves' => $LEAVES, 'is_followed' => in_array($rec['case_ref'], $FOLLOWED, true));
                 $vars['crumbs'] = array('?page=search' => $title);
                 $vars['title'] = $rec['name'];
                 break 2;
@@ -86,7 +139,7 @@ switch ($page) {
         $needle = strtolower($query);
         $hits = array();
         if ($needle !== '') {
-            foreach ($DEPENDENT_INDEX as $rec) {
+            foreach ($index as $rec) {
                 $haystack = strtolower($rec['name'] . ' ' . $rec['colony'] . ' ' . $rec['case_ref']);
                 if (strpos($haystack, $needle) !== false) {
                     $hits[] = $rec;

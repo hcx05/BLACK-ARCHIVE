@@ -61,6 +61,7 @@ $DEPENDENT_INDEX = array(
 
 $NAV = array(
     'home' => 'Home',
+    'notices' => 'Notices',
     'search' => 'Dependent Status Index',
     'ping' => 'Network Diagnostics',
     'notes' => 'Support Tickets',
@@ -87,22 +88,88 @@ $TIPS = array(
     'Scanned intake files over 25MB may time out on upload. Split large case files before submitting.',
 );
 
+// pinned: stays on the home page. body: one entry per paragraph.
 $NOTICES = array(
-    array('date' => '2555-03-20', 'from' => 'facilities', 'text' => 'Loading dock camera is still offline. The vendor has been out twice. Deliveries should ring the bell, not wave.'),
-    array('date' => '2555-03-19', 'from' => 'hr', 'text' => 'Annual badge photo retake week - sign-up sheet at the Facilities desk, Building 2.'),
-    array('date' => '2555-03-18', 'from' => 'systems', 'text' => 'Scheduled maintenance window, Sun 0200-0400 - terminal may be briefly unavailable.'),
-    array('date' => '2555-03-17', 'from' => 'facilities', 'text' => 'Found in the Building 3 stairwell: one left glove, grey, child size. At the Facilities desk until Friday.'),
-    array('date' => '2555-03-16', 'from' => 'hr', 'text' => 'Travel claims for the Tribute site visit need the original receipts. Photos of receipts are not receipts.'),
-    array('date' => '2555-03-14', 'from' => 'facilities', 'text' => 'Cafeteria closed for deep clean, Thu 1100-1400. Vending machines on 2nd and 4th floor unaffected.'),
-    array('date' => '2555-03-13', 'from' => 'security', 'text' => 'Tailgating at the Lot C turnstile is up again. One badge, one person, including people you know.'),
-    array('date' => '2555-03-11', 'from' => 'facilities', 'text' => 'Building 3 elevator inspection, Wed 0800-1200 - use the east stairwell during that window.'),
-    array('date' => '2555-03-09', 'from' => 'facilities', 'text' => 'Water shutoff, Building 4, Tue 0600-0900 - see Support Tickets for details.'),
-    array('date' => '2555-03-08', 'from' => 'records', 'text' => 'Address verification letters for Gao go out this week. Expect a slow phone queue until the 22nd.'),
-    array('date' => '2555-03-06', 'from' => 'facilities', 'text' => 'Lot C resurfacing complete. Standard permit parking resumes Monday.'),
-    array('date' => '2555-03-04', 'from' => 'systems', 'text' => 'The clock in conference room 2B runs eleven minutes fast. It is not on the network and we do not know how to set it.'),
-    array('date' => '2555-02-27', 'from' => 'records', 'text' => 'Reminder: Case File Intake is the only channel for adding or amending documentation on an existing case. Records cannot act on paperwork received any other way.'),
-    array('date' => '2555-02-24', 'from' => 'security', 'text' => 'Visitor lanyards are green from 1 March. Hand in blue ones at either front desk.'),
-    array('date' => '2555-02-19', 'from' => 'hr', 'text' => 'Region 4 quarterly all-hands moved to the 25th, same time, same room.'),
+    array('date' => '2555-03-20', 'from' => 'facilities', 'ref' => 'FAC-2555-041', 'for' => 'Building 2, Mail room', 'title' => 'Loading dock camera offline',
+          'body' => array(
+              'Camera 09 at the loading dock remains out of service. The vendor has attended twice (18 and 19 March) and has requested a replacement unit.',
+              'Until further notice, drivers should use the intercom at the dock door. Deliveries are not to be left unattended.',
+              'Progress is recorded in ticket SUP-3318.',
+          )),
+    array('date' => '2555-03-19', 'from' => 'hr', 'ref' => 'HR-2555-018', 'for' => 'All staff', 'title' => 'Annual badge photographs, 24 to 28 March',
+          'body' => array(
+              'Badge photographs for the 2555/56 period will be taken from Monday 24 to Friday 28 March, 0900-1130 and 1330-1600, at the Facilities desk, Building 2.',
+              'Staff whose badge number ends in 0 to 4 should attend on Monday or Tuesday. Staff whose badge number ends in 5 to 9 should attend on Wednesday or Thursday. Friday is reserved for staff who were on leave.',
+              'Badges with a photograph older than 36 months will stop opening doors on 1 May.',
+          )),
+    array('date' => '2555-03-18', 'from' => 'systems', 'ref' => 'SYS-2555-027', 'for' => 'All staff', 'title' => 'Scheduled maintenance, Sunday 0200-0400',
+          'body' => array(
+              'Routine maintenance will be carried out on Sunday 23 March between 0200 and 0400 local time.',
+              'Affected: ROSTER Terminal, Webmail Gateway, LEDGER Sync. Services may be unavailable for up to 20 minutes at a time. Telephones are not affected.',
+              'Please save open work before leaving on Saturday. No action is required on Monday.',
+          )),
+    array('date' => '2555-03-17', 'from' => 'facilities', 'ref' => 'FAC-2555-040', 'for' => 'Building 3', 'title' => 'Found property, Building 3 stairwell',
+          'body' => array(
+              'One child\'s glove, left hand, grey, was handed in on 17 March. It can be collected from the Facilities desk, Building 2, until Friday 21 March.',
+              'Unclaimed items are transferred to the Security desk and held for ninety days.',
+          )),
+    array('date' => '2555-03-17', 'from' => 'hr', 'ref' => 'HR-2555-017', 'for' => 'Staff who travelled to Tribute', 'title' => 'Tribute site visit: outstanding travel claims',
+          'body' => array(
+              'Travel claims for the Tribute site visit (3 to 7 March) must be submitted with original receipts by 31 March.',
+              'Photographs of receipts cannot be accepted. If a receipt has been lost, attach form T-14 signed by the head of section.',
+              'Claims received after 31 March will be processed in the second quarter.',
+          )),
+    array('date' => '2555-03-14', 'from' => 'facilities', 'ref' => 'FAC-2555-038', 'for' => 'All staff', 'title' => 'Cafeteria closed for cleaning, Thursday 1100-1400',
+          'body' => array(
+              'The cafeteria in Building 2 will close at 1100 on Thursday 20 March for a scheduled deep clean and will reopen on Friday at 0630.',
+              'Soup and cold sandwiches are available until 1100. Vending machines on the 2nd and 4th floors are not affected.',
+          )),
+    array('date' => '2555-03-13', 'from' => 'security', 'ref' => 'SEC-2555-011', 'for' => 'All staff', 'title' => 'Use of badges at the Lot C turnstile',
+          'body' => array(
+              'Spot checks in February recorded 61 instances of more than one person passing the Lot C turnstile on a single badge.',
+              'Each person must use their own badge on entry and exit. This includes colleagues known to one another. Staff who have forgotten their badge should report to the Security desk for a day pass.',
+              'Checks will continue through April.',
+          )),
+    array('date' => '2555-03-11', 'from' => 'facilities', 'ref' => 'FAC-2555-036', 'for' => 'Building 3', 'title' => 'Building 3 elevator inspection',
+          'body' => array(
+              'The annual inspection of the Building 3 elevator takes place on Wednesday 0800-1200. The elevator will not be available during this time.',
+              'Please use the east stairwell. Staff who cannot use the stairs should call Facilities on 4400 the day before.',
+          )),
+    array('date' => '2555-03-10', 'from' => 'facilities', 'ref' => 'FAC-2555-035', 'for' => 'Building 4', 'title' => 'Water shutoff, Building 4, Tuesday 0600-0900',
+          'body' => array(
+              'Water to all floors of Building 4 will be shut off on Tuesday 0600-0900 to replace a valve on the third floor.',
+              'Toilets and the kitchen in Building 2 remain available. For follow-up see Support Tickets.',
+          )),
+    array('date' => '2555-03-07', 'from' => 'records', 'ref' => 'REC-2555-009', 'for' => 'Case Services', 'title' => 'Address verification, Gao: letters sent',
+          'body' => array(
+              'Address verification letters for dependents registered on Gao were sent on 7 March. Replies are due by 21 March.',
+              'Case Services should expect a higher number of calls on 4100 during this period. Enter confirmed addresses on the day they are received.',
+              'Returned letters are to be recorded in the case and sent once more before any other step is taken.',
+          )),
+    array('date' => '2555-03-06', 'from' => 'facilities', 'ref' => 'FAC-2555-033', 'for' => 'Permit holders', 'title' => 'Lot C resurfacing completed',
+          'body' => array(
+              'Resurfacing of Lot C is complete. Standard permit parking resumes on Monday 10 March.',
+              'Temporary permits for Lots A and B expire on the same date.',
+          )),
+    array('date' => '2555-03-04', 'from' => 'systems', 'ref' => 'SYS-2555-024', 'for' => 'All staff', 'title' => 'Clock in conference room 2B',
+          'body' => array(
+              'The wall clock in conference room 2B is eleven minutes fast. It is not connected to the network and cannot be corrected centrally.',
+              'Facilities has been asked to replace it. Please use the time shown on the booking panel.',
+          )),
+    array('date' => '2555-02-27', 'from' => 'records', 'ref' => 'REC-2555-007', 'for' => 'Case Services, Records', 'title' => 'Adding documents to an existing case', 'pinned' => true,
+          'body' => array(
+              'Reminder: Case File Intake is the only channel for adding or amending documentation on an existing case. Records cannot act on paperwork received any other way.',
+          )),
+    array('date' => '2555-02-24', 'from' => 'security', 'ref' => 'SEC-2555-008', 'for' => 'All staff, visitors', 'title' => 'Visitor lanyards from 1 March',
+          'body' => array(
+              'Visitor lanyards will be green from 1 March. Blue lanyards are no longer valid after that date.',
+              'Hand in blue lanyards at the front desk of Building 2 or Building 4.',
+          )),
+    array('date' => '2555-02-19', 'from' => 'hr', 'ref' => 'HR-2555-012', 'for' => 'All staff', 'title' => 'Quarterly all-hands moved to 25 February',
+          'body' => array(
+              'The Region 4 quarterly all-hands has been moved from 24 to 25 February. The time (1000) and room (Building 3, main hall) are unchanged.',
+              'Calendar invitations have been updated. Sections that cannot release all staff should send at least one representative.',
+          )),
 );
 
 // Site cameras, looped recordings under assets/ui. No file: camera is down.
@@ -125,10 +192,10 @@ $SHUTTLES = array(
 
 $MENU = array(
     'Monday' => array('Lentil soup', 'Pasta bake', 'Grilled moa and rice'),
-    'Tuesday' => array('Tomato soup', 'Bean chilli', 'Fish pie, probably fish'),
+    'Tuesday' => array('Tomato soup', 'Bean chilli', 'Fish pie'),
     'Wednesday' => array('Leek and potato soup', 'Noodles with greens', 'Moa stew'),
     'Thursday' => array('Soup only, kitchen closes 1100', 'Cold sandwiches'),
-    'Friday' => array('Mushroom soup', 'Curry, mild', 'Curry, not mild', 'Leftover moa'),
+    'Friday' => array('Mushroom soup', 'Curry, mild', 'Curry, not mild', 'Moa hash'),
 );
 
 $DIRECTORY = array(
@@ -148,25 +215,175 @@ $DIRECTORY = array(
     array('name' => 'Interpreting', 'ext' => '4180', 'where' => 'Building 4, 1st floor', 'hours' => '0900-1700'),
 );
 
-// Three are open, which is the number the home page gives.
 $TICKETS = array(
-    array('id' => 'SUP-3318', 'date' => '2555-03-18', 'state' => 'open', 'team' => 'Facilities', 'title' => 'Loading dock camera: no signal', 'log' => array(array('who' => 'Dock', 'text' => 'Picture went out around 0540. Power light is on.'), array('who' => 'Facilities', 'text' => 'Vendor swapped the cable. Vendor now says it was not the cable.'))),
-    array('id' => 'SUP-3315', 'date' => '2555-03-17', 'state' => 'open', 'team' => 'Systems', 'title' => 'Intake scanner jams on wide-format paper', 'log' => array(array('who' => 'Records', 'text' => 'Third time this week. It eats the corner and then says the tray is empty.'), array('who' => 'Systems', 'text' => 'Rollers ordered. Trim to standard width until then.'))),
-    array('id' => 'SUP-3309', 'date' => '2555-03-14', 'state' => 'open', 'team' => 'Facilities', 'title' => 'Building 4, 3rd floor: hot water is only hot', 'log' => array(array('who' => 'HR', 'text' => 'There is no cold. The label says cold.'), array('who' => 'Facilities', 'text' => 'Valve fitted backwards after last week\'s shutoff. Plumber booked for Tuesday.'))),
-    array('id' => 'SUP-3301', 'date' => '2555-03-12', 'state' => 'closed', 'team' => 'Systems', 'title' => 'Index search slow on Monday mornings', 'log' => array(array('who' => 'Case Services', 'text' => 'Takes eight or nine seconds before 0900.'), array('who' => 'Systems', 'text' => 'Weekend backup was still running. Moved to Saturday.'))),
-    array('id' => 'SUP-3297', 'date' => '2555-03-11', 'state' => 'closed', 'team' => 'Facilities', 'title' => 'Chair in 2B sinks', 'log' => array(array('who' => 'Case Services', 'text' => 'Slowly. You do not notice until you cannot see the table.'), array('who' => 'Facilities', 'text' => 'Replaced. Please stop moving the old one back in.'))),
-    array('id' => 'SUP-3290', 'date' => '2555-03-07', 'state' => 'closed', 'team' => 'Systems', 'title' => 'Booking calendar shows Tribute time', 'log' => array(array('who' => 'HR', 'text' => 'All-hands is showing as 0300.'), array('who' => 'Systems', 'text' => 'Region setting was reset by the update. Fixed for everyone, sign in again.'))),
-    array('id' => 'SUP-3284', 'date' => '2555-03-05', 'state' => 'closed', 'team' => 'Security', 'title' => 'Lot C gate opens for anyone', 'log' => array(array('who' => 'Security', 'text' => 'Including a delivery drone.'), array('who' => 'Facilities', 'text' => 'Sensor was looking at its own reflection in a puddle. Re-aimed.'))),
-    array('id' => 'SUP-3279', 'date' => '2555-03-03', 'state' => 'closed', 'team' => 'Facilities', 'title' => 'Coffee machine, 4th floor, descale light', 'log' => array(array('who' => 'HR', 'text' => 'It has been on since January.'), array('who' => 'Facilities', 'text' => 'Descaled. The light is a separate problem.'))),
-    array('id' => 'SUP-3266', 'date' => '2555-02-26', 'state' => 'closed', 'team' => 'Systems', 'title' => 'Printer on 2nd floor prints everything in light grey', 'log' => array(array('who' => 'Records', 'text' => 'Darker toner is out again.'), array('who' => 'Systems', 'text' => 'Replacement printer approved. Ships in March.'))),
-    array('id' => 'SUP-3251', 'date' => '2555-02-20', 'state' => 'closed', 'team' => 'Security', 'title' => 'Badge reader, east stairwell, beeps twice', 'log' => array(array('who' => 'Security', 'text' => 'One beep is accepted, two is refused, this one does both.'), array('who' => 'Systems', 'text' => 'Firmware updated.'))),
+    array('id' => 'SUP-3318', 'date' => '2555-03-18', 'state' => 'open', 'team' => 'facilities', 'priority' => 'high', 'title' => 'Loading dock camera: no signal', 'log' => array(
+        array('when' => '03-18 06:12', 'who' => 'dock', 'text' => 'Picture lost at about 0540. Power light is on.'),
+        array('when' => '03-18 09:30', 'who' => 'facilities', 'text' => 'Vendor informed. First visit booked for today.'),
+        array('when' => '03-19 15:05', 'who' => 'facilities', 'text' => 'Cable replaced, no change. Vendor requests replacement unit.'),
+    )),
+    array('id' => 'SUP-3317', 'date' => '2555-03-18', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => 'Second monitor, desk 12', 'log' => array(
+        array('when' => '03-18 08:44', 'who' => 'cases', 'text' => 'Requesting a second monitor. Approved by head of section.'),
+        array('when' => '03-18 14:20', 'who' => 'systems', 'text' => 'Delivered and connected.'),
+    )),
+    array('id' => 'SUP-3315', 'date' => '2555-03-17', 'state' => 'open', 'team' => 'systems', 'priority' => 'normal', 'title' => 'Intake scanner jams on wide-format paper', 'log' => array(
+        array('when' => '03-17 10:02', 'who' => 'records', 'text' => 'Third time this week. Tray sensor then reports empty.'),
+        array('when' => '03-17 11:40', 'who' => 'systems', 'text' => 'Rollers ordered, delivery 24 March. Trim to standard width until then.'),
+    )),
+    array('id' => 'SUP-3313', 'date' => '2555-03-17', 'state' => 'closed', 'team' => 'systems', 'priority' => 'low', 'title' => 'Duplicate of SUP-3301', 'log' => array(
+        array('when' => '03-17 08:51', 'who' => 'cases', 'text' => 'Index slow again this morning.'),
+        array('when' => '03-17 09:15', 'who' => 'systems', 'text' => 'Merged with SUP-3301.'),
+    )),
+    array('id' => 'SUP-3309', 'date' => '2555-03-14', 'state' => 'open', 'team' => 'facilities', 'priority' => 'normal', 'title' => 'Building 4, 3rd floor: no cold water', 'log' => array(
+        array('when' => '03-14 08:20', 'who' => 'hr', 'text' => 'Both taps run hot since the shutoff on Tuesday.'),
+        array('when' => '03-14 13:10', 'who' => 'facilities', 'text' => 'Valve fitted the wrong way round. Plumber booked for 24 March.'),
+    )),
+    array('id' => 'SUP-3301', 'date' => '2555-03-12', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => 'Index search slow on Monday mornings', 'log' => array(
+        array('when' => '03-12 08:58', 'who' => 'cases', 'text' => 'Eight to nine seconds per search before 0900.'),
+        array('when' => '03-17 09:15', 'who' => 'systems', 'text' => 'Weekend backup overran. Moved to Saturday.'),
+    )),
+    array('id' => 'SUP-3297', 'date' => '2555-03-11', 'state' => 'closed', 'team' => 'facilities', 'priority' => 'low', 'title' => 'Chair in conference room 2B', 'log' => array(
+        array('when' => '03-11 09:30', 'who' => 'cases', 'text' => 'Sinks slowly during meetings.'),
+        array('when' => '03-12 10:00', 'who' => 'facilities', 'text' => 'Replaced. Please do not move the old one back in.'),
+    )),
+    array('id' => 'SUP-3290', 'date' => '2555-03-07', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => 'Booking calendar shows Tribute time', 'log' => array(
+        array('when' => '03-07 09:12', 'who' => 'hr', 'text' => 'All-hands is shown at 0300.'),
+        array('when' => '03-07 16:35', 'who' => 'systems', 'text' => 'Region setting was reset by the update. Corrected for all users.'),
+    )),
+    array('id' => 'SUP-3284', 'date' => '2555-03-05', 'state' => 'closed', 'team' => 'security', 'priority' => 'high', 'title' => 'Lot C gate opens without a badge', 'log' => array(
+        array('when' => '03-05 07:05', 'who' => 'security', 'text' => 'Gate opens for any movement, including a delivery drone.'),
+        array('when' => '03-05 11:50', 'who' => 'facilities', 'text' => 'Sensor re-aimed after resurfacing.'),
+    )),
+    array('id' => 'SUP-3279', 'date' => '2555-03-03', 'state' => 'closed', 'team' => 'facilities', 'priority' => 'low', 'title' => 'Coffee machine, 4th floor: descale light', 'log' => array(
+        array('when' => '03-03 08:15', 'who' => 'hr', 'text' => 'Light on since January.'),
+        array('when' => '03-04 10:20', 'who' => 'facilities', 'text' => 'Descaled.'),
+    )),
+    array('id' => 'SUP-3266', 'date' => '2555-02-26', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => '2nd floor printer: output too light', 'log' => array(
+        array('when' => '02-26 10:41', 'who' => 'records', 'text' => 'All pages print light grey.'),
+        array('when' => '02-27 09:05', 'who' => 'systems', 'text' => 'Replacement printer approved, ships in March.'),
+    )),
+    array('id' => 'SUP-3251', 'date' => '2555-02-20', 'state' => 'closed', 'team' => 'security', 'priority' => 'normal', 'title' => 'Badge reader, east stairwell', 'log' => array(
+        array('when' => '02-20 07:48', 'who' => 'security', 'text' => 'Accepts and refuses the same badge.'),
+        array('when' => '02-21 15:30', 'who' => 'systems', 'text' => 'Firmware updated.'),
+    )),
 );
 
-$STATS = array(
-    'Active dependent cases' => 142,
-    'Closed this quarter' => 38,
-    'Pending review' => 6,
-    'Open support tickets' => 3,
+// Words for the event codes in data/cases.php.
+$EVENTS = array(
+    'migrated' => 'Record imported from the previous index',
+    'indexed' => 'Index entry checked, no change',
+    'opened' => 'Case opened',
+    'review' => 'Annual review, no change',
+    'phone' => 'Guardian called, no answer',
+    'notice18' => 'Notice of end of dependent status sent',
+    'aged' => 'Dependent status ended, case closed',
+    'address_sent' => 'Address verification letter sent',
+    'address_new' => 'New address received, off-colony',
+    'address_ok' => 'Address confirmed by guardian',
+    'returned' => 'Letter returned, addressee not found',
+    'relocated' => 'File sent to receiving colony, case closed',
+    'guardian_ask' => 'Guardian change requested',
+    'guardian_form' => 'Guardian change form sent',
+    'guardian_back' => 'Guardian change form received, waiting for check',
+    'reinstated' => 'Guardian reinstated, case closed',
+    'duplicate' => 'Duplicate of a Region 2 file, case closed',
+    'school' => 'School enrolment confirmed',
+    'interpreter' => 'Interpreter requested for next call',
+    'medical' => 'Medical card renewed',
+);
+
+// Letters and forms on file: name and text.
+$LETTERS = array(
+    'address' => array('name' => 'Address verification letter', 'text' => <<<'TEXT'
+OFFICE OF COLONIAL POPULATION AFFAIRS
+Region 4, Case Services
+
+Date:       {date}
+Reference:  {ref}
+Subject:    Address verification
+
+To the guardian of {name},
+
+Our records show the dependent named above as resident on {colony}. We are required to confirm this address at regular intervals.
+
+If the address on the envelope is correct, sign the slip below and return it within fourteen days. If it is not correct, write the new address on the reverse.
+
+If we receive no reply we will write to you once more. Support payments are not affected during this time.
+
+Case Services, extension 4100
+This letter was produced automatically and is valid without a signature.
+TEXT),
+    'review' => array('name' => 'Annual review sheet', 'text' => <<<'TEXT'
+OFFICE OF COLONIAL POPULATION AFFAIRS
+Region 4, Records
+
+ANNUAL REVIEW SHEET                      Form R-3
+
+Case:       {ref}
+Name:       {name}
+Colony:     {colony}
+Date:       {date}
+
+  [x] Identity details unchanged
+  [x] Guardian unchanged
+  [x] Address on file
+  [ ] Documents missing
+  [ ] Referred to another section
+
+Result:     No change. Next review in twelve months.
+TEXT),
+    'school' => array('name' => 'School enrolment confirmation', 'text' => <<<'TEXT'
+CONFIRMATION OF ENROLMENT                Form E-2
+
+This is to confirm that the pupil named below is enrolled for the school year 2554/55.
+
+Pupil:      {name}
+Case:       {ref}
+Colony:     {colony}
+Received:   {date}
+
+Attendance in the previous year: regular.
+
+Stamp of the school office. No signature required.
+TEXT),
+    'guardian' => array('name' => 'Guardian change form, cover letter', 'text' => <<<'TEXT'
+OFFICE OF COLONIAL POPULATION AFFAIRS
+Region 4, Case Services
+
+Date:       {date}
+Reference:  {ref}
+Subject:    Change of guardian
+
+Enclosed is form G-1 for the dependent {name}, {colony}.
+
+The form must be signed by the present guardian and by the new guardian. Attach a copy of both identity cards.
+
+Please note that a change takes effect on the first day of the month after the form has been checked, not on the day it is signed.
+
+Case Services, extension 4100
+TEXT),
+    'notice18' => array('name' => 'Notice of end of dependent status', 'text' => <<<'TEXT'
+OFFICE OF COLONIAL POPULATION AFFAIRS
+Region 4, Case Services
+
+Date:       {date}
+Reference:  {ref}
+Subject:    End of dependent status
+
+Dear {name},
+
+Your dependent status ends on your eighteenth birthday. Your case will be closed on that day. You do not need to do anything.
+
+Your medical card stays valid for a further ninety days. Please apply for your own card with the colonial administration of {colony} in good time.
+
+Case Services, extension 4100
+TEXT),
+);
+
+$ALERTS = array(
+    array('icon' => 'user-round-pen', 'href' => '?page=search&case=OCPA-R4-17730', 'when' => 'Yesterday 16:10', 'title' => 'Clara Nilsen: form received', 'text' => 'Guardian change, waiting for check'),
+    array('icon' => 'ticket', 'href' => '?page=notes#SUP-3318', 'when' => 'Yesterday 15:05', 'title' => 'SUP-3318 updated', 'text' => 'Loading dock camera: no signal'),
+    array('icon' => 'mail-warning', 'href' => '?page=search&case=OCPA-R4-17488', 'when' => '18 March', 'title' => 'Emre Yildiz: letter returned', 'text' => 'Second time, call the guardian'),
+    array('icon' => 'megaphone', 'href' => '?page=notices&n=SYS-2555-027', 'when' => '18 March', 'title' => 'Maintenance on Sunday, 0200-0400', 'text' => 'ROSTER, Webmail, LEDGER Sync'),
 );
 
 $STR = array(
@@ -286,4 +503,74 @@ $STR = array(
     'scan_reading' => 'Reading block %d of 96',
     'scan_failed' => 'Read failed. %d of 96 blocks are damaged on the source media.',
     'sort' => 'Sort by',
+
+    // shell, home, case file, tickets
+    'side_label' => 'Navigation',
+    'side_toggle' => 'Show or hide the sidebar',
+    'side_cases' => 'Cases',
+    'side_followed' => 'Followed cases',
+    'side_recent' => 'Recently opened',
+    'side_recent_none' => 'Nothing opened yet',
+    'side_updated' => 'Updated',
+    'top_search' => 'Name, colony or case reference',
+    'alerts' => 'Notifications',
+    'alerts_read' => 'Mark all as read',
+    'alerts_new' => 'new',
+    'account' => 'Account',
+    'account_name' => 'Duty desk',
+    'account_id' => 'duty-terminal-04',
+    'account_note' => 'Shared terminal. It is signed in with the desk badge and stays signed in.',
+    'density' => 'Compact lists',
+    'good_morning' => 'Good morning',
+    'good_afternoon' => 'Good afternoon',
+    'good_evening' => 'Good evening',
+    'weather' => 'Elysium City, 4 °C, snow after 1700',
+    'q_index' => 'Search the index',
+    'q_ticket' => 'New ticket',
+    'q_shuttles' => 'Shuttle times',
+    'q_directory' => 'Phone directory',
+    'stat_listed' => 'Cases in the public index',
+    'stat_active' => 'Active',
+    'stat_follow' => 'Waiting for a reply',
+    'stat_tickets' => 'Open tickets',
+    'notices_all' => 'All notices',
+    'pinned' => 'Pinned',
+    'notice_ref' => 'Reference',
+    'notice_for' => 'For',
+    'notice_from' => 'Issued by',
+    'notice_date' => 'Date',
+    'notice_newer' => 'Newer',
+    'notice_older' => 'Older',
+    'notice_foot' => 'Questions about this notice go to the issuing section, not to the helpdesk. Notices are kept for twelve months.',
+    'next_shuttles' => 'Next shuttles',
+    'today_menu' => 'Cafeteria today',
+    'follow' => 'Follow',
+    'following' => 'Following',
+    'copy' => 'Copy reference',
+    'copied' => 'Copied',
+    'case_details' => 'Details',
+    'case_desk' => 'Handled by',
+    'case_desk_n' => 'Case Services, desk %d',
+    'case_desk_0' => 'Records, closed files',
+    'case_changed' => 'Last change',
+    'case_ext' => 'Extension',
+    'case_history' => 'History',
+    'case_history_note' => 'Entries from before the 2547 migration were not carried over.',
+    'case_letters' => 'Letters and forms',
+    'case_letters_none' => 'Nothing digitised for this case.',
+    'ticket_new' => 'New ticket',
+    'ticket_title' => 'Subject',
+    'ticket_team' => 'Section',
+    'ticket_text' => 'Description',
+    'ticket_send' => 'Submit',
+    'cancel' => 'Cancel',
+    'ticket_done' => 'Ticket %s created.',
+    'ticket_auto' => 'Received. Tickets are read on business days between 0800 and 1700.',
+    'ticket_you' => 'Duty desk',
+    'prio_high' => 'High',
+    'prio_normal' => 'Normal',
+    'prio_low' => 'Low',
+    'who_dock' => 'Loading dock',
+    'who_cases' => 'Case Services',
+    'shared_notes' => 'Shared notes',
 );

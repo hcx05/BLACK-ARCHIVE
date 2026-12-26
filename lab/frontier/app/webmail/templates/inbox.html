@@ -1,66 +1,74 @@
 {% extends "base.html" %}
 {% macro icon(name) %}<svg class="icon" aria-hidden="true"><use href="/ui/icons.svg#{{ name }}"/></svg>{% endmacro %}
 {% macro tool(name, label, action) %}<button type="button" data-do="{{ action }}" title="{{ label }}" hidden>{{ icon(name) }}<span class="label">{{ label }}</span></button>{% endmacro %}
-{% macro row(id, sender, date, subject, unread=false, files=false, late=false) %}
-<li data-id="{{ id }}"{% if unread %} data-unread{% endif %}{% if late %} data-late hidden{% endif %}><a href="#{{ id }}">
-        <span class="from">{{ sender }}</span>
-        <time datetime="{{ date }}">{{ date }}</time>
+{% macro avatar(addr) %}
+{% if addr in photos %}<img class="avatar" src="{{ photos[addr] }}" width="420" height="524" alt="">
+{%- else %}<span class="avatar" style="--hue:{{ addr | hue }}" aria-hidden="true">{{ addr | initials }}</span>
+{%- endif %}
+{% endmacro %}
+{% macro row(id, addr, date, subject, body, unread=false, files=false, late=false) %}
+<li data-id="{{ id }}" data-label="{{ addr | label }}"{% if unread %} data-unread{% endif %}{% if late %} data-late hidden{% endif %}><a href="#{{ id }}">
+        {{ avatar(addr) }}
+        <span class="from">{{ addr.split("@")[0] }}</span>
+        <time datetime="{{ date }}">{{ date | short_date }}</time>
         <span class="subject">{{ subject }}</span>
-        {% if files %}{{ icon("attach_file") }}{% endif %}
-      </a><button type="button" class="star" aria-pressed="false" aria-label="{{ ui.star }}" hidden>{{ icon("star_outline") }}</button></li>
+        <span class="snippet">{{ body | snippet }}</span>
+        {% if files %}<span class="clip">{{ icon("paperclip") }}{{ files[0].name }}</span>{% endif %}
+      </a><button type="button" class="star" aria-pressed="false" aria-label="{{ ui.star }}" hidden>{{ icon("star") }}</button></li>
 {% endmacro %}
 {% block title %}{{ ui.folder_inbox }} | {% endblock %}
 {% block body %}
 <body class="mail">
-  <header class="menu">
-    <img src="/favicon.png" width="480" height="480" alt="">
-    <button type="button" id="new" hidden>{{ icon("edit") }}<span>{{ ui.compose }}</span></button>
-    <a href="/inbox" aria-current="page">{{ icon("mail") }}<span>{{ ui.brand }}</span></a>
-    <button type="button" id="sign-out" hidden>{{ icon("logout") }}<span>{{ ui.sign_out }}</span></button>
-  </header>
-
   <nav class="folders" aria-label="{{ ui.folders }}">
-    <p class="account">sysadmin</p>
+    <p class="brand"><img src="/favicon.png" width="480" height="480" alt=""><span>{{ ui.brand }}</span></p>
+    <button type="button" id="new" title="{{ ui.compose }}" hidden>{{ icon("pencil") }}<span>{{ ui.compose }}</span></button>
     <ul>
-      {% for key, name, label in [("inbox", "mail", ui.folder_inbox), ("starred", "star", ui.folder_starred), ("drafts", "edit", ui.folder_drafts), ("sent", "send", ui.folder_sent), ("trash", "delete", ui.folder_trash)] %}
-      <li><button type="button" data-folder="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ icon(name) }}<span>{{ label }}</span><output></output></button></li>
+      {% for key, name, words in [("inbox", "inbox", ui.folder_inbox), ("starred", "star", ui.folder_starred), ("drafts", "pencil-line", ui.folder_drafts), ("sent", "send", ui.folder_sent), ("trash", "trash-2", ui.folder_trash)] %}
+      <li><button type="button" data-folder="{{ key }}" title="{{ words }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ icon(name) }}<span>{{ words }}</span><output></output></button></li>
       {% endfor %}
     </ul>
-    <p class="banner">{{ ui.banner }}</p>
+    <h2 id="labels" hidden>{{ ui.labels }}</h2>
+    <ul class="labels" aria-labelledby="labels" hidden>
+      {% for key in labels %}
+      <li><button type="button" class="{{ key }}" data-label="{{ key }}" title="{{ ui["l_" + key] }}" aria-pressed="false">{{ icon("tag") }}<span>{{ ui["l_" + key] }}</span></button></li>
+      {% endfor %}
+    </ul>
+    <div class="storage"><meter min="0" max="4" high="3.2" optimum="0" value="3.4">{{ ui.storage }}</meter><p>{{ ui.storage }}</p></div>
+    <div class="account">
+      {{ avatar("sysadmin@ocpa.unsc.mil") }}
+      <p><strong>sysadmin</strong>{{ ui.account_kind }}</p>
+      <button type="button" id="sign-out" title="{{ ui.sign_out }}" aria-label="{{ ui.sign_out }}" hidden>{{ icon("log-out") }}</button>
+    </div>
   </nav>
 
   <section class="list" aria-labelledby="folder-name">
-    <h1 id="folder-name">{{ ui.folder_inbox }}</h1>
-    <search hidden><input type="search" id="filter" aria-label="{{ ui.filter }}" placeholder="{{ ui.filter }}"></search>
+    <search hidden>{{ icon("search") }}<input type="search" id="filter" aria-label="{{ ui.filter }}" placeholder="{{ ui.filter }}"></search>
+    <header><h1 id="folder-name">{{ ui.folder_inbox }}</h1><p>{{ ui.messages }}: <output id="count">{{ emails | length - 1 }}</output></p></header>
     <ol id="messages">
       {% for m in emails %}
-      {{ row("m%d" % loop.index, m.from.split("@")[0], m.date, m.subject, m.unread is defined, m.files is defined, m is sameas late) }}
+      {{ row("m%d" % loop.index, m.from, m.date, m.subject, m.body, m.unread is defined, m.files | default(false), m is sameas late) }}
       {% endfor %}
     </ol>
     <p id="nothing" data-empty="{{ ui.empty_folder }}" data-no-match="{{ ui.no_match }}" hidden></p>
-    <p class="count">{{ ui.messages }}: <output id="count">{{ emails | length - 1 }}</output></p>
+    <p class="banner">{{ ui.banner }}</p>
   </section>
 
   <main>
-    <div class="blank"><img src="/favicon.png" width="480" height="480" alt=""></div>
+    <div class="blank"><img src="/favicon.png" width="480" height="480" alt=""><p>{{ ui.pick }}</p></div>
     {% for m in emails %}
     <article id="m{{ loop.index }}" tabindex="-1" aria-labelledby="s{{ loop.index }}">
       <div class="toolbar">
-        <a class="back" href="#messages">{{ icon("arrow_back") }}<span class="label">{{ ui.back_to_list }}</span></a>
-        {{ tool("undo", ui.reply, "reply") }}
-        {{ tool("delete", ui.delete, "trash") }}
-        {{ tool("print", ui.print, "print") }}
+        <a class="back" href="#messages">{{ icon("arrow-left") }}<span class="label">{{ ui.back_to_list }}</span></a>
+        {{ tool("reply", ui.reply, "reply") }}
+        {{ tool("trash-2", ui.delete, "trash") }}
+        {{ tool("printer", ui.print, "print") }}
         <span class="gap"></span>
-        {% if not loop.first %}<a class="step" href="#m{{ loop.index - 1 }}" rel="prev">{{ icon("navigate_before") }}<span class="label">{{ ui.previous }}</span></a>{% endif %}
-        {% if loop.revindex > 2 %}<a class="step" href="#m{{ loop.index + 1 }}" rel="next">{{ icon("navigate_next") }}<span class="label">{{ ui.next }}</span></a>{% endif %}
+        {% if not loop.first %}<a class="step" href="#m{{ loop.index - 1 }}" rel="prev">{{ icon("chevron-left") }}<span class="label">{{ ui.previous }}</span></a>{% endif %}
+        {% if loop.revindex > 2 %}<a class="step" href="#m{{ loop.index + 1 }}" rel="next">{{ icon("chevron-right") }}<span class="label">{{ ui.next }}</span></a>{% endif %}
       </div>
       <header>
-        <h2 id="s{{ loop.index }}">{{ m.subject }}</h2>
-        {% if m.from in photos %}
-        <img class="avatar" src="{{ photos[m.from] }}" width="420" height="524" alt="">
-        {% else %}
-        <span class="avatar" aria-hidden="true">{{ m.from | initials }}</span>
-        {% endif %}
+        <h2 id="s{{ loop.index }}">{{ m.subject }}{% if m.from | label %} <span class="tag {{ m.from | label }}">{{ ui["l_" + (m.from | label)] }}</span>{% endif %}</h2>
+        {{ avatar(m.from) }}
         <dl>
           <div><dt>{{ ui.label_from }}</dt> <dd>{{ m.from }}</dd></div>
           <div><dt>{{ ui.label_to }}</dt> <dd>{{ m.to }}</dd></div>
@@ -74,7 +82,7 @@
         {% for f in m.files | default([]) %}
         <figure class="file">
           <a href="{{ f.url }}"><img src="{{ f.url }}" loading="lazy" width="960" height="600" alt=""></a>
-          <figcaption>{{ icon("attach_file") }}<span>{{ f.name }}</span> <span class="size">{{ f.size }}</span></figcaption>
+          <figcaption>{{ icon("paperclip") }}<span>{{ f.name }}</span> <span class="size">{{ f.size }}</span></figcaption>
         </figure>
         {% endfor %}
       </div>
@@ -84,7 +92,7 @@
 
   <dialog id="compose" aria-labelledby="compose-title">
     <form method="dialog">
-      <header><h2 id="compose-title">{{ ui.compose }}</h2><button type="submit" value="close" formnovalidate title="{{ ui.close }}" aria-label="{{ ui.close }}">{{ icon("close") }}</button></header>
+      <header><h2 id="compose-title">{{ ui.compose }}</h2><button type="submit" value="close" formnovalidate title="{{ ui.close }}" aria-label="{{ ui.close }}">{{ icon("x") }}</button></header>
       <label for="c-to">{{ ui.label_to }}</label>
       <input id="c-to" type="email" multiple required autocomplete="off">
       <label for="c-subject">{{ ui.subject }}</label>
@@ -92,26 +100,26 @@
       <label for="c-body">{{ ui.message }}</label>
       <textarea id="c-body" rows="12"></textarea>
       <footer>
-        <button type="submit" value="send">{{ ui.send }}</button>
+        <button type="submit" value="send">{{ icon("send") }}{{ ui.send }}</button>
         <button type="submit" value="draft" class="quiet" formnovalidate>{{ ui.save_draft }}</button>
       </footer>
     </form>
   </dialog>
-  <dialog id="viewer"><form method="dialog"><button title="{{ ui.close }}" aria-label="{{ ui.close }}">{{ icon("close") }}</button></form><img alt=""></dialog>
+  <dialog id="viewer"><form method="dialog"><button title="{{ ui.close }}" aria-label="{{ ui.close }}">{{ icon("x") }}</button></form><img alt=""></dialog>
   <div id="toast" popover="manual" role="status"></div>
 
   {# Mail written in this browser is built from these. #}
-  <template id="t-row">{{ row("", "", "", "") }}</template>
+  <template id="t-row">{{ row("", "", "", "", "") }}</template>
   <template id="t-article">
     <article tabindex="-1">
       <div class="toolbar">
-        <a class="back" href="#messages">{{ icon("arrow_back") }}<span class="label">{{ ui.back_to_list }}</span></a>
-        {{ tool("edit", ui.edit, "edit") }}
-        {{ tool("delete", ui.delete, "trash") }}
+        <a class="back" href="#messages">{{ icon("arrow-left") }}<span class="label">{{ ui.back_to_list }}</span></a>
+        {{ tool("pencil", ui.edit, "edit") }}
+        {{ tool("trash-2", ui.delete, "trash") }}
       </div>
       <header>
         <h2></h2>
-        <span class="avatar" aria-hidden="true"></span>
+        <span class="avatar" style="--hue:0" aria-hidden="true"></span>
         <dl>
           <div><dt>{{ ui.label_from }}</dt> <dd class="f"></dd></div>
           <div><dt>{{ ui.label_to }}</dt> <dd class="t"></dd></div>

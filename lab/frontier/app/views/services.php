@@ -1,10 +1,9 @@
 <p><?= e($STR['services_intro']) ?></p>
-<section class="cameras">
-  <h2><?= e($STR['cams_heading']) ?></h2>
+<section class="card" id="cameras">
+  <div class="bar"><h2><?= e($STR['cams_heading']) ?></h2><button type="button" class="motion chip" data-play="<?= e($STR['play_motion']) ?>" hidden><?= icon('pause') ?><span><?= e($STR['pause_motion']) ?></span></button></div>
   <?= render('cameras', compact('STR', 'cameras')) ?>
-  <button type="button" class="motion" data-play="<?= e($STR['play_motion']) ?>" hidden><?= e($STR['pause_motion']) ?></button>
 </section>
-<section class="part">
+<section class="card" id="shuttles">
   <h2><?= e($STR['shuttle_heading']) ?></h2>
   <table class="results shuttles" data-in="<?= e($STR['shuttle_in']) ?>" data-boarding="<?= e($STR['shuttle_boarding']) ?>" data-ontime="<?= e($STR['shuttle_ontime']) ?>" data-late="<?= e($STR['shuttle_late']) ?>">
     <thead>
@@ -18,14 +17,14 @@
         <td data-label="<?= e($STR['shuttle_bay']) ?>"><?= e($s['bay']) ?></td>
         <td data-label="<?= e($STR['shuttle_every']) ?>"><?= e(sprintf($STR['shuttle_every_n'], $s['every'])) ?></td>
         <td data-label="<?= e($STR['shuttle_next']) ?>" class="live next" hidden></td>
-        <td data-label="<?= e($STR['shuttle_status']) ?>" class="live state" hidden></td>
+        <td data-label="<?= e($STR['shuttle_status']) ?>" class="live" hidden></td>
       </tr>
 <?php endforeach ?>
     </tbody>
   </table>
 </section>
 <div class="columns">
-  <section>
+  <section class="card" id="directory">
     <h2><?= e($STR['dir_heading']) ?></h2>
     <search class="inline" hidden>
       <label for="dir"><?= e($STR['dir_filter']) ?></label>
@@ -41,12 +40,12 @@
     </table>
     <p class="empty" id="dir-none" hidden><?= e($STR['dir_none']) ?></p>
   </section>
-  <section>
+  <section class="card" id="cafeteria">
     <h2><?= e($STR['menu_heading']) ?></h2>
     <div class="folds">
 <?php $i = 0; foreach ($menu as $day => $dishes): ?>
       <details name="menu"<?= $i++ === STATION_WEEKDAY ? ' open' : '' ?>>
-        <summary><?= e($day) ?></summary>
+        <summary><span><?= e($day) ?></span><?= icon('chevron-down') ?></summary>
         <ul>
 <?php foreach ($dishes as $dish): ?>
           <li><?= e($dish) ?></li>

@@ -1,12 +1,17 @@
-<p><?= e($STR['search_intro']) ?></p>
-<?= render('search_form', compact('STR', 'query')) ?>
+<section class="card">
+  <p><?= e($STR['search_intro']) ?></p>
+  <?= render('search_form', compact('STR', 'query')) ?>
+</section>
 <?php if ($query === ''): ?>
-<section class="part">
-  <h2><?= e($STR['browse']) ?></h2>
+<section class="card colonies">
+  <div>
+    <h2><?= e($STR['browse']) ?></h2>
+    <p><?= e($STR['map_help']) ?></p>
+  </div>
   <?= render('colonies', compact('STR', 'colonies')) ?>
 </section>
 <?php elseif (!$hits): ?>
-<p class="empty"><?= e($STR['search_no_results']) ?></p>
+<p class="card nothing"><?= icon('folder-search') ?><?= e($STR['search_no_results']) ?></p>
 <?php else:
     // The transfer reference is blank on almost every case, so its column
     // only appears when something in the result set carries one.
@@ -14,6 +19,7 @@
     if (array_filter($hits, fn($rec) => isset($rec['transfer_ref']))) {
         $columns['field_transfer_ref'] = 'transfer_ref';
     } ?>
+<div class="card">
 <table class="results sortable" data-sort="<?= e($STR['sort']) ?>">
   <caption><?= e($STR['search_results_for']) ?> <b><?= e($query) ?></b> (<?= count($hits) ?>)</caption>
   <thead>
@@ -22,12 +28,13 @@
   <tbody>
 <?php foreach ($hits as $rec): ?>
     <tr>
-      <th scope="row"><a href="?page=search&amp;case=<?= e(urlencode($rec['case_ref'])) ?>"><?= e($rec['name']) ?></a></th>
+      <th scope="row"><a class="person" href="?page=search&amp;case=<?= e(urlencode($rec['case_ref'])) ?>"><?= avatar($rec['name']) ?><span><?= e($rec['name']) ?></span></a></th>
 <?php foreach ($columns as $label => $key): ?>
-      <td data-label="<?= e($STR[$label]) ?>"><?= e($rec[$key] ?? '') ?></td>
+      <td data-label="<?= e($STR[$label]) ?>"><?php if ($key === 'status'): ?><span class="state <?= e($rec['state']) ?>"><?= e($rec['status']) ?></span><?php else: ?><?= e($rec[$key] ?? '') ?><?php endif ?></td>
 <?php endforeach ?>
     </tr>
 <?php endforeach ?>
   </tbody>
 </table>
+</div>
 <?php endif ?>

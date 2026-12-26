@@ -1,24 +1,25 @@
 {% extends "base.html" %}
+{% from "icon.html" import icon %}
 {% block title %}{{ ui.dashboard_h1 }} | {% endblock %}
 {% block main %}
 <main>
   <h1>{{ ui.dashboard_h1 }}</h1>
   <search hidden>
-    <label for="filter">{{ ui.filter }}</label>
+    <label for="filter">{{ icon("search") }}{{ ui.filter }}</label>
     <input type="search" id="filter" autocomplete="off">
   </search>
   <table class="records">
     <thead><tr><th scope="col">{{ ui.column_id }}</th><th scope="col">{{ ui.column_title }}</th><th scope="col">{{ ui.column_date }}</th></tr></thead>
     <tbody>
       {% for r in records %}
-      <tr><td>{{ r.id }}</td><th scope="row"><a href="/records/{{ r.id }}">{{ r.title }}</a></th><td>{{ r.date }}</td></tr>
+      <tr><td>{{ r.id }}</td><th scope="row"><a href="/records/{{ r.id }}">{{ icon("film") }}{{ r.title }}</a></th><td>{{ r.date }}</td></tr>
       {% endfor %}
     </tbody>
   </table>
   <p id="no-match" hidden>{{ ui.no_match }}</p>
   <div class="pair">
     <section>
-      <h2>{{ ui.terminal_status }}</h2>
+      <h2>{{ icon("server") }}{{ ui.terminal_status }}</h2>
       <dl>
         {% for label, value in status %}
         <div><dt>{{ label }}</dt> <dd>{{ value }}</dd></div>
@@ -27,10 +28,10 @@
       </dl>
     </section>
     <section class="climate" hidden>
-      <h2>{{ ui.climate }}</h2>
+      <h2>{{ icon("archive") }}{{ ui.climate }}</h2>
       <dl>
-        <div data-base="18.1" data-swing="0.35" data-unit=" °C"><dt>{{ ui.temperature }}</dt> <dd></dd></div>
-        <div data-base="34" data-swing="1.4" data-unit="%"><dt>{{ ui.humidity }}</dt> <dd></dd></div>
+        <div data-base="18.1" data-swing="0.35" data-unit=" °C"><dt>{{ icon("thermometer") }}{{ ui.temperature }}</dt> <dd></dd></div>
+        <div data-base="34" data-swing="1.4" data-unit="%"><dt>{{ icon("droplets") }}{{ ui.humidity }}</dt> <dd></dd></div>
       </dl>
       <p>{{ ui.climate_note }}</p>
     </section>

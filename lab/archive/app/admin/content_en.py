@@ -135,7 +135,7 @@ RECORDS = [
      "  4-06   (empty box)                             -        good\n"
      "  4-07   Cafeteria contracts, 2533               310      water stain\n"
      "\n"
-     "Count agrees with last quarter, including the empty box."),
+     "Count agrees with last quarter. Reel 4-03 to be recopied, no date set."),
 
     (108, "Vault Climate Log - Week 11",
      "//ONI SECTION III - ADMINISTRATIVE//\n"
@@ -150,8 +150,8 @@ RECORDS = [
      "  Thu    19.2 C  37%    18.3 C  35%\n"
      "  Fri    18.1 C  34%    18.2 C  34%\n"
      "\n"
-     "Wednesday evening: the door was propped open with a chair during the\n"
-     "lamp delivery. The chair has been spoken to."),
+     "Wednesday evening: door held open during the lamp delivery, 1720 to 1810.\n"
+     "Readings back within limits on Thursday evening. No further action."),
 
     (109, "Custodian Handover Checklist",
      "//ONI SECTION III - ADMINISTRATIVE//\n"
@@ -167,7 +167,7 @@ RECORDS = [
      "  [x] Anteroom kettle off\n"
      "  [x] Log signed\n"
      "\n"
-     "The hum in cabinet 6 is the light above cabinet 6."),
+     "Remarks: light above cabinet 6 hums. Reported to Facilities 2547-12-11."),
 
     (110, "Reader 3 Lamp - Replacement Request",
      "//ONI SECTION III - ADMINISTRATIVE//\n"
@@ -193,9 +193,9 @@ RECORDS = [
      "  01-14   Fire inspector            passed, one extinguisher expired\n"
      "  01-21   Extinguisher delivery     wrong size\n"
      "  02-03   Extinguisher delivery     right size\n"
-     "  02-19   Elevator engineer         wrong building\n"
+     "  02-19   Elevator engineer         annual service, no faults\n"
      "  03-12   Lamp delivery             see climate log\n"
-     "  03-28   Fire inspector            came back for his pen\n"
+     "  03-28   Fire inspector            second visit, passed\n"
      "\n"
      "No visitor passed the inner door this quarter."),
 ]

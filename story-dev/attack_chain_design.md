@@ -70,7 +70,7 @@ nmap -sC -sV -p- TARGET
 # 這正是重點：從攻擊機的視角，一開始只有一台 server、兩個 port，
 # 「這裡還有別的host」是要靠攻破 frontier 之後才會發現的事，不是掃描就送出來的。
 ```
-逛 `http://TARGET:8080/`，導覽列有 Home / Dependent Status Index / Network Diagnostics / Support Tickets / Building Services（最後一個是純填充：攝影機、接駁車、菜單、分機表）。Case File Intake 不在導覽列上，要自己找出來。
+逛 `http://TARGET:8080/`，側欄有 Home / Notices / Dependent Status Index / Support Tickets / Building Services / Network Diagnostics（Notices 與 Building Services 是純填充；首頁置頂的那則公告除外，它提到 Case File Intake）。Case File Intake 不在側欄上，要自己找出來。
 
 ### 2.2 用 LONGSHORE 給的名字做真正的 recon（不是裝飾用頁面）
 ```bash

@@ -24,6 +24,7 @@ const flag = (set, id, on) => {
   save();
 };
 let folder = 'inbox';
+let label = '';
 let arrived = false;
 
 /* ---- rows and messages ---- */
@@ -43,14 +44,19 @@ function build(mail) {
   row.dataset.id = mail.id;
   if (mail.folder === 'inbox') row.dataset.unread = '';
   $('a', row).setAttribute('href', `#${mail.id}`);
-  $('.from', row).textContent = (mail.folder === 'inbox' ? mail.from : mail.to || '-').split('@')[0];
-  $('time', row).textContent = mail.date;
+  const who = mail.folder === 'inbox' ? mail.from : mail.to || '-';
+  $('.from', row).textContent = who.split('@')[0];
+  $('.snippet', row).textContent = mail.body.trim().replace(/\s+/g, ' ').slice(0, 160);
+  $('time', row).textContent = mail.date.slice(11);
   $('.subject', row).textContent = mail.subject || ui.no_subject;
   list.prepend(row);
   const article = $('#t-article').content.cloneNode(true).firstElementChild;
   article.id = mail.id;
   $('h2', article).textContent = mail.subject || ui.no_subject;
-  $('.avatar', article).textContent = mail.from[0].toUpperCase();
+  for (const [badge, name] of [[$('.avatar', row), who], [$('.avatar', article), mail.from]]) {
+    badge.textContent = name[0].toUpperCase();
+    badge.style.setProperty('--hue', [...name].reduce((sum, c) => sum * 31 + c.charCodeAt() >>> 0, 0) % 360);
+  }
   $('.f', article).textContent = mail.from;
   $('.t', article).textContent = mail.to;
   $('.date', article).textContent = mail.date;
@@ -78,8 +84,8 @@ function refresh() {
     const waiting = 'late' in row.dataset && !arrived && !has('read', id) && !has('trash', id);
     row.classList.toggle('unread', unread);
     $('.star', row).setAttribute('aria-pressed', starred);
-    $('.star use', row).setAttribute('href', `/ui/icons.svg#${starred ? 'star' : 'star_outline'}`);
     row.hidden = waiting || !(folder === 'starred' ? starred && place !== 'trash' : place === folder)
+      || (label && row.dataset.label !== label)
       || !document.getElementById(id).textContent.toLowerCase().includes(query);
     if (!row.hidden) shown++;
     if (waiting) continue;
@@ -88,7 +94,7 @@ function refresh() {
   }
   for (const button of $$('[data-folder]')) $('output', button).value = totals[button.dataset.folder] || '';
   nothing.hidden = shown > 0;
-  nothing.textContent = query ? nothing.dataset.noMatch : nothing.dataset.empty;
+  nothing.textContent = query || label ? nothing.dataset.noMatch : nothing.dataset.empty;
   $('#count').value = shown;
   const open = $('article:target');
   document.title = (totals.inbox ? `(${totals.inbox}) ` : '') + (open ? `${$('h2', open).textContent} | ${ui.page_title}` : baseTitle);
@@ -105,13 +111,20 @@ function select() {
       const label = $('[data-do="trash"]', open);
       const back = has('trash', open.id);
       label.title = $('.label', label).textContent = back ? ui.restore : ui.delete;
-      $('use', label).setAttribute('href', `/ui/icons.svg#${back ? 'mail' : 'delete'}`);
+      $('use', label).setAttribute('href', `/ui/icons.svg#${back ? 'undo-2' : 'trash-2'}`);
     } else link.removeAttribute('aria-current');
   }
   refresh();
 }
 
+// Labels narrow the open folder; choosing a folder clears them.
+function pick(name) {
+  label = name;
+  for (const button of $$('button[data-label]')) button.setAttribute('aria-pressed', button.dataset.label === name);
+}
+
 function go(name) {
+  pick('');
   folder = name;
   for (const button of $$('[data-folder]')) button.setAttribute('aria-pressed', button.dataset.folder === name);
   $('#folder-name').textContent = $(`[data-folder="${name}"] span`).textContent;
@@ -223,6 +236,11 @@ for (const button of $$('[data-folder]')) button.addEventListener('click', () =>
   location.hash = 'messages';
   go(button.dataset.folder);
 });
+for (const button of $$('button[data-label]')) button.addEventListener('click', () => {
+  location.hash = 'messages';
+  pick(label === button.dataset.label ? '' : button.dataset.label);
+  refresh();
+});
 $('#new').addEventListener('click', () => write());
 $('#sign-out').addEventListener('click', () => {
   document.cookie = 'roster_session=; Path=/; Max-Age=0';
@@ -245,7 +263,7 @@ addEventListener('keydown', (event) => {
 });
 
 /* ---- start ---- */
-filter.closest('search').hidden = $('#new').hidden = $('#sign-out').hidden = false;
+filter.closest('search').hidden = $('#new').hidden = $('#sign-out').hidden = $('#labels').hidden = $('.labels').hidden = false;
 for (const row of rows()) dress(row, document.getElementById(row.dataset.id));
 const late = $('[data-late]', list);
 list.prepend(late);
@@ -256,7 +274,7 @@ select();
 if (!has('read', late.dataset.id) && !has('trash', late.dataset.id)) setTimeout(() => {
   arrived = true;
   const time = now();
-  $('time', late).textContent = time;
+  $('time', late).textContent = time.slice(11);
   $('.date', document.getElementById(late.dataset.id)).textContent = time;
   list.prepend(late);
   refresh();

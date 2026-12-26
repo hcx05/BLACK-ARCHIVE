@@ -60,6 +60,7 @@ $DEPENDENT_INDEX = array(
 
 $NAV = array(
     'home' => '首頁',
+    'notices' => '公告',
     'search' => '被扶養人狀態索引',
     'ping' => '網路診斷',
     'notes' => '支援工單',
@@ -86,22 +87,88 @@ $TIPS = array(
     '掃描檔超過 25MB 上傳可能會逾時。大型案件檔案請先拆分再送出。',
 );
 
+// pinned: stays on the home page. body: one entry per paragraph.
 $NOTICES = array(
-    array('date' => '2555-03-20', 'from' => 'facilities', 'text' => '裝卸碼頭攝影機仍未恢復，廠商已來過兩次。送貨請按門鈴，不要對著鏡頭揮手。'),
-    array('date' => '2555-03-19', 'from' => 'hr', 'text' => '年度識別證重拍週 - 報名表在 Building 2 設施服務台。'),
-    array('date' => '2555-03-18', 'from' => 'systems', 'text' => '排定維護時段，週日 0200-0400 - 終端機可能短暫無法使用。'),
-    array('date' => '2555-03-17', 'from' => 'facilities', 'text' => 'Building 3 樓梯間拾獲灰色兒童手套一隻（左手），週五前可至設施服務台認領。'),
-    array('date' => '2555-03-16', 'from' => 'hr', 'text' => 'Tribute 訪視的差旅報支需附收據正本。收據的照片不是收據。'),
-    array('date' => '2555-03-14', 'from' => 'facilities', 'text' => '員工餐廳週四 1100-1400 深度清潔暫停開放。二樓、四樓自動販賣機不受影響。'),
-    array('date' => '2555-03-13', 'from' => 'security', 'text' => 'C 停車場閘門尾隨進入的情況又變多了。一張識別證只過一個人，熟人也一樣。'),
-    array('date' => '2555-03-11', 'from' => 'facilities', 'text' => 'Building 3 電梯檢查，週三 0800-1200 - 該時段請改走東側樓梯。'),
-    array('date' => '2555-03-09', 'from' => 'facilities', 'text' => 'Building 4 停水，週二 0600-0900 - 詳情請見支援工單。'),
-    array('date' => '2555-03-08', 'from' => 'records', 'text' => 'Gao 的地址查證信本週寄出，22 日前電話等候時間會比較長。'),
-    array('date' => '2555-03-06', 'from' => 'facilities', 'text' => 'C 停車場路面整修完工。標準核可停車證即日恢復使用。'),
-    array('date' => '2555-03-04', 'from' => 'systems', 'text' => '2B 會議室的時鐘快十一分鐘。它沒有連網，我們也不知道怎麼調。'),
-    array('date' => '2555-02-27', 'from' => 'records', 'text' => '提醒：案件檔案收件是唯一能為既有案件新增或補正文件的管道。Records 不會受理透過其他管道收到的文件。'),
-    array('date' => '2555-02-24', 'from' => 'security', 'text' => '3 月 1 日起訪客掛繩改為綠色，藍色請交回任一櫃台。'),
-    array('date' => '2555-02-19', 'from' => 'hr', 'text' => '第四區季度全體會議改到 25 日，時間地點不變。'),
+    array('date' => '2555-03-20', 'from' => 'facilities', 'ref' => 'FAC-2555-041', 'for' => 'Building 2、收發室', 'title' => '裝卸碼頭攝影機停用中',
+          'body' => array(
+              '裝卸碼頭 9 號攝影機仍停用中。廠商已於 3 月 18 日及 19 日到場兩次，目前申請更換新機。',
+              '即日起至修復為止，送貨人員請使用碼頭門邊的對講機。貨物不得無人看管放置。',
+              '處理進度請見工單 SUP-3318。',
+          )),
+    array('date' => '2555-03-19', 'from' => 'hr', 'ref' => 'HR-2555-018', 'for' => '全體同仁', 'title' => '年度識別證拍照，3 月 24 日至 28 日',
+          'body' => array(
+              '2555/56 年度識別證照片將於 3 月 24 日（一）至 28 日（五）0900-1130、1330-1600 在 Building 2 設施服務台拍攝。',
+              '識別證號末碼 0 至 4 者請於週一或週二前往，末碼 5 至 9 者請於週三或週四前往。週五保留給當週請假的同仁。',
+              '照片超過 36 個月的識別證，5 月 1 日起將無法開門。',
+          )),
+    array('date' => '2555-03-18', 'from' => 'systems', 'ref' => 'SYS-2555-027', 'for' => '全體同仁', 'title' => '排定維護，週日 0200-0400',
+          'body' => array(
+              '3 月 23 日（日）當地時間 0200 至 0400 進行例行維護。',
+              '受影響系統：ROSTER Terminal、Webmail Gateway、LEDGER Sync，每次中斷最長 20 分鐘。電話不受影響。',
+              '週六離開前請先存檔，週一不需另外處理。',
+          )),
+    array('date' => '2555-03-17', 'from' => 'facilities', 'ref' => 'FAC-2555-040', 'for' => 'Building 3', 'title' => '拾獲物品，Building 3 樓梯間',
+          'body' => array(
+              '3 月 17 日拾獲灰色兒童手套一隻（左手），請於 3 月 21 日（五）前至 Building 2 設施服務台領取。',
+              '逾期未領物品將移交保全櫃台，保管九十天。',
+          )),
+    array('date' => '2555-03-17', 'from' => 'hr', 'ref' => 'HR-2555-017', 'for' => '赴 Tribute 出差同仁', 'title' => 'Tribute 訪視：尚未完成的差旅報支',
+          'body' => array(
+              'Tribute 訪視（3 月 3 日至 7 日）的差旅報支請於 3 月 31 日前檢附收據正本送件。',
+              '收據照片不予受理。收據遺失者請檢附經單位主管簽名之 T-14 表。',
+              '3 月 31 日後收到的申請將於第二季處理。',
+          )),
+    array('date' => '2555-03-14', 'from' => 'facilities', 'ref' => 'FAC-2555-038', 'for' => '全體同仁', 'title' => '員工餐廳清潔暫停開放，週四 1100-1400',
+          'body' => array(
+              'Building 2 員工餐廳將於 3 月 20 日（四）1100 起進行排定深度清潔，週五 0630 恢復供餐。',
+              '1100 前供應湯品與冷三明治。二樓與四樓自動販賣機不受影響。',
+          )),
+    array('date' => '2555-03-13', 'from' => 'security', 'ref' => 'SEC-2555-011', 'for' => '全體同仁', 'title' => 'C 停車場閘門識別證使用規定',
+          'body' => array(
+              '2 月抽查發現，C 停車場閘門有 61 次一張識別證通過超過一人的情形。',
+              '進出時每人均須使用自己的識別證，彼此認識的同仁亦同。忘記攜帶者請至保全櫃台領取當日通行證。',
+              '抽查將持續至 4 月底。',
+          )),
+    array('date' => '2555-03-11', 'from' => 'facilities', 'ref' => 'FAC-2555-036', 'for' => 'Building 3', 'title' => 'Building 3 電梯檢查',
+          'body' => array(
+              'Building 3 電梯年度檢查於週三 0800-1200 進行，該時段電梯停用。',
+              '請改走東側樓梯。無法使用樓梯的同仁請於前一日撥分機 4400 聯絡設施。',
+          )),
+    array('date' => '2555-03-10', 'from' => 'facilities', 'ref' => 'FAC-2555-035', 'for' => 'Building 4', 'title' => 'Building 4 停水，週二 0600-0900',
+          'body' => array(
+              'Building 4 全棟於週二 0600-0900 停水，以更換三樓閥件。',
+              'Building 2 的洗手間與茶水間可正常使用。後續情形請見支援工單。',
+          )),
+    array('date' => '2555-03-07', 'from' => 'records', 'ref' => 'REC-2555-009', 'for' => '案件服務', 'title' => 'Gao 地址查證：信件已寄出',
+          'body' => array(
+              'Gao 登記被扶養人的地址查證信已於 3 月 7 日寄出，回覆期限為 3 月 21 日。',
+              '此期間分機 4100 來電量預期增加，請案件服務預作安排。確認後的地址請於收到當日登錄。',
+              '退回的信件須登錄於案件，並再寄送一次，之後才進行其他步驟。',
+          )),
+    array('date' => '2555-03-06', 'from' => 'facilities', 'ref' => 'FAC-2555-033', 'for' => '持停車證同仁', 'title' => 'C 停車場路面整修完工',
+          'body' => array(
+              'C 停車場路面整修完工，3 月 10 日（一）起恢復一般停車證使用。',
+              'A、B 停車場臨時停車證同日失效。',
+          )),
+    array('date' => '2555-03-04', 'from' => 'systems', 'ref' => 'SYS-2555-024', 'for' => '全體同仁', 'title' => '2B 會議室時鐘',
+          'body' => array(
+              '2B 會議室壁鐘快十一分鐘。該時鐘未連網，無法由系統統一校正。',
+              '已請設施更換，更換前請以預約面板顯示的時間為準。',
+          )),
+    array('date' => '2555-02-27', 'from' => 'records', 'ref' => 'REC-2555-007', 'for' => '案件服務、Records', 'title' => '既有案件新增文件', 'pinned' => true,
+          'body' => array(
+              '提醒：案件檔案收件是唯一能為既有案件新增或補正文件的管道。Records 不會受理透過其他管道收到的文件。',
+          )),
+    array('date' => '2555-02-24', 'from' => 'security', 'ref' => 'SEC-2555-008', 'for' => '全體同仁、訪客', 'title' => '3 月 1 日起訪客掛繩更換',
+          'body' => array(
+              '訪客掛繩自 3 月 1 日起改為綠色，藍色掛繩同日失效。',
+              '藍色掛繩請交回 Building 2 或 Building 4 前台。',
+          )),
+    array('date' => '2555-02-19', 'from' => 'hr', 'ref' => 'HR-2555-012', 'for' => '全體同仁', 'title' => '季度全體會議改至 2 月 25 日',
+          'body' => array(
+              '第四區季度全體會議由 2 月 24 日改至 25 日，時間（1000）與地點（Building 3 大會議廳）不變。',
+              '行事曆邀請已更新。無法全員出席的單位請至少派一名代表。',
+          )),
 );
 
 // Site cameras, looped recordings under assets/ui. No file: camera is down.
@@ -124,10 +191,10 @@ $SHUTTLES = array(
 
 $MENU = array(
     '週一' => array('扁豆湯', '焗烤義大利麵', '烤恐鳥飯'),
-    '週二' => array('番茄湯', '辣豆煲', '魚派，應該是魚'),
+    '週二' => array('番茄湯', '辣豆煲', '魚派'),
     '週三' => array('韭蔥馬鈴薯湯', '青菜拌麵', '燉恐鳥肉'),
     '週四' => array('只供應湯，廚房 1100 關閉', '冷三明治'),
-    '週五' => array('蘑菇湯', '咖哩（微辣）', '咖哩（不微辣）', '剩下的恐鳥肉'),
+    '週五' => array('蘑菇湯', '咖哩（微辣）', '咖哩（不微辣）', '恐鳥肉雜燴'),
 );
 
 $DIRECTORY = array(
@@ -147,25 +214,175 @@ $DIRECTORY = array(
     array('name' => '口譯', 'ext' => '4180', 'where' => 'Building 4 一樓', 'hours' => '0900-1700'),
 );
 
-// Three are open, which is the number the home page gives.
 $TICKETS = array(
-    array('id' => 'SUP-3318', 'date' => '2555-03-18', 'state' => 'open', 'team' => 'Facilities', 'title' => '裝卸碼頭攝影機沒有訊號', 'log' => array(array('who' => 'Dock', 'text' => '0540 左右畫面中斷，電源燈還亮著。'), array('who' => 'Facilities', 'text' => '廠商換了線。廠商現在說不是線的問題。'))),
-    array('id' => 'SUP-3315', 'date' => '2555-03-17', 'state' => 'open', 'team' => 'Systems', 'title' => '收件掃描器卡寬幅紙', 'log' => array(array('who' => 'Records', 'text' => '這週第三次。它會咬掉一角，然後說紙匣是空的。'), array('who' => 'Systems', 'text' => '滾輪已訂購，到貨前請先裁成標準寬度。'))),
-    array('id' => 'SUP-3309', 'date' => '2555-03-14', 'state' => 'open', 'team' => 'Facilities', 'title' => 'Building 4 三樓：熱水只有滾燙一種', 'log' => array(array('who' => 'HR', 'text' => '沒有冷水，標示寫的是冷水。'), array('who' => 'Facilities', 'text' => '上週停水後閥件裝反了，已約週二水電。'))),
-    array('id' => 'SUP-3301', 'date' => '2555-03-12', 'state' => 'closed', 'team' => 'Systems', 'title' => '週一早上索引搜尋很慢', 'log' => array(array('who' => 'Case Services', 'text' => '0900 以前要等八、九秒。'), array('who' => 'Systems', 'text' => '週末備份還沒跑完，已改到週六。'))),
-    array('id' => 'SUP-3297', 'date' => '2555-03-11', 'state' => 'closed', 'team' => 'Facilities', 'title' => '2B 會議室有張椅子會自己下沉', 'log' => array(array('who' => 'Case Services', 'text' => '很慢。等你發現時已經看不到桌面了。'), array('who' => 'Facilities', 'text' => '已更換。請不要再把舊的搬回來。'))),
-    array('id' => 'SUP-3290', 'date' => '2555-03-07', 'state' => 'closed', 'team' => 'Systems', 'title' => '預約行事曆顯示 Tribute 時間', 'log' => array(array('who' => 'HR', 'text' => '全體會議顯示成 0300。'), array('who' => 'Systems', 'text' => '更新把地區設定重設了。已全部修正，請重新登入。'))),
-    array('id' => 'SUP-3284', 'date' => '2555-03-05', 'state' => 'closed', 'team' => 'Security', 'title' => 'C 停車場閘門誰都能開', 'log' => array(array('who' => 'Security', 'text' => '包括一台送貨無人機。'), array('who' => 'Facilities', 'text' => '感應器照到水窪裡自己的倒影，已重新調整角度。'))),
-    array('id' => 'SUP-3279', 'date' => '2555-03-03', 'state' => 'closed', 'team' => 'Facilities', 'title' => '四樓咖啡機除垢燈亮', 'log' => array(array('who' => 'HR', 'text' => '從一月亮到現在。'), array('who' => 'Facilities', 'text' => '已除垢。燈是另一個問題。'))),
-    array('id' => 'SUP-3266', 'date' => '2555-02-26', 'state' => 'closed', 'team' => 'Systems', 'title' => '二樓印表機印什麼都是淺灰色', 'log' => array(array('who' => 'Records', 'text' => '深色碳粉又沒了。'), array('who' => 'Systems', 'text' => '已核准換新機，三月到貨。'))),
-    array('id' => 'SUP-3251', 'date' => '2555-02-20', 'state' => 'closed', 'team' => 'Security', 'title' => '東側樓梯讀卡機會嗶兩聲', 'log' => array(array('who' => 'Security', 'text' => '一聲是通過，兩聲是拒絕，這台兩種都來。'), array('who' => 'Systems', 'text' => '韌體已更新。'))),
+    array('id' => 'SUP-3318', 'date' => '2555-03-18', 'state' => 'open', 'team' => 'facilities', 'priority' => 'high', 'title' => '裝卸碼頭攝影機沒有訊號', 'log' => array(
+        array('when' => '03-18 06:12', 'who' => 'dock', 'text' => '畫面約於 0540 中斷，電源燈仍亮。'),
+        array('when' => '03-18 09:30', 'who' => 'facilities', 'text' => '已通知廠商，今日第一次到場。'),
+        array('when' => '03-19 15:05', 'who' => 'facilities', 'text' => '已更換線材，未改善。廠商申請更換新機。'),
+    )),
+    array('id' => 'SUP-3317', 'date' => '2555-03-18', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => '第二螢幕，12 號座位', 'log' => array(
+        array('when' => '03-18 08:44', 'who' => 'cases', 'text' => '申請第二螢幕，單位主管已核准。'),
+        array('when' => '03-18 14:20', 'who' => 'systems', 'text' => '已送達並接妥。'),
+    )),
+    array('id' => 'SUP-3315', 'date' => '2555-03-17', 'state' => 'open', 'team' => 'systems', 'priority' => 'normal', 'title' => '收件掃描器卡寬幅紙', 'log' => array(
+        array('when' => '03-17 10:02', 'who' => 'records', 'text' => '本週第三次，之後紙匣感應器顯示無紙。'),
+        array('when' => '03-17 11:40', 'who' => 'systems', 'text' => '滾輪已訂購，3 月 24 日到貨。到貨前請裁成標準寬度。'),
+    )),
+    array('id' => 'SUP-3313', 'date' => '2555-03-17', 'state' => 'closed', 'team' => 'systems', 'priority' => 'low', 'title' => '與 SUP-3301 重複', 'log' => array(
+        array('when' => '03-17 08:51', 'who' => 'cases', 'text' => '今早索引又變慢。'),
+        array('when' => '03-17 09:15', 'who' => 'systems', 'text' => '已併入 SUP-3301。'),
+    )),
+    array('id' => 'SUP-3309', 'date' => '2555-03-14', 'state' => 'open', 'team' => 'facilities', 'priority' => 'normal', 'title' => 'Building 4 三樓沒有冷水', 'log' => array(
+        array('when' => '03-14 08:20', 'who' => 'hr', 'text' => '週二停水後，兩個水龍頭出來都是熱水。'),
+        array('when' => '03-14 13:10', 'who' => 'facilities', 'text' => '閥件裝反，已約水電工 3 月 24 日處理。'),
+    )),
+    array('id' => 'SUP-3301', 'date' => '2555-03-12', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => '週一早上索引搜尋很慢', 'log' => array(
+        array('when' => '03-12 08:58', 'who' => 'cases', 'text' => '0900 前每次搜尋需八至九秒。'),
+        array('when' => '03-17 09:15', 'who' => 'systems', 'text' => '週末備份逾時，已改至週六。'),
+    )),
+    array('id' => 'SUP-3297', 'date' => '2555-03-11', 'state' => 'closed', 'team' => 'facilities', 'priority' => 'low', 'title' => '2B 會議室座椅', 'log' => array(
+        array('when' => '03-11 09:30', 'who' => 'cases', 'text' => '開會時會慢慢下沉。'),
+        array('when' => '03-12 10:00', 'who' => 'facilities', 'text' => '已更換。請不要再把舊的搬回來。'),
+    )),
+    array('id' => 'SUP-3290', 'date' => '2555-03-07', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => '預約行事曆顯示 Tribute 時間', 'log' => array(
+        array('when' => '03-07 09:12', 'who' => 'hr', 'text' => '全體會議顯示為 0300。'),
+        array('when' => '03-07 16:35', 'who' => 'systems', 'text' => '更新重設了地區設定，已全數修正。'),
+    )),
+    array('id' => 'SUP-3284', 'date' => '2555-03-05', 'state' => 'closed', 'team' => 'security', 'priority' => 'high', 'title' => 'C 停車場閘門未刷證即開啟', 'log' => array(
+        array('when' => '03-05 07:05', 'who' => 'security', 'text' => '任何移動都會開門，包括送貨無人機。'),
+        array('when' => '03-05 11:50', 'who' => 'facilities', 'text' => '路面整修後感應器已重新調整角度。'),
+    )),
+    array('id' => 'SUP-3279', 'date' => '2555-03-03', 'state' => 'closed', 'team' => 'facilities', 'priority' => 'low', 'title' => '四樓咖啡機除垢燈亮', 'log' => array(
+        array('when' => '03-03 08:15', 'who' => 'hr', 'text' => '燈從一月亮到現在。'),
+        array('when' => '03-04 10:20', 'who' => 'facilities', 'text' => '已除垢。'),
+    )),
+    array('id' => 'SUP-3266', 'date' => '2555-02-26', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => '二樓印表機列印過淡', 'log' => array(
+        array('when' => '02-26 10:41', 'who' => 'records', 'text' => '所有頁面都印成淺灰色。'),
+        array('when' => '02-27 09:05', 'who' => 'systems', 'text' => '已核准更換新機，三月出貨。'),
+    )),
+    array('id' => 'SUP-3251', 'date' => '2555-02-20', 'state' => 'closed', 'team' => 'security', 'priority' => 'normal', 'title' => '東側樓梯讀卡機', 'log' => array(
+        array('when' => '02-20 07:48', 'who' => 'security', 'text' => '同一張證有時通過、有時拒絕。'),
+        array('when' => '02-21 15:30', 'who' => 'systems', 'text' => '韌體已更新。'),
+    )),
 );
 
-$STATS = array(
-    '在案被扶養人案件' => 142,
-    '本季結案數' => 38,
-    '待審核案件' => 6,
-    '未結支援工單' => 3,
+// Words for the event codes in data/cases.php.
+$EVENTS = array(
+    'migrated' => '自舊索引匯入紀錄',
+    'indexed' => '索引內容已核對，無變更',
+    'opened' => '案件成立',
+    'review' => '年度檢視，無變更',
+    'phone' => '致電監護人，無人接聽',
+    'notice18' => '已寄出被扶養資格屆滿通知',
+    'aged' => '被扶養資格屆滿，結案',
+    'address_sent' => '已寄出地址查證信',
+    'address_new' => '收到新地址，位於其他殖民地',
+    'address_ok' => '監護人已確認地址',
+    'returned' => '信件退回，查無收件人',
+    'relocated' => '檔案移交遷入殖民地，結案',
+    'guardian_ask' => '申請變更監護人',
+    'guardian_form' => '已寄出監護人變更表',
+    'guardian_back' => '收到監護人變更表，待核對',
+    'reinstated' => '監護人恢復資格，結案',
+    'duplicate' => '與第二區檔案重複，結案',
+    'school' => '已確認就學',
+    'interpreter' => '下次通話申請口譯',
+    'medical' => '醫療卡已換發',
+);
+
+// Letters and forms on file: name and text.
+$LETTERS = array(
+    'address' => array('name' => '地址查證信', 'text' => <<<'TEXT'
+殖民地人口事務處
+第四區 案件服務
+
+日期：{date}
+案號：{ref}
+主旨：地址查證
+
+{name} 之監護人您好：
+
+依本處紀錄，上述被扶養人現居 {colony}。本處依規定須定期確認此地址。
+
+若信封上的地址正確，請於下方回條簽名，並於十四日內寄回。若地址有誤，請將新地址寫於背面。
+
+若未收到回覆，本處將再寄送一次。此期間補助款不受影響。
+
+案件服務，分機 4100
+本信件由系統自動產生，未經簽名仍屬有效。
+TEXT),
+    'review' => array('name' => '年度檢視表', 'text' => <<<'TEXT'
+殖民地人口事務處
+第四區 Records
+
+年度檢視表　　　　　　表單 R-3
+
+案號：{ref}
+姓名：{name}
+殖民地：{colony}
+日期：{date}
+
+  [x] 身分資料無變更
+  [x] 監護人無變更
+  [x] 地址已登錄
+  [ ] 文件缺漏
+  [ ] 轉其他單位
+
+結果：無變更。十二個月後再次檢視。
+TEXT),
+    'school' => array('name' => '就學證明', 'text' => <<<'TEXT'
+就學證明　　　　　　　表單 E-2
+
+茲證明下列學生已註冊 2554/55 學年度。
+
+學生：{name}
+案號：{ref}
+殖民地：{colony}
+收件日期：{date}
+
+前一學年出席情形：正常。
+
+校方用印，免簽名。
+TEXT),
+    'guardian' => array('name' => '監護人變更表說明信', 'text' => <<<'TEXT'
+殖民地人口事務處
+第四區 案件服務
+
+日期：{date}
+案號：{ref}
+主旨：變更監護人
+
+隨信附上被扶養人 {name}（{colony}）之 G-1 表。
+
+表格須由現任監護人與新監護人共同簽名，並檢附雙方身分證件影本。
+
+變更自表格核對完成後次月一日生效，非簽名當日生效，敬請留意。
+
+案件服務，分機 4100
+TEXT),
+    'notice18' => array('name' => '被扶養資格屆滿通知', 'text' => <<<'TEXT'
+殖民地人口事務處
+第四區 案件服務
+
+日期：{date}
+案號：{ref}
+主旨：被扶養資格屆滿
+
+{name} 您好：
+
+您的被扶養資格將於年滿十八歲當日屆滿，案件同日結案，您無須辦理任何手續。
+
+您的醫療卡於屆滿後九十日內仍然有效，請儘早向 {colony} 殖民地行政單位申請個人醫療卡。
+
+案件服務，分機 4100
+TEXT),
+);
+
+$ALERTS = array(
+    array('icon' => 'user-round-pen', 'href' => '?page=search&case=OCPA-R4-17730', 'when' => '昨天 16:10', 'title' => 'Clara Nilsen：收到表格', 'text' => '監護人變更，待核對'),
+    array('icon' => 'ticket', 'href' => '?page=notes#SUP-3318', 'when' => '昨天 15:05', 'title' => 'SUP-3318 有新進度', 'text' => '裝卸碼頭攝影機沒有訊號'),
+    array('icon' => 'mail-warning', 'href' => '?page=search&case=OCPA-R4-17488', 'when' => '3 月 18 日', 'title' => 'Emre Yildiz：信件退回', 'text' => '第二次退回，請致電監護人'),
+    array('icon' => 'megaphone', 'href' => '?page=notices&n=SYS-2555-027', 'when' => '3 月 18 日', 'title' => '週日維護，0200-0400', 'text' => 'ROSTER、Webmail、LEDGER Sync'),
 );
 
 $STR = array(
@@ -285,4 +502,74 @@ $STR = array(
     'scan_reading' => '讀取區塊 %d / 96',
     'scan_failed' => '讀取失敗。來源媒體有 %d / 96 個區塊損毀。',
     'sort' => '排序',
+
+    // shell, home, case file, tickets
+    'side_label' => '導覽',
+    'side_toggle' => '顯示或隱藏側欄',
+    'side_cases' => '案件',
+    'side_followed' => '追蹤中的案件',
+    'side_recent' => '最近查看',
+    'side_recent_none' => '尚未查看案件',
+    'side_updated' => '有更新',
+    'top_search' => '姓名、殖民地或案件編號',
+    'alerts' => '通知',
+    'alerts_read' => '全部標示為已讀',
+    'alerts_new' => '則新通知',
+    'account' => '帳號',
+    'account_name' => '值班台',
+    'account_id' => 'duty-terminal-04',
+    'account_note' => '共用終端機，以值班台識別證登入並保持登入。',
+    'density' => '緊湊列表',
+    'good_morning' => '早安',
+    'good_afternoon' => '午安',
+    'good_evening' => '晚安',
+    'weather' => 'Elysium City 4 °C，1700 後有雪',
+    'q_index' => '搜尋索引',
+    'q_ticket' => '新增工單',
+    'q_shuttles' => '接駁車時刻',
+    'q_directory' => '分機表',
+    'stat_listed' => '公開索引案件',
+    'stat_active' => '在案',
+    'stat_follow' => '等待回覆',
+    'stat_tickets' => '處理中工單',
+    'notices_all' => '全部公告',
+    'pinned' => '置頂',
+    'notice_ref' => '文號',
+    'notice_for' => '適用對象',
+    'notice_from' => '發布單位',
+    'notice_date' => '日期',
+    'notice_newer' => '較新',
+    'notice_older' => '較舊',
+    'notice_foot' => '對本公告有疑問請洽發布單位，勿洽服務台。公告保留十二個月。',
+    'next_shuttles' => '即將發車',
+    'today_menu' => '今日餐點',
+    'follow' => '追蹤',
+    'following' => '追蹤中',
+    'copy' => '複製案號',
+    'copied' => '已複製',
+    'case_details' => '基本資料',
+    'case_desk' => '承辦',
+    'case_desk_n' => '案件服務 %d 號櫃台',
+    'case_desk_0' => 'Records 結案檔案',
+    'case_changed' => '最近變更',
+    'case_ext' => '分機',
+    'case_history' => '處理歷程',
+    'case_history_note' => '2547 年遷移前的歷程未移入。',
+    'case_letters' => '信件與表單',
+    'case_letters_none' => '本案沒有數位化文件。',
+    'ticket_new' => '新增工單',
+    'ticket_title' => '主旨',
+    'ticket_team' => '單位',
+    'ticket_text' => '說明',
+    'ticket_send' => '送出',
+    'cancel' => '取消',
+    'ticket_done' => '已建立工單 %s。',
+    'ticket_auto' => '已收到。工單於上班日 0800 至 1700 處理。',
+    'ticket_you' => '值班台',
+    'prio_high' => '高',
+    'prio_normal' => '一般',
+    'prio_low' => '低',
+    'who_dock' => '裝卸碼頭',
+    'who_cases' => '案件服務',
+    'shared_notes' => '共用筆記',
 );

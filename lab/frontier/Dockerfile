@@ -30,6 +30,7 @@ RUN PHP_INI_DIR=$(ls -d /etc/php/*/fpm | head -n1) \
 # Page templates sit outside the web root: nginx would run any .php under it.
 COPY app/portal/ /var/www/html/portal/
 COPY app/views/ /opt/roster/views/
+COPY app/data/ /opt/roster/data/
 COPY app/webmail/ /opt/webmail/
 COPY config/nginx.conf /etc/nginx/sites-available/default
 

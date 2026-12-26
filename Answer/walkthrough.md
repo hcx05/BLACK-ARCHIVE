@@ -5,7 +5,7 @@
 ### 1. 全端口掃描
 - 發現：`nmap -sC -sV -p- TARGET` → 只有 8080/tcp http、8025/tcp http 兩個 port，沒有其他東西——relay、archive 都沒有映射任何 host port，這次掃描完全看不到
 - 測試：直接瀏覽 `http://TARGET:8080/`
-- 成功：ROSTER Terminal 首頁，導覽列有 Home / Dependent Status Index / Network Diagnostics / Support Tickets / Building Services（**沒有 Upload**——上傳頁這一輪從側欄拿掉了，要自己掃出來，見 3.）
+- 成功：ROSTER Terminal 首頁，側欄有 Home / Notices / Dependent Status Index / Support Tickets / Building Services / Network Diagnostics（**沒有 Upload**——上傳頁這一輪從側欄拿掉了，要自己掃出來，見 3.）
 - 下一步：用委託信裡的三個名字查 Dependent Status Index
 
 ### 2. 搜尋三個名字

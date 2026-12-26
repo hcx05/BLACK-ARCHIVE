@@ -1,8 +1,38 @@
-<div class="tickets">
-  <nav aria-label="<?= e($title) ?>">
+<?php $who = fn(string $key): string => $STR["nf_$key"] ?? $STR["who_$key"]; ?>
+<section class="card queue" id="queue">
+  <div class="bar">
+    <h2><?= e($STR['queue_heading']) ?></h2>
+    <label class="check"><span><?= e($STR['queue_only_open']) ?></span><input type="checkbox" class="switch"></label>
+    <button type="button" id="ticket-new" command="show-modal" commandfor="ticket-form" hidden><?= icon('plus') ?><?= e($STR['ticket_new']) ?></button>
+  </div>
+  <div class="folds" id="tickets">
+<?php foreach ($tickets as $t): ?>
+    <details id="<?= e($t['id']) ?>" name="ticket" data-state="<?= e($t['state']) ?>">
+      <summary>
+        <span class="tile <?= e($t['team']) ?>"><?= icon(TEAM_ICONS[$t['team']]) ?></span>
+        <span><strong><?= e($t['title']) ?></strong> <small><?= e($t['id']) ?>, <?= e($STR['nf_' . $t['team']]) ?>, <?= e($t['date']) ?></small></span>
+<?php if ($t['priority'] === 'high'): ?>
+        <span class="badge high"><?= e($STR['prio_high']) ?></span>
+<?php endif ?>
+        <span class="state <?= $t['state'] === 'open' ? 'follow' : 'closed' ?>"><?= e($STR['queue_' . $t['state']]) ?></span>
+        <?= icon('chevron-down') ?>
+
+      </summary>
+      <ol class="log">
+<?php foreach ($t['log'] as $entry): ?>
+        <li><strong><?= e($who($entry['who'])) ?></strong> <time><?= e($entry['when']) ?></time> <p><?= e($entry['text']) ?></p></li>
+<?php endforeach ?>
+      </ol>
+    </details>
+<?php endforeach ?>
+  </div>
+</section>
+<section class="card tickets">
+  <nav aria-labelledby="shared">
+    <h2 id="shared"><?= e($STR['shared_notes']) ?></h2>
     <ul>
 <?php foreach (array('welcome.txt' => $STR['notes_link_welcome'], 'todo.txt' => $STR['notes_link_todo']) as $name => $label): ?>
-      <li><a href="?page=notes&amp;file=<?= e($name) ?>"<?= $file === $name ? ' aria-current="page"' : '' ?>><?= e($label) ?></a></li>
+      <li><a href="?page=notes&amp;file=<?= e($name) ?>"<?= $file === $name ? ' aria-current="page"' : '' ?>><?= icon('file-text') ?><span><?= e($label) ?></span></a></li>
 <?php endforeach ?>
     </ul>
   </nav>
@@ -19,21 +49,23 @@
     <p><?= e($STR['notes_not_found']) ?></p>
 <?php endif ?>
   </article>
-</div>
-<section class="part queue">
-  <h2><?= e($STR['queue_heading']) ?></h2>
-  <label class="check"><input type="checkbox"> <?= e($STR['queue_only_open']) ?></label>
-  <div class="folds">
-<?php foreach ($tickets as $t): ?>
-    <details data-state="<?= e($t['state']) ?>">
-      <summary><span><?= e($t['id']) ?></span> <span><?= e($t['title']) ?></span> <span class="<?= $t['state'] === 'open' ? 'degraded' : 'empty' ?>"><?= e($STR['queue_' . $t['state']]) ?></span></summary>
-      <p class="empty"><?= e($t['date']) ?>, <?= e($t['team']) ?></p>
-      <dl class="log">
-<?php foreach ($t['log'] as $entry): ?>
-        <div><dt><?= e($entry['who']) ?></dt> <dd><?= e($entry['text']) ?></dd></div>
-<?php endforeach ?>
-      </dl>
-    </details>
-<?php endforeach ?>
-  </div>
 </section>
+<dialog id="ticket-form" aria-labelledby="ticket-heading" data-done="<?= e($STR['ticket_done']) ?>" data-auto="<?= e($STR['ticket_auto']) ?>" data-you="<?= e($STR['ticket_you']) ?>">
+  <form method="dialog" class="stacked">
+    <h2 id="ticket-heading"><?= e($STR['ticket_new']) ?></h2>
+    <label for="t-title"><?= e($STR['ticket_title']) ?></label>
+    <input type="text" id="t-title" maxlength="80" autocomplete="off" required>
+    <label for="t-team"><?= e($STR['ticket_team']) ?></label>
+    <select id="t-team">
+<?php foreach (array('facilities', 'systems', 'security') as $team): ?>
+      <option value="<?= $team ?>" data-icon="<?= TEAM_ICONS[$team] ?>"><?= e($STR["nf_$team"]) ?></option>
+<?php endforeach ?>
+    </select>
+    <label for="t-text"><?= e($STR['ticket_text']) ?></label>
+    <textarea id="t-text" rows="5" required></textarea>
+    <div class="actions">
+      <button type="submit" value="send"><?= e($STR['ticket_send']) ?></button>
+      <button type="submit" value="" class="chip" formnovalidate><?= e($STR['cancel']) ?></button>
+    </div>
+  </form>
+</dialog>
