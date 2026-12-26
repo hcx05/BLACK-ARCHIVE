@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""CAIRN Records Terminal — restricted disposition archive (internal only)."""
+import os
+import pathlib
+import pwd
+import re
+import secrets
+import sqlite3
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+from urllib.parse import parse_qs, urlparse
+
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
+
+from content import RECORDS, UI
+
+DB_PATH = "/opt/admin/admin.db"
+
+# In-memory session store.
+VALID_SESSIONS = set()
+
+
+def has_valid_session(handler):
+    cookie_header = handler.headers.get("Cookie", "")
+    for part in cookie_header.split(";"):
+        part = part.strip()
+        if part.startswith("cairn_session="):
+            return part[len("cairn_session="):] in VALID_SESSIONS
+    return False
+
+def init_db():
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("""CREATE TABLE IF NOT EXISTS admins (
+        id INTEGER PRIMARY KEY, username TEXT, password TEXT, role TEXT
+    )""")
+    c.execute("INSERT OR IGNORE INTO admins (id, username, password, role) VALUES (1, 'administrator', 'Records!Access99', 'superadmin')")
+    conn.commit()
+    conn.close()
+
+
+def record_by_id(rid):
+    for r in CATALOGUE:
+        if r["id"] == rid:
+            return r
+    return None
+
+
+# Personnel photos attached to the record that quotes/signs them.
+RECORD_PHOTOS = {
+    101: ("i_petrov.jpg", "Cmdr. I. Petrov"),
+    102: ("m_castel.jpg", "Dr. M. Castel"),
+    104: ("m_kade.jpg", "CPO M. Kade"),
+    105: ("r_achebe.jpg", "Dr. R. Achebe"),
+}
+
+
+ASSET_TYPES = {
+    ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml",
+    ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".woff2": "font/woff2",
+}
+
+
+templates = Environment(
+    loader=FileSystemLoader(pathlib.Path(__file__).resolve().parent / "templates"),
+    autoescape=True, trim_blocks=True, lstrip_blocks=True, undefined=StrictUndefined,
+)
+
+
+def fields(text):
+    """The "LABEL: value" lines from the head of a document (everything above
+    its first blank line)."""
+    return re.findall(r"^([A-Z][A-Z ]*): (.+)$", text.split("\n\n")[0], re.M)
+
+
+# The index lists each document with the date it gives for itself, if any.
+CATALOGUE = [{"id": rid, "title": title, "fields": fields(text), "date": dict(fields(text)).get("DATE", ""), "text": text}
+             for rid, title, text in RECORDS]
+
+
+def page(name, **values):
+    return templates.get_template(name).render(ui=UI, records=CATALOGUE, **values).encode()
+
+
+class AdminHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        parsed = urlparse(self.path)
+        if parsed.path == "/" or parsed.path == "/login":
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(page("login.html", denied=False))
+        elif parsed.path.startswith("/assets/"):
+            fname = os.path.basename(parsed.path)
+            ctype = ASSET_TYPES.get(os.path.splitext(fname)[1].lower(), "application/octet-stream")
+            try:
+                with open(f"/opt/admin/assets/{fname}", "rb") as f:
+                    data = f.read()
+                self.send_response(200)
+                self.send_header("Content-Type", ctype)
+                self.end_headers()
+                self.wfile.write(data)
+            except OSError:
+                self.send_response(404)
+                self.end_headers()
+        elif parsed.path == "/dashboard":
+            if not has_valid_session(self):
+                self.send_response(302)
+                self.send_header("Location", "/")
+                self.end_headers()
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(page("index.html", status=[
+                (UI["status_hostname"], os.uname().nodename),
+                (UI["status_user"], pwd.getpwuid(os.getuid()).pw_name),
+                (UI["status_role"], UI["status_role_value"]),
+                (UI["status_decommission"], UI["status_decommission_value"]),
+            ]))
+        elif parsed.path.startswith("/records/"):
+            if not has_valid_session(self):
+                self.send_response(302)
+                self.send_header("Location", "/")
+                self.end_headers()
+                return
+            try:
+                rid = int(parsed.path.split("/records/")[1])
+            except ValueError:
+                rid = -1
+            record = record_by_id(rid)
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(page("record.html", record=record, photo=RECORD_PHOTOS.get(rid),
+                                  prev=record_by_id(rid - 1), next=record_by_id(rid + 1)))
+        else:
+            self.send_response(404)
+            self.end_headers()
+
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length", 0))
+        body = self.rfile.read(length).decode()
+        params = parse_qs(body)
+        if self.path == "/login":
+            username = params.get("username", [""])[0]
+            password = params.get("password", [""])[0]
+            conn = sqlite3.connect(DB_PATH)
+            c = conn.cursor()
+            c.execute("SELECT * FROM admins WHERE username=? AND password=?", (username, password))
+            result = c.fetchone()
+            conn.close()
+            if result:
+                token = secrets.token_hex(16)
+                VALID_SESSIONS.add(token)
+                self.send_response(302)
+                self.send_header("Location", "/dashboard")
+                self.send_header("Set-Cookie", f"cairn_session={token}; Path=/")
+                self.end_headers()
+            else:
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(page("login.html", denied=True))
+
+
+if __name__ == "__main__":
+    init_db()
+    server = ThreadingHTTPServer(("0.0.0.0", 8080), AdminHandler)
+    print("CAIRN records terminal running on port 8080")
+    server.serve_forever()

@@ -1,0 +1,214 @@
+/* CAIRN Records Terminal. */
+
+@layer base, site, parts;
+
+@font-face { font-family: "Plex Sans"; src: url(plex-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url(courier-prime.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans TC Lab"; src: url(noto-sans-tc.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+2E80-FFEF; }
+@font-face { font-family: "Noto Serif TC Lab"; src: url(noto-serif-tc.woff2) format("woff2"); font-display: swap; unicode-range: U+2E80-FFEF; }
+/* zh only: dashes and ellipses join up in the CJK face, not in the Latin one. */
+@font-face { font-family: "TC Dashes"; src: url(noto-sans-tc.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+2014, U+2026; }
+@font-face { font-family: "TC Serif Dashes"; src: url(noto-serif-tc.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+2014, U+2026; }
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --ink: oklch(0.92 0.004 90);
+    --muted: oklch(0.72 0.005 90);
+    --rule: oklch(0.34 0.004 90);
+    --desk: oklch(0.165 0.003 90);
+    --sheet: oklch(0.21 0.004 90);
+    --raised: oklch(0.28 0.005 90);
+    --link: oklch(0.8 0.07 240);
+    --marking: oklch(0.45 0.18 27);
+    --denied: oklch(0.76 0.13 27);
+    --gutter: clamp(1rem, 4vw, 3rem);
+    --cjk: "Noto Sans TC Lab", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei";
+    --sans: "Plex Sans", var(--cjk), sans-serif;
+    --typed: "Courier Prime", monospace;
+    &:lang(zh) {
+      --sans: "TC Dashes", "Plex Sans", var(--cjk), sans-serif;
+      --typed: "TC Serif Dashes", "Courier Prime", "Noto Serif TC Lab", "Noto Serif TC", PMingLiU, monospace;
+    }
+  }
+  *, ::before, ::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-block-size: 100dvh;
+    display: grid;
+    grid-template: auto auto 1fr auto / minmax(0, 1fr);
+    font: 1rem/1.5 var(--sans);
+    color: var(--ink);
+    background: var(--desk);
+  }
+  [hidden] { display: none !important; }
+  h1, h2, p, dl, dd, ul, ol, figure { margin: 0; padding: 0; list-style: none; }
+  h1 { font-size: 1.625rem; line-height: 1.25; text-wrap: balance; }
+  h2 { font-size: 1rem; }
+  img { display: block; max-inline-size: 100%; block-size: auto; }
+  a { color: var(--link); text-underline-offset: .15em; &:hover { color: var(--ink); } }
+  input, button { font: inherit; color: inherit; }
+  input { padding: .5rem .625rem; border: 1px solid var(--muted); border-radius: 5px; background: oklch(0.12 0.003 90); }
+  button { display: inline-flex; gap: .4375rem; align-items: center; justify-content: center; padding: .5rem 1.25rem; border: 0; border-radius: 5px; font-weight: 600; color: var(--desk); background: var(--ink); cursor: pointer; &:hover { background: var(--muted); } }
+  .icon { flex: none; inline-size: 1.125em; block-size: 1.125em; vertical-align: -.2em; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+}
+
+@layer site {
+  .marking { padding: .25rem var(--gutter); font-size: .875rem; font-weight: 700; text-align: center; color: white; background: var(--marking); }
+  body > header {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: .875rem var(--gutter);
+    background: var(--sheet);
+    border-block-end: 1px solid var(--rule);
+    & img { inline-size: 3.5rem; }
+    & p { flex: 1; font-size: .9375rem; color: var(--muted); }
+    & strong { display: block; font-size: 1.1875rem; color: var(--ink); }
+    & button { font-weight: 400; color: var(--link); background: none; text-decoration: underline; text-underline-offset: .15em; padding: .25rem; &:hover { color: var(--ink); background: none; } }
+  }
+  main { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1.25rem; padding: 1.75rem var(--gutter) 4rem; }
+  .crumbs {
+    font-size: .875rem;
+    & ol { display: flex; flex-wrap: wrap; }
+    & li + li::before { content: ">" / ""; margin-inline: .5rem; color: var(--muted); }
+  }
+}
+
+@layer parts {
+  .login {
+    inline-size: min(28rem, 100%);
+    justify-self: center;
+    padding-block-start: 3.5rem;
+    & form { display: grid; justify-items: start; gap: .375rem; }
+    & label { font-weight: 600; }
+    & input { inline-size: 100%; margin-block-end: .75rem; }
+  }
+  .denied { font-weight: 600; color: var(--denied); }
+
+  dl {
+    font-size: .9375rem;
+    & div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: .75rem; padding-block: .3125rem; border-block-start: 1px solid var(--rule); }
+    & dt { color: var(--muted); }
+    & dd { overflow-wrap: anywhere; }
+  }
+  .records {
+    border: 1px solid var(--rule);
+    border-spacing: 0;
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--sheet);
+    & :is(th, td) { padding: .625rem 1rem; text-align: start; vertical-align: top; }
+    & :is(th, td) + :is(th, td) { border-inline-start: 1px solid var(--rule); }
+    & tbody :is(th, td) { border-block-start: 1px solid var(--rule); }
+    & a .icon { margin-inline-end: .625rem; color: var(--muted); }
+    & thead th { font-size: .875rem; }
+    & tbody th { inline-size: 65%; font-weight: 400; }
+  }
+  h2 .icon, dt .icon, label .icon { margin-inline-end: .4375rem; color: var(--muted); }
+  search { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; & label { font-weight: 600; } & input { inline-size: 20rem; } }
+  .records thead button { padding: 0; font-size: inherit; color: inherit; background: none; &:hover { color: var(--link); background: none; } }
+  [aria-sort="ascending"] button::after { content: " \2191"; }
+  [aria-sort="descending"] button::after { content: " \2193"; }
+  .records tbody tr:hover { background: var(--raised); }
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 2rem 3rem;
+    margin-block-start: 1rem;
+    & section { display: grid; gap: .5rem; align-content: start; }
+  }
+  .climate {
+    & dl div { grid-template-columns: 9rem 1fr auto; align-items: center; }
+    & div > svg { inline-size: 100%; block-size: 1.75rem; }
+    & polyline { fill: none; stroke: oklch(0.72 0.1 75); stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    & dd { min-inline-size: 4rem; text-align: end; font-variant-numeric: tabular-nums; }
+    & p { font-size: .875rem; color: var(--muted); }
+  }
+
+  .reader {
+    display: grid;
+    grid-template-columns: minmax(0, 51rem) minmax(15rem, 21rem);
+    gap: 2rem 2.5rem;
+    align-items: start;
+    & aside { display: grid; gap: 1.75rem; }
+    & aside dl div { grid-template-columns: 6rem minmax(0, 1fr); }
+    & figure img { inline-size: 9rem; border-radius: 5px; }
+    & figcaption { padding-block-start: .375rem; font-size: .875rem; color: var(--muted); }
+    & nav { font-size: .9375rem; }
+    & nav li { padding-block: .3125rem; }
+    & nav [aria-current] { font-weight: 600; color: var(--ink); text-decoration: none; }
+  }
+  /* The document as a microfilm reader shows it. --focus and --lamp come from
+     the controls; without script it is sharp and evenly lit. */
+  .film { display: grid; border: 1px solid var(--rule); border-radius: 7px; overflow: hidden; background: black; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem .75rem;
+    align-items: center;
+    padding: .5rem .75rem;
+    font-size: .875rem;
+    background: var(--sheet);
+    border-block-end: 1px solid var(--rule);
+    & button { min-inline-size: 2rem; padding: .25rem .625rem; font-weight: 400; color: var(--ink); background: var(--raised); &:hover { background: var(--rule); } }
+    & label { display: flex; gap: .5rem; align-items: center; color: var(--muted); & .icon { margin: 0; } }
+    & input { inline-size: 6.5rem; padding: 0; border: 0; accent-color: var(--muted); }
+    & #grain { margin-inline-start: auto; }
+  }
+  .gate {
+    display: grid;
+    overflow: auto;
+    max-block-size: 46rem;
+    & > * { grid-area: 1 / 1; }
+    & canvas { position: sticky; inset: 0; inline-size: 100%; block-size: min(100%, 46rem); pointer-events: none; mix-blend-mode: screen; }
+  }
+  .sheet {
+    --film: oklch(0.2 0.012 200);
+    padding: clamp(1.25rem, 4vw, 3rem);
+    font: calc(.9375rem * var(--zoom, 1))/1.55 var(--typed);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: oklch(0.88 0.018 200);
+    background: radial-gradient(ellipse at 50% 42%, oklch(from var(--film) calc(l + .055) c h), var(--film) 55%, oklch(from var(--film) calc(l - .08) c h));
+    filter: blur(calc(var(--focus, 0) * 1px)) brightness(var(--lamp, 1));
+    &:lang(zh) { line-height: 1.8; }
+  }
+  .positive {
+    & .sheet { --film: oklch(0.8 0.022 95); color: oklch(0.24 0.02 60); }
+    & canvas { mix-blend-mode: multiply; }
+  }
+  .spool { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; padding: .5rem .75rem; font-size: .875rem; background: var(--sheet); border-block-start: 1px solid var(--rule); & span { color: var(--muted); } & a { display: inline-flex; gap: .375rem; align-items: center; } }
+
+  #viewer {
+    padding: 0;
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    background: black;
+    &::backdrop { background: oklch(0 0 0 / .75); }
+    & img { block-size: min(88dvh, 52rem); inline-size: auto; }
+    & form { position: absolute; inset: .5rem .5rem auto auto; & button { padding: .5rem; } }
+  }
+
+  @media (width < 60rem) {
+    .reader, .pair { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (width < 36rem) {
+    .records :is(th, td) { padding: .5rem; }
+    .sheet { font-size: calc(.875rem * var(--zoom, 1)); }
+  }
+}
+
+/* Winding to another frame: the film slides through the gate. */
+.film { view-transition-name: film; }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(film) { animation-duration: .38s; }
+  :active-view-transition-type(next)::view-transition-old(film) { animation-name: wind-out; }
+  :active-view-transition-type(next)::view-transition-new(film) { animation-name: wind-in; }
+  :active-view-transition-type(prev)::view-transition-old(film) { animation-name: wind-in; animation-direction: reverse; }
+  :active-view-transition-type(prev)::view-transition-new(film) { animation-name: wind-out; animation-direction: reverse; }
+}
+@keyframes wind-out { to { translate: -100% 0; } }
+@keyframes wind-in { from { translate: 100% 0; } }

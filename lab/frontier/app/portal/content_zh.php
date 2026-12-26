@@ -1,0 +1,672 @@
+<?php
+// 中文版內容包（ROSTER terminal）。由 Docker build ARG LANG 在建置時選擇，
+// 執行中的程式碼完全不判斷語言，只是照著建置出來的 content.php 顯示。
+
+$DEPENDENT_INDEX = array(
+    array('name' => 'Eli Okafor', 'colony' => 'Eridanus II', 'case_ref' => 'OCPA-R4-11902',
+          'status' => '結案 - 死亡（醫療原因，6 歲）', 'image' => 'case_okafor.png',
+          'transfer_ref' => 'SPINDLE-7-0119'),
+    array('name' => 'Talia Wren', 'colony' => 'Madrigal', 'case_ref' => 'OCPA-R4-11944',
+          'status' => '結案 - 死亡（醫療原因，6 歲）', 'image' => 'case_wren.png',
+          'transfer_ref' => 'SPINDLE-7-0142'),
+    array('name' => 'Dominic Farrow', 'colony' => 'Skopje', 'case_ref' => 'OCPA-R4-11887',
+          'status' => '結案 - 死亡（醫療原因，6 歲）', 'image' => 'case_farrow.png',
+          'transfer_ref' => 'SPINDLE-7-0087'),
+    array('name' => 'Priya Anand', 'colony' => 'Eridanus II', 'case_ref' => 'OCPA-R4-12210',
+          'status' => '在案 - 一般被扶養人案件', 'image' => 'case_anand.png'),
+    array('name' => 'Marcus Webb', 'colony' => 'Tribute', 'case_ref' => 'OCPA-R4-12551',
+          'status' => '在案 - 一般被扶養人案件', 'image' => 'case_webb.png'),
+    array('name' => 'Dana Song', 'colony' => 'Coral', 'case_ref' => 'OCPA-R4-12608',
+          'status' => '在案 - 一般被扶養人案件', 'image' => 'case_song.png'),
+    array('name' => 'Theo Alvarez', 'colony' => 'Eridanus II', 'case_ref' => 'OCPA-R4-12439',
+          'status' => '結案 - 家屬已遷離殖民地', 'image' => 'case_alvarez.png'),
+    array('name' => 'Ines Halloran', 'colony' => 'Tribute', 'case_ref' => 'OCPA-R4-18204',
+          'status' => '在案 - 一般被扶養人案件', 'image' => 'case_halloran.png'),
+    array('name' => 'Tobias Renner', 'colony' => 'Cascade', 'case_ref' => 'OCPA-R4-18366',
+          'status' => '在案 - 一般被扶養人案件', 'image' => 'case_renner.png'),
+    array('name' => 'Mei-Lin Tran', 'colony' => 'Emerald Cove', 'case_ref' => 'OCPA-R4-17212',
+          'status' => '結案 - 已逾被扶養年齡', 'image' => 'case_tran.png'),
+    array('name' => 'Yusuf Adeyemi', 'colony' => 'Sedra', 'case_ref' => 'OCPA-R4-19027',
+          'status' => '在案 - 一般被扶養人案件', 'image' => 'case_adeyemi.png'),
+    array('name' => 'Clara Nilsen', 'colony' => 'Concord', 'case_ref' => 'OCPA-R4-17730',
+          'status' => '在案 - 監護人變更審核中', 'image' => 'case_nilsen.png'),
+    array('name' => 'Oskar Lindqvist', 'colony' => 'Talitsa', 'case_ref' => 'OCPA-R4-16894',
+          'status' => '結案 - 已逾被扶養年齡', 'image' => 'case_lindqvist.png'),
+    array('name' => 'Amara Diallo', 'colony' => 'Gao', 'case_ref' => 'OCPA-R4-19555',
+          'status' => '在案 - 一般被扶養人案件', 'image' => 'case_diallo.png'),
+    array('name' => 'Rafael Quiroga', 'colony' => 'Gao', 'case_ref' => 'OCPA-R4-18811',
+          'status' => '結案 - 檔案重複，由第二區承辦', 'image' => 'case_quiroga.png'),
+    array('name' => 'Hana Kobayashi', 'colony' => 'Tribute', 'case_ref' => 'OCPA-R4-20318',
+          'status' => '在案 - 一般被扶養人案件', 'image' => 'case_kobayashi.png'),
+    array('name' => 'Jonah Pruitt', 'colony' => 'Coral', 'case_ref' => 'OCPA-R4-17306',
+          'status' => '結案 - 家屬已遷離殖民地', 'image' => 'case_pruitt.png'),
+    array('name' => 'Sadia Rahman', 'colony' => 'Cascade', 'case_ref' => 'OCPA-R4-20077',
+          'status' => '在案 - 一般被扶養人案件', 'image' => 'case_rahman.png'),
+    array('name' => 'Leif Andersson', 'colony' => 'Emerald Cove', 'case_ref' => 'OCPA-R4-18642',
+          'status' => '在案 - 一般被扶養人案件', 'image' => 'case_andersson.png'),
+    array('name' => 'Noor Haddad', 'colony' => 'Sedra', 'case_ref' => 'OCPA-R4-20744',
+          'status' => '在案 - 一般被扶養人案件', 'image' => 'case_haddad.png'),
+    array('name' => 'Victor Salinas', 'colony' => 'Concord', 'case_ref' => 'OCPA-R4-18290',
+          'status' => '結案 - 監護權已恢復', 'image' => 'case_salinas.png'),
+    array('name' => 'Grace Ellery', 'colony' => 'Talitsa', 'case_ref' => 'OCPA-R4-19312',
+          'status' => '在案 - 一般被扶養人案件', 'image' => 'case_ellery.png'),
+    array('name' => 'Emre Yildiz', 'colony' => 'Gao', 'case_ref' => 'OCPA-R4-17488',
+          'status' => '在案 - 地址查證逾期', 'image' => 'case_yildiz.png'),
+    array('name' => 'Lucia Ferrante', 'colony' => 'Coral', 'case_ref' => 'OCPA-R4-21163',
+          'status' => '在案 - 一般被扶養人案件', 'image' => 'case_ferrante.png'),
+    array('name' => 'Daniel Achterberg', 'colony' => 'Tribute', 'case_ref' => 'OCPA-R4-16577',
+          'status' => '結案 - 已逾被扶養年齡', 'image' => 'case_achterberg.png'),
+);
+
+$NAV = array(
+    'home' => '首頁',
+    'notices' => '公告',
+    'search' => '被扶養人狀態索引',
+    'ping' => '網路診斷',
+    'notes' => '支援工單',
+    'services' => '大樓服務',
+);
+
+// Routed but not in the navigation - see index.php.
+$UNLISTED = array(
+    'upload' => '案件檔案收件',
+);
+
+// base is the typical response time in ms that the status chart varies around.
+$SERVICES = array(
+    array('name' => 'ROSTER Terminal', 'status' => 'ok', 'base' => 38),
+    array('name' => 'Webmail Gateway', 'status' => 'ok', 'base' => 52),
+    array('name' => 'LEDGER Sync', 'status' => 'ok', 'base' => 117),
+    array('name' => '案件檔案收件', 'status' => 'degraded', 'base' => 640),
+);
+
+$TIPS = array(
+    '案件編號格式為 OCPA-R{區域}-{5 位數字}。常用查詢建議加入書籤，不用每次重新搜尋。',
+    '終端機閒置 20 分鐘後 session 會過期。離開座位前請先儲存案件筆記。',
+    '支援工單只在平日上班時間由 Systems 監看。緊急存取問題請直接到 Building 2 服務台。',
+    '掃描檔超過 25MB 上傳可能會逾時。大型案件檔案請先拆分再送出。',
+);
+
+// pinned: stays on the home page. body: one entry per paragraph.
+// photos: press photographs with their captions, the first one leads. featured:
+// shown in the large pictures at the top of the home page.
+$NOTICES = array(
+    array('date' => '2555-03-20', 'from' => 'facilities', 'ref' => 'FAC-2555-041', 'for' => 'Building 2、收發室', 'title' => '裝卸碼頭攝影機停用中',
+          'body' => array(
+              '裝卸碼頭 9 號攝影機仍停用中。廠商已於 3 月 18 日及 19 日到場兩次，目前申請更換新機。',
+              '即日起至修復為止，送貨人員請使用碼頭門邊的對講機。貨物不得無人看管放置。',
+              '處理進度請見工單 SUP-3318。',
+          )),
+    array('date' => '2555-03-19', 'from' => 'hr', 'ref' => 'HR-2555-018', 'for' => '全體同仁', 'title' => '年度識別證拍照，3 月 24 日至 28 日',
+          'body' => array(
+              '2555/56 年度識別證照片將於 3 月 24 日（一）至 28 日（五）0900-1130、1330-1600 在 Building 2 設施服務台拍攝。',
+              '識別證號末碼 0 至 4 者請於週一或週二前往，末碼 5 至 9 者請於週三或週四前往。週五保留給當週請假的同仁。',
+              '照片超過 36 個月的識別證，5 月 1 日起將無法開門。',
+          )),
+    array('date' => '2555-03-19', 'from' => 'press', 'ref' => 'PA-2555-012', 'for' => '全體同仁', 'title' => '各區主任檢討第一季案件量',
+          'photos' => array('council' => '3 月 18 日開幕時的 Building 2 頂樓會議廳。'),
+          'body' => array(
+              '各殖民區域主任 3 月 18 日在第四區召開第一季檢討會議，這是 2551 年以來首次在 Elysium City 舉行。',
+              '第四區首次回覆的平均等候時間為九個工作日，去年同期為十三個工作日。縮短的主因是口譯組自去年秋季起增加兩名同仁。',
+              '第二季檢討會議將於 6 月在 Tribute 舉行。',
+          )),
+    array('date' => '2555-03-18', 'from' => 'systems', 'ref' => 'SYS-2555-027', 'for' => '全體同仁', 'title' => '排定維護，週日 0200-0400',
+          'body' => array(
+              '3 月 23 日（日）當地時間 0200 至 0400 進行例行維護。',
+              '受影響系統：ROSTER Terminal、Webmail Gateway、LEDGER Sync，每次中斷最長 20 分鐘。電話不受影響。',
+              '週六離開前請先存檔，週一不需另外處理。',
+          )),
+    array('date' => '2555-03-17', 'from' => 'facilities', 'ref' => 'FAC-2555-040', 'for' => 'Building 3', 'title' => '拾獲物品，Building 3 樓梯間',
+          'body' => array(
+              '3 月 17 日拾獲灰色兒童手套一隻（左手），請於 3 月 21 日（五）前至 Building 2 設施服務台領取。',
+              '逾期未領物品將移交保全櫃台，保管九十天。',
+          )),
+    array('date' => '2555-03-17', 'from' => 'hr', 'ref' => 'HR-2555-017', 'for' => '赴 Tribute 出差同仁', 'title' => 'Tribute 訪視：尚未完成的差旅報支',
+          'body' => array(
+              'Tribute 訪視（3 月 3 日至 7 日）的差旅報支請於 3 月 31 日前檢附收據正本送件。',
+              '收據照片不予受理。收據遺失者請檢附經單位主管簽名之 T-14 表。',
+              '3 月 31 日後收到的申請將於第二季處理。',
+          )),
+    array('date' => '2555-03-14', 'from' => 'facilities', 'ref' => 'FAC-2555-038', 'for' => '全體同仁', 'title' => '員工餐廳清潔暫停開放，週四 1100-1400',
+          'body' => array(
+              'Building 2 員工餐廳將於 3 月 20 日（四）1100 起進行排定深度清潔，週五 0630 恢復供餐。',
+              '1100 前供應湯品與冷三明治。二樓與四樓自動販賣機不受影響。',
+          )),
+    array('date' => '2555-03-14', 'from' => 'press', 'ref' => 'PA-2555-011', 'for' => '全體同仁', 'title' => '北側天線塔冬季維修完成，恢復運作', 'featured' => true,
+          'photos' => array('mast' => '維修後第一個晴朗早晨的天線塔與東側天線盤。', 'campus' => '測量機拍攝的園區全景，天線塔位於中庭北緣。'),
+          'body' => array(
+              '北側天線塔已於 3 月 13 日恢復運作。1 月結冰造成兩條拉索受損，此後往 Tribute 與 Gao 的通話改由市區交換機轉接。',
+              '工程人員已更換兩條拉索，並重新校正東側天線盤。與 Tribute 通話的延遲已恢復正常。',
+              '通往天線塔的道路至 3 月底前仍不開放自用車輛通行。',
+          )),
+    array('date' => '2555-03-13', 'from' => 'security', 'ref' => 'SEC-2555-011', 'for' => '全體同仁', 'title' => 'C 停車場閘門識別證使用規定',
+          'body' => array(
+              '2 月抽查發現，C 停車場閘門有 61 次一張識別證通過超過一人的情形。',
+              '進出時每人均須使用自己的識別證，彼此認識的同仁亦同。忘記攜帶者請至保全櫃台領取當日通行證。',
+              '抽查將持續至 4 月底。',
+          )),
+    array('date' => '2555-03-12', 'from' => 'press', 'ref' => 'PA-2555-010', 'for' => '全體同仁、訪客', 'title' => 'Building 2 東側階梯重新開放',
+          'photos' => array('steps' => '重新開放當天早上，東側階梯的交班人潮。', 'terrace' => '上層露台，新坡道的起點在右側花台後方。'),
+          'body' => array(
+              'Building 2 與中庭之間的有頂階梯經五週維修，已於 3 月 12 日重新開放。先前因霜凍造成四十階邊緣鬆動。',
+              '兩側扶手均已更新，上層露台與大廳之間新增無障礙坡道。',
+              '收發室旁的臨時通道已封閉。',
+          )),
+    array('date' => '2555-03-11', 'from' => 'facilities', 'ref' => 'FAC-2555-036', 'for' => 'Building 3', 'title' => 'Building 3 電梯檢查',
+          'body' => array(
+              'Building 3 電梯年度檢查於週三 0800-1200 進行，該時段電梯停用。',
+              '請改走東側樓梯。無法使用樓梯的同仁請於前一日撥分機 4400 聯絡設施。',
+          )),
+    array('date' => '2555-03-10', 'from' => 'facilities', 'ref' => 'FAC-2555-035', 'for' => 'Building 4', 'title' => 'Building 4 停水，週二 0600-0900',
+          'body' => array(
+              'Building 4 全棟於週二 0600-0900 停水，以更換三樓閥件。',
+              'Building 2 的洗手間與茶水間可正常使用。後續情形請見支援工單。',
+          )),
+    array('date' => '2555-03-10', 'from' => 'press', 'ref' => 'PA-2555-008', 'for' => '全體同仁', 'title' => '外勤小組完成北部河谷地址訪查', 'featured' => true,
+          'photos' => array('valley' => '河谷上游。路線上最後九戶只能步行抵達。', 'lake' => '3 月 5 日從南岸拍攝的湖邊聚落。'),
+          'body' => array(
+              '案件服務六人小組於 3 月 4 日至 7 日走訪 Elysium City 以北的聚落。當地自去年秋季起沒有定期郵務。',
+              '91 戶中已訪查 84 戶，確認的地址均於當晚登錄。其餘 7 戶將於 4 月再訪。',
+              '不會因為無人在家而結案或變更案件。',
+          )),
+    array('date' => '2555-03-07', 'from' => 'records', 'ref' => 'REC-2555-009', 'for' => '案件服務', 'title' => 'Gao 地址查證：信件已寄出',
+          'body' => array(
+              'Gao 登記被扶養人的地址查證信已於 3 月 7 日寄出，回覆期限為 3 月 21 日。',
+              '此期間分機 4100 來電量預期增加，請案件服務預作安排。確認後的地址請於收到當日登錄。',
+              '退回的信件須登錄於案件，並再寄送一次，之後才進行其他步驟。',
+          )),
+    array('date' => '2555-03-06', 'from' => 'facilities', 'ref' => 'FAC-2555-033', 'for' => '持停車證同仁', 'title' => 'C 停車場路面整修完工',
+          'body' => array(
+              'C 停車場路面整修完工，3 月 10 日（一）起恢復一般停車證使用。',
+              'A、B 停車場臨時停車證同日失效。',
+          )),
+    array('date' => '2555-03-04', 'from' => 'systems', 'ref' => 'SYS-2555-024', 'for' => '全體同仁', 'title' => '2B 會議室時鐘',
+          'body' => array(
+              '2B 會議室壁鐘快十一分鐘。該時鐘未連網，無法由系統統一校正。',
+              '已請設施更換，更換前請以預約面板顯示的時間為準。',
+          )),
+    array('date' => '2555-03-03', 'from' => 'press', 'ref' => 'PA-2555-007', 'for' => '全體同仁', 'title' => '第四區紀念停火兩週年', 'featured' => true,
+          'photos' => array('parade' => '3 月 3 日默哀前的閱兵場。', 'mural' => '上層露台的紀念牆，花圈將擺放至月底。'),
+          'body' => array(
+              '停火屆滿兩年，第四區同仁於 3 月 3 日參加 Elysium City 閱兵場的紀念儀式，約九千人到場。',
+              '1100 全場默哀一分鐘。Building 2 至 4 的辦公室於 1000 至 1300 暫停服務，案件服務專線全程維持接聽。',
+              '第四區的花圈由兩位 Records 同仁代表獻上。',
+          )),
+    array('date' => '2555-02-27', 'from' => 'records', 'ref' => 'REC-2555-007', 'for' => '案件服務、Records', 'title' => '既有案件新增文件', 'pinned' => true,
+          'body' => array(
+              '提醒：案件檔案收件是唯一能為既有案件新增或補正文件的管道。Records 不會受理透過其他管道收到的文件。',
+          )),
+    array('date' => '2555-02-26', 'from' => 'press', 'ref' => 'PA-2555-005', 'for' => '全體同仁', 'title' => '季度全體會議：停車、暖氣與終端機',
+          'photos' => array('hall' => '2 月 25 日會議開始前的 Building 3 大會議廳。'),
+          'body' => array(
+              '2 月 25 日的全體會議在 Building 3 大會議廳舉行，約三百名同仁出席。',
+              '提問時間多集中在停車、Building 4 的暖氣，以及老舊的終端機。設施組預計 3 月上旬完成 C 停車場工程，終端機汰換則尚無時程。',
+              '下次全體會議預定於 5 月 27 日舉行。',
+          )),
+    array('date' => '2555-02-24', 'from' => 'security', 'ref' => 'SEC-2555-008', 'for' => '全體同仁、訪客', 'title' => '3 月 1 日起訪客掛繩更換',
+          'body' => array(
+              '訪客掛繩自 3 月 1 日起改為綠色，藍色掛繩同日失效。',
+              '藍色掛繩請交回 Building 2 或 Building 4 前台。',
+          )),
+    array('date' => '2555-02-20', 'from' => 'press', 'ref' => 'PA-2555-004', 'for' => '全體同仁', 'title' => '中庭水池重新注水',
+          'photos' => array('court' => '2 月 20 日的中庭，朝 Building 4 方向拍攝。'),
+          'body' => array(
+              '中庭水池已重新注水。池底去年 12 月因霜凍龜裂，當時將水排空。',
+              '雕像也在同一期間完成清潔。',
+              '請勿向池中投擲硬幣，去年抽水機因此拆開檢修三次。',
+          )),
+    array('date' => '2555-02-19', 'from' => 'hr', 'ref' => 'HR-2555-012', 'for' => '全體同仁', 'title' => '季度全體會議改至 2 月 25 日',
+          'body' => array(
+              '第四區季度全體會議由 2 月 24 日改至 25 日，時間（1000）與地點（Building 3 大會議廳）不變。',
+              '行事曆邀請已更新。無法全員出席的單位請至少派一名代表。',
+          )),
+    array('date' => '2555-02-18', 'from' => 'press', 'ref' => 'PA-2555-003', 'for' => '赴 Sedra 同仁', 'title' => '往 Sedra 的每週班次恢復', 'featured' => true,
+          'photos' => array('airfield' => '2 月 17 日首航班次在太空港登機。', 'hangar' => 'Sedra 殖民地衛隊機組人員裝載貨物。'),
+          'body' => array(
+              '往 Sedra 的每週班次已於 2 月 17 日恢復，每週一 2140 由太空港出發。',
+              '前往軌道站的第一段由 Sedra 殖民地衛隊執飛。訂位請洽差旅報支，分機 4618。',
+              '案件文件仍由專人遞送，不得放入手提行李。',
+          )),
+    array('date' => '2555-02-12', 'from' => 'press', 'ref' => 'PA-2555-002', 'for' => '全體同仁', 'title' => '綠線接駁車週末延駛至水岸', 'featured' => true,
+          'photos' => array('city' => '從觀景台眺望 Elysium City 與渡輪航道。'),
+          'body' => array(
+              '自 2 月 8 日起，綠線接駁車每週六、日由 Elysium City 市中心延駛至水岸，增加的路程為十四分鐘。',
+              '站牌位於渡輪碼頭旁，觀景台下方。員工識別證可當車票使用。',
+              '平日班次請見「大樓服務」。',
+          )),
+);
+
+// Site cameras, looped recordings under assets/ui. No file: camera is down.
+$CAMERAS = array(
+    array('file' => 'cam_lobby', 'name' => 'Building 2 大廳', 'no' => '02'),
+    array('file' => 'cam_grounds', 'name' => '中庭', 'no' => '05'),
+    array('file' => 'cam_perimeter', 'name' => '北側圍界', 'no' => '07'),
+    array('file' => 'cam_terminal', 'name' => '轉運站屋頂', 'no' => '11'),
+    array('file' => '', 'name' => '裝卸碼頭', 'no' => '09'),
+);
+
+// Leaves every `every` minutes, first at `offset` past midnight.
+$SHUTTLES = array(
+    array('line' => 'blue', 'route' => '藍線', 'to' => '轉運站', 'bay' => '1', 'every' => 20, 'offset' => 4, 'late' => 0),
+    array('line' => 'blue', 'route' => '藍線', 'to' => 'C、D 停車場', 'bay' => '2', 'every' => 15, 'offset' => 9, 'late' => 0),
+    array('line' => 'green', 'route' => '綠線', 'to' => 'Elysium City 市中心', 'bay' => '3', 'every' => 30, 'offset' => 12, 'late' => 6),
+    array('line' => 'grey', 'route' => '灰線', 'to' => '太空港員工入口', 'bay' => '4', 'every' => 60, 'offset' => 41, 'late' => 0),
+    array('line' => 'amber', 'route' => '黃線', 'to' => '住宅區 7 至 12 棟', 'bay' => '1', 'every' => 45, 'offset' => 33, 'late' => 0),
+);
+
+$MENU = array(
+    '週一' => array('扁豆湯', '焗烤義大利麵', '烤恐鳥飯'),
+    '週二' => array('番茄湯', '辣豆煲', '魚派'),
+    '週三' => array('韭蔥馬鈴薯湯', '青菜拌麵', '燉恐鳥肉'),
+    '週四' => array('只供應湯，廚房 1100 關閉', '冷三明治'),
+    '週五' => array('蘑菇湯', '咖哩（微辣）', '咖哩（不微辣）', '恐鳥肉雜燴'),
+);
+
+$DIRECTORY = array(
+    array('name' => '案件服務', 'ext' => '4100', 'where' => 'Building 4 一樓', 'hours' => '0730-1800'),
+    array('name' => 'Records', 'ext' => '4120', 'where' => 'Building 4 二樓', 'hours' => '0800-1700'),
+    array('name' => 'Records Compliance', 'ext' => '4128', 'where' => 'Building 4 二樓', 'hours' => '0800-1600'),
+    array('name' => 'Systems', 'ext' => '4300', 'where' => 'Building 4 地下室', 'hours' => '0800-1700'),
+    array('name' => '服務台', 'ext' => '4301', 'where' => 'Building 2 一樓', 'hours' => '0700-1900'),
+    array('name' => '設施', 'ext' => '4400', 'where' => 'Building 2 一樓', 'hours' => '0600-1800'),
+    array('name' => '保全櫃台', 'ext' => '4500', 'where' => 'Building 2 大廳', 'hours' => '24 h'),
+    array('name' => '人資', 'ext' => '4610', 'where' => 'Building 3 二樓', 'hours' => '0830-1630'),
+    array('name' => '薪資', 'ext' => '4615', 'where' => 'Building 3 二樓', 'hours' => '0900-1500'),
+    array('name' => '差旅報支', 'ext' => '4618', 'where' => 'Building 3 二樓', 'hours' => '0900-1200'),
+    array('name' => '收發室', 'ext' => '4440', 'where' => 'Building 2 地下室', 'hours' => '0700-1500'),
+    array('name' => '員工餐廳', 'ext' => '4450', 'where' => 'Building 2 二樓', 'hours' => '0630-1430'),
+    array('name' => '醫務室', 'ext' => '4700', 'where' => 'Building 3 一樓', 'hours' => '0800-1700'),
+    array('name' => '口譯', 'ext' => '4180', 'where' => 'Building 4 一樓', 'hours' => '0900-1700'),
+);
+
+// The first one speaks for the region; the others lead to their desk.
+$LEADERS = array(
+    array('photo' => 'director', 'role' => '區域主任', 'text' => '殖民地人口事務處第四區'),
+    array('photo' => 'cases', 'role' => '案件服務主管', 'text' => '查詢、地址查證、口譯', 'ext' => '4100'),
+    array('photo' => 'records', 'role' => 'Records 主管', 'text' => '索引、歸檔、資訊公開', 'ext' => '4120'),
+    array('photo' => 'facilities', 'role' => '設施主管', 'text' => '大樓、停車、收發室', 'ext' => '4400'),
+);
+
+$BUILDINGS = array(
+    array('photo' => 'terrace', 'name' => 'Building 2', 'text' => '大廳、服務台與員工餐廳', 'ext' => array('4301', '4500', '4450', '4440')),
+    array('photo' => 'mural', 'name' => 'Building 3', 'text' => '大會議廳、人事業務與醫務室', 'ext' => array('4610', '4615', '4618', '4700')),
+    array('photo' => 'campus', 'name' => 'Building 4', 'text' => '案件服務與 Records', 'ext' => array('4100', '4120', '4180', '4300')),
+);
+
+$TICKETS = array(
+    array('id' => 'SUP-3318', 'date' => '2555-03-18', 'state' => 'open', 'team' => 'facilities', 'priority' => 'high', 'title' => '裝卸碼頭攝影機沒有訊號', 'log' => array(
+        array('when' => '03-18 06:12', 'who' => 'dock', 'text' => '畫面約於 0540 中斷，電源燈仍亮。'),
+        array('when' => '03-18 09:30', 'who' => 'facilities', 'text' => '已通知廠商，今日第一次到場。'),
+        array('when' => '03-19 15:05', 'who' => 'facilities', 'text' => '已更換線材，未改善。廠商申請更換新機。'),
+    )),
+    array('id' => 'SUP-3317', 'date' => '2555-03-18', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => '第二螢幕，12 號座位', 'log' => array(
+        array('when' => '03-18 08:44', 'who' => 'cases', 'text' => '申請第二螢幕，單位主管已核准。'),
+        array('when' => '03-18 14:20', 'who' => 'systems', 'text' => '已送達並接妥。'),
+    )),
+    array('id' => 'SUP-3315', 'date' => '2555-03-17', 'state' => 'open', 'team' => 'systems', 'priority' => 'normal', 'title' => '收件掃描器卡寬幅紙', 'log' => array(
+        array('when' => '03-17 10:02', 'who' => 'records', 'text' => '本週第三次，之後紙匣感應器顯示無紙。'),
+        array('when' => '03-17 11:40', 'who' => 'systems', 'text' => '滾輪已訂購，3 月 24 日到貨。到貨前請裁成標準寬度。'),
+    )),
+    array('id' => 'SUP-3313', 'date' => '2555-03-17', 'state' => 'closed', 'team' => 'systems', 'priority' => 'low', 'title' => '與 SUP-3301 重複', 'log' => array(
+        array('when' => '03-17 08:51', 'who' => 'cases', 'text' => '今早索引又變慢。'),
+        array('when' => '03-17 09:15', 'who' => 'systems', 'text' => '已併入 SUP-3301。'),
+    )),
+    array('id' => 'SUP-3309', 'date' => '2555-03-14', 'state' => 'open', 'team' => 'facilities', 'priority' => 'normal', 'title' => 'Building 4 三樓沒有冷水', 'log' => array(
+        array('when' => '03-14 08:20', 'who' => 'hr', 'text' => '週二停水後，兩個水龍頭出來都是熱水。'),
+        array('when' => '03-14 13:10', 'who' => 'facilities', 'text' => '閥件裝反，已約水電工 3 月 24 日處理。'),
+    )),
+    array('id' => 'SUP-3301', 'date' => '2555-03-12', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => '週一早上索引搜尋很慢', 'log' => array(
+        array('when' => '03-12 08:58', 'who' => 'cases', 'text' => '0900 前每次搜尋需八至九秒。'),
+        array('when' => '03-17 09:15', 'who' => 'systems', 'text' => '週末備份逾時，已改至週六。'),
+    )),
+    array('id' => 'SUP-3297', 'date' => '2555-03-11', 'state' => 'closed', 'team' => 'facilities', 'priority' => 'low', 'title' => '2B 會議室座椅', 'log' => array(
+        array('when' => '03-11 09:30', 'who' => 'cases', 'text' => '開會時會慢慢下沉。'),
+        array('when' => '03-12 10:00', 'who' => 'facilities', 'text' => '已更換。請不要再把舊的搬回來。'),
+    )),
+    array('id' => 'SUP-3290', 'date' => '2555-03-07', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => '預約行事曆顯示 Tribute 時間', 'log' => array(
+        array('when' => '03-07 09:12', 'who' => 'hr', 'text' => '全體會議顯示為 0300。'),
+        array('when' => '03-07 16:35', 'who' => 'systems', 'text' => '更新重設了地區設定，已全數修正。'),
+    )),
+    array('id' => 'SUP-3284', 'date' => '2555-03-05', 'state' => 'closed', 'team' => 'security', 'priority' => 'high', 'title' => 'C 停車場閘門未刷證即開啟', 'log' => array(
+        array('when' => '03-05 07:05', 'who' => 'security', 'text' => '任何移動都會開門，包括送貨無人機。'),
+        array('when' => '03-05 11:50', 'who' => 'facilities', 'text' => '路面整修後感應器已重新調整角度。'),
+    )),
+    array('id' => 'SUP-3279', 'date' => '2555-03-03', 'state' => 'closed', 'team' => 'facilities', 'priority' => 'low', 'title' => '四樓咖啡機除垢燈亮', 'log' => array(
+        array('when' => '03-03 08:15', 'who' => 'hr', 'text' => '燈從一月亮到現在。'),
+        array('when' => '03-04 10:20', 'who' => 'facilities', 'text' => '已除垢。'),
+    )),
+    array('id' => 'SUP-3266', 'date' => '2555-02-26', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => '二樓印表機列印過淡', 'log' => array(
+        array('when' => '02-26 10:41', 'who' => 'records', 'text' => '所有頁面都印成淺灰色。'),
+        array('when' => '02-27 09:05', 'who' => 'systems', 'text' => '已核准更換新機，三月出貨。'),
+    )),
+    array('id' => 'SUP-3251', 'date' => '2555-02-20', 'state' => 'closed', 'team' => 'security', 'priority' => 'normal', 'title' => '東側樓梯讀卡機', 'log' => array(
+        array('when' => '02-20 07:48', 'who' => 'security', 'text' => '同一張證有時通過、有時拒絕。'),
+        array('when' => '02-21 15:30', 'who' => 'systems', 'text' => '韌體已更新。'),
+    )),
+);
+
+// Words for the event codes in data/cases.php.
+$EVENTS = array(
+    'migrated' => '自舊索引匯入紀錄',
+    'indexed' => '索引內容已核對，無變更',
+    'opened' => '案件成立',
+    'review' => '年度檢視，無變更',
+    'phone' => '致電監護人，無人接聽',
+    'notice18' => '已寄出被扶養資格屆滿通知',
+    'aged' => '被扶養資格屆滿，結案',
+    'address_sent' => '已寄出地址查證信',
+    'address_new' => '收到新地址，位於其他殖民地',
+    'address_ok' => '監護人已確認地址',
+    'returned' => '信件退回，查無收件人',
+    'relocated' => '檔案移交遷入殖民地，結案',
+    'guardian_ask' => '申請變更監護人',
+    'guardian_form' => '已寄出監護人變更表',
+    'guardian_back' => '收到監護人變更表，待核對',
+    'reinstated' => '監護人恢復資格，結案',
+    'duplicate' => '與第二區檔案重複，結案',
+    'school' => '已確認就學',
+    'interpreter' => '下次通話申請口譯',
+    'medical' => '醫療卡已換發',
+);
+
+// Letters and forms on file: name and text.
+$LETTERS = array(
+    'address' => array('name' => '地址查證信', 'text' => <<<'TEXT'
+殖民地人口事務處
+第四區 案件服務
+
+日期：{date}
+案號：{ref}
+主旨：地址查證
+
+{name} 之監護人您好：
+
+依本處紀錄，上述被扶養人現居 {colony}。本處依規定須定期確認此地址。
+
+若信封上的地址正確，請於下方回條簽名，並於十四日內寄回。若地址有誤，請將新地址寫於背面。
+
+若未收到回覆，本處將再寄送一次。此期間補助款不受影響。
+
+案件服務，分機 4100
+本信件由系統自動產生，未經簽名仍屬有效。
+TEXT),
+    'review' => array('name' => '年度檢視表', 'text' => <<<'TEXT'
+殖民地人口事務處
+第四區 Records
+
+年度檢視表　　　　　　表單 R-3
+
+案號：{ref}
+姓名：{name}
+殖民地：{colony}
+日期：{date}
+
+  [x] 身分資料無變更
+  [x] 監護人無變更
+  [x] 地址已登錄
+  [ ] 文件缺漏
+  [ ] 轉其他單位
+
+結果：無變更。十二個月後再次檢視。
+TEXT),
+    'school' => array('name' => '就學證明', 'text' => <<<'TEXT'
+就學證明　　　　　　　表單 E-2
+
+茲證明下列學生已註冊 2554/55 學年度。
+
+學生：{name}
+案號：{ref}
+殖民地：{colony}
+收件日期：{date}
+
+前一學年出席情形：正常。
+
+校方用印，免簽名。
+TEXT),
+    'guardian' => array('name' => '監護人變更表說明信', 'text' => <<<'TEXT'
+殖民地人口事務處
+第四區 案件服務
+
+日期：{date}
+案號：{ref}
+主旨：變更監護人
+
+隨信附上被扶養人 {name}（{colony}）之 G-1 表。
+
+表格須由現任監護人與新監護人共同簽名，並檢附雙方身分證件影本。
+
+變更自表格核對完成後次月一日生效，非簽名當日生效，敬請留意。
+
+案件服務，分機 4100
+TEXT),
+    'notice18' => array('name' => '被扶養資格屆滿通知', 'text' => <<<'TEXT'
+殖民地人口事務處
+第四區 案件服務
+
+日期：{date}
+案號：{ref}
+主旨：被扶養資格屆滿
+
+{name} 您好：
+
+您的被扶養資格將於年滿十八歲當日屆滿，案件同日結案，您無須辦理任何手續。
+
+您的醫療卡於屆滿後九十日內仍然有效，請儘早向 {colony} 殖民地行政單位申請個人醫療卡。
+
+案件服務，分機 4100
+TEXT),
+);
+
+$ALERTS = array(
+    array('icon' => 'user-round-pen', 'href' => '?page=search&case=OCPA-R4-17730', 'when' => '昨天 16:10', 'title' => 'Clara Nilsen：收到表格', 'text' => '監護人變更，待核對'),
+    array('icon' => 'ticket', 'href' => '?page=notes#SUP-3318', 'when' => '昨天 15:05', 'title' => 'SUP-3318 有新進度', 'text' => '裝卸碼頭攝影機沒有訊號'),
+    array('icon' => 'mail-warning', 'href' => '?page=search&case=OCPA-R4-17488', 'when' => '3 月 18 日', 'title' => 'Emre Yildiz：信件退回', 'text' => '第二次退回，請致電監護人'),
+    array('icon' => 'megaphone', 'href' => '?page=notices&n=SYS-2555-027', 'when' => '3 月 18 日', 'title' => '週日維護，0200-0400', 'text' => 'ROSTER、Webmail、LEDGER Sync'),
+);
+
+$STR = array(
+    'lang' => 'zh-Hant',
+    'html_title' => 'ROSTER，OCPA 第四區',
+    'topbar' => 'UNSC OCPA 網路。僅限授權人員使用，所有活動均予記錄（Reg. 4 系統指令 09）。',
+    'skip' => '跳至主要內容',
+    'nav_label' => '主選單',
+    'crumbs_label' => '目前位置',
+    'crumb_root' => 'ROSTER',
+    'session' => '工作階段：duty-terminal-04',
+    'last_login' => '上次登入：2555-03-19 07:45',
+    'footer_version' => 'ROSTER Terminal v2.1',
+    'footer' => 'OCPA 第四區。案件資料請勿轉發至網外。',
+    'stats_heading' => '案件統計',
+    'status_ok' => '正常',
+    'status_degraded' => '降級',
+    'field_name' => '姓名',
+    'file_card' => '檔案卡',
+    'search_label' => '姓名、殖民地或案件編號',
+    'upload_label' => '掃描文件',
+    'ping_label' => '主機名稱或 IP',
+    'page_title_not_found' => '找不到頁面',
+    'brand_name' => 'ROSTER Terminal',
+    'brand_sub' => 'OCPA · 第四區',
+    'rail_system_status' => '系統狀態',
+    'rail_terminal_tip' => '終端機小提示',
+
+    // home
+    'system_notices' => '系統公告',
+    'quick_links' => '快速連結',
+    'quicklink_search' => '被扶養人狀態索引',
+    'quicklink_notes' => '支援工單',
+    'quicklink_webmail' => 'Webmail',
+
+    // search
+    'field_colony' => '登記殖民地',
+    'field_case_ref' => '案件編號',
+    'field_status' => '狀態',
+    'field_transfer_ref' => '內部轉移參照',
+    'search_intro' => '可依被扶養人姓名、登記殖民地或案件編號查詢。',
+    'search_submit' => '搜尋',
+    'search_results_for' => '搜尋結果：',
+    'search_no_results' => '目前索引裡查無符合條件的紀錄。',
+
+    // upload
+    'upload_intro' => '提交或補件既有案件的收件資料——掃描信件、醫療轉移紀錄，或補正結案文件。案件一旦結案，唯一能新增資料的方式就是透過這裡。',
+    'upload_blocked_ext' => '收件被拒：不允許的檔案類型。',
+    'upload_rejected' => '收件被拒：這個檔案看起來不是有效的掃描影像。',
+    'upload_indexed' => '檔案已建檔：',
+    'upload_failed' => '收件失敗。',
+    'upload_submit' => '送出',
+
+    // ping
+    'ping_intro' => 'ROSTER 舊系統遷移時留下的工具。如果異常請聯絡 Systems。',
+    'ping_submit' => 'Ping',
+    'ping_invalid' => '主機名稱或 IP 格式不正確。',
+
+    // notes
+    'notes_link_welcome' => '新人須知（T. Reyes）',
+    'notes_link_todo' => '待辦事項 — Systems',
+    'notes_reyes_name' => 'T. Reyes',
+    'notes_reyes_dept' => 'Systems · ROSTER / LEDGER',
+    'notes_not_found' => '找不到檔案。',
+
+    'page_not_found' => '找不到頁面。',
+
+    // live parts
+    'field_name_dept' => '單位',
+    'topclock' => '本站時間',
+    'nf_all' => '全部',
+    'nf_facilities' => '設施',
+    'nf_systems' => '系統',
+    'nf_hr' => '人資',
+    'nf_security' => '保全',
+    'nf_records' => '紀錄',
+    'notice_filter' => '公告來源',
+    'pause_motion' => '暫停動態',
+    'play_motion' => '播放動態',
+    'map_heading' => '各殖民地案件',
+    'map_help' => '點選殖民地可列出該地案件。拖曳可旋轉星圖，位置僅為示意。',
+    'map_case' => '件',
+    'map_cases' => '件',
+    'browse' => '依殖民地瀏覽',
+    'latency' => '最近兩分鐘回應時間',
+    'cams_heading' => '園區攝影機',
+    'cams_all' => '查看全部攝影機',
+    'cam' => '攝影機',
+    'cam_offline' => '無訊號。已回報，工單 SUP-3318。',
+    'cam_enlarge' => '放大',
+    'close' => '關閉',
+    'services_intro' => '第四區園區的攝影機、接駁車、餐廳與分機。',
+    'shuttle_heading' => '員工接駁車',
+    'shuttle_route' => '路線',
+    'shuttle_to' => '前往',
+    'shuttle_bay' => '候車區',
+    'shuttle_every' => '班距',
+    'shuttle_every_n' => '每 %d 分鐘',
+    'shuttle_next' => '下一班',
+    'shuttle_status' => '狀態',
+    'shuttle_in' => '%d 分',
+    'shuttle_boarding' => '乘車中',
+    'shuttle_ontime' => '準點',
+    'shuttle_late' => '晚 %d 分',
+    'menu_heading' => '本週餐點',
+    'dir_heading' => '分機表',
+    'dir_filter' => '單位或分機',
+    'dir_ext' => '分機',
+    'dir_where' => '位置',
+    'dir_hours' => '服務時間',
+    'dir_none' => '沒有符合的單位。',
+    'queue_heading' => '工單列表',
+    'queue_open' => '處理中',
+    'queue_closed' => '已結案',
+    'queue_only_open' => '只看處理中',
+    'scan_reread' => '重新讀取掃描檔',
+    'scan_reading' => '讀取區塊 %d / 96',
+    'scan_failed' => '讀取失敗。來源媒體有 %d / 96 個區塊損毀。',
+    'sort' => '排序',
+
+    // shell, home, case file, tickets
+    'side_label' => '導覽',
+    'side_toggle' => '顯示或隱藏側欄',
+    'side_cases' => '案件',
+    'side_followed' => '追蹤中的案件',
+    'side_recent' => '最近查看',
+    'side_recent_none' => '尚未查看案件',
+    'side_updated' => '有更新',
+    'top_search' => '姓名、殖民地或案件編號',
+    'alerts' => '通知',
+    'alerts_read' => '全部標示為已讀',
+    'alerts_new' => '則新通知',
+    'account' => '帳號',
+    'account_name' => '值班台',
+    'account_id' => 'duty-terminal-04',
+    'account_note' => '共用終端機，以值班台識別證登入並保持登入。',
+    'density' => '緊湊列表',
+    'good_morning' => '早安',
+    'good_afternoon' => '午安',
+    'good_evening' => '晚安',
+    'weather' => 'Elysium City 4 °C，1700 後有雪',
+    'q_index' => '搜尋索引',
+    'q_ticket' => '新增工單',
+    'q_shuttles' => '接駁車時刻',
+    'q_directory' => '分機表',
+    'stat_listed' => '公開索引案件',
+    'stat_active' => '在案',
+    'stat_follow' => '等待回覆',
+    'stat_tickets' => '處理中工單',
+    'notices_all' => '全部公告',
+    'pinned' => '置頂',
+    'notice_ref' => '文號',
+    'notice_for' => '適用對象',
+    'notice_from' => '發布單位',
+    'notice_date' => '日期',
+    'notice_newer' => '較新',
+    'notice_older' => '較舊',
+    'notice_foot' => '對本公告有疑問請洽發布單位，勿洽服務台。公告保留十二個月。',
+    // home, press
+    'nf_press' => '公共事務',
+    'hero_label' => '重點報導',
+    'slide' => '投影片',
+    'slide_of' => '第 %d 張，共 %d 張',
+    'previous' => '上一張',
+    'next' => '下一張',
+    'read_more' => '閱讀全文',
+    'news_heading' => '最新消息',
+    'leaders_heading' => '區域主管',
+    'leader_quote' => '索引裡的每一行，背後都有人在等一封信。我們的工作，是確定信寄出去了，而且寫得沒有錯。',
+    'leader_link' => '第一季檢討會議',
+    'extension' => '分機 %s',
+    'buildings_heading' => '各大樓位置',
+    'photo_credit' => '照片：第四區公共事務',
+    'photo_enlarge' => '放大照片',
+    'foot_label' => '網站導覽',
+    'foot_services' => '園區服務',
+    'next_shuttles' => '即將發車',
+    'today_menu' => '今日餐點',
+    'follow' => '追蹤',
+    'following' => '追蹤中',
+    'copy' => '複製案號',
+    'copied' => '已複製',
+    'case_details' => '基本資料',
+    'case_desk' => '承辦',
+    'case_desk_n' => '案件服務 %d 號櫃台',
+    'case_desk_0' => 'Records 結案檔案',
+    'case_changed' => '最近變更',
+    'case_ext' => '分機',
+    'case_history' => '處理歷程',
+    'case_history_note' => '2547 年遷移前的歷程未移入。',
+    'case_letters' => '信件與表單',
+    'case_letters_none' => '本案沒有數位化文件。',
+    'ticket_new' => '新增工單',
+    'ticket_title' => '主旨',
+    'ticket_team' => '單位',
+    'ticket_text' => '說明',
+    'ticket_send' => '送出',
+    'cancel' => '取消',
+    'ticket_done' => '已建立工單 %s。',
+    'ticket_auto' => '已收到。工單於上班日 0800 至 1700 處理。',
+    'ticket_you' => '值班台',
+    'prio_high' => '高',
+    'prio_normal' => '一般',
+    'prio_low' => '低',
+    'who_dock' => '裝卸碼頭',
+    'who_cases' => '案件服務',
+    'shared_notes' => '共用筆記',
+);

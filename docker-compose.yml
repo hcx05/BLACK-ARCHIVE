@@ -1,0 +1,66 @@
+# BLACK ARCHIVE - A Halo Cyber Investigation
+# Derived from VulnCastle (https://github.com/0x6d61/vulncastle, MIT License)
+# by 0x6d61. Educational use only. DO NOT expose to the internet.
+
+services:
+
+  frontier:
+    build:
+      context: ./lab/frontier
+      dockerfile: Dockerfile
+    container_name: ba-frontier
+    hostname: frontier
+    networks:
+      dmz:
+        ipv4_address: 172.20.1.10
+    ports:
+      - "8080:80"
+      - "8025:8025"
+    restart: unless-stopped
+  relay:
+    build:
+      context: ./lab/relay
+      dockerfile: Dockerfile
+    container_name: ba-relay
+    hostname: relay
+    networks:
+      dmz:
+        ipv4_address: 172.20.1.12
+        aliases:
+          - relay.internal
+      internal:
+        ipv4_address: 10.10.0.12
+        aliases:
+          - relay.internal
+    cap_add:
+      - NET_ADMIN
+    restart: unless-stopped
+
+  archive:
+    build:
+      context: ./lab/archive
+      dockerfile: Dockerfile
+    container_name: ba-archive
+    hostname: cairn
+    networks:
+      internal:
+        ipv4_address: 10.10.0.15
+        aliases:
+          - cairn.internal
+    restart: unless-stopped
+
+networks:
+  dmz:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.1.0/24
+          gateway: 172.20.1.1
+
+  internal:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.0.0/24
+          gateway: 10.10.0.1
