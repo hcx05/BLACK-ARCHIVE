@@ -192,6 +192,7 @@ body.lang-zh .aside{max-width:34em;}
   --bright:#fff;
   --dim:#949494;
   max-width:calc(880px + 2*var(--pad));
+  margin:0 auto;
   padding:96px var(--pad) 72px;
   font:400 17px/1.7 var(--mono);
   color:var(--text);
