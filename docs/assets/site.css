@@ -6,7 +6,7 @@
 @font-face{font-family:'LS Dash';font-weight:400;font-display:swap;src:url(fonts/Dash_NotoSansTC_400Regular.woff2) format('woff2');}
 @font-face{font-family:'LS TC';font-weight:400;font-display:swap;src:url(fonts/NotoSansTC_400Regular.woff2?v=e5ac2ec2) format('woff2');}
 @font-face{font-family:'LS TC';font-weight:700;font-display:swap;src:url(fonts/NotoSansTC_700Bold.woff2) format('woff2');}
-@font-face{font-family:'LS TC';font-weight:900;font-display:swap;src:url(fonts/NotoSansTC_900Black.woff2) format('woff2');}
+@font-face{font-family:'LS TC';font-weight:900;font-display:swap;src:url(fonts/NotoSansTC_900Black.woff2?v=08c86f7d) format('woff2');}
 
 :root{
   color-scheme:dark;
@@ -171,6 +171,14 @@ body.lang-zh .aside{max-width:34em;}
   font-variant-numeric:tabular-nums;
   margin-left:-.03em;
 }
+.figure{display:flex;align-items:flex-end;}
+.war b{min-width:.91em;}
+.unit{
+  font:900 clamp(44px,5.4vw,84px)/1 var(--display);
+  color:var(--bright);
+  margin:0 0 -.03em .12em;
+}
+.unit:empty{display:none;}
 .war p{font-size:20px;margin-top:26px;}
 .track{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:26px;}
 .track i{display:block;height:100%;background:var(--accent);}
@@ -204,10 +212,31 @@ html.terminal,.terminal body{background:#000;}
   position:fixed;
   inset:0;
   background:url(unsc.svg) center/auto min(76vh,110vw) no-repeat;
-  opacity:.11;
+  opacity:.05;
   pointer-events:none;
 }
 .terminal .wrap{position:relative;}
+
+/* weak signal: scan lines, static and a rolling band, all added by signal.js */
+.signal{
+  position:fixed;
+  inset:0;
+  z-index:3;
+  overflow:hidden;
+  pointer-events:none;
+  background:repeating-linear-gradient(rgba(0,0,0,.3) 0 1px,transparent 1px 3px);
+}
+.signal i{position:absolute;background-image:var(--static);}
+.signal .noise{inset:-256px;opacity:.3;}
+.signal.burst .noise{opacity:.75;}
+.signal .band{
+  inset:0 0 auto;
+  height:22vh;
+  opacity:.7;
+  transform:translateY(-22vh);
+  -webkit-mask-image:linear-gradient(transparent,#000 70%,transparent);
+  mask-image:linear-gradient(transparent,#000 70%,transparent);
+}
 .terminal .lang-switch{--text:#949494;--bright:#fff;--accent:#fff;font-family:var(--mono);}
 .terminal .lang-switch button{font:400 15px/1 var(--mono);}
 .wrap ::selection{background:#fff;color:#000;}
@@ -239,6 +268,7 @@ html.terminal,.terminal body{background:#000;}
   #screen-intro-2 .content,#screen-intro-3 .content{display:flex;flex-direction:column;align-items:stretch;gap:0;}
   .war{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;column-gap:18px;}
   .war b{font-size:150px;}
+  .unit{font-size:36px;}
   .war p{margin:0;font-size:18px;line-height:1.4;}
   .war .track,.war .ends{grid-column:1/-1;}
   .sheet{gap:14px;font-size:16px;}
@@ -263,6 +293,19 @@ html.terminal,.terminal body{background:#000;}
   @keyframes in{from{opacity:0;}}
   .track i{animation:fill 1.4s ease-out both;}
   @keyframes fill{from{width:0;}}
+  .signal .noise{animation:noise .8s steps(1) infinite;}
+  @keyframes noise{
+    0%{transform:translate(0,0);}
+    12%{transform:translate(-91px,63px);}
+    25%{transform:translate(118px,-137px);}
+    37%{transform:translate(-203px,-48px);}
+    50%{transform:translate(57px,189px);}
+    62%{transform:translate(171px,22px);}
+    75%{transform:translate(-39px,-211px);}
+    87%{transform:translate(-152px,134px);}
+  }
+  .signal .band{animation:roll 11s linear infinite;}
+  @keyframes roll{from{transform:translateY(-22vh);}to{transform:translateY(100vh);}}
   .cursor{animation:blink 1.1s steps(1) infinite;}
   @keyframes blink{50%{opacity:0;}}
 }
