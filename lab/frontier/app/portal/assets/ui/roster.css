@@ -489,7 +489,7 @@
       scrollbar-width: none;
       &:focus-visible { outline-offset: -4px; }
     }
-    & .slide { position: relative; flex: 0 0 100%; display: grid; align-items: end; block-size: clamp(24rem, 62vh, 36rem); scroll-snap-align: center; overflow: hidden; }
+    & .slide { position: relative; flex: 0 0 100%; display: grid; align-items: end; block-size: clamp(24rem, 62vh, 36rem); @media (width >= 64rem) { block-size: clamp(20rem, 100vh - 31.5rem, 36rem); } scroll-snap-align: center; overflow: hidden; }
     & .frame { position: absolute; inset: 0; overflow: hidden; & img { inline-size: 100%; block-size: 100%; object-fit: cover; } }
     & .caption {
       position: relative;
@@ -550,11 +550,13 @@
 
   .handover {
     & ul { margin-block-start: .75rem; padding: 0; list-style: none; }
-    & li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .125rem 1rem; padding-block: .625rem; font-size: .9375rem; }
+    & li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: .125rem 1rem; align-items: center; padding-block: .375rem; min-block-size: 2.75rem; font-size: .9375rem; }
     & li + li { border-block-start: 1px solid var(--rule); }
     & time { color: var(--muted); font-variant-numeric: tabular-nums; }
     & a { white-space: nowrap; }
-    @media (width < 40rem) { & li { grid-template-columns: minmax(0, 1fr); } }
+    & .chip { padding-block: .1875rem; }
+    & .small { display: flex; gap: .375rem; align-items: center; color: var(--muted); & .icon { inline-size: 1rem; block-size: 1rem; color: var(--success); } }
+    @media (width < 40rem) { & li { grid-template-columns: minmax(0, 1fr); justify-items: start; } }
   }
   .reveal { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-block-start: 1.25rem; & > h2, & > .bar h2 { font-size: 1.375rem; } }
   .zoom { display: block; overflow: hidden; & img { inline-size: 100%; block-size: 100%; object-fit: cover; } }
@@ -802,6 +804,7 @@
     & .person { display: flex; gap: .875rem; align-items: center; text-decoration: none; }
   }
   .directory tr:target > * { background: oklch(from var(--action) .3 .06 h); }
+  .directory small { display: block; font-weight: 400; color: var(--muted); }
   .shuttles, .directory td { font-variant-numeric: tabular-nums; }
   .line {
     flex: none;
@@ -1013,4 +1016,16 @@
   /* a news photograph on its way between card and page (shell.js) */
   ::view-transition-group(photo) { animation-duration: .36s; animation-timing-function: cubic-bezier(.3, .7, .2, 1); z-index: 1; }
   ::view-transition-old(photo), ::view-transition-new(photo) { block-size: 100%; object-fit: cover; }
+}
+
+/* On paper nothing is scrolled into view, so nothing may wait for that. */
+@media print {
+  *, ::before, ::after { animation: none !important; }
+  .skip, .top, .side, .site-foot, .band, .colonies, .reveal:has(> .leaders, > .buildings), .card:has(.feed), .hero .controls, .handover form { display: none !important; }
+  .hero, .hero .track { overflow: visible; }
+  .hero .slide:not(:first-child) { display: none; }
+  body, .page, main, .columns, .columns > *, .record, .record > div { display: block; }
+  main > * { margin-block: 0 .75rem !important; }
+  .card { margin-block-end: 1rem; }
+  .card, .news li { break-inside: avoid; }
 }

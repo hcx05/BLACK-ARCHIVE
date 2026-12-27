@@ -7,9 +7,13 @@ const TICKET_BASE = 3318; // the last number in the content pack
 const TICKET_TEAMS = array('facilities', 'systems', 'security');
 const TICKET_LIMIT = 200;
 
+// Who writes for a section in the tickets that come with the content pack.
+const STAFF = array('facilities' => 'Hollis', 'systems' => 'Lam', 'records' => 'Ekberg', 'cases' => 'Moreau', 'hr' => 'Quinlan', 'security' => 'Duarte', 'dock' => 'Tully');
+
 function ticket_db(): PDO {
     $db = new PDO(TICKET_DB, null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 5));
     $db->exec('CREATE TABLE IF NOT EXISTS tickets (n INTEGER PRIMARY KEY AUTOINCREMENT, team TEXT, title TEXT, body TEXT, at INTEGER)');
+    $db->exec('CREATE TABLE IF NOT EXISTS handover (ref TEXT PRIMARY KEY, at INTEGER)');
     return $db;
 }
 
@@ -45,5 +49,26 @@ function ticket_write(string $team, string $title, string $body): ?string {
         return 'SUP-' . (TICKET_BASE + $db->lastInsertId());
     } catch (PDOException) {
         return null;
+    }
+}
+
+// Handover items that were signed for at this terminal: reference => time.
+function handover_signed(): array {
+    try {
+        return ticket_db()->query('SELECT ref, at FROM handover')->fetchAll(PDO::FETCH_KEY_PAIR);
+    } catch (PDOException) {
+        return array();
+    }
+}
+
+// The first signature stays; $refs are the items that can be signed.
+function handover_sign(string $ref, array $refs): void {
+    if (!in_array($ref, $refs, true)) {
+        return;
+    }
+    try {
+        ticket_db()->prepare('INSERT OR IGNORE INTO handover (ref, at) VALUES (?, ?)')->execute(array($ref, time()));
+    } catch (PDOException) {
+        // The page then still shows the button.
     }
 }

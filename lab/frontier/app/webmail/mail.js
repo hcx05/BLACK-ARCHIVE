@@ -11,7 +11,12 @@ const nothing = $('#nothing');
 const main = $('main');
 const baseTitle = document.title;
 const put = (text, ...values) => values.reduce((t, v) => t.replace(/%[sd]/, () => v), text);
-const stamp = (at) => `${TODAY} ${new Date(at * 1000).toTimeString().slice(0, 5)}`;
+// The time of day at Region 4, as roster.js has it.
+const stamp = (at) => {
+  const time = new Date(at * 1000);
+  if (time.getHours() < 9) time.setHours(time.getHours() + 9);
+  return `${TODAY} ${time.toTimeString().slice(0, 5)}`;
+};
 
 let store = JSON.parse($('#state').textContent);
 let calls = 0;

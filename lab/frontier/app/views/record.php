@@ -17,7 +17,12 @@
 <?php endif ?>
 <?php endforeach ?>
         <div><dt><?= e($STR['case_desk']) ?></dt> <dd><?= e($rec['desk'] ? sprintf($STR['case_desk_n'], $rec['desk']) : $STR['case_desk_0']) ?></dd></div>
-        <div><dt><?= e($STR['case_ext']) ?></dt> <dd><?= e($rec['desk'] ? 4100 + $rec['desk'] : 4120) ?></dd></div>
+        <div><dt><?= e($STR['case_ext']) ?></dt> <dd><?php $ext = $rec['desk'] ? 4100 + $rec['desk'] : 4120 ?><a href="?page=services#ext-<?= $ext ?>"><?= $ext ?></a></dd></div>
+<?php if ($next): ?>
+        <div><dt><?= e($STR['case_contact']) ?></dt> <dd><?= e($STR['case_contact_text']) ?></dd></div>
+        <div><dt><?= e($STR['case_next']) ?></dt> <dd><?= e($STR["next_$next[0]"]) ?></dd></div>
+        <div><dt><?= e($STR['case_due']) ?></dt> <dd><?= e($next[1]) ?></dd></div>
+<?php endif ?>
         <div><dt><?= e($STR['case_changed']) ?></dt> <dd><?= e($rec['changed']) ?></dd></div>
       </dl>
     </section>

@@ -1,3 +1,6 @@
+<?php if ($missing !== ''): ?>
+<p class="card message" role="status"><?= e(sprintf($STR['notice_missing'], $missing)) ?></p>
+<?php endif ?>
 <section class="card seal">
   <fieldset class="chips">
     <legend><?= e($STR['notice_filter']) ?></legend>
