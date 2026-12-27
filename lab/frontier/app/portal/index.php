@@ -44,7 +44,7 @@ function icon(string $name): string {
 }
 
 // Where to look when a photograph is cropped to a tall shape, if not the middle.
-const PHOTO_FOCUS = array('mast' => '27%', 'city' => '78%', 'airfield' => '62%', 'court' => '55%');
+const PHOTO_FOCUS = array('mast' => '27%', 'city' => '78%', 'airfield' => '62%', 'court' => '55%', 'glass' => '66%', 'wall' => '72%', 'bay' => '70%', 'neural' => '56%');
 
 // A press photograph. All of them are 12:5; $sizes is how wide it is shown.
 function photo(string $name, string $sizes, string $alt = '', string $attributes = 'loading="lazy"'): string {
@@ -127,7 +127,7 @@ switch ($page) {
         // News with photographs has its own places. Below it, the routine
         // notices: pinned first, then the newest.
         $vars['featured'] = array_values(array_filter($NOTICES, fn($n) => isset($n['featured'])));
-        $vars['news'] = array_values(array_filter($NOTICES, fn($n) => isset($n['photos']) && !isset($n['featured'])));
+        $vars['news'] = array_slice(array_values(array_filter($NOTICES, fn($n) => isset($n['photos']) && !isset($n['featured']))), 0, 7);
         $routine = array_filter($NOTICES, fn($n) => !isset($n['photos']));
         $pinned = array_filter($routine, fn($n) => isset($n['pinned']));
         $vars['notices'] = array_slice(array_merge($pinned, array_filter($routine, fn($n) => !isset($n['pinned']))), 0, 7);

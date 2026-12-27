@@ -434,6 +434,7 @@
     &.facilities { --hue: 70; }
     &.systems { --hue: 230; }
     &.hr { --hue: 330; }
+    &.medical { --hue: 175; }
     &.security { --hue: 25; }
     &.records { --hue: 165; }
     &.press { --hue: 285; }
@@ -687,6 +688,7 @@
   section:has([value="hr"]:checked) .notices li:not([data-from="hr"]),
   section:has([value="security"]:checked) .notices li:not([data-from="security"]),
   section:has([value="records"]:checked) .notices li:not([data-from="records"]),
+  section:has([value="medical"]:checked) .notices li:not([data-from="medical"]),
   section:has([value="press"]:checked) .notices li:not([data-from="press"]) { display: none; }
   .letter { gap: 1rem; font-size: 1rem; & > p:not(.small) { line-height: 1.7; } }
   .letter figcaption { padding-block-start: .5rem; font-size: .875rem; color: var(--muted); & small { margin-inline-start: .5rem; } }

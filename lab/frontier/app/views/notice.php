@@ -2,7 +2,7 @@
 <?php if (isset($n['photos'])): $lead = array_key_first($n['photos']) ?>
   <figure class="lead">
     <a class="zoom" href="assets/photos/<?= $lead ?>-1920.webp" data-photo="<?= e($n['ref']) ?>" title="<?= e($STR['photo_enlarge']) ?>"><?= photo($lead, '(width >= 64rem) 64rem, 100vw', $n['photos'][$lead], 'fetchpriority="high"') ?></a>
-    <figcaption><?= e($n['photos'][$lead]) ?> <small><?= e($STR['photo_credit']) ?></small></figcaption>
+    <figcaption><?= e($n['photos'][$lead]) ?> <small><?= e($n['credit'] ?? $STR['photo_credit']) ?></small></figcaption>
   </figure>
 <?php endif ?>
   <dl class="fields">
