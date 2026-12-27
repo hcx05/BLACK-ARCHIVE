@@ -45,20 +45,41 @@ check_port(){ # $1 host $2 port $3 name
     echo -e "  ${GREEN}[ OK ]${NC} $name ($host:$port)"
 }
 
+# The Compose v2 package goes by a different name in each distribution. Plain
+# docker-compose is v2 in newer releases and the unsupported v1 in older ones.
+compose_package(){
+    local p v
+    for p in docker-compose-plugin docker-compose-v2 docker-compose; do
+        v="$(LC_ALL=C apt-cache policy "$p" 2>/dev/null | awk '/Candidate:/ {print $2}')"
+        case "$v" in ""|"(none)") continue ;; esac
+        v="${v#*:}"
+        if [ "$p" = docker-compose ] && [ "${v%%.*}" -lt 2 ]; then continue; fi
+        echo "$p"; return 0
+    done
+    return 1
+}
+
 do_setup(){
     command -v apt-get >/dev/null 2>&1 || {
         err "setup only automates apt-based distros (Kali/Debian/Ubuntu)."
         echo "Install Docker Engine + Compose v2 yourself: https://docs.docker.com/engine/install/"
         exit 1; }
-    msg "Installing Docker Engine + Compose v2 plugin (sudo)..."
+    msg "Installing Docker Engine + Compose v2 (sudo)..."
     sudo apt-get update
-    # docker.io + the compose *plugin* (v2, the 'docker compose' subcommand).
-    # The old 'docker-compose' standalone (v1) is deliberately not relied on.
-    sudo apt-get install -y docker.io docker-compose-plugin || {
-        err "docker-compose-plugin not in this repo. Add Docker's official repo, then:"
-        echo "  sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin"
-        echo "  https://docs.docker.com/engine/install/"
-        exit 1; }
+    # An engine that is already here (docker-ce, say) stays: docker.io would replace it.
+    local pkgs=() compose
+    command -v docker >/dev/null 2>&1 || pkgs+=(docker.io)
+    if ! docker compose version >/dev/null 2>&1; then
+        compose="$(compose_package)" || {
+            err "No Compose v2 package in your apt sources. Add Docker's official repo, then run setup again:"
+            echo "  https://docs.docker.com/engine/install/"
+            exit 1; }
+        pkgs+=("$compose")
+    fi
+    if [ "${#pkgs[@]}" -gt 0 ]; then
+        sudo apt-get install -y "${pkgs[@]}" || { err "apt could not install: ${pkgs[*]}"; exit 1; }
+    fi
+    docker compose version >/dev/null 2>&1 || { err "Installed, but 'docker compose' still does not work."; exit 1; }
     sudo usermod -aG docker "$USER" || true
     ok "Docker installed."
     echo -e "${YELLOW}Log out and back in (or open a new shell) so the 'docker' group takes effect,${NC}"
