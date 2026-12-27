@@ -141,6 +141,30 @@ EMAILS = [
               "> > On 2555-03-11, Facilities wrote:\n"
               "> > The old chair from 2B is in the skip behind Building 2. Please leave\n"
               "> > it there.")},
+    {"from": "records@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-11 10:20",
+     "subject": "Property room: small boxes, please check before Friday",
+     "body": ("All,\n"
+              "\n"
+              "The property room in Building 3 is being repainted. We are moving 31 boxes with\n"
+              "personal effects from closed cases. Four items turned up without a case reference:\n"
+              "\n"
+              "  1   drawing of a ship, on the back of a shuttle timetable\n"
+              "  1   child's watch, stopped, strap too small for anyone here\n"
+              "  1   library book, due 2551-10-04\n"
+              "  1   birthday card, signed by an entire class, no name on the envelope\n"
+              "\n"
+              "If one of these belongs to a case of yours, please tell us which.\n"
+              "\n"
+              "A reminder: effects are returned to families on request. If a letter asks for\n"
+              "something, send us form C-9 and we will look. We cannot look for things we have\n"
+              "not been asked about. Boxes from before the migration are not with us.\n"
+              "\n"
+              "--\n"
+              "Property room, Records\n"
+              "Building 3, ground floor, ext. 4126, 0900-1500\n"
+              "\n"
+              "This message is intended for OCPA staff at Region 4. If you have received it in\n"
+              "error, delete it and inform the sender. Do not forward case material off network.")},
     {"from": "security@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2555-03-10 13:05",
      "subject": "Building 4 fire drill - Thursday 1400",
      "body": ("Standard annual drill, no equipment testing this cycle. Assemble at\n"

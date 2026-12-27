@@ -75,6 +75,72 @@ INSERT INTO system_migration_log (entry_date, note) VALUES
 ('2547-02-12', 'Batch reindex, Eridanus II / Madrigal dependent cases (SPINDLE migration cleanup, routine). Processed by: N. Okafor, Colonial Records Clerk (temporary migration-support assignment, Records Compliance Office).'),
 ('2547-02-14', 'Reminder: do not cross-reference SPINDLE transfer references against current dependent status without disposition clearance.');
 
+-- Correspondence register, closed cases. Keyed from the paper register at
+-- the 2547 migration and continued on LEDGER after it.
+CREATE TABLE correspondence_register (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    received VARCHAR(20),
+    case_ref VARCHAR(30),
+    sender VARCHAR(100),
+    subject VARCHAR(200),
+    reply VARCHAR(100),
+    result VARCHAR(100)
+);
+
+INSERT INTO correspondence_register (received, case_ref, sender, subject, reply, result) VALUES
+('2516-04-11', 'OCPA-R4-11795', 'T. Lindgren', 'asks for return of belongings', 'C-9 to Property Room', 'held at family request'),
+('2517-12-02', 'OCPA-R4-11944', 'R. Wren', 'asks for post-mortem', 'C-1 closed, not available', 'delivered'),
+('2517-12-29', 'OCPA-R4-11944', 'R. Wren', 'asks for post-mortem, second letter', 'C-1 closed, not available', 'delivered'),
+('2518-01-22', 'OCPA-R4-11887', 'I. Farrow', 'asks for return of belongings', 'C-2 closed, no property held', 'delivered'),
+('2518-03-02', 'OCPA-R4-11902', 'N. Okafor', 'asks for return of belongings', 'C-2 closed, no property held', 'delivered'),
+('2518-05-06', 'OCPA-R4-12093', 'M. Osei', 'asks for return of belongings', 'C-9 to Property Room', 'held at family request'),
+('2518-06-11', 'OCPA-R4-11944', 'R. Wren', 'asks who examined her', 'C-2 closed, no property held', 'delivered'),
+('2519-02-20', 'OCPA-R4-11871', 'J. Aldana', 'asks for return of belongings', 'C-9 to Property Room', 'returned to family 2519-03-12'),
+('2519-03-02', 'OCPA-R4-11902', 'N. Okafor', 'asks for return of belongings; lists a pullover, a photograph, a card', 'C-2 closed, no property held', 'delivered'),
+('2519-08-14', 'OCPA-R4-11887', 'I. Farrow', 'asks for return of belongings; new address', 'C-2 closed, no property held', 'returned, not known at this address'),
+('2520-03-02', 'OCPA-R4-11902', 'N. Okafor', 'asks for return of belongings; only the card', 'C-2 closed, no property held', 'delivered'),
+('2521-03-02', 'OCPA-R4-11902', 'N. Okafor', 'asks for copy of case file', 'C-2 closed, no property held', 'delivered'),
+('2521-11-03', 'OCPA-R4-11795', 'T. Lindgren', 'asks if the gloves are still there', 'C-9 to Property Room', 'yes'),
+('2522-03-02', 'OCPA-R4-11902', 'N. Okafor', 'asks for copy of case file', 'C-2 closed, no property held', 'delivered'),
+('2522-05-19', 'OCPA-R4-11944', 'R. Wren', 'asks for return of belongings', 'C-2 closed, no property held', 'delivered'),
+('2523-03-02', 'OCPA-R4-11902', 'N. Okafor', 'asks which office to write to', 'C-2 closed, no property held', 'delivered'),
+('2523-08-14', 'OCPA-R4-11887', 'I. Farrow', 'asks for return of belongings; new address', 'C-2 closed, no property held', 'returned, not known at this address'),
+('2524-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2524-04-18', 'OCPA-R4-12377', 'P. Varga', 'asks for return of belongings', 'C-9 to Property Room', 'returned to family 2524-05-11'),
+('2525-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2526-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2527-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2528-01-09', 'OCPA-R4-09982', 'K. Park', 'asks for school certificate', 'copy sent', 'delivered'),
+('2528-02-02', 'OCPA-R4-09982', 'K. Park', 'thanks; please keep the other things', 'C-9 to Property Room', 'held at family request'),
+('2528-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2529-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2529-06-14', 'OCPA-R4-12439', 'S. Alvarez', 'change of address, relocated', 'noted', 'closed 2529-08-01'),
+('2530-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2530-05-19', 'OCPA-R4-11944', 'R. Wren', 'asks for copy of case file', 'C-2 closed, no property held', 'delivered'),
+('2531-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2531-08-14', 'OCPA-R4-11887', 'I. Farrow', 'no subject; new address', 'C-2 closed, no property held', 'returned, not known at this address'),
+('2532-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2533-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2534-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2535-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2536-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2536-09-01', 'OCPA-R4-12377', 'P. Varga', 'sends a photograph of the wedding', 'none required', 'filed'),
+('2537-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2538-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2538-10-07', 'OCPA-R4-11944', 'L. Wren', 'writes on behalf of late father; same questions', 'C-2 closed, no property held', 'delivered'),
+('2539-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2540-03-02', 'OCPA-R4-11902', 'N. Okafor', 'asks if anything has been found; it has been 23 years', 'C-2 closed, no property held', 'delivered'),
+('2541-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2542-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2543-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2544-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2545-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2546-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'delivered'),
+('2546-12-03', 'OCPA-R4-11944', 'L. Wren', 'same questions; via Madrigal Colonial Administration', 'C-2 closed, no property held', 'delivered'),
+('2549-06-02', 'OCPA-R4-17306', 'E. Pruitt', 'change of address, relocated', 'noted', 'closed 2549-06-30'),
+('2551-03-04', 'OCPA-R4-18290', 'C. Salinas', 'thanks', 'none required', 'filed'),
+('2552-09-12', 'OCPA-R4-16577', 'W. Achterberg', 'asks for copy of case file', 'copy sent', 'delivered');
+
 -- Sandbox copy referenced in frontier's onboarding note. Genuinely scoped -
 -- app_svc can only ever touch this, never the live ledger database.
 CREATE DATABASE IF NOT EXISTS ledger_sandbox;

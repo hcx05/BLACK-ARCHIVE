@@ -21,3 +21,13 @@
 1. FRONTIER：發現 Dependent Status Index 有異常、Support Tickets 提到 SPINDLE 這個名字；上傳頁藏起來（不在側欄，要 ffuf 掃）、只有 `.phar` 繞得過副檔名黑名單拿到 webshell；用 webshell 讀出 webmail 原始碼裡的無鹽 MD5 digest，破出 webmail 密碼（`sysadmin/sierra117`）；webmail 收件匣再洩漏通往 RELAY 的線索（含一個過期/錯誤的帳密紅鯡魚，真正可行的 RELAY SSH 密碼是 SYS-4419 那封信給的 `Ldgr-Duty#4471`——各主機密碼已不再重用，webmail／SSH／SMB 各一組）。
 2. RELAY：透過 SSH 或 API exploit 進入，發現 case index 裡「已結案死亡」卻帶有 transfer reference 的紀錄，找到通往 CAIRN 的 sync service 設定檔與 migration log（第一次出現 ONI Section III / Cmdr. Petrov 名字，以及一則跟玩家自己發現互相矛盾的官方稽核結論）。
 3. ARCHIVE：透過 relay 洩漏的憑證 pivot 進入，合法密碼取得 records terminal 存取權，讀到 Halsey 書信片段、Medical Annex、Kade 備忘錄、醫療簽署紀錄、低溫轉移授權；Samba share 洩漏 acquisition directive（**SPARTAN-II 首次正式出現，重大世界觀 reveal，但不是最終答案**）與遺留在 backups share 的 casualty log、訓練名冊；root privesc 後讀到的最終文件回答 LONGSHORE 真正委託的具體問題——**誰在 2547 年重新碰過 Farrow 的案件、為什麼**——而不是重述整個 acquisition/掩蓋陰謀，玩家此時應該已經自己從其他文件拼出那部分了。
+
+## 家屬與個人物品（第三十輪）
+
+- **2517-10**：Dr. Petrides 到府看診 Wren（看到的是替代者：無疤、右手）。
+- **2517-12-02、12-29**：R. Wren 兩次要求驗屍，回覆 C-1。
+- **2518-01-09**：10733、11887、11902、11944 四箱物品同日送達物品保管室，已封箱。
+- **2518-01-22 至 2531-08-14**：Ilse Farrow 四封信，第二封起的日期都是 Dominic 的生日。
+- **2518 至 2546，每年 3 月 2 日**：Naomi Okafor 來信，都是 Eli 的生日。2547 年 2 月她看到 `transfer_ref` 之後不再寫。
+- **2538-10-07**：L. Wren 接替過世的父親繼續來信；最後一封 2546-12-03 經 Madrigal 殖民地行政轉來，對應 2547-01-14 J. Brandt 的信。
+- **2547-02-06**：D. Halvorsen 搬遷前清點 2 號櫃。

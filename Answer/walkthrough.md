@@ -35,7 +35,7 @@
 ### 6. 破 webmail 密碼 + 登入 + 收件匣
 - 發現：`webmail.py` 的 `USERS` 這一輪不存明文、改存**無鹽 MD5**：`sysadmin` = `7c6fcedd3e8c1b6e7f52391ed9aaa4d9`（`devuser` 的 digest 是死線索，已輪替）；登入檢查是 `md5(pw)==digest`
 - 測試：`hashcat -m 0 -a 0 h.txt rockyou.txt`（或 `john --format=raw-md5`）→ `7c6fcedd…:sierra117`；再 `curl -c cookie.txt -X POST TARGET:8025/login --data "user=sysadmin&pass=sierra117"`，帶 cookie GET `/inbox`（`/inbox` 沒有效 cookie 一律 302，沒有 `/debug` 或裸讀信箱的捷徑）
-- 成功：`sysadmin/sierra117` 登入成功（**這組只開 webmail，各主機密碼不再重用**）；32 封信裡挑出關鍵的幾封：**"LEDGER Terminal Access"（SYS-4419）給 RELAY 的值班 SSH `sysadmin/Ldgr-Duty#4471`**（同一封信先丟一個死線索 `svc-relay/R3lay!Access9`）、`root/S3cretDB!2024`（LEDGER sandbox DB）、多部門引言串提到 N. Okafor 跟 transfer_ref 異常、兩封殖民地行政單位問 Okafor（OCPA-R4-11902）跟 Wren（OCPA-R4-11944）案子被 Records 用幾乎同一套話打發、還提到「不是第一次問了」
+- 成功：`sysadmin/sierra117` 登入成功（**這組只開 webmail，各主機密碼不再重用**）；33 封信裡挑出關鍵的幾封：**"LEDGER Terminal Access"（SYS-4419）給 RELAY 的值班 SSH `sysadmin/Ldgr-Duty#4471`**（同一封信先丟一個死線索 `svc-relay/R3lay!Access9`）、`root/S3cretDB!2024`（LEDGER sandbox DB）、多部門引言串提到 N. Okafor 跟 transfer_ref 異常、兩封殖民地行政單位問 Okafor（OCPA-R4-11902）跟 Wren（OCPA-R4-11944）案子被 Records 用幾乎同一套話打發、還提到「不是第一次問了」
 - 下一步：【推理節點 0，非必經但建立懷疑】把這幾封信跟 `welcome.txt`/`todo.txt`/"New Case Handler Onboarding"/"you're not going to believe this" 的「這只是遷移假影」說法放在一起看——同一種說法出現在太多互不相關的地方，其中「已知的遷移假影」連字句都一樣、剛好黏著 LONGSHORE 名單裡至少兩個名字、黏了好幾年，這時候還沒有鐵證，但應該已經不信官方說法。拿 `Ldgr-Duty#4471` 往 RELAY pivot，但 RELAY 沒映射 SSH port，得先在 FRONTIER 把 webshell 升級成互動式 shell（見 7.）
 
 ---
@@ -55,9 +55,9 @@
 - 下一步：有個叫 CAIRN 的東西存在、而且目前狀態異常，去找它實際的位址跟帳密
 
 ### 9. MariaDB（要調參數才連得上）
-- 發現：預設 client 遠端連線會被要求 TLS（`ERROR 2026 ... SSL is required`）；另外不要省略 `-h` 或用 `localhost`——不帶 `-h`（或用 `localhost`）預設會走 local Unix socket，MariaDB 的 `unix_socket` 認證外掛可能讓本機使用者直接免密碼登入，不會真的驗證到這組密碼
-- 測試：`mariadb -h 127.0.0.1 -u root -p'S3cretDB!2024' --skip-ssl ledger`（用 `-h 127.0.0.1` 或加 `--protocol=tcp` 強制走 TCP，才是真的驗證到這組密碼，不是撿到 unix socket 的免密碼捷徑）
-- 成功：加 `--skip-ssl` 之後連上，`SELECT * FROM service_accounts` 拿到：CAIRN Fileshare / sysadmin / cairn.internal——密碼欄是 **NT hash** `094a00b344f30bd97254e4626887f893`（不是明文，備註寫「crack 它，或 pass-the-hash」）；Gateway Maintenance SSH / backup / `bkp_9Vq2-Lr7Tz`（明文，次要路徑，已不是 backup/backup）；三筆死線索。另有 `dependent_case_index`（28 筆背景資料）、`system_migration_log`（第一次點名 ONI Section III / Cmdr. Petrov）
+- 發現：預設 client 遠端連線會被要求 TLS（`ERROR 2026 ... SSL is required`）；另外不要省略 `-h`，也不要用 `localhost` 或 `127.0.0.1`
+- 測試：`mariadb -h relay.internal -u root -p'S3cretDB!2024' --skip-ssl ledger`（要寫 `relay.internal` 或這台的 IP；`localhost`、`127.0.0.1` 會被當成 `root@localhost`，得到 `ERROR 1698 Access denied`）
+- 成功：加 `--skip-ssl` 之後連上，`SELECT * FROM service_accounts` 拿到：CAIRN Fileshare / sysadmin / cairn.internal——密碼欄是 **NT hash** `094a00b344f30bd97254e4626887f893`（不是明文，備註寫「crack 它，或 pass-the-hash」）；Gateway Maintenance SSH / backup / `bkp_9Vq2-Lr7Tz`（明文，次要路徑，已不是 backup/backup）；三筆死線索。另有 `dependent_case_index`（28 筆背景資料）、`system_migration_log`（第一次點名 ONI Section III / Cmdr. Petrov）、`correspondence_register`（家屬來信登記，optional）
 - 下一步：破 CAIRN Fileshare 的 NT hash（`hashcat -m 1000 rockyou` → `microfilm`）或留著 pass-the-hash；`service_accounts` 沒有 CAIRN Records Terminal 的帳密，去查檔案系統
 
 ### 10. sync.conf
@@ -91,7 +91,7 @@
 ### 14. confidential
 - 發現：`valid users = sysadmin`
 - 測試：`proxychains4 smbclient //cairn.internal/confidential -U sysadmin%microfilm -c "ls"`
-- 成功：拿到 acquisition directive（SPARTAN-II 名稱正式出現，只講「為什麼帶走、怎麼掩蓋」，不講「後來怎麼了」）、disposition order 掃描件、`cairn_access_log_extract.txt`（Petrov 在 2547-02-11 對 07-B 做過一次 `CUSTODY_STATUS_SET`）、`spartan_designation_crosscheck.txt`（兩筆 case_ref 對現役 Spartan 編號的比對，完全沒有姓名）、**`cairn_backup_key`（真的 SSH 私鑰）**
+- 成功：拿到 acquisition directive（SPARTAN-II 名稱正式出現，只講「為什麼帶走、怎麼掩蓋」，不講「後來怎麼了」）、disposition order 掃描件、`cairn_access_log_extract.txt`（Petrov 在 2547-02-11 對 07-B 做過一次 `CUSTODY_STATUS_SET`）、`spartan_designation_crosscheck.txt`（兩筆 case_ref 對現役 Spartan 編號的比對，完全沒有姓名）、`descriptions_on_file_11944.txt`（不同年代對同一個孩子的描述，optional）、**`cairn_backup_key`（真的 SSH 私鑰）**
 - 下一步：這台的 SSH 密碼認證被關掉了，用這把 key
 
 ### 15. SSH（key-only）
@@ -102,7 +102,7 @@
 
 ### 16. backups（guest 可讀寫）
 - 測試：`proxychains4 smbclient //cairn.internal/backups -U guest% -c "ls"`
-- 成功：拿到 `casualty_log_partial.txt`（四筆 augmentation 結果，**只有 case_ref，沒有姓名也沒有 Spartan 編號**）、`training_roster_fragment.txt`（只有代號+殖民地+年齡）、`foia_review_2553.txt`（N. Okafor 2553 年正規申請被駁回，內部備註她的名字跟遷移事務員同名）、`n.okafor_badge_photo.jpg`
+- 成功：拿到 `casualty_log_partial.txt`（四筆 augmentation 結果，**只有 case_ref，沒有姓名也沒有 Spartan 編號**）、`training_roster_fragment.txt`（只有代號+殖民地+年齡）、`foia_review_2553.txt`（N. Okafor 2553 年正規申請被駁回，內部備註她的名字跟遷移事務員同名）、`n.okafor_badge_photo.jpg`、`correspondence_11887_transcripts.txt`、`property_room_cabinet2_count.txt`、`print_2-12_reverse.jpg`（家屬信件與個人物品，optional）
 - 下一步：訓練代號要自己還原成真名（見推理節點）；`casualty_log_partial.txt` 也要靠自己的對照表還原，見 17.
 
 ### 17. 案件結果 + Spartan 編號重建（跨分享比對，不需要新指令，靠自己的筆記）

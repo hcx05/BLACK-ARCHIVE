@@ -59,3 +59,9 @@ Farrow 案是目前唯一一個刻意設計成「多份可信來源互相矛盾�
 CAIRN 不是「現役 ONI 最高機密資料中心」，而是 **2547 SPINDLE decommission 時留下的 staging mirror／recovery node**——正式資料應該全部轉移到別處、這個節點應該被除役，但除役排程沒有真的執行完。CAIRN record 101（Disposition Order）與 admin panel 的 Terminal Status 都已經明講這件事。這個設定解釋了為什麼同一台「機密檔案庫」會同時存在 guest SMB、明文憑證、密碼認證被關掉卻留了一把備用 key 這種鬆散狀態：玩家攻破的不是「ONI 資安爛得像學校電腦教室」，而是「ONI 四十年前留下的一具數位屍體，沒有人真的清乾淨」。
 
 人物總數：LONGSHORE、T. Reyes、Dr. Castel、Cmdr. Petrov、CPO Kade、Dr. Achebe + Halsey（克制引用）= 6 個原創 + 1 個 canon 引用，仍在作品要求「5–7 個有名字角色」範圍內。
+
+## 家屬與經手人（第三十輪，僅文件署名）
+
+- **Ilse Farrow**：Dominic 的母親，有一個女兒。四封信，只要回一個藍色鐵盒。搬家後 OCPA 的回信從未寄到。
+- **R. Wren、L. Wren**：Talia 的父親與接手的家人。最早要求驗屍的一家。
+- **D. Halvorsen**：物品保管室。照規矩清點，不知道有人來信問過。

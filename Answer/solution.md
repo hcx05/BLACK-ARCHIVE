@@ -80,7 +80,7 @@ curl -b cookie.txt "http://TARGET:8025/inbox"
 
 沒有 `/debug` 環境變數洩漏可以抄捷徑，也沒有繞過登入直接讀信箱的路——讀信箱唯一的路就是上面推出來的密碼。
 
-32 封信裡 7 封跟劇情有關，關鍵的幾封：
+33 封信裡 7 封跟劇情有關，關鍵的幾封：
 - **"LEDGER Terminal Access"**：先給一個死線索帳號 `svc-relay / R3lay!Access9`（信裡自己就說「不存在、別找」），但同一封信接著給出真正可用的一組——SYS-4419 把 gateway 的 SSH 認證跟 ROSTER 拆開之後，RELAY 上共用的值班登入被重設成 `sysadmin / Ldgr-Duty#4471`（跟 webmail 的 `sierra117` 不是同一組）。這是進 RELAY 的鑰匙。
 - `root/S3cretDB!2024`（LEDGER sandbox DB，跟後面 RELAY 的 MariaDB root 密碼互相印證）
 - 巢狀引言的多部門工單串，N. Okafor（Records，temp. migration support）當下就抱怨過 `transfer_ref` 對不起來、被上級用「已知的 migration artifact」打發——這是 N. Okafor 這個名字第一次出現在玩家眼前，也是 LONGSHORE 身分鏈的第一環（見下方附錄）。
@@ -130,11 +130,11 @@ curl http://127.0.0.1:3000/api/health         # internal_services.archive_filesh
 ### 5. MariaDB
 
 ```bash
-mariadb -h 127.0.0.1 -u root -p'S3cretDB!2024' --skip-ssl ledger
+mariadb -h relay.internal -u root -p'S3cretDB!2024' --skip-ssl ledger
 ```
 
 **兩個容易打錯的地方**：
-- 不能省略 `-h`（或用 `localhost`）——省略會走 local Unix socket，MariaDB 的 `unix_socket` 認證外掛可能讓本機使用者直接免密碼登入，不算真的驗證到密碼。`-h 127.0.0.1` 才是強制走 TCP、真正驗證密碼的方式。
+- 主機要寫 `relay.internal`（或這台的 IP）。省略 `-h`、`localhost`、`127.0.0.1` 都會被當成 `root@localhost`，那個帳號不吃這組密碼（`ERROR 1698 Access denied`）；密碼是設在 `root@'%'` 上的。
 - 遠端連線預設會被要求 TLS（`ERROR 2026 ... SSL is required`），要加 `--skip-ssl`。
 
 ```sql
@@ -145,6 +145,7 @@ SELECT * FROM service_accounts;
 --   （獨立的第二條路徑，不是主線必經）。注意 backup 的密碼已不再是 backup/backup。
 SELECT * FROM dependent_case_index;  -- 更多背景案件（含 Samuel Voight）
 SELECT * FROM system_migration_log;  -- 第一次點名 ONI Section III / Cmdr. Petrov
+SELECT * FROM correspondence_register;  -- 家屬來信登記（見第三十輪；optional，不影響主線）
 ```
 
 ### 5b. 破解 SMB 密碼 / pass-the-hash：`sysadmin` / `microfilm`（NT hash 來自上面 `service_accounts`）
@@ -222,12 +223,14 @@ proxychains4 smbclient //cairn.internal/public -U guest% -c "ls"
 ```bash
 proxychains4 smbclient //cairn.internal/confidential -U sysadmin%microfilm \
   -c "get acquisition_directive_excerpt.txt; get cairn_access_log_extract.txt; \
-      get spartan_designation_crosscheck.txt; get cairn_backup_key"
+      get spartan_designation_crosscheck.txt; get descriptions_on_file_11944.txt; \
+      get cairn_backup_key"
 ```
 
 - `acquisition_directive_excerpt.txt`：**SPARTAN-II 名稱正式出現**——這批人員編入既有的 SPARTAN-II 計畫（Section III 內部代號，2511 年起使用），從 150 名候選人裡選出這 75 名執行帶離，動機是殖民地叛亂風險，不是為了星盟（那時候星盟根本不在任何人的擔憂清單上）。這份文件只講「為什麼帶走、怎麼掩蓋」，不講候選人後來怎麼了。
 - `cairn_access_log_extract.txt`：`i.petrov` 在 2547-02-11 10:03 先 `RECORD_VIEW` 了 106（Farrow 的低溫轉移授權），10:19 對「07-B」做了一筆 `CUSTODY_STATUS_SET`——注意這裡動的是一個獨立的保管狀態欄位，不是 106 這份文件本身的內容。不解答「為什麼」，只證明「他那天確實碰過那個欄位」，跟 root 文件互相印證。
 - `spartan_designation_crosscheck.txt`：一份法定保留審查的內部比對備忘，只給 case_ref 對現役 Spartan 編號、**完全沒有姓名**（見下方「案件結果重建」）。
+- `descriptions_on_file_11944.txt`：不同年代對 Wren 的描述，見下方「病床上的孩子」。
 - `cairn_backup_key`：真的 RSA 私鑰，這是拿到 archive 本機 shell 的唯一方式。
 
 ### 10. SSH（key-only，密碼登入被關掉了）
@@ -245,7 +248,8 @@ archive 的 sshd 被獨立加固過：`PasswordAuthentication no`，連 SMB 的 
 proxychains4 smbclient //cairn.internal/backups -U guest% \
   -c "get casualty_log_partial.txt; get training_roster_fragment.txt; \
       get foia_review_2553.txt; get dependent_notification_fragment.txt; \
-      get n.okafor_badge_photo.jpg"
+      get n.okafor_badge_photo.jpg; get correspondence_11887_transcripts.txt; \
+      get property_room_cabinet2_count.txt; get print_2-12_reverse.jpg"
 ```
 
 - `casualty_log_partial.txt`：四筆 augmentation 結果，**只有 case_ref，沒有姓名也沒有 Spartan 編號**。
@@ -257,6 +261,28 @@ proxychains4 smbclient //cairn.internal/backups -U guest% \
   07-D  Eridanus II  7
   ```
 - `foia_review_2553.txt` / `dependent_notification_fragment.txt` / `n.okafor_badge_photo.jpg`：LONGSHORE 身分鏈的其餘部分，見下方附錄（optional，不影響主線）。
+- `correspondence_11887_transcripts.txt`：Farrow 母親四封信的謄本。
+- `property_room_cabinet2_count.txt`：物品保管室 2 號櫃清點表。
+- `print_2-12_reverse.jpg`：Eli 照片的背面。
+
+### 推理節點：病床上的孩子（optional，佐證 102）
+
+不靠 102 也能懷疑死在家裡的不是原本的孩子：
+
+- **Wren**：2515 年的入學卡寫左撇子、左眉有疤；2517-10 醫師到府看診寫無疤痕、用右手畫圖；2526 年軍醫體檢又寫左眉舊疤、入伍前即有、左撇子。疤不會消失再出現，所以中間那次看的不是同一個人。
+- **Farrow**：母親的信說他四歲弄壞過門、徒手抓住黃蜂，臨終前卻安靜有禮、握不住湯匙。這跟 104 裡 Kade 說的「最凶的六歲小孩、反應最快」一致，可以當 07-B = Farrow 的旁證。
+
+**替代解釋**：Marlow 醫師說生病就是會這樣，對 Farrow 說得通，所以 Farrow 單獨不成立。疤痕那一項病情解釋不了，要靠 Wren。
+
+### 推理節點：「沒有保管任何物品」（optional）
+
+- relay `correspondence_register`：Okafor、Farrow、Wren 三家要求領回物品，一律得到 C-2「沒有保管物品」；其他家屬同樣的要求會轉 C-9 給物品保管室，也真的領得回去。
+- 保管室清點表：東西都在 2 號櫃，三家的 C-9 收件數都是 0。保管室從來不知道有人問過。
+- 同一張表：10733、11887、11902、11944 四箱來自三個殖民地，卻同一天收到，收到時已封箱。這四個案號正好是傷亡紀錄上的四筆。
+
+**能推到哪裡**：這四筆從一開始就被另外處理。是誰讓信件組固定回 C-2，沒有文件寫，不要替遊戲下結論。
+
+**跟 102 的矛盾**：102 規定結案後要確認「未要求驗屍」「家屬無未結詢問」，但登記簿上 Wren 家在 2517 年 12 月就兩次要求驗屍。
 
 ### 推理節點：案件結果 + Spartan 編號重建（跨兩個存取層級）
 
@@ -374,6 +400,8 @@ cat /root/cairn_disposition_review.txt
 1. relay `system_migration_log`：「N. Okafor, Colonial Records Clerk」在 2547 年處理的正好是包含 Eli 案件在內的那批 Eridanus II/Madrigal 重新索引作業。
 2. archive `dependent_notification_fragment.txt`：Eli 案件的登記監護人全名是「Naomi Okafor」。
 3. archive `foia_review_2553.txt`：2553 年提出申請的 N. Okafor，申請的對象正好又是同一筆 Eli 的案件；備註裡 Compliance 官員 S. Andrade 自己也注意到「這個名字跟 2547 年那個臨時協助遷移的人員同名」，但依人事系統判定「無關」。
+
+4. relay `correspondence_register`（旁證）：N. Okafor 從 2518 到 2546 每年來信一次，都在 3 月 2 日，也就是 `dependent_case_index` 上 Eli 的生日。2547 年 2 月遷移之後就再也沒有信。
 
 **為什麼這不只是同名巧合**：三個文件各自獨立存在（不同年份、不同系統、不同目的），但全部指向同一個案件編號。如果是三個互不相關的人，代表巧合疊了三層：一個無關的記錄員恰好處理到 Eli 的案子、一個無關的申請人恰好用同一個案件編號申請、監護人姓名又恰好跟前面兩者同名。單一解釋（三份文件講的是同一個人）需要的巧合遠比三個無關的人疊在一起少。
 
