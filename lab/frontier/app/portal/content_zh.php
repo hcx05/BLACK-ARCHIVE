@@ -208,6 +208,7 @@ $NOTICES = array(
     array('date' => '2555-02-27', 'from' => 'records', 'ref' => 'REC-2555-007', 'for' => '案件服務、Records', 'title' => '既有案件新增文件', 'pinned' => true,
           'body' => array(
               '提醒：案件檔案收件是唯一能為既有案件新增或補正文件的管道。Records 不會受理透過其他管道收到的文件。',
+              '近來補件常有缺頁，掃描前請先核對頁數。結案附件：逾齡或檔案重複一頁；家屬遷出、監護權恢復各二頁；死亡二頁（結案通知、當地醫師證明）。缺頁者退回原單位。',
           )),
     array('date' => '2555-02-26', 'from' => 'records', 'ref' => 'REC-2555-006', 'for' => '案件服務、值班台', 'title' => '原籍殖民地已不存在的案件',
           'body' => array(
@@ -285,6 +286,7 @@ $DIRECTORY = array(
     array('name' => '案件服務', 'ext' => '4100', 'where' => 'Building 4 一樓', 'hours' => '0730-1800'),
     array('name' => 'Records', 'ext' => '4120', 'where' => 'Building 4 二樓', 'hours' => '0800-1700'),
     array('name' => 'Records Compliance', 'ext' => '4128', 'where' => 'Building 4 二樓', 'hours' => '0800-1600'),
+    array('name' => '物品保管室（結案案件）', 'ext' => '4126', 'where' => 'Building 3 一樓', 'hours' => '0900-1500'),
     array('name' => 'Systems', 'ext' => '4300', 'where' => 'Building 4 地下室', 'hours' => '0800-1700'),
     array('name' => '服務台', 'ext' => '4301', 'where' => 'Building 2 一樓', 'hours' => '0700-1900'),
     array('name' => '設施', 'ext' => '4400', 'where' => 'Building 2 一樓', 'hours' => '0600-1800'),
@@ -321,6 +323,10 @@ $TICKETS = array(
     array('id' => 'SUP-3317', 'date' => '2555-03-18', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => '第二螢幕，12 號座位', 'log' => array(
         array('when' => '03-18 08:44', 'who' => 'cases', 'text' => '申請第二螢幕，單位主管已核准。'),
         array('when' => '03-18 14:20', 'who' => 'systems', 'text' => '已送達並接妥。'),
+    )),
+    array('id' => 'SUP-3316', 'date' => '2555-03-17', 'state' => 'closed', 'team' => 'systems', 'priority' => 'low', 'title' => 'REC-2555-012 週四重發，排程測試', 'log' => array(
+        array('when' => '03-17 14:20', 'who' => 'systems', 'text' => '測試結果：公告 1 則，案件標示 4 筆，成功 3，查無案件 1。'),
+        array('when' => '03-17 15:05', 'who' => 'records', 'text' => '跟去年一樣。照發。'),
     )),
     array('id' => 'SUP-3315', 'date' => '2555-03-17', 'state' => 'open', 'team' => 'systems', 'priority' => 'normal', 'title' => '收件掃描器卡寬幅紙', 'log' => array(
         array('when' => '03-17 10:02', 'who' => 'records', 'text' => '本週第三次，之後紙匣感應器顯示無紙。'),

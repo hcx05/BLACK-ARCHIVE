@@ -213,6 +213,8 @@ RECORDS = [
      "  01-14   Fire inspector            passed, one extinguisher expired\n"
      "  01-21   Extinguisher delivery     wrong size\n"
      "  02-03   Extinguisher delivery     right size\n"
+     "  02-11   Courier                   four envelopes in, from Region 4\n"
+     "  02-19   Courier                   one envelope out, to Region 4\n"
      "  02-19   Elevator engineer         annual service, no faults\n"
      "  03-12   Lamp delivery             see climate log\n"
      "  03-28   Fire inspector            second visit, passed\n"
