@@ -49,13 +49,13 @@ for (const button of switches) {
 document.documentElement.classList.toggle('still', !moving);
 calm.addEventListener('change', () => setMotion(!calm.matches));
 
-/* ---- the watermark of a card catches the light near the pointer ---- */
+/* ---- the watermark of a panel catches the light near the pointer ---- */
 $('main').addEventListener('pointermove', (event) => {
-  const card = event.pointerType === 'mouse' && moving && event.target.closest('.card, .news li, .leaders li');
-  if (!card) return;
-  const box = card.getBoundingClientRect();
-  card.style.setProperty('--x', `${event.clientX - box.left}px`);
-  card.style.setProperty('--y', `${event.clientY - box.top}px`);
+  const panel = event.pointerType === 'mouse' && moving && event.target.closest('.stamp');
+  if (!panel) return;
+  const box = panel.getBoundingClientRect();
+  panel.style.setProperty('--x', `${event.clientX - box.left}px`);
+  panel.style.setProperty('--y', `${event.clientY - box.top}px`);
 }, { passive: true });
 
 /* ---- home: the large pictures ---- */

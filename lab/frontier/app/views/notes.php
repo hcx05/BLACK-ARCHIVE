@@ -1,10 +1,11 @@
 <?php $who = fn(string $key): string => $STR["nf_$key"] ?? $STR["who_$key"]; ?>
-<section class="card queue weave" id="queue">
-  <div class="bar">
+<section class="sec queue" id="queue">
+  <header>
     <h2><?= e($STR['queue_heading']) ?></h2>
-    <label class="check"><span><?= e($STR['queue_only_open']) ?></span><input type="checkbox" class="switch"></label>
     <button type="button" id="ticket-new" command="show-modal" commandfor="ticket-form" hidden><?= icon('plus') ?><?= e($STR['ticket_new']) ?></button>
-  </div>
+    <label class="check"><input type="checkbox" class="switch"><span><?= e($STR['queue_only_open']) ?></span></label>
+  </header>
+  <div>
 <?php if ($failed): ?>
   <p class="message error" role="alert"><?= e($STR['ticket_failed']) ?></p>
 <?php elseif ($created !== null): ?>
@@ -14,12 +15,11 @@
 <?php foreach ($tickets as $t): ?>
     <details id="<?= e($t['id']) ?>" name="ticket" data-state="<?= e($t['state']) ?>">
       <summary>
-        <span class="tile <?= e($t['team']) ?>"><?= icon(TEAM_ICONS[$t['team']]) ?></span>
-        <span><strong><?= e($t['title']) ?></strong> <small><?= e($t['id']) ?>, <?= e($STR['nf_' . $t['team']]) ?>, <?= e($t['date']) ?></small></span>
-<?php if ($t['priority'] === 'high'): ?>
-        <span class="badge high"><?= e($STR['prio_high']) ?></span>
-<?php endif ?>
         <span class="state <?= $t['state'] === 'open' ? 'follow' : 'closed' ?>"><?= e($STR['queue_' . $t['state']]) ?></span>
+        <span class="ref"><?= e($t['id']) ?></span>
+        <strong><?= e($t['title']) ?><?php if ($t['priority'] === 'high'): ?> <span class="badge high"><?= e($STR['prio_high']) ?></span><?php endif ?></strong>
+        <span class="team <?= e($t['team']) ?>"><?= icon(TEAM_ICONS[$t['team']]) ?><?= e($STR['nf_' . $t['team']]) ?></span>
+        <time><?= e($t['date']) ?></time>
         <?= icon('chevron-down') ?>
 
       </summary>
@@ -31,8 +31,9 @@
     </details>
 <?php endforeach ?>
   </div>
+  </div>
 </section>
-<section class="card tickets rosette">
+<section class="sec shared">
   <nav aria-labelledby="shared">
     <h2 id="shared"><?= e($STR['shared_notes']) ?></h2>
     <ul>
@@ -70,7 +71,7 @@
     <textarea id="t-text" name="text" rows="5" maxlength="2000" required></textarea>
     <div class="actions">
       <button type="submit"><?= e($STR['ticket_send']) ?></button>
-      <button type="submit" class="chip" formmethod="dialog" formnovalidate><?= e($STR['cancel']) ?></button>
+      <button type="submit" class="plain" formmethod="dialog" formnovalidate><?= e($STR['cancel']) ?></button>
     </div>
   </form>
 </dialog>

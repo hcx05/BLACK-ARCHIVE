@@ -674,12 +674,8 @@ $STR = array(
     'sort' => '排序',
 
     // shell, home, case file, tickets
-    'side_label' => '導覽',
-    'side_toggle' => '顯示或隱藏側欄',
-    'side_cases' => '案件',
     'side_followed' => '追蹤中的案件',
     'side_recent' => '最近查看',
-    'side_recent_none' => '尚未查看案件',
     'side_updated' => '有更新',
     'top_search' => '姓名、殖民地或案件編號',
     'alerts' => '通知',
