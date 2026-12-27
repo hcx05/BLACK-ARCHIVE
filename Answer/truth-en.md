@@ -72,7 +72,7 @@ She had never really believed her son died of illness. But before that moment, s
 
 What actually drove her to open a case wasn't a mother's instinct. It was something specific she could point to: a surviving fragment of a 2547 migration index showing that Farrow's case had been reprocessed decades after it closed. Not migration noise. Something someone had actually touched.
 
-By 2555, she decided she'd gathered enough. She reached out to an independent hacker through a handle - without revealing who she was, or that Eli had been her son. She gave only three names, because that was all she had confirmed herself. She wasn't asking whether they were really dead. She was asking who authorized that transfer, where the original records went, and - why a death record closed thirty years ago had been touched again in 2547.
+By 2555, she decided she'd gathered enough. She reached out to an independent hacker through a handle - without revealing who she was, or that Eli had been her son. She gave only three names, because that was all she had confirmed herself. She wasn't asking whether they were really dead. She was asking what would have happened in 2547 if nobody had touched a death record that had been closed for thirty years.
 
 "I don't need a theory. I need the record that made them change his file."
 
