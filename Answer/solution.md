@@ -12,14 +12,26 @@
 
 ## 一、FRONTIER
 
-### 0. 列舉：上傳頁被藏起來，要自己掃出來
+### 0. 只用瀏覽器：先進入故事
 
-`/notes/` 跟 `/uploads/` 的目錄列表都關掉了（nginx `autoindex off`，回 **403**），`accounts.txt`、`todo.txt`、`welcome.txt` 這些檔案仍然可以按名字直接取（`GET /notes/accounts.txt` → 200），只是列不出目錄。Case File Intake 也在一次 finding 後從側欄拿掉了（`$NAV` 不再有它），但 `?page=upload` 這個路由還在（`content.php` 的 `$UNLISTED`）。所以要先把隱藏頁掃出來：
+首頁最上方是夜班的值班交接：有人問起 Farrow、Okafor、Wren 三筆舊案，先不要回答。從這裡一路點下去，不需要任何技術就能看到：
 
-```bash
-ffuf -w /path/common.txt -u 'http://TARGET:8080/?page=FUZZ' -fs <baseline>   # upload 會冒出來
-# 或直接猜 ?page=upload / ?page=notes&file=accounts.txt
-```
+| 看到的 | 在哪裡 | 代表什麼 |
+|---|---|---|
+| 三筆案件的詢問一律轉 Records，每年重新公告 | 公告 REC-2555-012 | 有人在管這三筆，而且只管這三筆 |
+| 25 筆裡只有這三筆有「內部轉移參照」 | 三筆的案件頁 | 三筆有共同點 |
+| Farrow 在 2547-02-11 多一次「重新處理」，經手帳號不在本站名冊 | Farrow 的處理歷程 | 就是開場電文說的那件事 |
+| 兩個殖民地問的事不同，得到一字不差的回覆，而且回答了沒有人問的「遷移假影」 | Okafor、Wren 的「來函與回覆」 | 回覆是事先寫好的 |
+| 回覆寄於 2547-01-09 與 01-15，匯入紀錄是 2547-02-11 | 同上，對照處理歷程 | 解釋比它要解釋的那次遷移早一個月 |
+| 三筆附件都是 3 頁只剩 1 頁；其他結案案件一頁不缺 | 「附件目錄卡」 | 需要那些附件 |
+
+**合理的替代解釋**：`welcome.txt` 提過更早的 SPINDLE 遷移批次，RELAY 上也有 2540 年的稽核提到批次匯入，所以日期本身還不能證明說謊，只能證明這句話不是針對來函寫的。
+
+**調查員現在能說**：「我需要這三筆的附件，在 `roster` 主機的 `/var/backups/roster/intake/`。」
+
+**頁面怎麼找**：工單 SUP-3306 說收件頁只是從選單拿掉，改名前叫「上傳」，網址沒改，開法跟其他頁一樣。其他頁都是 `?page=英文名稱`，所以是 `?page=upload`。用 `ffuf` 掃 `?page=FUZZ` 也找得到，但不是必要的。
+
+**為什麼是 `.phar`**：`todo.txt` 說只擋了掃描報告列出的腳本副檔名，白名單沒做；工單 SUP-3271 說網頁伺服器必須保留執行 `.phar` 的設定。兩件事合起來，就知道該試哪一種。
 
 ### 1. 立足點：Case File Intake 上傳漏洞（只有 `.phar` 繞得過）
 
@@ -34,11 +46,12 @@ curl "http://TARGET:8080/uploads/shell.phar?c=id"
 # uid=33(www-data)
 ```
 
-**推理過程**：這個功能之所以值得測，是因為案件卡上（`?page=search`）Okafor/Wren/Farrow 三筆多了其他案件都沒有的 `Internal transfer ref` 欄位——這是玩家自己第一手看到的異常。首頁公告跟 upload 頁本身的文字都講「這是案件結案後唯一還能新增/補正文件的管道」，玩家想知道這三筆案件的原始資料能不能從這裡拿到更多，才會去測這個功能，不是單純「有上傳功能就測」。
-
-拿到 shell 後第一件事（兩件並行）：
+拿到 shell 後依序讀三樣東西：
 
 ```bash
+# 附件：目錄卡寫的位置。三筆各剩第 1 頁與抽頁單，其他結案案件沒有抽頁
+curl "http://TARGET:8080/uploads/shell.phar?c=cat+/var/backups/roster/intake/*"
+
 # (a) 故事回饋：T. Reyes 的私人筆記，不在 webroot 下，LFI 的 basename() 碰不到，只有 RCE 讀得到
 curl "http://TARGET:8080/uploads/shell.phar?c=cat+/var/backups/roster/reyes_scratch.txt"
 # 只有三筆編號跟三次一樣的回答，不下結論；「其他已結案案件都沒有這個欄位」要自己用 ?page=search 驗證
@@ -47,9 +60,18 @@ curl "http://TARGET:8080/uploads/shell.phar?c=cat+/var/backups/roster/reyes_scra
 curl "http://TARGET:8080/uploads/shell.phar?c=cat+/opt/webmail/webmail.py"
 ```
 
+**推理節點：附件說了什麼**
+
+- 三筆的第 3 頁都是「內部移轉單」，編號就是案件頁上的 `SPINDLE-7-xxxx`，日期 2517-09。紙本單據在 2517 年就有這個編號，所以它不可能是 2547 年遷移產生的假影。官方說法到這裡被直接推翻。
+- 結案通知的日期分別是 2517-11-24、12-03、12-30，都在移轉單之後。**移轉發生在死亡結案之前。**
+- 三個殖民地的死因用詞完全相同。這一點單獨不成立：通知是同一個單位寫的，可能只是公文用語。要到 CAIRN 102 才有意義。
+- 第 2、3 頁在 2547-02-11 抽出，依據是寄到 `sysadmin` 信箱的一封信，移送單位空白。只有 Farrow 那份在 2547-02-19 歸還，這個日期會在最後一份文件背面再出現一次。
+
+**調查員現在能說**：「我需要 `sysadmin` 的信箱，要找 2547-02-11 08:40 那封信。」
+
 ### 2. 破解 webmail 密碼：`sysadmin` / `B2-4301-70122611`
 
-**會合點：缺一半都過不去。** 推理這一半只用瀏覽器就能完成。登入卡的格式：工單 SUP-3266 裡一張 Records 的卡印著 `B4-4120-` 加八個數字，對照通訊錄（Records 在 Building 4，分機 4120）就知道是「大樓-分機-八位隨機數字」。`todo.txt` 說 `sysadmin` 是開給服務台共用的帳號、還在用當初那張卡；服務台在 Building 2，分機 4301。所以密碼是 `B2-4301-` 加八個數字。技術這一半是上一步 webshell 讀到的 digest。只有 digest 時，密碼不在任何字典檔裡；只有格式時，還有一億種可能，在登入頁一個個試並不實際。`accounts.txt`（按名字取得）也說 `sysadmin` 沒輪替過，`devuser`、`deploy` 是死線索。
+**會合點：缺一半都過不去。** 推理這一半只用瀏覽器就能完成。`accounts.txt`（支援工單頁的共用筆記有連結）寫明範本是「大樓-分機-八個隨機數字」，舉 Records 的 `B4-4120-` 為例，並說 `sysadmin` 是服務台的共用帳號、還在用當初那張卡。通訊錄上服務台在 Building 2，分機 4301，所以密碼是 `B2-4301-` 加八個數字。工單 SUP-3266 與 `todo.txt` 是同一件事的旁證。技術這一半是上一步 webshell 讀到的 digest。只有 digest 時，密碼不在任何字典檔裡；只有格式時，還有一億種可能，在登入頁一個個試並不實際。`accounts.txt` 也說 `devuser` 已輪替、`deploy` 已停用，是死線索，並說密碼以 MD5 寫在 webmail 程式裡、跟 ROSTER 同一台主機，所以要去讀的就是 `webmail.py`。
 
 真正的密碼存在 `/opt/webmail/webmail.py`（上一步用 webshell 讀出來的）：這一輪 webmail 不再明文比對，改存**無鹽 MD5**：
 
@@ -89,15 +111,16 @@ curl -b cookie.txt "http://TARGET:8025/inbox"
 - **"LEDGER Terminal Access"**：先給一個死線索帳號 `svc-relay / R3lay!Access9`（信裡自己就說「不存在、別找」），但同一封信接著給出真正可用的一組——SYS-4419 把 gateway 的 SSH 認證跟 ROSTER 拆開之後，RELAY 上共用的值班登入被重設成 `sysadmin / Ldgr-Duty#4471`（跟 webmail 的 `B2-4301-70122611` 不是同一組）。這是進 RELAY 的鑰匙。
 - `root/S3cretDB!2024`（LEDGER sandbox DB，跟後面 RELAY 的 MariaDB root 密碼互相印證）
 - 巢狀引言的多部門工單串，N. Okafor（Records，temp. migration support）當下就抱怨過 `transfer_ref` 對不起來、被上級用「已知的 migration artifact」打發——這是 N. Okafor 這個名字第一次出現在玩家眼前，也是 LONGSHORE 身分鏈的第一環（見下方附錄）。
-- 兩封殖民地行政單位（Dumont / Brandt）分別追問 Okafor、Wren 案子的公文，都被 Records 用幾乎一樣的公式化語言打發，且都提到「不是第一次問了」。
+- **「四筆結案附件，今日抽頁」（2547-02-11 08:40）**：抽頁單上寫的那封信。要抽的不是三筆，是**四筆**：多一個公開索引查不到的 `OCPA-R4-10733`。案件資料改由 LEDGER 保存，所以下一站是 RELAY，要查的是 10733 是誰。
+- **「結案案件詢問：固定回覆文字」（2547-01-07）**：Records 規定三筆案件不論問什麼都用同一段文字。前面「回覆是事先寫好的」這個假說在這裡得到證實。
 
 **推理節點：為什麼「這只是遷移假影」這句官方說法值得懷疑**
 
 「已知的遷移假影」（known migration artifact）這幾個字，是不同的人在不同時間問到的同一句回答：`reyes_scratch.txt` 裡 Reyes 問了 records 一次、主管兩次，三次都一樣；他寄給 K. Torres 的信裡又一次；N. Okafor 在除役工單串裡也被回了同一句。`welcome.txt`、`todo.txt` 和 Records 的新人公告用詞不同，但意思相同：別管它，別開工單。這些文件都不點出這個一致性，要玩家自己對照。
 
-- **為什麼「純屬巧合/雜訊」站不住腳**：兩個不同單位的人各自去問，得到的字句卻一模一樣——這只能證明「有人在統一口徑」。
-- **但這還不能證明「官方在說謊」**：措辭統一也可能只是官僚惰性複製貼上一份無害的範本，不需要陰謀就能解釋。真正排除得掉「純屬隨機雜訊」的，是第三組線索——這句話剛好只黏著 LONGSHORE 名單裡的名字，而且persist 好幾年（Dumont/Brandt 兩封公文），雜訊不會系統性地只黏著特定幾個名字。
-- **這裡能得出的正確結論**：官方的說法太一致、太方便，一致到不像自然發生的——這是「建立懷疑」，不是「證明說謊」。「失職 vs 刻意淡化」這兩種可能性在這個階段的證據下無法分辨，要等後面才有更多證據。
+- **有人統一口徑，這一點已經確定**：1 月 7 日的信就是規定那段文字的指示，不再只是推論。
+- **「遷移假影」不成立，這一點也確定**：2517 年的紙本移轉單上已經有同一個編號。
+- **還不能確定的是誰、為什麼**：指示由 Records 發出，但移送單位刻意留白。「單純照規定辦事」與「知道內情而掩蓋」在這個階段分不出來，要到後面兩台才有證據。
 
 ---
 

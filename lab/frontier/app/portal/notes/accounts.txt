@@ -18,12 +18,20 @@ whatever's in the old provisioning script for that one is stale, don't
 waste time on it. deploy was pulled entirely when that box got
 decommissioned.
 
-sysadmin is the one still open. It's flagged as a shared terminal/service
-account so Security wanted a heads-up before forcing rotation on it, and
-that sign-off has been sitting in someone's queue since January. It has
-never gone through first-login rotation, so it's still sitting on
-whatever the provisioning template handed out - one of those login-card
-defaults Security has been complaining about for years.
+sysadmin is the one still open. It was set up as the Helpdesk's shared
+login, so Security wanted to sign off before we force a rotation, and
+that sign-off has been sitting in someone's queue since January. It is
+still on the default password from the Helpdesk's login card.
+
+The template goes: the building the desk is in, its extension, then
+eight digits drawn at random, with hyphens between. Every Records card
+starts B4-4120-, for example. This is the one Security has been
+complaining about for years.
+
+Webmail stopped keeping plaintext after last year's audit. It keeps MD5
+now, written into the webmail program itself, on the same host as
+ROSTER. So don't ask me what a forgotten password was. I can't see it
+either, I can only reset it.
 
 Re-open if Security ever actually signs off and I can force it.
 

@@ -92,6 +92,12 @@ $TIPS = array(
 // photos: press photographs with their captions, the first one leads. featured:
 // shown in the large pictures at the top of the home page.
 $NOTICES = array(
+    array('date' => '2555-03-20', 'from' => 'records', 'ref' => 'REC-2555-012', 'for' => '值班台、案件服務', 'title' => '三筆結案案件：詢問一律轉 Records', 'pinned' => true,
+          'body' => array(
+              '有關 OCPA-R4-11887、OCPA-R4-11902、OCPA-R4-11944 的來函、來電與內部詢問，一律轉 Records（分機 4120）。值班台請勿自行答覆，也不需開立工單。',
+              '三案的附件存放於案件檔案收件，不提供線上閱覽，亦不受理調閱。',
+              '本公告自 2547 年起每年重新發布，內容未變更。',
+          )),
     array('date' => '2555-03-20', 'from' => 'facilities', 'ref' => 'FAC-2555-041', 'for' => 'Building 2、收發室', 'title' => '裝卸碼頭攝影機停用中',
           'body' => array(
               '裝卸碼頭 9 號攝影機仍停用中。廠商已於 3 月 18 日及 19 日到場兩次，目前申請更換新機。',
@@ -316,6 +322,10 @@ $TICKETS = array(
         array('when' => '03-14 08:20', 'who' => 'hr', 'text' => '週二停水後，兩個水龍頭出來都是熱水。'),
         array('when' => '03-14 13:10', 'who' => 'facilities', 'text' => '閥件裝反，已約水電工 3 月 24 日處理。'),
     )),
+    array('id' => 'SUP-3306', 'date' => '2555-03-13', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => '選單裡找不到案件檔案收件', 'log' => array(
+        array('when' => '03-13 10:15', 'who' => 'cases', 'text' => '公告說補件只能走案件檔案收件，但選單裡沒有這一項。'),
+        array('when' => '03-13 11:02', 'who' => 'systems', 'text' => 'SEC-1188 之後從選單拿掉，頁面還在。那一頁改名之前就叫「上傳」，網址沒有跟著改，其他頁怎麼開，它就怎麼開。Records 用的是舊書籤。'),
+    )),
     array('id' => 'SUP-3301', 'date' => '2555-03-12', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => '週一早上索引搜尋很慢', 'log' => array(
         array('when' => '03-12 08:58', 'who' => 'cases', 'text' => '0900 前每次搜尋需八至九秒。'),
         array('when' => '03-17 09:15', 'who' => 'systems', 'text' => '週末備份逾時，已改至週六。'),
@@ -336,6 +346,10 @@ $TICKETS = array(
         array('when' => '03-03 08:15', 'who' => 'hr', 'text' => '燈從一月亮到現在。'),
         array('when' => '03-04 10:20', 'who' => 'facilities', 'text' => '已除垢。'),
     )),
+    array('id' => 'SUP-3271', 'date' => '2555-02-28', 'state' => 'closed', 'team' => 'systems', 'priority' => 'high', 'title' => '收件頁送出後一片空白', 'log' => array(
+        array('when' => '02-28 08:36', 'who' => 'records', 'text' => '昨晚更新後，送出掃描檔只看到空白頁。'),
+        array('when' => '02-28 10:20', 'who' => 'systems', 'text' => '舊的收件程式是一個 .phar 檔，更新時把網頁伺服器執行 .phar 的設定拿掉了。已改回來。收件程式汰換之前，這項設定不能動。'),
+    )),
     array('id' => 'SUP-3266', 'date' => '2555-02-26', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => '二樓印表機列印過淡', 'log' => array(
         array('when' => '02-26 10:41', 'who' => 'records', 'text' => '所有頁面都印成淺灰色。新同事的登入卡只看得出 B4-4120-，後面八個數字沒人認得出來。'),
         array('when' => '02-27 09:05', 'who' => 'systems', 'text' => '已核准更換新機，三月出貨。那八個數字是每張卡隨機抽的，我們也查不到。新的登入卡已經寄出。'),
@@ -348,6 +362,8 @@ $TICKETS = array(
 
 // Words for the event codes in data/cases.php.
 $EVENTS = array(
+    'flagged' => '依 REC-2555-012 標示，詢問轉 Records',
+    'reprocessed' => '遷移後重新處理，經手帳號不在本站名冊',
     'migrated' => '自舊索引匯入紀錄',
     'indexed' => '索引內容已核對，無變更',
     'opened' => '案件成立',
@@ -372,6 +388,22 @@ $EVENTS = array(
 
 // Letters and forms on file: name and text.
 $LETTERS = array(
+    'attachments' => array('name' => '附件目錄卡', 'text' => <<<'TEXT'
+殖民地人口事務處
+第四區 案件檔案收件
+
+附件目錄卡　　　　　　表單 R-7
+
+案號：{ref}
+姓名：{name}
+
+附件頁數　　{pages}
+現存頁數　　{kept}
+
+存放主機　　roster
+存放位置　　/var/backups/roster/intake/
+線上閱覽　　不提供（SEC-1188）
+TEXT),
     'address' => array('name' => '地址查證信', 'text' => <<<'TEXT'
 殖民地人口事務處
 第四區 案件服務
@@ -458,7 +490,51 @@ TEXT),
 TEXT),
 );
 
+// Inquiries on file for a single case, with the answer that was sent.
+$CASE_FILES = array(
+    'OCPA-R4-11902' => array(array('來函與回覆', '2547-01-09', <<<'TEXT'
+來函　2547-01-08
+V. Dumont，Eridanus II 殖民地行政單位
+
+代表一位居民追蹤案件 OCPA-R4-11902。這些年來，本單位持續收到關於這筆
+已結案案件的詢問。我們手上只有標準結案文件，沒有其他資訊可以提供給
+這位居民。日後若再有詢問，請告知合適的聯絡窗口。
+
+
+回覆　2547-01-09
+Records，OCPA 第四區
+
+本案已結案。所詢內容為已知的遷移假影，本處沒有其他資訊可以補充。
+TEXT)),
+    'OCPA-R4-11944' => array(array('來函與回覆', '2547-01-15', <<<'TEXT'
+來函　2547-01-14
+J. Brandt，Madrigal 殖民地行政單位
+
+再次來信詢問案件 OCPA-R4-11944。家屬上個月又寫信來，問的還是同樣的
+問題：當時是哪一位醫師看診。我們的檔案裡沒有答案，所以轉給貴處。
+
+
+回覆　2547-01-15
+Records，OCPA 第四區
+
+本案已結案。所詢內容為已知的遷移假影，本處沒有其他資訊可以補充。
+TEXT)),
+);
+
+// Left by the previous shift, at the top of the home page.
+$HANDOVER = array(
+    array('icon' => 'folder-search', 'title' => '有人問起三筆舊案，先不要回答',
+          'text' => array(
+              'Dominic Farrow、Eli Okafor、Talia Wren。三個都是六歲病逝，結案三十八年了。Records 今天早上又發了那則公告，要我們把詢問轉過去，也不要開工單。',
+              '這則公告每年都來一次。我問過為什麼是這三筆，沒有人說得出來。我把三筆都放進追蹤清單了，你自己看。',
+          ),
+          'links' => array('Dominic Farrow' => '?page=search&case=OCPA-R4-11887', 'Eli Okafor' => '?page=search&case=OCPA-R4-11902', 'Talia Wren' => '?page=search&case=OCPA-R4-11944', '公告 REC-2555-012' => '?page=notices&n=REC-2555-012')),
+    array('icon' => 'user-round-pen', 'title' => 'Clara Nilsen 的監護人變更表到了', 'text' => array('昨天 16:10 收到，還沒核對。'),
+          'links' => array('Clara Nilsen' => '?page=search&case=OCPA-R4-17730')),
+);
+
 $ALERTS = array(
+    array('icon' => 'megaphone', 'href' => '?page=notices&n=REC-2555-012', 'when' => '今天 07:20', 'title' => '三筆結案案件：詢問一律轉 Records', 'text' => 'REC-2555-012，每年重新發布'),
     array('icon' => 'user-round-pen', 'href' => '?page=search&case=OCPA-R4-17730', 'when' => '昨天 16:10', 'title' => 'Clara Nilsen：收到表格', 'text' => '監護人變更，待核對'),
     array('icon' => 'ticket', 'href' => '?page=notes#SUP-3318', 'when' => '昨天 15:05', 'title' => 'SUP-3318 有新進度', 'text' => '裝卸碼頭攝影機沒有訊號'),
     array('icon' => 'mail-warning', 'href' => '?page=search&case=OCPA-R4-17488', 'when' => '3 月 18 日', 'title' => 'Emre Yildiz：信件退回', 'text' => '第二次退回，請致電監護人'),
@@ -495,6 +571,8 @@ $STR = array(
 
     // home
     'system_notices' => '系統公告',
+    'handover_heading' => '值班交接',
+    'handover_from' => '夜班值班台，2555-03-20 07:30',
     'quick_links' => '快速連結',
     'quicklink_search' => '被扶養人狀態索引',
     'quicklink_notes' => '支援工單',
@@ -526,6 +604,7 @@ $STR = array(
     // notes
     'notes_link_welcome' => '新人須知（T. Reyes）',
     'notes_link_todo' => '待辦事項 — Systems',
+    'notes_link_accounts' => '帳號輪替狀態（T. Reyes）',
     'notes_reyes_name' => 'T. Reyes',
     'notes_reyes_dept' => 'Systems · ROSTER / LEDGER',
     'notes_not_found' => '找不到檔案。',
@@ -582,7 +661,7 @@ $STR = array(
     'queue_only_open' => '只看處理中',
     'scan_reread' => '重新讀取掃描檔',
     'scan_reading' => '讀取區塊 %d / 96',
-    'scan_failed' => '讀取失敗。來源媒體有 %d / 96 個區塊損毀。',
+    'scan_result' => '照片有 %d / 96 個區塊損毀，無法還原。卡片文字可讀，出生日期 %s。',
     'sort' => '排序',
 
     // shell, home, case file, tickets

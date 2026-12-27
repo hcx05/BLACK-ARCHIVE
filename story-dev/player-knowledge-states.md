@@ -10,15 +10,20 @@
 知道：一批兒童紀錄、官方顯示已死亡、委託人懷疑造假。SPARTAN-II 本身是公開的戰後英雄象徵，玩家當然聽過這個名字（見開場前的背景介紹）。
 不知道：SPINDLE / LEDGER / CAIRN 這些系統名字、ONI 涉入這起案件、Section III 這個內部單位、Halsey 在這裡的角色，以及——最重要的——**這起案件跟 SPARTAN-II 有任何關係**。（ONI 本身是公開存在的 UNSC 情報機構，玩家當然聽過這個名字——不知道的是它跟這起案件有關係。）
 
+## FRONTIER，只用瀏覽器
+知道：
+- 首頁交接與公告 REC-2555-012：三筆舊案不准自行答覆，每年重發。
+- 25 筆裡只有這三筆有 `transfer_ref`；Farrow 在 2547-02-11 被一個不在名冊上的帳號重新處理。
+- 兩個殖民地的來函得到一字不差、早於遷移的回覆；三筆附件各缺兩頁。
+- **（推理）** 有人在集中處理這三筆，回覆是事先寫好的。需要附件。
+
 ## FRONTIER 攻破後
 新增知道：
-- Okafor/Wren/Farrow 三筆案件卡各自帶有一個其他案件都沒有的欄位：`Internal transfer ref`（`SPINDLE-7-xxxx`）——這是玩家在查委託信給的三個名字時自己第一手看到的異常，不是被工單或郵件告知的。
-- Support ticket 提到「SPINDLE」是一個舊系統名稱，並確認這個 transfer ref 欄位是整個索引裡唯一還有值的已結案案件（其他已結案案件全部是空的）。
-- 有一個內部系統叫 LEDGER，可能保存更完整的紀錄。
-- 一組 webmail 憑證（`sysadmin/B2-4301-70122611`）。密碼不是任何文件直接寫出來的——`accounts.txt` 只說 `sysadmin` 還在用登入卡上的範本預設值。真正拿到密碼的路是：先拿到 webshell，讀出 webmail 原始碼 `/opt/webmail/webmail.py` 裡存的無鹽 MD5 digest，再用從工單、待辦筆記與通訊錄推出的格式做 mask 破解（`hashcat -m 0 -a 3`），得到 `B2-4301-70122611`。各主機密碼不再重用，這組只開 webmail。
-- （**拿到 shell 後才讀得到，不在 webroot 底下**）T. Reyes 自己的私人筆記，把整個索引比對過一輪，確認這 3 筆案件的異常是真的、且他自己也注意到了但沒有深究。
-- **（推理，非證據）** 「這只是遷移假影」這句官方說法，在好幾個互不相關的來源裡反覆出現，問到的人得到的字句完全一樣，而且兩個殖民地行政單位分別為 Okafor、Wren 的案子反覆詢問過好幾年，每次都被同一套說法打發。玩家此時應該開始懷疑這句話，但手上沒有任何能反駁它的實質證據。
-仍不知道：候選人／transfer reference 的意義、ONI 涉入這起案件、Section III 這個內部單位、案件跟 SPARTAN-II 之間有沒有關係、官方說法到底哪裡不對。
+- 附件：2517-09 的內部移轉單，編號就是 `transfer_ref`，早於死亡結案。「遷移假影」不成立。
+- 第 2、3 頁在 2547-02-11 依信抽走；Farrow 那份 2547-02-19 歸還。
+- 信箱（`sysadmin/B2-4301-70122611`）：固定回覆文字的指示、抽頁指示，以及第四個案號 `OCPA-R4-10733`。
+- 資料改存 LEDGER，還有進 RELAY 的帳密。
+仍不知道：移轉到哪裡、給誰、10733 是誰、ONI 涉入、Section III、案件跟 SPARTAN-II 有沒有關係。
 
 ## RELAY 攻破後
 新增知道：
@@ -26,7 +31,7 @@
 - 這些孩子在系統內被稱為某種「candidate」，且與一般案件分開處理。
 - 存在一個叫 CAIRN 的更高機密系統，以及一次由 ONI Section III（Cmdr. Petrov）授權的資料遷移/限閱決定。
 - CAIRN Fileshare 的 SMB 憑證——`service_accounts` 表裡這筆現在存的是 **NT hash**（`094a…`）而不是明文，要用 hashcat（`-m 1000`）破出 `microfilm`，或直接拿這個 NT hash pass-the-hash。各主機密碼不再重用，這組跟 webmail／RELAY SSH 都不一樣。CAIRN Records Terminal 的憑證要另外在 relay 檔案系統的 `/etc/ledger/sync.conf` 才找得到，DB 裡不直接給。
-- relay 自己的官方稽核紀錄（2540 年）說這些異常「只是批次匯入的假影」——跟玩家自己看到的 transfer_ref 模式矛盾，玩家要自己判斷。
+- relay 自己的官方稽核紀錄（2540 年）說這些異常「只是批次匯入的假影」——與 FRONTIER 的紙本移轉單矛盾，玩家可以指出它是錯的，但分不出是失職還是刻意。
 仍不知道：這起案件跟 SPARTAN-II 之間的關聯、flash-clone 機制細節、候選人的最終命運、Halsey 的角色、CAIRN 實際上是什麼樣的系統（現役還是廢棄）。
 
 ## ARCHIVE 攻破後（合法帳密 / Samba 取得，未 root）

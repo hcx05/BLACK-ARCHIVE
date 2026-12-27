@@ -5,38 +5,37 @@
 ### 1. 全端口掃描
 - 發現：`nmap -sC -sV -p- TARGET` → 只有 8080/tcp http、8025/tcp http 兩個 port，沒有其他東西——relay、archive 都沒有映射任何 host port，這次掃描完全看不到
 - 測試：直接瀏覽 `http://TARGET:8080/`
-- 成功：ROSTER Terminal 首頁，側欄有 Home / Notices / Dependent Status Index / Support Tickets / Building Services / Network Diagnostics（**沒有 Upload**——上傳頁這一輪從側欄拿掉了，要自己掃出來，見 3.）
-- 下一步：用委託信裡的三個名字查 Dependent Status Index
+- 成功：ROSTER Terminal 首頁，側欄有 Home / Notices / Dependent Status Index / Support Tickets / Building Services / Network Diagnostics（**沒有案件檔案收件**，見 3.）
+- 下一步：看首頁最上方的值班交接
 
-### 2. 搜尋三個名字
-- 發現：`?page=search&q=` 有真的後端資料，不是裝飾頁
-- 測試：`curl "TARGET:8080/?page=search&q=Okafor"`（Wren、Farrow 同法）
-- 成功：三筆都回傳真案件卡（case_ref、colony、status），**且都多一個其他案件沒有的欄位：`Internal transfer ref: SPINDLE-7-0119`（Wren/Farrow 類推）**；另外多搜幾個名字會發現 25 筆裡有 22 筆是正常對照組，完全沒有這個欄位
-- 下一步：這個欄位自己就是異常，先去翻 Support Tickets 找脈絡，順便查這個功能能不能拿到原始 intake 資料（→ Upload）
+### 2. 首頁的值班交接（只用瀏覽器）
+- 發現：首頁第一塊就是交接：Farrow、Okafor、Wren 三筆舊案，有人問起先不要回答；公告 REC-2555-012 每年重發
+- 測試：點開三筆案件，再點幾筆其他結案案件對照
+- 成功：只有這三筆有 `SPINDLE-7-xxxx`；Farrow 在 2547-02-11 多一次重新處理；Okafor、Wren 的來函得到一字不差的回覆，日期早於遷移；三筆附件目錄卡都是 3 頁剩 1 頁，存放在 `roster` 的 `/var/backups/roster/intake/`
+- 下一步：需要附件。公告 REC-2555-007 說收件處是唯一管道，但選單沒有這一頁
 
-### 3. 列舉：目錄列表關了，上傳頁藏起來了
-- 發現：`/notes/` 跟 `/uploads/` 的 autoindex 都關掉了，直接開回 **403**；但檔案按名字還是取得到（`/notes/accounts.txt` → 200）。側欄也沒有 Upload，不過 `?page=upload` 路由還在
-- 測試：`curl -s -o /dev/null -w '%{http_code}' TARGET:8080/notes/`（→403）；`ffuf -w common.txt -u 'TARGET:8080/?page=FUZZ' -fs <baseline>`
-- 成功：ffuf 掃出隱藏的 `upload`；`/notes/` 底下按名字拿得到 `accounts.txt`（輪替狀態，原 `credential_rotation_status.txt` 改名）、`todo.txt`、`welcome.txt`
-- 下一步：讀這幾份 notes，再去打 upload 頁
+### 3. 找到收件頁
+- 發現：工單 SUP-3306：頁面還在，改名前叫「上傳」，網址沒改，開法跟其他頁一樣
+- 測試：`?page=upload`（或 `ffuf -u 'TARGET:8080/?page=FUZZ'`）
+- 成功：收件頁打得開
+- 下一步：看它擋什麼、不擋什麼
 
-### 4. 讀 notes：密碼不在裡面
-- 發現：`accounts.txt` 說 `sysadmin` 從沒 first-login 輪替、還在用登入卡上的範本預設值（devuser 已輪替、deploy 已停用，死線索），但**不寫密碼值**；`welcome.txt` 只說預設值是「帳號開給哪個單位，再接一個抽出來的號碼」；`todo.txt` 只說「有些已結案案件還留著 transfer reference，可能是批次匯入假影」，不說是哪幾筆，也不說只有那幾筆，要靠 2. 的搜尋結果自己對
-- 測試：讀完三份——得到「要找的帳號是 `sysadmin`、密碼印在服務台的登入卡上」，但沒有任何一份給出明文
-- 成功：確認密碼不是從文件直接讀到的，要靠後面拿到 webmail 原始碼裡的 hash 來破（見 6.）
-- 下一步：先打 upload 頁拿 shell
+### 4. 讀筆記與工單
+- 發現：支援工單頁有三份共用筆記的連結：`welcome.txt`、`todo.txt`、`accounts.txt`
+- 成功：`todo.txt` 說只擋掃描報告列出的副檔名；工單 SUP-3271 說伺服器必須保留執行 `.phar`。`accounts.txt` 給出登入卡格式與 `sysadmin` 是服務台帳號，並說密碼以 MD5 寫在 webmail 程式裡、同一台主機
+- 下一步：上傳 `.phar`；另一人可以同時推密碼格式
 
 ### 5. Upload（只有 `.phar` 繞得過；拿 shell + 故事事實 + 原始碼）
 - 發現：`?page=upload` 有副檔名黑名單（`php/php3/php4/php5/php7/php8/phps/pht/phtml/shtml/cgi/pl/py/sh/htaccess` 全擋），`getimagesize()` 檢查還在；頁面文字明講這是案件結案後唯一還能補件的管道
 - 測試：純 `.php`（擋）、各種變形（`.phtml`/`.pht`/`.php8`/`.phtm`/`.inc`/`.php.jpg` 全擋）；最後用 GIF89a 檔頭 + PHP payload 的 polyglot 存成 **`.phar`**——黑名單漏了它，而 nginx handler `\.(php|phtml|phar)$` 會交給 php-fpm 執行
 - 成功：`GET /uploads/shell.phar?c=id` 回傳 `uid=33(www-data)`
-- 下一步：用這個 shell 讀兩樣東西——(a) `/var/backups/roster/reyes_scratch.txt`（不在 webroot、LFI 的 `basename()` 碰不到，只有 RCE 讀得到；T. Reyes 的私人筆記，只有三筆編號跟三次一樣的回答；是否只有這 3 筆有 transfer_ref，要自己搜尋驗證）；(b) `cat /opt/webmail/webmail.py`，拿裡面存的密碼 hash
+- 下一步：先讀 `/var/backups/roster/intake/`：三筆的第 3 頁是 2517-09 的內部移轉單，早於結案日期，2547-02-11 依一封寄到 `sysadmin` 信箱的信抽出。所以需要那個信箱。同時讀兩樣東西——(a) `/var/backups/roster/reyes_scratch.txt`（不在 webroot、LFI 的 `basename()` 碰不到，只有 RCE 讀得到；T. Reyes 的私人筆記，只有三筆編號跟三次一樣的回答；是否只有這 3 筆有 transfer_ref，要自己搜尋驗證）；(b) `cat /opt/webmail/webmail.py`，拿裡面存的密碼 hash
 
 ### 6. 破 webmail 密碼 + 登入 + 收件匣
 - 發現：`webmail.py` 的 `USERS` 這一輪不存明文、改存**無鹽 MD5**：`sysadmin` = `5c7da212ccd2405e03e3857b5223e504`（`devuser` 的 digest 是死線索，已輪替）；登入檢查是 `md5(pw)==digest`
-- 測試：先用瀏覽器推出格式：登入卡的格式：工單 SUP-3266 裡一張 Records 的卡印著 `B4-4120-` 加八個數字，對照通訊錄（Records 在 Building 4，分機 4120）就知道是「大樓-分機-八位隨機數字」。`todo.txt` 說 `sysadmin` 是開給服務台共用的帳號、還在用當初那張卡；服務台在 Building 2，分機 4301。所以密碼是 `B2-4301-` 加八個數字；再 `hashcat -m 0 -a 3 h.txt 'B2-4301-?d?d?d?d?d?d?d?d'`→ `5c7da212ccd2405e03e3857b5223e504:B2-4301-70122611`；再 `curl -c cookie.txt -X POST TARGET:8025/login --data "user=sysadmin&pass=B2-4301-70122611"`，帶 cookie GET `/inbox`（`/inbox` 沒有效 cookie 一律 302，沒有 `/debug` 或裸讀信箱的捷徑；閒置 20 分鐘 cookie 失效，要重新登入）
-- 成功：`sysadmin/B2-4301-70122611` 登入成功（**這組只開 webmail，各主機密碼不再重用**）；33 封信裡挑出關鍵的幾封：**"LEDGER Terminal Access"（SYS-4419）給 RELAY 的值班 SSH `sysadmin/Ldgr-Duty#4471`**（同一封信先丟一個死線索 `svc-relay/R3lay!Access9`）、`root/S3cretDB!2024`（LEDGER sandbox DB）、多部門引言串提到 N. Okafor 跟 transfer_ref 異常、兩封殖民地行政單位問 Okafor（OCPA-R4-11902）跟 Wren（OCPA-R4-11944）案子被 Records 用幾乎同一套話打發、還提到「不是第一次問了」
-- 下一步：【推理節點 0，非必經但建立懷疑】把這幾封信跟 `welcome.txt`/`todo.txt`/"New Case Handler Onboarding"/"you're not going to believe this" 的「這只是遷移假影」說法放在一起看——同一種說法出現在太多互不相關的地方，其中「已知的遷移假影」連字句都一樣、剛好黏著 LONGSHORE 名單裡至少兩個名字、黏了好幾年，這時候還沒有鐵證，但應該已經不信官方說法。拿 `Ldgr-Duty#4471` 往 RELAY pivot，但 RELAY 沒映射 SSH port，得先在 FRONTIER 把 webshell 升級成互動式 shell（見 7.）
+- 測試：先用瀏覽器推出格式：`accounts.txt` 寫明範本是「大樓-分機-八個隨機數字」，並說 `sysadmin` 是服務台的共用帳號；通訊錄上服務台在 Building 2，分機 4301。所以密碼是 `B2-4301-` 加八個數字；再 `hashcat -m 0 -a 3 h.txt 'B2-4301-?d?d?d?d?d?d?d?d'`→ `5c7da212ccd2405e03e3857b5223e504:B2-4301-70122611`；再 `curl -c cookie.txt -X POST TARGET:8025/login --data "user=sysadmin&pass=B2-4301-70122611"`，帶 cookie GET `/inbox`（`/inbox` 沒有效 cookie 一律 302，沒有 `/debug` 或裸讀信箱的捷徑；閒置 20 分鐘 cookie 失效，要重新登入）
+- 成功：`sysadmin/B2-4301-70122611` 登入成功（**這組只開 webmail，各主機密碼不再重用**）；33 封信裡挑出關鍵的幾封：**"LEDGER Terminal Access"（SYS-4419）給 RELAY 的值班 SSH `sysadmin/Ldgr-Duty#4471`**（同一封信先丟一個死線索 `svc-relay/R3lay!Access9`）、`root/S3cretDB!2024`（LEDGER sandbox DB）、多部門引言串提到 N. Okafor 跟 transfer_ref 異常、**2547-02-11 08:40 的抽頁指示（四筆，多一個公開索引沒有的 `OCPA-R4-10733`，資料改由 LEDGER 保存）**、2547-01-07 規定三筆案件固定回覆文字的信
+- 下一步：【推理節點 0】口徑統一已由 1 月 7 日的信證實，「遷移假影」已被 2517 年的紙本移轉單推翻；還不知道是誰、為什麼，也不知道 10733 是誰，要去 LEDGER 查。拿 `Ldgr-Duty#4471` 往 RELAY pivot，但 RELAY 沒映射 SSH port，得先在 FRONTIER 把 webshell 升級成互動式 shell（見 7.）
 
 ---
 

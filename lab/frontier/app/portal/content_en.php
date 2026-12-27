@@ -93,6 +93,12 @@ $TIPS = array(
 // photos: press photographs with their captions, the first one leads. featured:
 // shown in the large pictures at the top of the home page.
 $NOTICES = array(
+    array('date' => '2555-03-20', 'from' => 'records', 'ref' => 'REC-2555-012', 'for' => 'Duty desk, Case Services', 'title' => 'Three closed cases: refer all inquiries to Records', 'pinned' => true,
+          'body' => array(
+              'Letters, calls and internal questions about OCPA-R4-11887, OCPA-R4-11902 and OCPA-R4-11944 are to be referred to Records (ext. 4120). The duty desk is not to answer them, and no ticket is needed.',
+              'The attachments to these cases are held at Case File Intake. They are not shown online and are not issued on request.',
+              'This notice has been reissued every year since 2547. The text is unchanged.',
+          )),
     array('date' => '2555-03-20', 'from' => 'facilities', 'ref' => 'FAC-2555-041', 'for' => 'Building 2, Mail room', 'title' => 'Loading dock camera offline',
           'body' => array(
               'Camera 09 at the loading dock remains out of service. The vendor has attended twice (18 and 19 March) and has requested a replacement unit.',
@@ -317,6 +323,10 @@ $TICKETS = array(
         array('when' => '03-14 08:20', 'who' => 'hr', 'text' => 'Both taps run hot since the shutoff on Tuesday.'),
         array('when' => '03-14 13:10', 'who' => 'facilities', 'text' => 'Valve fitted the wrong way round. Plumber booked for 24 March.'),
     )),
+    array('id' => 'SUP-3306', 'date' => '2555-03-13', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => 'Case File Intake is not in the menu', 'log' => array(
+        array('when' => '03-13 10:15', 'who' => 'cases', 'text' => 'The notice says documents can only be added through Case File Intake, but there is no such entry in the menu.'),
+        array('when' => '03-13 11:02', 'who' => 'systems', 'text' => 'It came off the menu after SEC-1188. The page is still there. Before it was renamed it was simply called Upload, and the address never changed; it opens the same way as every other page. Records use their old bookmark.'),
+    )),
     array('id' => 'SUP-3301', 'date' => '2555-03-12', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => 'Index search slow on Monday mornings', 'log' => array(
         array('when' => '03-12 08:58', 'who' => 'cases', 'text' => 'Eight to nine seconds per search before 0900.'),
         array('when' => '03-17 09:15', 'who' => 'systems', 'text' => 'Weekend backup overran. Moved to Saturday.'),
@@ -337,6 +347,10 @@ $TICKETS = array(
         array('when' => '03-03 08:15', 'who' => 'hr', 'text' => 'Light on since January.'),
         array('when' => '03-04 10:20', 'who' => 'facilities', 'text' => 'Descaled.'),
     )),
+    array('id' => 'SUP-3271', 'date' => '2555-02-28', 'state' => 'closed', 'team' => 'systems', 'priority' => 'high', 'title' => 'Intake shows a blank page after sending', 'log' => array(
+        array('when' => '02-28 08:36', 'who' => 'records', 'text' => 'Since last night\'s update, sending a scan only gives a blank page.'),
+        array('when' => '02-28 10:20', 'who' => 'systems', 'text' => 'The old intake program is a .phar file, and the update removed the setting that lets the web server run .phar. Put back. That setting has to stay until the program is replaced.'),
+    )),
     array('id' => 'SUP-3266', 'date' => '2555-02-26', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => '2nd floor printer: output too light', 'log' => array(
         array('when' => '02-26 10:41', 'who' => 'records', 'text' => 'All pages print light grey. The login card for our new starter reads B4-4120- and then eight digits nobody can make out.'),
         array('when' => '02-27 09:05', 'who' => 'systems', 'text' => 'Replacement printer approved, ships in March. The digits are drawn at random for each card, so we cannot look them up. A new card is on its way.'),
@@ -349,6 +363,8 @@ $TICKETS = array(
 
 // Words for the event codes in data/cases.php.
 $EVENTS = array(
+    'flagged' => 'Marked under REC-2555-012, inquiries go to Records',
+    'reprocessed' => 'Processed again after the migration, by an account not on this station\'s roster',
     'migrated' => 'Record imported from the previous index',
     'indexed' => 'Index entry checked, no change',
     'opened' => 'Case opened',
@@ -373,6 +389,22 @@ $EVENTS = array(
 
 // Letters and forms on file: name and text.
 $LETTERS = array(
+    'attachments' => array('name' => 'Attachment index card', 'text' => <<<'TEXT'
+OFFICE OF COLONIAL POPULATION AFFAIRS
+Region 4, Case File Intake
+
+ATTACHMENT INDEX CARD                 Form R-7
+
+Case:  {ref}
+Name:  {name}
+
+Pages attached    {pages}
+Pages held        {kept}
+
+Host              roster
+Location          /var/backups/roster/intake/
+Online viewing    not available (SEC-1188)
+TEXT),
     'address' => array('name' => 'Address verification letter', 'text' => <<<'TEXT'
 OFFICE OF COLONIAL POPULATION AFFAIRS
 Region 4, Case Services
@@ -459,7 +491,55 @@ Case Services, extension 4100
 TEXT),
 );
 
+// Inquiries on file for a single case, with the answer that was sent.
+$CASE_FILES = array(
+    'OCPA-R4-11902' => array(array('Inquiry and reply', '2547-01-09', <<<'TEXT'
+RECEIVED 2547-01-08
+V. Dumont, Eridanus II Colonial Administration
+
+Following up for a resident on case OCPA-R4-11902. This office has been
+asked about this closed case for years. All we hold is the standard
+closure letter, and we have nothing else to give the resident. Please
+tell us who the right contact is if we are asked again.
+
+
+REPLY 2547-01-09
+Records, OCPA Region 4
+
+This case is closed. The matter raised is a known migration artifact and
+this office has nothing further to add.
+TEXT)),
+    'OCPA-R4-11944' => array(array('Inquiry and reply', '2547-01-15', <<<'TEXT'
+RECEIVED 2547-01-14
+J. Brandt, Madrigal Colonial Administration
+
+Writing again about case OCPA-R4-11944. The family wrote to us last
+month with the same question as before: which doctor examined her. There
+is no answer in our files, so we are passing it on to you.
+
+
+REPLY 2547-01-15
+Records, OCPA Region 4
+
+This case is closed. The matter raised is a known migration artifact and
+this office has nothing further to add.
+TEXT)),
+);
+
+// Left by the previous shift, at the top of the home page.
+$HANDOVER = array(
+    array('icon' => 'folder-search', 'title' => 'If anyone asks about three old cases, do not answer yet',
+          'text' => array(
+              'Dominic Farrow, Eli Okafor, Talia Wren. All three died of illness at six, all closed thirty-eight years ago. Records put that notice out again this morning: refer every question to them, and no tickets.',
+              'It comes round every year. I have asked why these three and nobody could tell me. I put all three on the followed list. See for yourself.',
+          ),
+          'links' => array('Dominic Farrow' => '?page=search&case=OCPA-R4-11887', 'Eli Okafor' => '?page=search&case=OCPA-R4-11902', 'Talia Wren' => '?page=search&case=OCPA-R4-11944', 'Notice REC-2555-012' => '?page=notices&n=REC-2555-012')),
+    array('icon' => 'user-round-pen', 'title' => 'Clara Nilsen: guardian change form is in', 'text' => array('Received yesterday at 16:10, not checked yet.'),
+          'links' => array('Clara Nilsen' => '?page=search&case=OCPA-R4-17730')),
+);
+
 $ALERTS = array(
+    array('icon' => 'megaphone', 'href' => '?page=notices&n=REC-2555-012', 'when' => 'Today 07:20', 'title' => 'Three closed cases: refer all inquiries to Records', 'text' => 'REC-2555-012, reissued every year'),
     array('icon' => 'user-round-pen', 'href' => '?page=search&case=OCPA-R4-17730', 'when' => 'Yesterday 16:10', 'title' => 'Clara Nilsen: form received', 'text' => 'Guardian change, waiting for check'),
     array('icon' => 'ticket', 'href' => '?page=notes#SUP-3318', 'when' => 'Yesterday 15:05', 'title' => 'SUP-3318 updated', 'text' => 'Loading dock camera: no signal'),
     array('icon' => 'mail-warning', 'href' => '?page=search&case=OCPA-R4-17488', 'when' => '18 March', 'title' => 'Emre Yildiz: letter returned', 'text' => 'Second time, call the guardian'),
@@ -496,6 +576,8 @@ $STR = array(
 
     // home
     'system_notices' => 'System Notices',
+    'handover_heading' => 'Shift handover',
+    'handover_from' => 'Night duty desk, 2555-03-20 07:30',
     'quick_links' => 'Quick Links',
     'quicklink_search' => 'Dependent Status Index',
     'quicklink_notes' => 'Support Tickets',
@@ -527,6 +609,7 @@ $STR = array(
     // notes
     'notes_link_welcome' => 'Onboarding Note (T. Reyes)',
     'notes_link_todo' => 'Open Items — Systems',
+    'notes_link_accounts' => 'Account Rotation Status (T. Reyes)',
     'notes_reyes_name' => 'T. Reyes',
     'notes_reyes_dept' => 'Systems · ROSTER / LEDGER',
     'notes_not_found' => 'File not found.',
@@ -583,7 +666,7 @@ $STR = array(
     'queue_only_open' => 'Open tickets only',
     'scan_reread' => 'Read scan again',
     'scan_reading' => 'Reading block %d of 96',
-    'scan_failed' => 'Read failed. %d of 96 blocks are damaged on the source media.',
+    'scan_result' => '%d of 96 blocks of the photo are damaged and cannot be restored. The printed text is readable: date of birth %s.',
     'sort' => 'Sort by',
 
     // shell, home, case file, tickets
