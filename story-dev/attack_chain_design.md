@@ -81,7 +81,7 @@ nmap -sC -sV -p- TARGET
 # 這正是重點：從攻擊機的視角，一開始只有一台 server、兩個 port，
 # 「這裡還有別的host」是要靠攻破 frontier 之後才會發現的事，不是掃描就送出來的。
 ```
-逛 `http://TARGET:8080/`，上方頁籤有 Home / Notices / Dependent Status Index / Support Tickets / Building Services / Network Diagnostics（Notices 與 Building Services 是純填充；首頁置頂的那則公告除外，它提到 Case File Intake）。Case File Intake 不在側欄上，要自己找出來。
+逛 `http://TARGET:8080/`，側欄有 Home / Notices / Dependent Status Index / Support Tickets / Building Services / Network Diagnostics（Notices 與 Building Services 是純填充；首頁置頂的那則公告除外，它提到 Case File Intake）。Case File Intake 不在側欄上，要自己找出來。
 
 ### 2.2 用 LONGSHORE 給的名字做真正的 recon（不是裝飾用頁面）
 ```bash
@@ -102,7 +102,7 @@ curl "http://TARGET:8080/?page=search&q=Farrow"
 
 ### 2.3 拿初始立足點（www-data）——上傳頁要先掃出來，只有 `.phar` 繞得過
 
-**先定位**（第二十二輪硬化後）：Case File Intake 這一輪從選單（`$NAV`）拿掉了，只保留在 `content.php` 的 `$UNLISTED` 路由裡——`?page=upload` 仍然 route，但玩家在首頁看不到它。`/notes/`、`/uploads/` 的 nginx autoindex 也關了（見 2.4）。所以要先用 `ffuf` 掃 `?page=FUZZ` 把隱藏的 `upload` 找出來（或直接猜）。頁面文字維持「案件結案後唯一還能補件的管道」的框架，玩家測它的理由是調查動機，不是「CTF 慣例」。
+**先定位**（第二十二輪硬化後）：Case File Intake 這一輪從側欄（`$NAV`）拿掉了，只保留在 `content.php` 的 `$UNLISTED` 路由裡——`?page=upload` 仍然 route，但玩家在首頁看不到它。`/notes/`、`/uploads/` 的 nginx autoindex 也關了（見 2.4）。所以要先用 `ffuf` 掃 `?page=FUZZ` 把隱藏的 `upload` 找出來（或直接猜）。頁面文字維持「案件結案後唯一還能補件的管道」的框架，玩家測它的理由是調查動機，不是「CTF 慣例」。
 
 **副檔名黑名單 + 只有 `.phar` 可執行**（第二十二輪硬化重點）：`?page=upload` 現在有兩層檢查——(1) 副檔名黑名單：`php php3 php4 php5 php6 php7 php8 phps pht phtm phtml inc shtml cgi pl py sh asp aspx jsp htaccess` 全擋，檔名中間出現也算；(2) `getimagesize()` 仍然要求是可解碼的圖片。黑名單**漏了 `.phar`**，而 nginx 的 handler 這一輪從 `\.php$` 放寬成 `\.(php|phtml|phar)$`（fpm 的 `security.limit_extensions` 同步放行 `.php .phtml .phar`，敘事上是舊 Apache vhost 的 AddHandler 清單沒收乾淨）。於是唯一同時「繞過黑名單」又「被 php-fpm 執行」的副檔名就是 `.phar`。其他變形一律回「不允許的檔案類型」（第三十三輪），不再出現看似成功、其實不執行的死路。
 
