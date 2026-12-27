@@ -42,7 +42,8 @@ RUN (echo "microfilm"; echo "microfilm") | smbpasswd -a -s sysadmin
 
 # This node was hardened past the base image's password-auth default:
 # shell access requires the backup/restore key, not any password. The SMB
-# password above does not work for SSH either.
+# password above does not work for SSH either. The key on the confidential
+# share is encrypted; its passphrase is only in the sealed record 106.
 RUN sed -i 's/^PasswordAuthentication.*/PasswordAuthentication no/' /etc/ssh/sshd_config \
     && mkdir -p /home/sysadmin/.ssh \
     && chmod 700 /home/sysadmin/.ssh

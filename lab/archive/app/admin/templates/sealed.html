@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ record.title }} | {% endblock %}
+{% block main %}
+<main>
+  <nav class="crumbs" aria-label="{{ ui.crumbs }}">
+    <ol>
+      <li><a href="/dashboard">{{ ui.crumb_index }}</a></li>
+      <li aria-current="page">{{ record.id }}</li>
+    </ol>
+  </nav>
+  <h1>{{ record.title }}</h1>
+  <form class="release" method="POST" action="/records/{{ record.id }}">
+    <h2>{{ ui.sealed_heading }}</h2>
+    <p>{{ ui.sealed_rule }}</p>
+    {% if message %}
+    <p class="denied" role="alert">{{ message }}</p>
+    {% endif %}
+    <label for="case_number">{{ ui.case_number }}</label>
+    <input id="case_number" name="case_number" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+    <button type="submit">{{ ui.release_button }}</button>
+  </form>
+</main>
+{% endblock %}

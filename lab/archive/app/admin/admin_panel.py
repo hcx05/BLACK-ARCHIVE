@@ -6,13 +6,15 @@ import pwd
 import re
 import secrets
 import sqlite3
+import threading
 import time
+import unicodedata
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import parse_qs, urlparse
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from content import RECORDS, UI
+from content import RECORDS, SEALED, UI
 
 DB_PATH = "/opt/admin/admin.db"
 
@@ -25,6 +27,40 @@ STATION_DATE = "2555-03-20"
 # via a parameterized query) is what gates /dashboard and /records/*.
 # token -> (account, time of login)
 SESSIONS = {}
+
+
+# Individual custody records stay sealed until the reader gives the subject's
+# originating case number. A release lasts as long as the login it was given to.
+# After FREE_MISMATCHES wrong numbers, every further one suspends releases for
+# HOLD_SECONDS, for the whole terminal: logging in again does not clear it.
+RELEASED = set()  # (token, record id)
+FREE_MISMATCHES = 1
+HOLD_SECONDS = 15 * 60
+release_lock = threading.Lock()
+mismatches = 0
+hold_until = 0.0
+
+
+def request_release(token, rid, given):
+    """Returns (outcome, message), outcome being the action for the access log."""
+    global mismatches, hold_until
+    given = unicodedata.normalize("NFKC", given).strip().upper()
+    given = re.sub(r"[\u2010-\u2015\u2212]", "-", given)
+    with release_lock:
+        if time.time() < hold_until:
+            return "RELEASE_HELD", UI["release_held"].format(time.strftime("%H:%M", time.gmtime(hold_until + 59)))
+        number = re.fullmatch(r"(?:OCPA-R4-)?(\d{5})", given)
+        if not number:
+            return "RELEASE_ERROR", UI["release_format"]
+        if "OCPA-R4-" + number[1] == SEALED[rid]:
+            mismatches = 0
+            RELEASED.add((token, rid))
+            return "RELEASED", ""
+        mismatches += 1
+        if mismatches > FREE_MISMATCHES:
+            hold_until = time.time() + HOLD_SECONDS
+            return "RELEASE_DENIED", UI["release_held"].format(time.strftime("%H:%M", time.gmtime(hold_until + 59)))
+        return "RELEASE_DENIED", UI["release_denied"]
 
 
 def token_of(handler):
@@ -106,7 +142,8 @@ def fields(text):
 
 
 # The index lists each document with the date it gives for itself, if any.
-CATALOGUE = [{"id": rid, "title": title, "fields": fields(text), "date": dict(fields(text)).get("DATE", ""), "text": text}
+CATALOGUE = [{"id": rid, "title": title, "fields": fields(text), "date": dict(fields(text)).get("DATE", ""), "text": text,
+              "sealed": rid in SEALED}
              for rid, title, text in RECORDS]
 
 
@@ -115,6 +152,12 @@ def page(name, **values):
 
 
 class AdminHandler(BaseHTTPRequestHandler):
+    def send_page(self, name, **values):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.end_headers()
+        self.wfile.write(page(name, **values))
+
     def do_GET(self):
         parsed = urlparse(self.path)
         if parsed.path == "/" or parsed.path == "/login":
@@ -163,6 +206,9 @@ class AdminHandler(BaseHTTPRequestHandler):
             except ValueError:
                 rid = -1
             record = record_by_id(rid)
+            if record and record["sealed"] and (token_of(self), rid) not in RELEASED:
+                self.send_page("sealed.html", record=record, message="")
+                return
             log_access(self, session[0], "RECORD_VIEW" if record else "RECORD_MISSING", rid if record else "-")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -177,6 +223,20 @@ class AdminHandler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", 0))
         body = self.rfile.read(length).decode("utf-8", "replace")
         params = parse_qs(body)
+        release = re.fullmatch(r"/records/(\d+)", self.path)
+        if release and int(release[1]) in SEALED:
+            session, rid = session_of(self), int(release[1])
+            message = ""
+            if session:
+                outcome, message = request_release(token_of(self), rid, params.get("case_number", [""])[0])
+                log_access(self, session[0], outcome, rid)
+            if message:
+                self.send_page("sealed.html", record=record_by_id(rid), message=message)
+                return
+            self.send_response(303)
+            self.send_header("Location", f"/records/{rid}" if session else "/")
+            self.end_headers()
+            return
         if self.path == "/logout":
             session = SESSIONS.pop(token_of(self), None)
             if session:
