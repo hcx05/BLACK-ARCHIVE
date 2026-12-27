@@ -166,7 +166,7 @@ curl -c cookie.txt -X POST http://TARGET:8025/login --data "user=sysadmin&pass=B
 七封關鍵信（依收件時間混雜在其他信件中間，不會排在一起）：
 1. "LEDGER Terminal Access" — 先丟一個死線索帳號 `svc-relay / R3lay!Access9`（信裡說已停用），但同一封信接著交代 **SYS-4419**：gateway 的 SSH 認證跟 ROSTER 拆開後，RELAY 上共用的值班登入 `sysadmin` 被重設成臨時密碼 **`Ldgr-Duty#4471`**——這才是進 RELAY 的鑰匙，跟 webmail 的 `B2-4301-70122611` 不是同一組（第二十二輪：各主機密碼不再重用）。也正確指出目標是 `relay.internal`。
 2. "LEDGER sandbox refresh" — `root / S3cretDB!2024`，跟後面 RELAY 的 DB root 密碼**互相驗證**（多來源交叉確認同一組密碼，強化玩家信心）。
-3. "New Case Handler Onboarding" — 官方說法定調「這只是 SPINDLE 遺留的匯入假影」，跟 todo.txt 的說法一致，替後面的官方稽核回應（3.4 節）先埋一個伏筆。
+3. "New Case Handler Onboarding" — 第四十六輪起，信裡只剩臨時密碼；以下這段說法移到公開網站的公告 REC-2547-006：官方說法定調「這只是 SPINDLE 遺留的匯入假影」，跟 todo.txt 的說法一致，替後面的官方稽核回應（3.4 節）先埋一個伏筆。
 4. "RE: RE: SPINDLE decommission - final sign-off checklist" — 巢狀引言的多部門工單串（Compliance 的 S. Andrade、Records 的 N. Okafor、Systems 的 T. Reyes 各答一段），N. Okafor 在裡面**當下**就抱怨過 transfer_ref 對不起來、被上級用「已知的migration artifact」打發——這是玩家在 Act I 就能看到、但要到 Act III 才會意識到重要性的伏筆，也是 N. Okafor 這個名字第一次出現在玩家眼前。
 5. "you're not going to believe this" — T. Reyes 對同事私人抱怨：跟主管反映 transfer_ref 異常，得到「跟複製貼上一樣，一字不改」的官方說法——表面看是他個人在發牢騷，實際上是**點名「官方說法異常一致」這件事本身**的關鍵一句，跟下面兩封殖民地行政公文一起構成 §2.6 推理節點的材料。之前幾輪一直把這封歸類成純填充閒聊信，這輪重新定義成推理素材。
 6. "RE: Case status inquiry - OCPA-R4-11902" — Records 回覆 Eridanus II 殖民地行政單位的 V. Dumont，語氣公式化地打發掉一個「代表某個 constituent」多年來反覆詢問 Eli Okafor 這筆已結案案件的外部詢問。
