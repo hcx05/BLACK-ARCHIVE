@@ -317,8 +317,8 @@ proxychains4 smbclient //cairn.internal/confidential -U sysadmin%microfilm \
 ```
 - `acquisition_directive_excerpt.txt` / `acquisition_directive_scan.pdf`（掃描版）— **SPARTAN-II 名稱正式出現**的地方：2517 年的徵召指令，說明動機是「殖民地叛亂風險」而不是為了打星盟。這份文件交代的是「為什麼帶走、怎麼掩蓋」，不會告訴玩家「後來怎麼了」——那是另一組文件的事，見下方 4.2c。
 - `disposition_order_2547-014.pdf` — Cmdr. Petrov 簽署的正式處置令掃描版，跟 admin panel record 101 的內容是同一份文件的兩種呈現（一份是 web app 內文字，一份是真正的簽署掃描件），互相印證。
-- `legacy_service_credentials.txt` — 舊的四組 base 帳密清單（`sysadmin:admin123`、`backup:backup` 等）。**第二十二輪後這份是死線索/紅鯡魚**：檔案開頭明寫「pre-2547、SYS-4419 之後每台主機各自換過密碼、這份只留作稽核軌跡」——這些密碼現在哪台都開不了（webmail 要破 MD5、SSH 是 `Ldgr-Duty#4471`、SMB 是 `microfilm`），刻意保留來測玩家會不會盲目套用一張舊密碼表。
-- `cairn_backup_key` — **真的 RSA 私鑰，主線必要**。這是拿到 archive 本機 shell 的唯一方式，見下方 4.2b。
+- `legacy_service_credentials.txt` — 舊的四組 base 帳密清單（`sysadmin:admin123`、`backup:backup` 等）。**四組帳密第二十二輪後是死線索/紅鯡魚；第三十五輪在最後加了一段，指出 `cairn_backup_key` 的通行碼登記在 07-B 的保管紀錄裡**：檔案開頭明寫「pre-2547、SYS-4419 之後每台主機各自換過密碼、這份只留作稽核軌跡」——這些密碼現在哪台都開不了（webmail 要破 MD5、SSH 是 `Ldgr-Duty#4471`、SMB 是 `microfilm`），刻意保留來測玩家會不會盲目套用一張舊密碼表。
+- `cairn_backup_key` — **真的 RSA 私鑰，主線必要**。這是拿到 archive 本機 shell 的唯一方式，見下方 4.2b。第三十五輪起金鑰有通行碼，通行碼只寫在封存的 record 106。
 - `cairn_access_log_extract.txt` — **帶線索**。CAIRN 存取紀錄片段，只列時間戳跟動作，不解釋原因：`i.petrov` 在 2547-02-11 10:03 先 `RECORD_VIEW` 了 106（Farrow 的低溫轉移授權），10:19 對「07-B」做了一筆 `CUSTODY_STATUS_SET`——**注意這裡動的是一個獨立的保管狀態欄位，不是 106 這份文件本身的內容**，跟 root 文件講的「保管狀態被私自改掉，三份矛盾來源本身沒有被動過」完全對得上，不要寫成他改了 106 的文字內容。時間點跟 disposition order 101 同一天。不解答「為什麼」，只證明「他那天確實碰過那個欄位」，把 root 文件的答案佐證得更扎實，但不提前劇透。
 - `petrov_i_performance_review_2518.txt` — 純填充。刻意寫得平淡稱職，呼應「不要把 ONI 寫成卡通反派」的設計要求。
 - `spartan_designation_crosscheck.txt` — **這一輪新增，帶線索**。一份法定保留審查的內部備忘，記錄了兩筆案件編號跟現役 Spartan 編號的比對結果（`OCPA-R4-11944 = Spartan-108`、`OCPA-R4-10733 = Spartan-128`），但**完全沒有姓名**，也沒有解釋這兩筆案件編號原本對應誰。要跟 backups share 的 `casualty_log_partial.txt`（見下方 4.2c）跟玩家自己在 Act I/II 就記下的 case_ref↔姓名對照表放在一起看，才能還原成「Talia Wren = Spartan-108、Samuel Voight = Spartan-128」。
@@ -328,7 +328,7 @@ proxychains4 smbclient //cairn.internal/confidential -U sysadmin%microfilm \
 這台的 sshd 被獨立加固過：`PasswordAuthentication no`，連 SMB 的 `microfilm` 對 SSH 也**完全無效**（Samba 不受影響，繼續吃 `microfilm`）——這是刻意設計，逼玩家一定要先進 SMB confidential 拿到 key，不能靠任何密碼跳過整個 Act III 直接拿 shell 提權。真正能登入的是上面 SMB confidential share 裡那把 `cairn_backup_key`：
 ```bash
 chmod 600 cairn_backup_key
-proxychains4 ssh -i cairn_backup_key sysadmin@cairn.internal
+proxychains4 ssh -i cairn_backup_key sysadmin@cairn.internal   # 通行碼 VLT-7730-quarry-ember-52，來自 record 106
 ```
 （走 4.1 節已經建立好的那條反向 SOCKS 隧道——`cairn_backup_key` 本身就是從那條隧道下載下來的，同一條路直接拿來 ssh 即可，不需要另外開一個 jump host；也可以把這把 key 傳進 relay 的 shell，直接從那裡 `ssh -i cairn_backup_key sysadmin@cairn.internal`，因為 relay 本身就有到 archive 的直接路由。）拿到這個 shell 之後才能做 4.6 的本機提權——`sudo -l` 這些 enumeration 都要在這個 shell 裡做，不是在 relay 的 shell 裡。
 
@@ -383,7 +383,7 @@ proxychains4 curl -b cairn_cookies.txt http://cairn.internal:8080/dashboard
 | 103 | Correspondence Fragment - C. Halsey to Section III, 2517 | 道德複雜性，不是反派台詞 |
 | 104 | Internal Memo - CPO M. Kade to Records, 2540 | 訓練者的矛盾情感 + 追加的「07-B」線索（見 4.4） |
 | 105 | Medical Certification Log Fragment | 解答 102 的「三份 vs 四筆案件」落差 |
-| 106 | Cryogenic Recovery Transfer Authorization - Subject 07-B | Farrow 矛盾的第三個來源（見 4.5） |
+| 106 | Cryogenic Recovery Transfer Authorization - Subject 07-B | Farrow 矛盾的第三個來源（見 4.5）。**封存**：要填對象的原始案件編號 `OCPA-R4-11887` 才放行，附條有金鑰通行碼 |
 
 101/102/104/105 這四份文件掛有真實人物照片（Cmdr. I. Petrov / Dr. M. Castel / CPO M. Kade / Dr. R. Achebe，`RECORD_PHOTOS` dict），103 跟 106 刻意不給照片——不是遺漏，是因為 103 是書信片段、106 是轉移授權書，這兩種文件類型本來就不會附照片，跟其他文件的照片一起看才會覺得「有些文件有照片、有些沒有」是正常的，而不是「系統只做了一半」。
 
@@ -464,7 +464,7 @@ cat /root/cairn_disposition_review.txt
 |---|---|---|
 | frontier | upload（只有 `.phar` 繞得過副檔名黑名單 + getimagesize magic-byte bypass，www-data） | 無。root 在這台解鎖不了任何東西，第十三輪把 `sudo -l` NOPASSWD find 跟 `/opt/backup.sh` 群組寫入兩條「打得到但沒有回報」的路都移除了，不留兔子洞 |
 | relay | SSH（`sysadmin/Ldgr-Duty#4471`，webmail 信給的，非重用） | 無。理由同上，第十三輪移除了 SUID `spindle-legacy-diag` |
-| archive | 合法帳密（`administrator/Records!Access99`）/ SMB（`microfilm`）都能直接拿到大部分內容。**但要 shell（提權必要）就只有一條路**：SMB confidential share 裡的 `cairn_backup_key`，SSH 密碼認證在這台被關掉了（連 `microfilm` 對 SSH 都無效，只有 Samba 還吃它）——刻意設計，避免靠任何密碼直接跳過 Act III 拿 shell | **sudo tar 萬用字元注入（GTFOBins）**：`sudo -l` 有一條 `NOPASSWD: /usr/bin/tar -czf /var/backups/cairn/records-*.tgz /srv/share/*`，sudoers 的 `*` 連空白都匹配，所以在來源後面掛 `--checkpoint=1 --checkpoint-action=exec=<script>` 就能以 root 執行任意指令 —— **這是主線最終提權，考的是看懂窄 sudo 規則為什麼不窄**（第二十二輪把舊的 cron PATH-hijack 換成這個） |
+| archive | 合法帳密（`administrator/Records!Access99`）/ SMB（`microfilm`）都能直接拿到大部分內容。**但要 shell（提權必要）就只有一條路**：SMB confidential share 裡的 `cairn_backup_key` 加上封存紀錄 106 裡的通行碼，SSH 密碼認證在這台被關掉了（連 `microfilm` 對 SSH 都無效，只有 Samba 還吃它）——刻意設計，避免靠任何密碼直接跳過 Act III 拿 shell | **sudo tar 萬用字元注入（GTFOBins）**：`sudo -l` 有一條 `NOPASSWD: /usr/bin/tar -czf /var/backups/cairn/records-*.tgz /srv/share/*`，sudoers 的 `*` 連空白都匹配，所以在來源後面掛 `--checkpoint=1 --checkpoint-action=exec=<script>` 就能以 root 執行任意指令 —— **這是主線最終提權，考的是看懂窄 sudo 規則為什麼不窄**（第二十二輪把舊的 cron PATH-hijack 換成這個） |
 
 ## 附錄 B：每一組密碼的「合法發現管道」（不需要 brute force）
 
@@ -478,7 +478,7 @@ cat /root/cairn_disposition_review.txt
 | `backup/bkp_9Vq2-Lr7Tz`（relay 次要 SSH） | relay MariaDB `service_accounts` 表（明文，獨立次要路徑） |
 | `sysadmin/microfilm`（**archive SMB**，NT `094a…`） | relay `service_accounts` 的 CAIRN Fileshare 列存 NT hash → `hashcat -m 1000` 破出 `microfilm`，或直接 pass-the-hash |
 | CAIRN Records Terminal 帳密（`administrator/Records!Access99`） | relay 檔案系統 `/etc/ledger/sync.conf`（呼應 API record id 5） |
-| archive 本機 shell（`cairn_backup_key` RSA 私鑰） | archive SMB confidential share；SSH 密碼認證關閉，`microfilm` 對 SSH 也無效 |
+| archive 本機 shell（`cairn_backup_key` RSA 私鑰＋通行碼） | 金鑰在 archive SMB confidential share，通行碼在封存的 record 106；SSH 密碼認證關閉，`microfilm` 對 SSH 也無效 |
 
 ## 附錄 C：完整時間軸 / 真相
 

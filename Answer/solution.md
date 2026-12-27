@@ -236,16 +236,18 @@ proxychains4 smbclient //cairn.internal/confidential -U sysadmin%microfilm \
 - `cairn_access_log_extract.txt`：`i.petrov` 在 2547-02-11 10:03 先 `RECORD_VIEW` 了 106（Farrow 的低溫轉移授權），10:19 對「07-B」做了一筆 `CUSTODY_STATUS_SET`——注意這裡動的是一個獨立的保管狀態欄位，不是 106 這份文件本身的內容。不解答「為什麼」，只證明「他那天確實碰過那個欄位」，跟 root 文件互相印證。
 - `spartan_designation_crosscheck.txt`：一份法定保留審查的內部比對備忘，只給 case_ref 對現役 Spartan 編號、**完全沒有姓名**（見下方「案件結果重建」）。
 - `descriptions_on_file_11944.txt`：不同年代對 Wren 的描述，見下方「病床上的孩子」。
-- `cairn_backup_key`：真的 RSA 私鑰，這是拿到 archive 本機 shell 的唯一方式。
+- `cairn_backup_key`：真的 RSA 私鑰，拿到 archive 本機 shell 的唯一方式，但**有通行碼**，現在還不能用。
+- `legacy_service_credentials.txt`：最後一段寫明這把金鑰的通行碼不在分享區，登記在 07-B 的保管紀錄裡，也就是終端機上封存的 106。
 
 ### 10. SSH（key-only，密碼登入被關掉了）
 
 ```bash
+# 通行碼 VLT-7730-quarry-ember-52，要先完成第 12 步調閱 106 才拿得到
 chmod 600 cairn_backup_key
 proxychains4 ssh -i cairn_backup_key sysadmin@cairn.internal
 ```
 
-archive 的 sshd 被獨立加固過：`PasswordAuthentication no`，連 SMB 的 `microfilm` 對這台 SSH 也完全無效（`Permission denied (publickey)`），Samba 不受影響、繼續吃 `microfilm`——這是刻意設計，逼玩家一定要先進 SMB confidential 拿到這把 key，不能靠任何密碼跳過。
+archive 的 sshd 被獨立加固過：`PasswordAuthentication no`，連 SMB 的 `microfilm` 對這台 SSH 也完全無效（`Permission denied (publickey)`），Samba 不受影響、繼續吃 `microfilm`——這是刻意設計，逼玩家一定要先進 SMB confidential 拿到這把 key，不能靠任何密碼跳過。金鑰本身加密，通行碼只寫在封存的 106 裡，所以沒有推出 07-B 是誰就進不了這個 shell。
 
 ### 11. backups（guest，操作失誤留下的東西）
 
@@ -307,8 +309,12 @@ proxychains4 curl -c cairn_cookies.txt -X POST cairn.internal:8080/login \
 # 302 + Set-Cookie: cairn_session=...，存進 cairn_cookies.txt
 proxychains4 curl -b cairn_cookies.txt cairn.internal:8080/dashboard
 proxychains4 curl -b cairn_cookies.txt cairn.internal:8080/records/101
-# 101~106 依序讀完
+# 101~105 依序讀完；106 是封存的，要填對象的原始案件編號
+proxychains4 curl -b cairn_cookies.txt -X POST cairn.internal:8080/records/106 \
+  --data-urlencode "case_number=OCPA-R4-11887"      # 303，之後同一個 session 就能讀 106
 ```
+
+**106 的調閱**：頁面只收案件編號，不收代號，也不收姓名。07-B 對應哪一個編號，見下方「代號還原真名」節點。格式錯不算數；編號不符第一次只警告，第二次起全終端機暫停調閱 15 分鐘，換 session 也一樣。
 
 帳密是第 6 步在 `sync.conf` 找到的合法帳密。**注意 cookie 檔要自己存新的一份**（`cairn_cookies.txt`），不要沿用 webmail 那份 `cookie.txt`——是兩台不同主機、各自獨立的 session。
 
@@ -324,7 +330,7 @@ proxychains4 curl -b cairn_cookies.txt cairn.internal:8080/records/101
   OCPA-R4-11887   Dr. T. Marlow（Skopje）      M. Castel
   OCPA-R4-10733   Dr. H. Idowu（Eridanus II）  R. Achebe
   ```
-- **106** Cryogenic Recovery Transfer Authorization - Subject 07-B：2525 年，他被判定「臨床上無法存活」，轉入低溫懸置，後續無追蹤紀錄。
+- **106** Cryogenic Recovery Transfer Authorization - Subject 07-B：2525 年，他被判定「臨床上無法存活」，轉入低溫懸置，後續無追蹤紀錄。附條（2547-03-04）寫著 `cairn_backup_key` 的通行碼 `VLT-7730-quarry-ember-52`。
 
 ### 推理節點：三份 vs 四筆
 
@@ -339,6 +345,8 @@ proxychains4 curl -b cairn_cookies.txt cairn.internal:8080/records/101
 - 105 的表格：Skopje 那一筆是 `OCPA-R4-11887`。FRONTIER／LEDGER：`11887` = Dominic Farrow。
 
 **替代解釋為什麼不成立**：若 07-B 是別人，2517 批次就要有第二個 Skopje 候選人，與統計的 1 人矛盾。不需要靠「遊戲沒有放矛盾線索」這種猜設計者的理由。
+
+**這個節點現在也是主線會合點**：推出的 `OCPA-R4-11887` 就是調閱 106 要填的編號。用到的名冊（backups，guest）、105 與 104（終端機，未封存）都在鎖的外面。
 
 **這個節點解決的是「07-B 是誰」，不是「07-B 後來怎麼了」**——身分確定，結局不確定，是兩件事。
 
@@ -430,4 +438,4 @@ cat /root/cairn_disposition_review.txt
 | `backup` / `bkp_9Vq2-Lr7Tz` | relay 「Gateway Maintenance SSH」（獨立的次要路徑） | relay MariaDB `service_accounts` 表（明文） |
 | `administrator` / `Records!Access99` | CAIRN Records Terminal | relay 檔案系統 `/etc/ledger/sync.conf` |
 | `sysadmin` / `microfilm`（NT `094a00b344f30bd97254e4626887f893`） | archive SMB（僅此） | relay `service_accounts` 的 CAIRN Fileshare 列存的是 NT hash → `hashcat -m 1000` 破出 `microfilm`，或直接 pass-the-hash（`--pw-nt-hash`） |
-| `cairn_backup_key`（RSA 私鑰，非帳密） | archive 本機 SSH（唯一路徑，密碼認證被關掉了；`microfilm` 對 SSH 無效） | archive SMB confidential share |
+| `cairn_backup_key`（RSA 私鑰）＋通行碼 `VLT-7730-quarry-ember-52` | archive 本機 SSH（唯一路徑，密碼認證被關掉了；`microfilm` 對 SSH 無效） | 金鑰在 archive SMB confidential share；通行碼在終端機封存的 106，用 `OCPA-R4-11887` 調閱 |

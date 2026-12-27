@@ -175,21 +175,27 @@ smbclient //cairn.internal/confidential -U sysadmin%microfilm \
     --option='client min protocol=NT1' --option='client max protocol=NT1'
 ```
 
-The `confidential` share holds `cairn_backup_key` (the ARCHIVE SSH private key) among the records.
+The `confidential` share holds `cairn_backup_key` (the ARCHIVE SSH private key, passphrase-protected) among the records. `legacy_service_credentials.txt` says the passphrase is filed with the 07-B custody record: record 106 on the records terminal, which is sealed. Release it with the subject's originating case number (worked out from the training roster and records 104/105):
 
-`confidential` 分享裡放著 `cairn_backup_key`（ARCHIVE 的 SSH 私鑰）以及其他紀錄。
+`confidential` 分享裡放著 `cairn_backup_key`（ARCHIVE 的 SSH 私鑰，有通行碼）以及其他紀錄。`legacy_service_credentials.txt` 說通行碼登記在 07-B 的保管紀錄，也就是終端機上封存的 106。用對象的原始案件編號調閱（從訓練名冊與 104、105 推出）：
+
+```bash
+proxychains4 curl -b cairn_cookies.txt -X POST http://cairn.internal:8080/records/106 \
+    --data-urlencode 'case_number=OCPA-R4-11887'
+proxychains4 curl -b cairn_cookies.txt http://cairn.internal:8080/records/106
+```
 
 ---
 
 ## 7. SSH to ARCHIVE with the key / 用私鑰 SSH 進 ARCHIVE
 
-**EN.** ARCHIVE has `PasswordAuthentication no`, so `microfilm` is useless for SSH — only the key from the SMB share works:
+**EN.** ARCHIVE has `PasswordAuthentication no`, so `microfilm` is useless for SSH — only the key from the SMB share works, with the passphrase from record 106:
 
-**ZH.** ARCHIVE 設了 `PasswordAuthentication no`，所以 `microfilm` 對 SSH 無效，只有 SMB 分享裡那把私鑰能用：
+**ZH.** ARCHIVE 設了 `PasswordAuthentication no`，所以 `microfilm` 對 SSH 無效，只有 SMB 分享裡那把私鑰能用，通行碼來自 106：
 
 ```bash
 chmod 600 cairn_backup_key
-proxychains4 ssh -i cairn_backup_key sysadmin@cairn.internal
+proxychains4 ssh -i cairn_backup_key sysadmin@cairn.internal   # VLT-7730-quarry-ember-52
 ```
 
 ---
@@ -234,7 +240,7 @@ sudo /usr/bin/tar -czf /var/backups/cairn/records-x.tgz /srv/share/public \
 | RELAY SSH `backup` | `bkp_9Vq2-Lr7Tz` | MariaDB `service_accounts` | was `backup/backup` |
 | RELAY MariaDB `root` | `S3cretDB!2024` | webmail "Sandbox DB migration" mail | unchanged |
 | ARCHIVE SMB `sysadmin` | `microfilm` (NT `094a00b…`) | MariaDB `service_accounts` NT hash | `hashcat -m 1000` or PtH |
-| ARCHIVE SSH | key `cairn_backup_key` | SMB `confidential` share | password auth is off |
+| ARCHIVE SSH | key `cairn_backup_key`, passphrase `VLT-7730-quarry-ember-52` | SMB `confidential` share; sealed record 106 | password auth is off |
 | CAIRN Records Terminal `administrator` | `Records!Access99` | `/etc/ledger/sync.conf` on RELAY | unchanged |
 
 **Red herrings (do not work) / 紅鯡魚（無效）:** `admin123`, `backup/backup`, `svc-relay/R3lay!Access9`, and everything in `legacy_service_credentials.txt` (`devuser2024`, `deploy!`, …). The `notes/accounts.txt` + `welcome.txt` default-password derivation now yields a value that fails SSH.

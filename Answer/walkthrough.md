@@ -91,14 +91,14 @@
 ### 14. confidential
 - 發現：`valid users = sysadmin`
 - 測試：`proxychains4 smbclient //cairn.internal/confidential -U sysadmin%microfilm -c "ls"`
-- 成功：拿到 acquisition directive（SPARTAN-II 名稱正式出現，只講「為什麼帶走、怎麼掩蓋」，不講「後來怎麼了」）、disposition order 掃描件、`cairn_access_log_extract.txt`（Petrov 在 2547-02-11 對 07-B 做過一次 `CUSTODY_STATUS_SET`）、`spartan_designation_crosscheck.txt`（兩筆 case_ref 對現役 Spartan 編號的比對，完全沒有姓名）、`descriptions_on_file_11944.txt`（不同年代對同一個孩子的描述，optional）、**`cairn_backup_key`（真的 SSH 私鑰）**
-- 下一步：這台的 SSH 密碼認證被關掉了，用這把 key
+- 成功：拿到 acquisition directive（SPARTAN-II 名稱正式出現，只講「為什麼帶走、怎麼掩蓋」，不講「後來怎麼了」）、disposition order 掃描件、`cairn_access_log_extract.txt`（Petrov 在 2547-02-11 對 07-B 做過一次 `CUSTODY_STATUS_SET`）、`spartan_designation_crosscheck.txt`（兩筆 case_ref 對現役 Spartan 編號的比對，完全沒有姓名）、`descriptions_on_file_11944.txt`（不同年代對同一個孩子的描述，optional）、**`cairn_backup_key`（真的 SSH 私鑰，有通行碼）**、`legacy_service_credentials.txt`（寫明通行碼登記在 07-B 的保管紀錄裡）
+- 下一步：這台的 SSH 密碼認證被關掉了，要用這把 key；通行碼要等 19. 調閱 106
 
-### 15. SSH（key-only）
+### 15. SSH（key-only，做完 19. 才進得去）
 - 發現：連 SMB 的 `microfilm` 對這台 SSH 也完全無效（`PasswordAuthentication no`，`Permission denied (publickey)`）——一定要用 key
 - 測試：`chmod 600 cairn_backup_key; proxychains4 ssh -i cairn_backup_key sysadmin@cairn.internal`（走同一條 SOCKS 隧道，不用另開 jump host）
-- 成功：拿到 archive 本機 shell
-- 下一步：先把 CAIRN Records Terminal 的文件讀完，再做提權
+- 失敗：要求通行碼，`microfilm`、`Records!Access99` 都不對
+- 成功（19. 之後）：通行碼 `VLT-7730-quarry-ember-52`，拿到 archive 本機 shell
 
 ### 16. backups（guest 可讀寫）
 - 測試：`proxychains4 smbclient //cairn.internal/backups -U guest% -c "ls"`
@@ -118,8 +118,8 @@
 - 下一步：帶著這個 cookie 讀 dashboard
 
 ### 19. 讀六份 CAIRN 文件（101-106；107-111 是庫房雜務，跟劇情無關）
-- 測試：`proxychains4 curl -b cairn_cookies.txt cairn.internal:8080/dashboard`，再逐一 `proxychains4 curl -b cairn_cookies.txt .../records/101~106`
-- 成功：101 Disposition Order、102 替代協議規格表（不寫明用途，要自己推）＋ Castel 手寫「簽了其中三份」（**沒寫是哪三份**——她是 ONI 端醫療督導，不是到場簽署的人）、103 Halsey 書信、104 Kade 備忘錄（追加「07-B」線索）、105 Medical Cert Log（102 只說三份、沒寫哪三份，這裡列出四筆並分「當地簽署醫師」跟「ONI 檔案審核」兩欄，要自己數才知道第四份的 ONI 端審核是 Achebe 而非 Castel）、106 07-B 低溫轉移授權
+- 測試：`proxychains4 curl -b cairn_cookies.txt cairn.internal:8080/dashboard`，再逐一 `proxychains4 curl -b cairn_cookies.txt .../records/101~105`；106 封存，先用 16. 的訓練名冊、104 與 105 推出 07-B 是 Farrow，再 `POST .../records/106`，`case_number=OCPA-R4-11887`
+- 成功：101 Disposition Order、102 替代協議規格表（不寫明用途，要自己推）＋ Castel 手寫「簽了其中三份」（**沒寫是哪三份**——她是 ONI 端醫療督導，不是到場簽署的人）、103 Halsey 書信、104 Kade 備忘錄（追加「07-B」線索）、105 Medical Cert Log（102 只說三份、沒寫哪三份，這裡列出四筆並分「當地簽署醫師」跟「ONI 檔案審核」兩欄，要自己數才知道第四份的 ONI 端審核是 Achebe 而非 Castel）、106 07-B 低溫轉移授權（附條有金鑰通行碼 `VLT-7730-quarry-ember-52`）
 - 下一步：四個推理節點——(0) 17. 已經做過的案件結果/編號重建；(1) 102 說三份、沒寫哪三份 vs 105 列出四筆，要自己數出少了哪一筆、誰簽的；(2) 用 16. 的訓練名冊把 07-B 代號還原成 Farrow（名冊是片段，要用 105 的批次統計「Skopje 1」排除第二人），發現 Kade 說的跟官方紀錄矛盾；(3) 106 給出第三個互相矛盾的版本，遊戲不解答哪個真——都做完之後去提權
 
 ### 20. 本機提權（sudo tar 萬用字元 + GTFOBins）

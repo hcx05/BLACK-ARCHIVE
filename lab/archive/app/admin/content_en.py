@@ -110,7 +110,12 @@ RECORDS = [
      "This authorization does not supersede or amend any existing case\n"
      "closure. It is filed separately per standing medical procedure for\n"
      "suspension-pending cases.\n\n"
-     "No follow-up reassessment record has been located in this archive."),
+     "No follow-up reassessment record has been located in this archive.\n\n"
+     "[slip attached, 2547-03-04, Vault Custodian]\n"
+     "Telemetry from the 07-B suspension unit now goes into the nightly\n"
+     "CAIRN backup. The restore key is on the confidential share. By custody\n"
+     "rule its passphrase is written down in this file only:\n\n"
+     "  VLT-7730-quarry-ember-52"),
 
     (107, "Reel Inventory - Cabinet 4",
      "//ONI SECTION III - ADMINISTRATIVE//\n"
@@ -194,6 +199,9 @@ RECORDS = [
      "No visitor passed the inner door this quarter."),
 ]
 
+# Records released only against the subject's originating case number.
+SEALED = {106: "OCPA-R4-11887"}
+
 UI = {
     "lang": "en",
     "login_title": "CAIRN Records Terminal",
@@ -248,4 +256,12 @@ UI = {
     "prev": "Previous record",
     "next": "Next record",
     "close": "Close",
+    "sealed": "Sealed",
+    "sealed_heading": "Sealed individual custody record",
+    "sealed_rule": "Release requires the subject's originating case number. A designation is not accepted, and no name or case number is on file here for this one.",
+    "case_number": "Originating case number (OCPA-R4-)",
+    "release_button": "Request release",
+    "release_format": "Not a case number. Enter it as OCPA-R4- and five digits.",
+    "release_denied": "Case number does not match the subject. The request has been logged. Another mismatch suspends releases.",
+    "release_held": "Releases are suspended after repeated mismatches, until {} UTC.",
 }

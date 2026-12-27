@@ -85,6 +85,16 @@
     & label { font-weight: 600; }
     & input { inline-size: 100%; margin-block-end: .75rem; }
   }
+  .release {
+    display: grid;
+    justify-items: start;
+    gap: .375rem;
+    max-inline-size: 38rem;
+    & p { margin-block-end: .75rem; }
+    & label { font-weight: 600; }
+    & input { inline-size: min(20rem, 100%); margin-block-end: .75rem; }
+  }
+  .sealed { margin-inline-start: .5rem; font-size: .875rem; color: var(--muted); }
   .denied { font-weight: 600; color: var(--denied); }
 
   dl {

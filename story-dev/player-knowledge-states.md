@@ -35,7 +35,7 @@
 - flash-clone 死亡掩蓋機制，Dr. Castel 的直接涉入，以及第四份證明其實是 Dr. Achebe 簽的（不只她一人涉入）。
 - Halsey 與 Section III 之間的書信片段（道德複雜性）。
 - CPO Kade 的訓練者視角與情感矛盾，以及他對「07-B」（需要跨文件還原成 Farrow）的親眼見聞，跟官方 casualty log 矛盾。
-- 一份低溫恢復艙轉移授權（CAIRN record 106），讓 Farrow 的結局出現第三種可能——玩家此時應該意識到這件事永遠不會有乾淨答案。
+- 一份低溫恢復艙轉移授權（CAIRN record 106，封存，要先推出 07-B 的原始案件編號才調得到），讓 Farrow 的結局出現第三種可能——玩家此時應該意識到這件事永遠不會有乾淨答案。
 - 部分候選人的 augmentation 結果（backups share 的傷亡紀錄，2525 年）。
 - CAIRN 這個節點本身的真實身分：2547 SPINDLE decommission 留下的 staging mirror，除役排程沒執行完，不是現役最高機密資料中心——解釋了為什麼資安這麼糟。
 仍不知道：LONGSHORE 開場唯一的問題還沒有答案——如果當初誰都沒去動 Farrow 的檔案，會發生什麼事。玩家已經查得到是誰動的，但不知道他在避開什麼（Disposition Order 101 只交代整批資料「保留、限閱、不銷毀」的官方決定，不是這個）。

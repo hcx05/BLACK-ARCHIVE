@@ -12,7 +12,7 @@
     <thead><tr><th scope="col">{{ ui.column_id }}</th><th scope="col">{{ ui.column_title }}</th><th scope="col">{{ ui.column_date }}</th></tr></thead>
     <tbody>
       {% for r in records %}
-      <tr><td>{{ r.id }}</td><th scope="row"><a href="/records/{{ r.id }}">{{ icon("film") }}{{ r.title }}</a></th><td>{{ r.date }}</td></tr>
+      <tr><td>{{ r.id }}</td><th scope="row"><a href="/records/{{ r.id }}">{{ icon("film") }}{{ r.title }}</a>{% if r.sealed %} <span class="sealed">{{ ui.sealed }}</span>{% endif %}</th><td>{{ r.date }}</td></tr>
       {% endfor %}
     </tbody>
   </table>

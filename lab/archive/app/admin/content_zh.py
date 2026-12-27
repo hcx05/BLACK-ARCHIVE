@@ -100,7 +100,11 @@ RECORDS = [
      "程序，未記錄正式的現場判定結果。\n\n"
      "本授權書不取代或修改任何既有案件結案紀錄，依標準醫療程序另行存檔，\n"
      "適用於懸置待評估案例。\n\n"
-     "本檔案庫未能找到任何後續重新評估紀錄。"),
+     "本檔案庫未能找到任何後續重新評估紀錄。\n\n"
+     "[附條，2547-03-04，Vault Custodian]\n"
+     "07-B 懸置單位的監測資料改由 CAIRN 每晚備份。還原金鑰放在\n"
+     "confidential 分享區，通行碼依保管規定只登記在本檔：\n\n"
+     "  VLT-7730-quarry-ember-52"),
 
     (107, "膠卷清點 - 4 號櫃",
      "//ONI SECTION III - 行政//\n"
@@ -183,6 +187,9 @@ RECORDS = [
      "本季沒有訪客通過內門。"),
 ]
 
+# Records released only against the subject's originating case number.
+SEALED = {106: "OCPA-R4-11887"}
+
 UI = {
     "lang": "zh-Hant",
     "login_title": "CAIRN Records Terminal",
@@ -237,4 +244,12 @@ UI = {
     "prev": "上一份紀錄",
     "next": "下一份紀錄",
     "close": "關閉",
+    "sealed": "封存",
+    "sealed_heading": "個別保管紀錄，封存中",
+    "sealed_rule": "調閱須填寫對象的原始案件編號。不接受代號；本終端機未登記這個代號的姓名與案件編號。",
+    "case_number": "原始案件編號（OCPA-R4-）",
+    "release_button": "申請調閱",
+    "release_format": "這不是案件編號。格式為 OCPA-R4- 加五位數字。",
+    "release_denied": "案件編號與對象不符。本次申請已記錄。再次不符將暫停調閱。",
+    "release_held": "多次不符，調閱暫停至 {} UTC。",
 }
