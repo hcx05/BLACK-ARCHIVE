@@ -63,7 +63,7 @@ INSERT INTO service_accounts (service_name, username, password, host, notes) VAL
 ('Gateway Maintenance SSH', 'backup', 'bkp_9Vq2-Lr7Tz', 'relay.internal', 'Used for automated backups'),
 ('Floor Print Server', 'printsvc', 'printsvc', 'printsvc.internal:9100', 'Decommissioned with the old floor plan, host no longer answers'),
 ('Conference Room Booking', 'booking-svc', 'B00king2019', 'roombook.internal:80', 'Outdated - Region 4 moved to the calendar app two years ago, nobody decommissioned this'),
-('Vending Machine Telemetry', 'vendtel', 'vendtel', 'vendtel.internal:8081', 'Reports stock levels to Facilities. Not connected to anything of interest.');
+('Vending Machine Telemetry', 'vendtel', 'vendtel', 'vendtel.internal:8081', 'Reports stock levels to Facilities');
 
 -- Migration history (why LEDGER and CAIRN exist as separate tiers)
 CREATE TABLE system_migration_log (
@@ -78,7 +78,7 @@ INSERT INTO system_migration_log (entry_date, note) VALUES
 ('2547-02-11', 'SPINDLE decommissioned. Active case records migrated to LEDGER. Long-term / restricted material migrated to CAIRN per disposition order.'),
 ('2547-02-11', 'Disposition authorized by ONI Section III liaison (Cmdr. I. Petrov). Access to CAIRN restricted to authorized personnel only.'),
 ('2547-02-14', 'Reminder: do not cross-reference SPINDLE transfer references against current dependent status without disposition clearance.'),
-('2548-01-09', 'Late entry. Skopje was lost in 2547. Contact addresses of its active cases now go through the resettlement office. Of its 38 closed cases, 37 have not been opened since they were moved to LEDGER on 2547-02-11. One exception: OCPA-R4-11887, reprocessed 2547-02-11.');
+('2548-01-09', 'Late entry. Skopje was lost in 2547. Contact addresses of its active cases now go through the resettlement office. Its 38 closed cases were checked one by one: 37 unchanged since they were moved to LEDGER on 2547-02-11, 1 changed (OCPA-R4-11887, reprocessed 2547-02-11).');
 
 -- Correspondence register, closed cases. Keyed from the paper register at
 -- the 2547 migration and continued on LEDGER after it.
@@ -143,7 +143,7 @@ INSERT INTO correspondence_register (received, case_ref, sender, subject, reply,
 ('2545-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'returned, no delivery to Eridanus II'),
 ('2546-03-02', 'OCPA-R4-11902', 'N. Okafor', 'as last year', 'C-2 closed, no property held', 'returned, no delivery to Eridanus II'),
 ('2546-12-03', 'OCPA-R4-11944', 'L. Wren', 'same questions; via Madrigal Resettlement Office', 'C-2 closed, no property held', 'returned, no delivery to Madrigal'),
-('2547-01-07', 'OCPA-R4-10733', 'Records', 'count: no letters ever received', 'no reply text needed', 'left off the standard reply'),
+('2547-01-07', 'OCPA-R4-10733', 'Records', 'count: 0 letters', 'no reply text needed', ''),
 ('2547-01-07', 'OCPA-R4-11887', 'Records', 'count: 5 letters', 'reply text to be prepared', 'standard reply 2547-01-07'),
 ('2547-01-07', 'OCPA-R4-11902', 'Records', 'count: 29 letters', 'reply text to be prepared', 'standard reply 2547-01-07'),
 ('2547-01-07', 'OCPA-R4-11944', 'Records', 'count: 7 letters', 'reply text to be prepared', 'standard reply 2547-01-07'),
@@ -185,16 +185,14 @@ drew it with her right hand. My daughter cannot use her right hand.'),
 2517-12-27  0340. His mother was holding his hand.
 
 Letter enclosed:
-He remembers what only that boy could know. The body is not that boy''s
-body. I do not know which box to write that in. Please tell me who I
-was looking after.'),
+The scar does not agree with our own record. I have asked twice and
+nobody can tell me which box to put that in. Who was in bed 3?'),
 ('2519-03-02', 'OCPA-R4-11902', 'N. Okafor', 'Handwritten list, one sheet.
 
 Pullover, blue. I sewed the name in.
 Photograph, the two of us.
-Card. He made it when he was ill and did not finish it. He told me that day
-he had made this one before. I said no, you are mixing things up. I keep
-thinking about that.'),
+Card. He made it when he was ill and did not finish it. He said he had made
+this one before. I said no, you are mixing things up.'),
 ('2519-08-14', 'OCPA-R4-11887', 'I. Farrow', 'Copy of a receipt, Skopje clinic. One tin, blue, with bottle caps.
 Signature of the person who took it cannot be read. Office: blank.'),
 ('2536-09-01', 'OCPA-R4-12377', 'P. Varga', 'One photograph, a wedding. On the back: Thank you for keeping them all

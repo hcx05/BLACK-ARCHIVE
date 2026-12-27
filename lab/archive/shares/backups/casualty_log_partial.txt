@@ -1,7 +1,7 @@
 //CLASSIFIED - ONI SECTION III - EYES ONLY//
 AUGMENTATION PROGRAM - CASUALTY LOG (PARTIAL, BACKUP COPY)
 RE: SPINDLE candidate cohort, 2525 augmentation cycle, outcomes
-Left on the backups share during the 2547 migration. Should not be here.
+Source: 2547 migration backup.
 
 Candidate (case_ref OCPA-R4-11902) ................ Augmentation failure, deceased
 Candidate (case_ref OCPA-R4-11944) ................. Augmentation successful, active service
@@ -9,5 +9,4 @@ Candidate (case_ref OCPA-R4-11887) ............. Augmentation failure, discharge
 Candidate (case_ref OCPA-R4-10733) .............. Augmentation successful, active service
 
 Note: "Active service" designations are not to be cross-referenced against
-current Spartan service rosters outside of Section III. This log should
-have been purged, not backed up. Flagging for cleanup. - unsigned
+current Spartan service rosters outside of Section III.

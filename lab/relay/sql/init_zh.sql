@@ -63,7 +63,7 @@ INSERT INTO service_accounts (service_name, username, password, host, notes) VAL
 ('Gateway Maintenance SSH', 'backup', 'bkp_9Vq2-Lr7Tz', 'relay.internal', '自動備份用'),
 ('Floor Print Server', 'printsvc', 'printsvc', 'printsvc.internal:9100', '隨舊樓層配置一併停用，主機已無回應'),
 ('Conference Room Booking', 'booking-svc', 'B00king2019', 'roombook.internal:80', '已過時 - 第四區兩年前改用行事曆，沒有人停用這一筆'),
-('Vending Machine Telemetry', 'vendtel', 'vendtel', 'vendtel.internal:8081', '向 Facilities 回報庫存。沒有連到任何重要的東西。');
+('Vending Machine Telemetry', 'vendtel', 'vendtel', 'vendtel.internal:8081', '向 Facilities 回報庫存');
 
 -- Migration history (why LEDGER and CAIRN exist as separate tiers)
 CREATE TABLE system_migration_log (
@@ -78,7 +78,7 @@ INSERT INTO system_migration_log (entry_date, note) VALUES
 ('2547-02-11', 'SPINDLE 除役。在案案件紀錄移至 LEDGER。長期保存與限閱資料依處置令移至 CAIRN。'),
 ('2547-02-11', '處置由 ONI Section III 聯絡官（Cmdr. I. Petrov）核准。CAIRN 僅限獲授權人員存取。'),
 ('2547-02-14', '提醒：未取得處置權限者，不得將 SPINDLE 轉移參照與現行被扶養人狀態交叉比對。'),
-('2548-01-09', '補登。Skopje 於 2547 年失陷。該殖民地在案案件的聯絡地址改為安置辦事處。該殖民地結案案件共 38 件，其中 37 件自 2547-02-11 移入 LEDGER 後未再開啟。例外 1 件：OCPA-R4-11887，2547-02-11 重新處理。');
+('2548-01-09', '補登。Skopje 於 2547 年失陷。該殖民地在案案件的聯絡地址改為安置辦事處。該殖民地結案案件 38 件已逐件核對：37 件自 2547-02-11 移入後無異動，1 件有異動（OCPA-R4-11887，2547-02-11 重新處理）。');
 
 -- Correspondence register, closed cases. Keyed from the paper register at
 -- the 2547 migration and continued on LEDGER after it.
@@ -143,7 +143,7 @@ INSERT INTO correspondence_register (received, case_ref, sender, subject, reply,
 ('2545-03-02', 'OCPA-R4-11902', 'N. Okafor', '同去年', 'C-2，已結案，未保管任何物品', '退回，無法投遞（Eridanus II）'),
 ('2546-03-02', 'OCPA-R4-11902', 'N. Okafor', '同去年', 'C-2，已結案，未保管任何物品', '退回，無法投遞（Eridanus II）'),
 ('2546-12-03', 'OCPA-R4-11944', 'L. Wren', '同樣的問題；經 Madrigal 安置辦事處轉來', 'C-2，已結案，未保管任何物品', '退回，無法投遞（Madrigal）'),
-('2547-01-07', 'OCPA-R4-10733', 'Records', '清點：從未收到來信', '不需準備答覆文字', '不列入固定回覆'),
+('2547-01-07', 'OCPA-R4-10733', 'Records', '清點：來信 0 封', '不需答覆文字', ''),
 ('2547-01-07', 'OCPA-R4-11887', 'Records', '清點：來信 5 封', '準備答覆文字', '固定回覆，2547-01-07'),
 ('2547-01-07', 'OCPA-R4-11902', 'Records', '清點：來信 29 封', '準備答覆文字', '固定回覆，2547-01-07'),
 ('2547-01-07', 'OCPA-R4-11944', 'Records', '清點：來信 7 封', '準備答覆文字', '固定回覆，2547-01-07'),
@@ -180,14 +180,13 @@ INSERT INTO register_enclosures (received, case_ref, sender, enclosure) VALUES
 2517-12-27  0340。母親握著他的手。
 
 附信：
-他記得只有那個孩子才會知道的事。身體不是那個孩子的身體。我不知道這要
-填在哪一欄。請告訴我，我照顧的是誰。'),
+疤跟本所的紀錄對不上。我問過兩次，沒有人能告訴我要填在哪一欄。
+請問 3 號床是誰。'),
 ('2519-03-02', 'OCPA-R4-11902', 'N. Okafor', '手寫清單一張。
 
 套頭毛衣，藍色，姓名是我縫的。
 照片，我們兩個。
-卡片，他生病時做的，沒有做完。那天他說，這張他以前做過了。我說沒有，
-你記錯了。我一直在想這件事。'),
+卡片，他生病時做的，沒有做完。他說這張以前做過了，我說沒有，你記錯了。'),
 ('2519-08-14', 'OCPA-R4-11887', 'I. Farrow', '收據影本，Skopje 衛生所。鐵盒一個，藍色，內有瓶蓋。
 收件人簽名無法辨認。單位欄空白。'),
 ('2536-09-01', 'OCPA-R4-12377', 'P. Varga', '照片一張，婚禮。背面：謝謝你們一直幫我們留著。');

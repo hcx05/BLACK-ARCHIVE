@@ -47,8 +47,8 @@ RECORDS = [
      "I signed off on three of these. I asked to see the specification after\n"
      "the third one, not before the first. Nobody stopped me from asking.\n"
      "\n"
-     "In February a night book was passed to me, asking who had been in that\n"
-     "bed. Line 3 is the answer. I did not write back.\n"
+     "In February a night book from Skopje was passed to me, asking who had\n"
+     "been in bed 3. I did not write back.\n"
      "- M.C."),
 
     (103, "Correspondence Fragment - C. Halsey to Section III, 2517",
@@ -82,7 +82,7 @@ RECORDS = [
      "TO: Records\n"
      "DATE: 2540\n"
      "\n"
-     "To whoever eventually reads this file and not just stamps it -\n"
+     "Please add this to the training file of 07-B.\n"
      "\n"
      "I was one of Chief Mendez's training staff on Reach. I had a small group\n"
      "off the SPINDLE list, from the first day to the day of the augmentation.\n"
@@ -100,7 +100,7 @@ RECORDS = [
      "The official log on that one reads as a medical discharge. I was in the\n"
      "bay. I heard them call the time. I did not write that log.\n"
      "\n"
-     "Keep the file. Somebody should be able to ask about him.\n"
+     "Somebody should be able to ask about him.\n"
      "\n"
      "- M. Kade, CPO"),
 
@@ -274,7 +274,7 @@ RECORDS = [
      "  Rehabilitation    beds, 11\n"
      "  Medical           suspension units, 30\n"
      "\n"
-     "  (pencil) The people add up. The items do not. Counted twice. - R.A.\n"
+     "  (pencil) Please count again. - R.A.\n"
      "  (typed)  Total is correct. Closed."),
 ]
 
@@ -337,7 +337,7 @@ UI = {
     "close": "Close",
     "sealed": "Sealed",
     "sealed_heading": "Sealed individual custody record",
-    "sealed_rule": "Release requires the subject's originating case number. A designation is not accepted, and no name or case number is on file here for this one.",
+    "sealed_rule": "Release requires the subject's originating case number. A designation is not accepted.",
     "case_number": "Originating case number (OCPA-R4-)",
     "release_button": "Request release",
     "release_format": "Not a case number. Enter it as OCPA-R4- and five digits.",

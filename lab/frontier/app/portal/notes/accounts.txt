@@ -24,14 +24,11 @@ that sign-off has been sitting in someone's queue since January. It is
 still on the default password from the Helpdesk's login card.
 
 The template goes: the building the desk is in, its extension, then
-eight digits drawn at random, with hyphens between. Every Records card
-starts B4-4120-, for example. This is the one Security has been
-complaining about for years.
+eight digits drawn at random, with hyphens between.
 
-Webmail stopped keeping plaintext after last year's audit. It keeps MD5
-now, written into the webmail program itself, on the same host as
-ROSTER. So don't ask me what a forgotten password was. I can't see it
-either, I can only reset it.
+Since last year's audit webmail keeps MD5, written into the webmail
+program, still on the same host as ROSTER. Forgotten passwords get
+reset, the original can't be looked up.
 
 Re-open if Security ever actually signs off and I can force it.
 

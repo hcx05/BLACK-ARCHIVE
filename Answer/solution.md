@@ -20,14 +20,14 @@
 |---|---|---|
 | 三筆案件的詢問一律轉 Records，每年重新公告 | 公告 REC-2555-012 | 有人在管這三筆，而且只管這三筆 |
 | 25 筆裡只有這三筆有「內部轉移參照」 | 三筆的案件頁 | 三筆有共同點 |
-| Farrow 在 2547-02-11 多一次「重新處理」，經手帳號不在本站名冊 | Farrow 的處理歷程 | 就是開場電文說的那件事 |
+| Farrow 在 2547-02-11 多一次「重新處理」，經手的是外部帳號 | Farrow 的處理歷程 | 就是開場電文說的那件事 |
 | 兩個殖民地問的事不同，得到一字不差的回覆，而且回答了沒有人問的「遷移假影」 | Okafor、Wren 的「來函與回覆」 | 回覆是事先寫好的 |
 | 回覆寄於 2547-01-09 與 01-15，匯入紀錄是 2547-02-11 | 同上，對照處理歷程 | 解釋比它要解釋的那次遷移早一個月 |
 | 三筆附件都是 3 頁只剩 1 頁；其他結案案件一頁不缺 | 「附件目錄卡」 | 需要那些附件 |
 
 | Madrigal、Eridanus II、Skopje 都已經沒有行政單位，病歷與墓園紀錄沒有遷出 | 案件頁「殖民地」欄的連結，公告 REC-2555-006 | 沒有墳可開，沒有醫師可問，只剩文件 |
 | Wren 從小左撇子，到府看診那天卻用右手畫圖 | Wren 的「來函與回覆」 | 看診看到的可能不是同一個孩子。這裡只能懷疑 |
-| SPARTAN 的出身一律回答「他們是志願者」，不必向上詢問 | 公告 PA-2555-006 | 另一句事先寫好的回覆。能不能連起來由玩家決定 |
+| SPARTAN 的出身依新聞處的文字答覆：志願者 | 公告 PA-2555-006 | 官方說法。能不能連起來由玩家決定 |
 
 **合理的替代解釋**：`welcome.txt` 提過更早的 SPINDLE 遷移批次，RELAY 上也有 2540 年的稽核提到批次匯入，所以日期本身還不能證明說謊，只能證明這句話不是針對來函寫的。
 
@@ -75,7 +75,7 @@ curl "http://TARGET:8080/uploads/shell.phar?c=cat+/opt/webmail/webmail.py"
 
 ### 2. 破解 webmail 密碼：`sysadmin` / `B2-4301-70122611`
 
-**會合點：缺一半都過不去。** 推理這一半只用瀏覽器就能完成。`accounts.txt`（支援工單頁的共用筆記有連結）寫明範本是「大樓-分機-八個隨機數字」，舉 Records 的 `B4-4120-` 為例，並說 `sysadmin` 是服務台的共用帳號、還在用當初那張卡。通訊錄上服務台在 Building 2，分機 4301，所以密碼是 `B2-4301-` 加八個數字。工單 SUP-3266 與 `todo.txt` 是同一件事的旁證。技術這一半是上一步 webshell 讀到的 digest。只有 digest 時，密碼不在任何字典檔裡；只有格式時，還有一億種可能，在登入頁一個個試並不實際。`accounts.txt` 也說 `devuser` 已輪替、`deploy` 已停用，是死線索，並說密碼以 MD5 寫在 webmail 程式裡、跟 ROSTER 同一台主機，所以要去讀的就是 `webmail.py`。
+**會合點：缺一半都過不去。** 推理這一半只用瀏覽器就能完成。`accounts.txt`（支援工單頁的共用筆記有連結）寫明範本是「大樓-分機-八個隨機數字」；工單 SUP-3266 的 Records 登入卡 `B4-4120-` 可以對照。同一份筆記說 `sysadmin` 是服務台的共用帳號、還在用當初那張卡。通訊錄上服務台在 Building 2，分機 4301，所以密碼是 `B2-4301-` 加八個數字。工單 SUP-3266 與 `todo.txt` 是同一件事的旁證。技術這一半是上一步 webshell 讀到的 digest。只有 digest 時，密碼不在任何字典檔裡；只有格式時，還有一億種可能，在登入頁一個個試並不實際。`accounts.txt` 也說 `devuser` 已輪替、`deploy` 已停用，是死線索，並說密碼以 MD5 寫在 webmail 程式裡、跟 ROSTER 同一台主機，所以要去讀的就是 `webmail.py`。
 
 真正的密碼存在 `/opt/webmail/webmail.py`（上一步用 webshell 讀出來的）：這一輪 webmail 不再明文比對，改存**無鹽 MD5**：
 
@@ -112,7 +112,7 @@ curl -b cookie.txt "http://TARGET:8025/inbox"
 沒有 `/debug` 環境變數洩漏可以抄捷徑，也沒有繞過登入直接讀信箱的路——讀信箱唯一的路就是上面推出來的密碼。
 
 33 封信裡 7 封跟劇情有關，關鍵的幾封：
-- **"LEDGER Terminal Access"**：先給一個死線索帳號 `svc-relay / R3lay!Access9`（信裡自己就說「不存在、別找」），但同一封信接著給出真正可用的一組——SYS-4419 把 gateway 的 SSH 認證跟 ROSTER 拆開之後，RELAY 上共用的值班登入被重設成 `sysadmin / Ldgr-Duty#4471`（跟 webmail 的 `B2-4301-70122611` 不是同一組）。這是進 RELAY 的鑰匙。
+- **"LEDGER Terminal Access"**：先給一個死線索帳號 `svc-relay / R3lay!Access9`（信裡說已停用），但同一封信接著給出真正可用的一組——SYS-4419 把 gateway 的 SSH 認證跟 ROSTER 拆開之後，RELAY 上共用的值班登入被重設成 `sysadmin / Ldgr-Duty#4471`（跟 webmail 的 `B2-4301-70122611` 不是同一組）。這是進 RELAY 的鑰匙。
 - `root/S3cretDB!2024`（LEDGER sandbox DB，跟後面 RELAY 的 MariaDB root 密碼互相印證）
 - 巢狀引言的多部門工單串，N. Okafor（Records，temp. migration support）當下就抱怨過 `transfer_ref` 對不起來、被上級用「已知的 migration artifact」打發——這是 N. Okafor 這個名字第一次出現在玩家眼前，也是 LONGSHORE 身分鏈的第一環（見下方附錄）。
 - **「四筆結案附件，今日抽頁」（2547-02-11 08:40）**：抽頁單上寫的那封信。要抽的不是三筆，是**四筆**：多一個公開索引查不到的 `OCPA-R4-10733`。案件資料改由 LEDGER 保存，所以下一站是 RELAY，要查的是 10733 是誰。
@@ -187,7 +187,7 @@ SELECT * FROM service_accounts;
 --   （獨立的第二條路徑，不是主線必經）。注意 backup 的密碼已不再是 backup/backup。
 SELECT * FROM dependent_case_index;  -- 更多背景案件（含 Samuel Voight）
 SELECT * FROM system_migration_log;  -- 第一次點名 ONI Section III / Cmdr. Petrov
-SELECT * FROM correspondence_register;  -- 來信登記；10733 只有一筆「從未收到來信」
+SELECT * FROM correspondence_register;  -- 來信登記；10733 只有一筆「來信 0 封」
 SELECT * FROM register_enclosures\G    -- 隨信附件：夜班紀錄、作業本、清單
 SELECT * FROM reindex_batches;          -- 遷移前誰經手了哪一批（第三個座位的必要前提）
 SELECT * FROM outbound_notices;         -- CR-2547-0031 的通知，10:19 撤回
@@ -435,7 +435,7 @@ root 審查表把相關的檔案列成附件 A、B、C，Petrov 在背面只寫�
 
 1. 106 附條說 07-B 的監測資料由這台每晚備份，還原金鑰在分享區。所以用金鑰登入，是為了看監測資料。
 2. `/var/backups/cairn/07-B/07-B_monitor.log`：設備正常，但對象頻道從 2525 年起就沒有接線。它不能證明生，也不能證明死。最後一行說保管狀態是 2547-02-11 10:19 人工設定的，見 `CR-2547-0031`；時間與存取紀錄節錄裡 `i.petrov` 那一筆相同。
-3. `~/vault_notes.txt`：`CR-2547-0031` 沒有結案，不能歸檔，正本在 `root` 的家目錄，這個帳號打不開。
+3. `~/vault_notes.txt`：`CR-2547-0031` 沒有結案，不能列入紀錄，正本在 `root` 的家目錄。實際去讀會得到 `Permission denied`。
 
 所以是「需要那張審查表 → 它只在 root 的家目錄 → 需要 root」。同一份備註也說每晚的快照用 sudo 執行，所以先看 `sudo -l`。
 
