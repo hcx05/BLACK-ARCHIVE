@@ -13,7 +13,7 @@
       <dl class="fields">
 <?php foreach (array('field_case_ref' => 'case_ref', 'field_colony' => 'colony', 'field_status' => 'status', 'field_transfer_ref' => 'transfer_ref') as $label => $key): ?>
 <?php if (isset($rec[$key])): ?>
-        <div><dt><?= e($STR[$label]) ?></dt> <dd><?= e($rec[$key]) ?></dd></div>
+        <div><dt><?= e($STR[$label]) ?></dt> <dd><?= e($rec[$key]) ?><?php if ($key === 'colony' && $gone_since): ?> <a class="small" href="?page=notices&amp;n=REC-2555-006"><?= e(sprintf($STR['colony_gone'], $gone_since)) ?></a><?php endif ?></dd></div>
 <?php endif ?>
 <?php endforeach ?>
         <div><dt><?= e($STR['case_desk']) ?></dt> <dd><?= e($rec['desk'] ? sprintf($STR['case_desk_n'], $rec['desk']) : $STR['case_desk_0']) ?></dd></div>

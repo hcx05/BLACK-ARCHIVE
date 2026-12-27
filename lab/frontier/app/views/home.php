@@ -16,16 +16,7 @@
   <p class="small"><?= e($STR['handover_from']) ?></p>
   <ul>
 <?php foreach ($handover as $item): ?>
-    <li>
-      <span class="tile"><?= icon($item['icon']) ?></span>
-      <div>
-        <h3><?= e($item['title']) ?></h3>
-<?php foreach ($item['text'] as $line): ?>
-        <p><?= e($line) ?></p>
-<?php endforeach ?>
-        <p class="pills"><?php foreach ($item['links'] as $label => $href): ?><a href="<?= e($href) ?>"><?= e($label) ?></a><?php endforeach ?></p>
-      </div>
-    </li>
+    <li><time><?= e($item['when']) ?></time> <p><?= e($item['text']) ?> <a href="<?= e($item['href']) ?>"><?= e($item['ref']) ?></a></p></li>
 <?php endforeach ?>
   </ul>
 </section>
