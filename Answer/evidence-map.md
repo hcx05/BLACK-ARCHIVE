@@ -78,7 +78,7 @@
 - **`credential_rotation_status.txt` 沒有真的給密碼（真 bug）**：文件原本只寫「NOT rotated」，沒有任何密碼值，玩家其實還是得用猜的，違反「不要讓 brute force 成為主要 progression」。已改成 T.R. 「不小心把舊 provisioning script 貼進工單」的框架，內容是實際的 `useradd`/`chpasswd` 指令（跟 `lab/base/Dockerfile` 的真實內容一致），密碼以貼近真實世界的方式（誤貼、shell 歷史紀錄）洩漏，不是一張乾淨的帳密表。
 - **`welcome.txt` 的 sandbox 憑證其實能打正式資料庫（真 bug）**：`app_svc/S3cretDB!2024` 被說成「sandbox copy only」，但 `init.sql` 原本的 `GRANT ALL PRIVILEGES ON *.*` 讓它其實對 `ledger`（正式資料庫）有完整權限，玩家看完 `welcome.txt` 可以直接跳過大半 Act I/II 設計。已新增真正獨立的 `ledger_sandbox` 資料庫（只有兩筆無意義的 demo 資料），`app_svc` 的 GRANT 改成只能碰 `ledger_sandbox.*`，`welcome.txt` 的說法現在是真的。`root` 帳號的 `*.*` 權限維持不變（那是 webmail Inbox #2 洩漏的 Act II 正式管道，本來就該是真的能打正式庫）。
 - **CAIRN 的資安爛得不像 ONI Section III 最高機密系統**：guest SMB、明文憑證、SQLi、無 session check、Redis 無認證全部疊在同一台「TOP SECRET」系統上，會讓人覺得「ONI 資安比電腦教室還爛」。不減漏洞，改身分：CAIRN 現在明確定位成「2547 SPINDLE decommission 時的 staging mirror／recovery node，正式除役排程沒有真的執行完」——CAIRN record 101（Disposition Order）與 admin panel dashboard 的 Terminal Status 都已經明講這件事。所有誤設變成「四十年前一具沒清乾淨的數位屍體」的合理殘留，而不是現役最高機密資料中心的荒謬弱點。
-- **LONGSHORE = Naomi Okafor 缺一個「為什麼是現在」**：原本的設定是「不相信兒子病死的母親，38 年後突然找上駭客」，動機薄弱。已改成：Naomi 是殖民地 records clerk，2547 年 SPINDLE 退役／資料遷移時，因工作接觸意外看到 Eli 的舊 case 被重新索引、帶有不該存在的 transfer_ref；她沒有系統存取權限，只能用自己的職權花約 8 年時間安靜交叉搜尋同樣的 pattern，找到 Wren、Farrow（沒找到 Voight，這也是她一開始只給玩家三個名字的原因）。2555 年她終於累積夠了才聯絡玩家。觸發點是系統遷移意外露出痕跡，不是單純的母親直覺，時間差也從「38 年」縮小成「發現異常後又謹慎查證了 8 年」，合理很多。
+- **LONGSHORE = Nneka Okafor 缺一個「為什麼是現在」**：原本的設定是「不相信兒子病死的母親，38 年後突然找上駭客」，動機薄弱。已改成：Nneka 是殖民地 records clerk，2547 年 SPINDLE 退役／資料遷移時，因工作接觸意外看到 Eli 的舊 case 被重新索引、帶有不該存在的 transfer_ref；她沒有系統存取權限，只能用自己的職權花約 8 年時間安靜交叉搜尋同樣的 pattern，找到 Wren、Farrow（沒找到 Voight，這也是她一開始只給玩家三個名字的原因）。2555 年她終於累積夠了才聯絡玩家。觸發點是系統遷移意外露出痕跡，不是單純的母親直覺，時間差也從「38 年」縮小成「發現異常後又謹慎查證了 8 年」，合理很多。
 - **`service_accounts` 表太像「下一關鑰匙箱」**：原本 CAIRN Fileshare 跟 CAIRN Records Terminal 的帳密都乾淨地放在同一張 DB 表裡，玩家 `SELECT *` 就一次拿到全部。CAIRN Fileshare 那筆本身只是「跟已知密碼重用」的印證，保留；CAIRN Records Terminal 的帳密已經移出 DB，改成要在 relay 檔案系統找到 `/etc/ledger/sync.conf`（ledger-cairn-sync 服務的真實設定檔，呼應 API record id 5 早就提過這個服務存在）才能拿到——從「SELECT * FROM next_level_passwords」變成「environment relationship → 找 config 檔 → credential discovery」。
 - **Farrow 矛盾追加第三個來源**：原本只有官方 casualty log vs. Kade 備忘錄兩份互相矛盾的來源。新增 CAIRN record 106「07-B 低溫恢復艙轉移授權」，記載他被判定臨床無法存活、轉入懸置、之後無追蹤紀錄——三份來源都不完整，讓矛盾從「一真一假」升級成真正的 forensic ambiguity，永遠不解答。
 
@@ -110,12 +110,12 @@
 - **LONGSHORE 信件重做**：原本的版本已經是深色終端機風格，但使用者覺得不夠真實。改動：(1) 加了終端機視窗外框（三個圓點的視窗列 + 標題列，模擬真的終端機應用程式視窗，不是一段裸露的文字）；(2) 加了很淡的掃描線紋理背景（`repeating-linear-gradient` 模擬 CRT 顯示器）跟文字的輕微 glow（`text-shadow`），這是真實終端機美術很常見的手法；(3) 用虛線分隔取代實線，強化「這是列印/擷取出來的東西」而非「網頁區塊」的感覺；(4) 字體改用 Google Fonts 的 JetBrains Mono（terminal.css 這類真實終端機風格框架公認的字體之一，先前已經在用，這次沒換）。同一份內容也同步更新到先前發布的 Claude Artifact 連結（version 2）。
 
 ## 第四輪：使用者自己生成的人物照片
-使用者用自己的管道生成了 6 張高品質、高解析度的角色照片（T. Reyes、Cmdr. Petrov、Dr. Castel、CPO Kade、Dr. Achebe、Naomi Okafor），品質遠超這個環境現有能力，並詳細符合先前給的角色特徵描述（制服、徽章、場景招牌文字都對應正確的部門）。處理方式：
+使用者用自己的管道生成了 6 張高品質、高解析度的角色照片（T. Reyes、Cmdr. Petrov、Dr. Castel、CPO Kade、Dr. Achebe、Nneka Okafor），品質遠超這個環境現有能力，並詳細符合先前給的角色特徵描述（制服、徽章、場景招牌文字都對應正確的部門）。處理方式：
 - 原始高解析度檔案（1.7–2MB／張）移到 `../story-dev/character-photos/`（dev-only 來源存檔，不進玩家發行版，因為原檔太大也不需要真的被 serve）。
 - 壓縮成 420px 寬、JPEG quality 82 的網頁用版本（每張 20–31KB），實際部署進遊戲：
   - `t_reyes.jpg` → frontier `assets/`，掛在 Support Tickets 頁面：只要載入的是他寫的三份文件（welcome/todo/credential_rotation），就會在內文上方出現一張小的「作者卡」（照片 + 姓名 + 職稱），其他人寫的（如停車證通知）不會出現他的照片。
   - `i_petrov.jpg` / `m_castel.jpg` / `m_kade.jpg` / `r_achebe.jpg` → archive `assets/`，掛在各自簽署/提到的 CAIRN record（101/102/104/105）上，用 sepia 濾鏡處理成「機密檔案裡附的人事照片」質感，不是乾淨的現代照片感。admin_panel.py 的靜態檔案 route 從只認 `oni_seal.png` 改成通用的 `/assets/<filename>`（有做 `os.path.basename` 防止路徑穿越，避免意外變成新的檔案讀取漏洞）。
-  - `n_okafor.jpg`（Naomi/LONGSHORE）**先不掛進遊戲**——目前沒有任何遊戲內介面會揭露 LONGSHORE 的真實身分，硬塞一張沒有敘事連結的照片只會顯得莫名其妙。已經跟使用者說明這個狀況，等對方決定要不要設計一個「發現真相」的機制再接。
+  - `n_okafor.jpg`（Nneka/LONGSHORE）**先不掛進遊戲**——目前沒有任何遊戲內介面會揭露 LONGSHORE 的真實身分，硬塞一張沒有敘事連結的照片只會顯得莫名其妙。已經跟使用者說明這個狀況，等對方決定要不要設計一個「發現真相」的機制再接。
 
 ## 第五輪：全專案邏輯層面稽核
 使用者要求「先跑一次邏輯層面的完整檢查」，針對全 repo 做事實一致性交叉比對（年齡、日期、case_ref、transfer_ref、憑證、殖民地名稱拼法、人物-文件對應），不只是攻擊鏈功能測試。抓到兩個真的不一致：
@@ -140,7 +140,7 @@
 
 - **root 文件全部重寫**：`cairn_disposition_review.txt` 不再回答「Petrov 為什麼不銷毀整批資料」（這個問題現在只在 CAIRN record 101 裡簡短交代，作為 Act III reveal 的一部分），改成回答 LONGSHORE 真正委託的具體問題——SPINDLE 除役時的標準檔案檢查把 Farrow（07-B）的低溫懸置單位列入審查清單，Petrov 在正式審查觸發前私自把保管狀態改成「繼續、無需處理」，未經授權跳過審查，因為正式審查會讓 augmentation/訓練/結案三份互不該交叉閱讀的紀錄同時攤開，在戰爭仍在進行的 2547 年讓 acquisition 計畫曝光風險太高。這份文件依然**不解答**07-B 是否存活——三份矛盾來源（casualty log／Kade／低溫轉移授權）維持永遠不解答，root 文件只解釋「這份 30 年前的死亡紀錄為什麼在 2547 年被重新處理過」，這正是玩家從 Act I 開始就在追的那個 transfer_ref 異常的真正成因。
 - **LONGSHORE 開場委託信改寫**（`.md` + `.html`）：原本結尾「find out what happened to them」太模糊。改成她已經有一份具體的 migration index 殘存片段，證明 Farrow 的案件在結案數十年後被重新處理過；委託目標改成三個明確問題（誰授權了轉移／原始紀錄送去哪裡／為什麼 Farrow 案在死後三十年被重新開啟），並保留一句更有戲劇性的收尾：「I don't need a theory. I need the record that made them change his file.」同時修掉一個舊 bug——`.md`/`.html` 兩份都寫著「attaching four names」卻只列了三筆，已修正為「three names」。
-- **新增 Naomi = LONGSHORE 的可發現證據鏈**（原本只存在開發文件，玩家沒有機會自己推出來）：relay `system_migration_log` 新增一筆由「N. Okafor, Colonial Records Clerk」處理 2547 批次重新索引的紀錄；archive backups share 新增一份通知記錄殘檔，列出「Naomi Okafor」為 Eli 原始案件監護人的全名。兩者都用行政語氣寫成，不強調、不特別標示，細心玩家要自己把姓氏/職務連起來才會推出身分，遊戲仍然不會直接講。
+- **新增 Nneka = LONGSHORE 的可發現證據鏈**（原本只存在開發文件，玩家沒有機會自己推出來）：relay `system_migration_log` 新增一筆由「N. Okafor, Colonial Records Clerk」處理 2547 批次重新索引的紀錄；archive backups share 新增一份通知記錄殘檔，列出「Nneka Okafor」為 Eli 原始案件監護人的全名。兩者都用行政語氣寫成，不強調、不特別標示，細心玩家要自己把姓氏/職務連起來才會推出身分，遊戲仍然不會直接講。
 - CAIRN record 101-106 的既有內容全部保留不動——這批文件已經很好地完成「SPARTAN-II 正式揭露」跟「Farrow 三方矛盾」兩個任務，不需要重寫，只是重新定位成「重大 reveal，但不是最終答案」。
 
 ## 第八輪：外部技術 review 抓到的真 bug
@@ -360,11 +360,11 @@
 
 **發現真正的邏輯缺口，補強證據跟論證**（這是本輪稽核抓到的兩個真問題）：
 - **§4.5（Act III，07-B 代號還原成 Farrow）**：原本的推論只寫「Skopje 只有一筆案例 → 07-B = Farrow」，沒有處理一個合理的質疑——這批徵召一共 75 人，玩家看到的 `training_roster_fragment.txt` 只是「cohort 07」的殘存片段，理論上不能百分之百排除還有別的 Skopje 孩子存在在其他 cohort 裡。已經補上完整的排除論證：(1) 殖民地跟年齡兩個獨立資料點都吻合，不是只挑一項；(2) Kade 對 07-B 的描述帶著具體的個人情感記憶，跟他自述只帶一小群、親自訓練到底的說法吻合；(3) 最關鍵的一點——這款遊戲對所有「真正無法確定」的節點（3.4、4.5b）都會刻意留下至少兩份互相矛盾的文件，讓矛盾是玩家自己讀出來的；07-B 這裡遍尋所有文件都沒有出現任何競爭線索或矛盾提示，這種「沒有矛盾線索並存」的狀態，依照遊戲自己一貫的設計邏輯，本身就是「這裡不是一個刻意留白節點」的訊號。順手把 `training_roster_fragment.txt` 一行裡一個指向錯誤章節的交叉引用（原本寫「見 4.4 節」，應該是 4.5 節）也修正了。
-- **LONGSHORE = Naomi Okafor（optional evidence chain）**：原本只是把三個線索（`system_migration_log`、`dependent_notification_fragment.txt`、`foia_review_2553.txt`）條列出來，沒有明確論證「為什麼這不只是同名巧合」，也沒有處理「官方自己都在 `foia_review_2553.txt` 裡判定無關了」這個反證。已經補上：(1) 三個獨立來源疊在同一個案件編號上，用巧合疊加的機率權重解釋為什麼單一解釋比三個無關的人疊在一起更合理；(2) 解釋官方判定「無關」只是人事系統跟案件系統之間沒有自動比對，不是真的深入調查過，玩家手上同時握有的兩套系統內容，官員當時沒有；(3) 老實承認這條線終究是循環佐證出來的推論而非鐵證，呼應 `truth-map.md` 本來就寫的「不強制玩家發現」——證據夠強、足以讓玩家自己判斷，但不包裝成不容置疑的事實。
+- **LONGSHORE = Nneka Okafor（optional evidence chain）**：原本只是把三個線索（`system_migration_log`、`dependent_notification_fragment.txt`、`foia_review_2553.txt`）條列出來，沒有明確論證「為什麼這不只是同名巧合」，也沒有處理「官方自己都在 `foia_review_2553.txt` 裡判定無關了」這個反證。已經補上：(1) 三個獨立來源疊在同一個案件編號上，用巧合疊加的機率權重解釋為什麼單一解釋比三個無關的人疊在一起更合理；(2) 解釋官方判定「無關」只是人事系統跟案件系統之間沒有自動比對，不是真的深入調查過，玩家手上同時握有的兩套系統內容，官員當時沒有；(3) 老實承認這條線終究是循環佐證出來的推論而非鐵證，呼應 `truth-map.md` 本來就寫的「不強制玩家發現」——證據夠強、足以讓玩家自己判斷，但不包裝成不容置疑的事實。
 
 `story-dev/attack_chain_design.md` §1 新增原則 9，把這個標準寫成往後所有推理節點都要遵守的常設設計原則。全部改動都是純文字，沒有牽動任何遊戲機制、密碼、case_ref，不需要重建 image。
 
-更新的文件：`story-dev/attack_chain_design.md`（§1 新增原則 9；§2.6、§3.4、§4.2（training_roster 交叉引用修正 + 新增 Naomi Okafor 論證段落）、§4.4、§4.5、§4.5b 補上「為什麼」段落）、`Answer/evidence-map.md`（本節）。
+更新的文件：`story-dev/attack_chain_design.md`（§1 新增原則 9；§2.6、§3.4、§4.2（training_roster 交叉引用修正 + 新增 Nneka Okafor 論證段落）、§4.4、§4.5、§4.5b 補上「為什麼」段落）、`Answer/evidence-map.md`（本節）。
 
 ## 第二十二輪：攻擊鏈補強——移除「一把密碼走天下」，加入雜湊破解與窄 sudo 提權
 
@@ -606,3 +606,25 @@ root 審查表背面原本手寫列出 A、B、C 各自的說法，最後一行�
 - **守住的界線**：監測紀錄只有設備讀數，對象頻道從 2525 年起沒接線，所以 Farrow 的結局仍然無解。備註不寫誰改了狀態，也不提小組沒有召集，這兩件事留給最後一份文件。
 - **順帶**：移除 Ubuntu 的登入說明，避免蓋過劇情。
 - **驗證**：中英文各用密碼登入 RELAY、用金鑰登入 ARCHIVE，看到訊息、讀到新文件、查到 10733、以 `sudo tar` 讀到最後文件。ARCHIVE 映像完整重建；RELAY 因測試環境不能安裝套件，是在既有映像上套用改動來測，沒有從頭建置。
+
+## 第三十八輪：加厚原創劇情
+
+節奏：第一台強烈懷疑，第二台證實，第三台以後是原創內容。計畫見 `story-dev/story_deepening_plan.md`。委託人本名改為 Nneka（前面各輪的紀錄一併改名）。
+
+| 證據 | 功能 | 老粉以外的新資訊 |
+|---|---|---|
+| FRONTIER 公告 REC-2555-006、交接第三段 | 三個原籍地都不在了 | 只剩文件可查 |
+| FRONTIER 公告 PA-2555-006、信箱 2547-05-21 | SPARTAN 一律回答「志願者」 | 與固定回覆同一種寫法 |
+| Dumont、Brandt 來函 | 只要一張卡片；左撇子為什麼用右手 | 起疑，沒有證據 |
+| RELAY `register_enclosures` | 夜班紀錄證實頂替 | 留在家裡的孩子自己知道不對勁 |
+| RELAY `correspondence_register` 退信與清點 | 往失陷的殖民地寄了十六年表格信；第四筆沒有人問 | 四筆待遇不同的原因 |
+| RELAY `reindex_batches`、`outbound_notices` | 第四區最後經手人；撤回的通知 | 第三個座位的前提 |
+| ARCHIVE 保存排程 4.2 | 誰該坐在桌前 | 規則先於答案出現 |
+| CAIRN 102、103、104 | 夜班紀錄沒有得到回信；第二個七十五；數到十四 | 三個人各自沒有做的事 |
+| CAIRN 112 | 多一具懸置單位、少一張復健床位 | 為什麼沒有單位承認 07-B |
+| 編號比對備忘 | Spartan-108 問過一次 Madrigal | 她也在找家人，被判定無關 |
+| CR-2547-0031 | 三個空白座位、撤回的通知 | Achebe、Kade、Okafor |
+
+- **界線**：Farrow 生死不解答；審查表不印名字；沒有文件說出委託人是誰。
+- **年表修正**：來函單位改為安置辦事處；第四區所在城市改為 Port Calder（Elysium City 在 Eridanus II，2530 年已毀）；Anand、Webb、Song、Oyelaran 改為逾齡結案；Andersson 改 Talitsa、Ferrante 改 Cascade。
+- **醫療內容**：只有官方設定的程序名稱與風險百分比，沒有劑量或操作步驟。

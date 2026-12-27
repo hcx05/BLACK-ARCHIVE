@@ -13,11 +13,11 @@ $DEPENDENT_INDEX = array(
           'status' => '結案 - 死亡（醫療原因，6 歲）', 'image' => 'case_farrow.png',
           'transfer_ref' => 'SPINDLE-7-0087'),
     array('name' => 'Priya Anand', 'colony' => 'Eridanus II', 'case_ref' => 'OCPA-R4-12210',
-          'status' => '在案 - 一般被扶養人案件', 'image' => 'case_anand.png'),
+          'status' => '結案 - 已逾被扶養年齡', 'image' => 'case_anand.png'),
     array('name' => 'Marcus Webb', 'colony' => 'Tribute', 'case_ref' => 'OCPA-R4-12551',
-          'status' => '在案 - 一般被扶養人案件', 'image' => 'case_webb.png'),
+          'status' => '結案 - 已逾被扶養年齡', 'image' => 'case_webb.png'),
     array('name' => 'Dana Song', 'colony' => 'Coral', 'case_ref' => 'OCPA-R4-12608',
-          'status' => '在案 - 一般被扶養人案件', 'image' => 'case_song.png'),
+          'status' => '結案 - 已逾被扶養年齡', 'image' => 'case_song.png'),
     array('name' => 'Theo Alvarez', 'colony' => 'Eridanus II', 'case_ref' => 'OCPA-R4-12439',
           'status' => '結案 - 家屬已遷離殖民地', 'image' => 'case_alvarez.png'),
     array('name' => 'Ines Halloran', 'colony' => 'Tribute', 'case_ref' => 'OCPA-R4-18204',
@@ -42,7 +42,7 @@ $DEPENDENT_INDEX = array(
           'status' => '結案 - 家屬已遷離殖民地', 'image' => 'case_pruitt.png'),
     array('name' => 'Sadia Rahman', 'colony' => 'Cascade', 'case_ref' => 'OCPA-R4-20077',
           'status' => '在案 - 一般被扶養人案件', 'image' => 'case_rahman.png'),
-    array('name' => 'Leif Andersson', 'colony' => 'Emerald Cove', 'case_ref' => 'OCPA-R4-18642',
+    array('name' => 'Leif Andersson', 'colony' => 'Talitsa', 'case_ref' => 'OCPA-R4-18642',
           'status' => '在案 - 一般被扶養人案件', 'image' => 'case_andersson.png'),
     array('name' => 'Noor Haddad', 'colony' => 'Sedra', 'case_ref' => 'OCPA-R4-20744',
           'status' => '在案 - 一般被扶養人案件', 'image' => 'case_haddad.png'),
@@ -52,7 +52,7 @@ $DEPENDENT_INDEX = array(
           'status' => '在案 - 一般被扶養人案件', 'image' => 'case_ellery.png'),
     array('name' => 'Emre Yildiz', 'colony' => 'Gao', 'case_ref' => 'OCPA-R4-17488',
           'status' => '在案 - 地址查證逾期', 'image' => 'case_yildiz.png'),
-    array('name' => 'Lucia Ferrante', 'colony' => 'Coral', 'case_ref' => 'OCPA-R4-21163',
+    array('name' => 'Lucia Ferrante', 'colony' => 'Cascade', 'case_ref' => 'OCPA-R4-21163',
           'status' => '在案 - 一般被扶養人案件', 'image' => 'case_ferrante.png'),
     array('name' => 'Daniel Achterberg', 'colony' => 'Tribute', 'case_ref' => 'OCPA-R4-16577',
           'status' => '結案 - 已逾被扶養年齡', 'image' => 'case_achterberg.png'),
@@ -113,7 +113,7 @@ $NOTICES = array(
     array('date' => '2555-03-19', 'from' => 'press', 'ref' => 'PA-2555-012', 'for' => '全體同仁', 'title' => '各區主任檢討第一季案件量',
           'photos' => array('council' => '3 月 18 日開幕時的 Building 2 頂樓會議廳。'),
           'body' => array(
-              '各殖民區域主任 3 月 18 日在第四區召開第一季檢討會議，這是 2551 年以來首次在 Elysium City 舉行。',
+              '各殖民區域主任 3 月 18 日在第四區召開第一季檢討會議，這是 2551 年以來首次在 Port Calder 舉行。',
               '第四區首次回覆的平均等候時間為九個工作日，去年同期為十三個工作日。縮短的主因是口譯組自去年秋季起增加兩名同仁。',
               '第二季檢討會議將於 6 月在 Tribute 舉行。',
           )),
@@ -172,7 +172,7 @@ $NOTICES = array(
     array('date' => '2555-03-10', 'from' => 'press', 'ref' => 'PA-2555-008', 'for' => '全體同仁', 'title' => '外勤小組完成北部河谷地址訪查', 'featured' => true,
           'photos' => array('valley' => '河谷上游。路線上最後九戶只能步行抵達。', 'lake' => '3 月 5 日從南岸拍攝的湖邊聚落。'),
           'body' => array(
-              '案件服務六人小組於 3 月 4 日至 7 日走訪 Elysium City 以北的聚落。當地自去年秋季起沒有定期郵務。',
+              '案件服務六人小組於 3 月 4 日至 7 日走訪 Port Calder 以北的聚落。當地自去年秋季起沒有定期郵務。',
               '91 戶中已訪查 84 戶，確認的地址均於當晚登錄。其餘 7 戶將於 4 月再訪。',
               '不會因為無人在家而結案或變更案件。',
           )),
@@ -195,13 +195,25 @@ $NOTICES = array(
     array('date' => '2555-03-03', 'from' => 'press', 'ref' => 'PA-2555-007', 'for' => '全體同仁', 'title' => '第四區紀念停火兩週年', 'featured' => true,
           'photos' => array('parade' => '3 月 3 日默哀前的閱兵場。', 'mural' => '上層露台的紀念牆，花圈將擺放至月底。'),
           'body' => array(
-              '停火屆滿兩年，第四區同仁於 3 月 3 日參加 Elysium City 閱兵場的紀念儀式，約九千人到場。',
+              '停火屆滿兩年，第四區同仁於 3 月 3 日參加 Port Calder 閱兵場的紀念儀式，約九千人到場。',
               '1100 全場默哀一分鐘。Building 2 至 4 的辦公室於 1000 至 1300 暫停服務，案件服務專線全程維持接聽。',
               '第四區的花圈由兩位 Records 同仁代表獻上。',
+          )),
+    array('date' => '2555-02-28', 'from' => 'press', 'ref' => 'PA-2555-006', 'for' => '全體同仁', 'title' => 'SPARTAN 特展五月開幕，徵求導覽同仁',
+          'body' => array(
+              '5 月 21 日是 SPARTAN 計畫對外公開八週年。Building 3 大會議廳將展出一套裝甲外殼與十二張戰場照片，展期兩週。',
+              '導覽時最常被問到的是：他們是誰、從哪裡來、幾歲入伍。統一答覆為「他們是志願者」。請勿自行補充，也不必向上詢問。',
+              '有意擔任導覽的同仁請洽人資，分機 4610。',
           )),
     array('date' => '2555-02-27', 'from' => 'records', 'ref' => 'REC-2555-007', 'for' => '案件服務、Records', 'title' => '既有案件新增文件', 'pinned' => true,
           'body' => array(
               '提醒：案件檔案收件是唯一能為既有案件新增或補正文件的管道。Records 不會受理透過其他管道收到的文件。',
+          )),
+    array('date' => '2555-02-26', 'from' => 'records', 'ref' => 'REC-2555-006', 'for' => '案件服務、值班台', 'title' => '原籍殖民地已不存在的案件',
+          'body' => array(
+              '索引上的殖民地是登記原籍，不是現居地。下列殖民地已無行政單位，登記原籍不變更：Madrigal（2528 年起）、Eridanus II（2530 年起）、Emerald Cove（2542 年起）、Skopje（2547 年起）。',
+              '當地的病歷、醫師名冊與墓園紀錄都沒有遷出。申請調閱病歷、聯絡簽署醫師或開棺者，請回覆「原件已不存在」。',
+              '原居民由各殖民地的安置辦事處聯繫。',
           )),
     array('date' => '2555-02-26', 'from' => 'press', 'ref' => 'PA-2555-005', 'for' => '全體同仁', 'title' => '季度全體會議：停車、暖氣與終端機',
           'photos' => array('hall' => '2 月 25 日會議開始前的 Building 3 大會議廳。'),
@@ -235,9 +247,9 @@ $NOTICES = array(
               '案件文件仍由專人遞送，不得放入手提行李。',
           )),
     array('date' => '2555-02-12', 'from' => 'press', 'ref' => 'PA-2555-002', 'for' => '全體同仁', 'title' => '綠線接駁車週末延駛至水岸', 'featured' => true,
-          'photos' => array('city' => '從觀景台眺望 Elysium City 與渡輪航道。'),
+          'photos' => array('city' => '從觀景台眺望 Port Calder 與渡輪航道。'),
           'body' => array(
-              '自 2 月 8 日起，綠線接駁車每週六、日由 Elysium City 市中心延駛至水岸，增加的路程為十四分鐘。',
+              '自 2 月 8 日起，綠線接駁車每週六、日由 Port Calder 市中心延駛至水岸，增加的路程為十四分鐘。',
               '站牌位於渡輪碼頭旁，觀景台下方。員工識別證可當車票使用。',
               '平日班次請見「大樓服務」。',
           )),
@@ -256,7 +268,7 @@ $CAMERAS = array(
 $SHUTTLES = array(
     array('line' => 'blue', 'route' => '藍線', 'to' => '轉運站', 'bay' => '1', 'every' => 20, 'offset' => 4, 'late' => 0),
     array('line' => 'blue', 'route' => '藍線', 'to' => 'C、D 停車場', 'bay' => '2', 'every' => 15, 'offset' => 9, 'late' => 0),
-    array('line' => 'green', 'route' => '綠線', 'to' => 'Elysium City 市中心', 'bay' => '3', 'every' => 30, 'offset' => 12, 'late' => 6),
+    array('line' => 'green', 'route' => '綠線', 'to' => 'Port Calder 市中心', 'bay' => '3', 'every' => 30, 'offset' => 12, 'late' => 6),
     array('line' => 'grey', 'route' => '灰線', 'to' => '太空港員工入口', 'bay' => '4', 'every' => 60, 'offset' => 41, 'late' => 0),
     array('line' => 'amber', 'route' => '黃線', 'to' => '住宅區 7 至 12 棟', 'bay' => '1', 'every' => 45, 'offset' => 33, 'late' => 0),
 );
@@ -494,11 +506,11 @@ TEXT),
 $CASE_FILES = array(
     'OCPA-R4-11902' => array(array('來函與回覆', '2547-01-09', <<<'TEXT'
 來函　2547-01-08
-V. Dumont，Eridanus II 殖民地行政單位
+V. Dumont，Eridanus II 安置辦事處
 
-代表一位居民追蹤案件 OCPA-R4-11902。這些年來，本單位持續收到關於這筆
-已結案案件的詢問。我們手上只有標準結案文件，沒有其他資訊可以提供給
-這位居民。日後若再有詢問，請告知合適的聯絡窗口。
+代表一位原居民追蹤案件 OCPA-R4-11902。她每年寫信給貴處，只想領回孩子
+生病時做的一張卡片。她說從來沒有收到回信。我們的紀錄和殖民地一起沒
+了，手上只有結案通知。請告訴我們卡片還在不在，或者該問誰。
 
 
 回覆　2547-01-09
@@ -508,10 +520,11 @@ Records，OCPA 第四區
 TEXT)),
     'OCPA-R4-11944' => array(array('來函與回覆', '2547-01-15', <<<'TEXT'
 來函　2547-01-14
-J. Brandt，Madrigal 殖民地行政單位
+J. Brandt，Madrigal 安置辦事處
 
-再次來信詢問案件 OCPA-R4-11944。家屬上個月又寫信來，問的還是同樣的
-問題：當時是哪一位醫師看診。我們的檔案裡沒有答案，所以轉給貴處。
+再次來信詢問案件 OCPA-R4-11944。家屬上個月又寫信來，問的還是她父親
+當年的問題：來家裡看診的是哪一位醫師，那天她畫房子又為什麼用右手。
+她從小就是左撇子。殖民地已經不在了，我們無從查起，所以轉給貴處。
 
 
 回覆　2547-01-15
@@ -527,8 +540,9 @@ $HANDOVER = array(
           'text' => array(
               'Dominic Farrow、Eli Okafor、Talia Wren。三個都是六歲病逝，結案三十八年了。Records 今天早上又發了那則公告，要我們把詢問轉過去，也不要開工單。',
               '這則公告每年都來一次。我問過為什麼是這三筆，沒有人說得出來。我把三筆都放進追蹤清單了，你自己看。',
+              '我還查了原籍。Skopje、Eridanus II、Madrigal，三個地方都已經不在了。病歷、醫師、墳墓，什麼都沒有留下。關於這三個孩子，剩下的只有我們這裡的紙。',
           ),
-          'links' => array('Dominic Farrow' => '?page=search&case=OCPA-R4-11887', 'Eli Okafor' => '?page=search&case=OCPA-R4-11902', 'Talia Wren' => '?page=search&case=OCPA-R4-11944', '公告 REC-2555-012' => '?page=notices&n=REC-2555-012')),
+          'links' => array('Dominic Farrow' => '?page=search&case=OCPA-R4-11887', 'Eli Okafor' => '?page=search&case=OCPA-R4-11902', 'Talia Wren' => '?page=search&case=OCPA-R4-11944', '公告 REC-2555-012' => '?page=notices&n=REC-2555-012', '公告 REC-2555-006' => '?page=notices&n=REC-2555-006')),
     array('icon' => 'user-round-pen', 'title' => 'Clara Nilsen 的監護人變更表到了', 'text' => array('昨天 16:10 收到，還沒核對。'),
           'links' => array('Clara Nilsen' => '?page=search&case=OCPA-R4-17730')),
 );
@@ -684,7 +698,7 @@ $STR = array(
     'good_morning' => '早安',
     'good_afternoon' => '午安',
     'good_evening' => '晚安',
-    'weather' => 'Elysium City 4 °C，1700 後有雪',
+    'weather' => 'Port Calder 4 °C，1700 後有雪',
     'q_index' => '搜尋索引',
     'q_ticket' => '新增工單',
     'q_shuttles' => '接駁車時刻',

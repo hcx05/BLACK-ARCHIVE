@@ -16,14 +16,16 @@ ATTACHMENTS, TO BE READ TOGETHER IN SESSION
   B   training file, cohort 07            distribution: Training Command
   C   originating case closure, 2517      distribution: OCPA Region 4
 
-PANEL (one reader per distribution)
+PANEL (one reader per distribution, retention schedule 4.2)
   A   ____________________
   B   ____________________
   C   ____________________
 
 STATUS HISTORY
   2547-02-10 23:00   system      OPENED. Convene panel by 2547-02-14.
+  2547-02-10 23:00   system      3 review notices, to go out 2547-02-11 12:00.
   2547-02-11 10:19   i.petrov    CONTINUED, NO ACTION PENDING
+  2547-02-11 10:19   system      Review notices withdrawn, none of 3 sent.
   2547-02-11 10:19   system      Panel not convened. Enter authorization:
   2547-02-12 02:00   system      Authorization blank. Item flagged.
   2554-02-11 02:00   system      Annual reminder to i.petrov (7 sent,

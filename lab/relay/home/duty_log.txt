@@ -19,7 +19,8 @@ Newest first. Keep it short.
 
   - The case index is in the database on this machine (MariaDB, database
     "ledger"). The migration log and the correspondence register went into
-    the same one.
+    the same one. So did whatever people had put in with their letters. I
+    typed those in myself. I would not read them at night.
   - The "sandbox" is on that same server, under the same root login. So the
     sandbox login opens the real index. I have reported it.
   - The API on port 3000 has four cases on it, for testing the sync job.

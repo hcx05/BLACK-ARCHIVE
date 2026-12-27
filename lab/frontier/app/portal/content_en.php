@@ -14,11 +14,11 @@ $DEPENDENT_INDEX = array(
           'status' => 'Case Closed - Deceased (medical, age 6)', 'image' => 'case_farrow.png',
           'transfer_ref' => 'SPINDLE-7-0087'),
     array('name' => 'Priya Anand', 'colony' => 'Eridanus II', 'case_ref' => 'OCPA-R4-12210',
-          'status' => 'Active - standard dependent case', 'image' => 'case_anand.png'),
+          'status' => 'Case Closed - Aged out of dependent status', 'image' => 'case_anand.png'),
     array('name' => 'Marcus Webb', 'colony' => 'Tribute', 'case_ref' => 'OCPA-R4-12551',
-          'status' => 'Active - standard dependent case', 'image' => 'case_webb.png'),
+          'status' => 'Case Closed - Aged out of dependent status', 'image' => 'case_webb.png'),
     array('name' => 'Dana Song', 'colony' => 'Coral', 'case_ref' => 'OCPA-R4-12608',
-          'status' => 'Active - standard dependent case', 'image' => 'case_song.png'),
+          'status' => 'Case Closed - Aged out of dependent status', 'image' => 'case_song.png'),
     array('name' => 'Theo Alvarez', 'colony' => 'Eridanus II', 'case_ref' => 'OCPA-R4-12439',
           'status' => 'Case Closed - Family relocated off-colony', 'image' => 'case_alvarez.png'),
     array('name' => 'Ines Halloran', 'colony' => 'Tribute', 'case_ref' => 'OCPA-R4-18204',
@@ -43,7 +43,7 @@ $DEPENDENT_INDEX = array(
           'status' => 'Case Closed - Family relocated off-colony', 'image' => 'case_pruitt.png'),
     array('name' => 'Sadia Rahman', 'colony' => 'Cascade', 'case_ref' => 'OCPA-R4-20077',
           'status' => 'Active - standard dependent case', 'image' => 'case_rahman.png'),
-    array('name' => 'Leif Andersson', 'colony' => 'Emerald Cove', 'case_ref' => 'OCPA-R4-18642',
+    array('name' => 'Leif Andersson', 'colony' => 'Talitsa', 'case_ref' => 'OCPA-R4-18642',
           'status' => 'Active - standard dependent case', 'image' => 'case_andersson.png'),
     array('name' => 'Noor Haddad', 'colony' => 'Sedra', 'case_ref' => 'OCPA-R4-20744',
           'status' => 'Active - standard dependent case', 'image' => 'case_haddad.png'),
@@ -53,7 +53,7 @@ $DEPENDENT_INDEX = array(
           'status' => 'Active - standard dependent case', 'image' => 'case_ellery.png'),
     array('name' => 'Emre Yildiz', 'colony' => 'Gao', 'case_ref' => 'OCPA-R4-17488',
           'status' => 'Active - address verification overdue', 'image' => 'case_yildiz.png'),
-    array('name' => 'Lucia Ferrante', 'colony' => 'Coral', 'case_ref' => 'OCPA-R4-21163',
+    array('name' => 'Lucia Ferrante', 'colony' => 'Cascade', 'case_ref' => 'OCPA-R4-21163',
           'status' => 'Active - standard dependent case', 'image' => 'case_ferrante.png'),
     array('name' => 'Daniel Achterberg', 'colony' => 'Tribute', 'case_ref' => 'OCPA-R4-16577',
           'status' => 'Case Closed - Aged out of dependent status', 'image' => 'case_achterberg.png'),
@@ -114,7 +114,7 @@ $NOTICES = array(
     array('date' => '2555-03-19', 'from' => 'press', 'ref' => 'PA-2555-012', 'for' => 'All staff', 'title' => 'Regional directors review first-quarter caseload',
           'photos' => array('council' => 'The council room on the top floor of Building 2 during the opening session, 18 March.'),
           'body' => array(
-              'Directors of the colonial regions met at Region 4 on 18 March for the first-quarter review. It was the first of these meetings held in Elysium City since 2551.',
+              'Directors of the colonial regions met at Region 4 on 18 March for the first-quarter review. It was the first of these meetings held in Port Calder since 2551.',
               'Region 4 reported a shorter wait for a first reply: nine working days on average, down from thirteen a year ago. Most of the difference comes from the interpreting desk, which has had two more colleagues since the autumn.',
               'The second-quarter review takes place on Tribute in June.',
           )),
@@ -173,7 +173,7 @@ $NOTICES = array(
     array('date' => '2555-03-10', 'from' => 'press', 'ref' => 'PA-2555-008', 'for' => 'All staff', 'title' => 'Field team completes address visits in the northern valley', 'featured' => true,
           'photos' => array('valley' => 'The upper valley. The last nine households on the route can only be reached on foot.', 'lake' => 'The lake settlement seen from the south shore, 5 March.'),
           'body' => array(
-              'A team of six from Case Services spent 4 to 7 March in the settlements north of Elysium City, where there has been no regular postal round since the autumn.',
+              'A team of six from Case Services spent 4 to 7 March in the settlements north of Port Calder, where there has been no regular postal round since the autumn.',
               'The team reached 84 of 91 households. Confirmed addresses were entered the same evening. The other seven will be visited in April.',
               'No case is closed or changed because nobody was at home.',
           )),
@@ -196,13 +196,25 @@ $NOTICES = array(
     array('date' => '2555-03-03', 'from' => 'press', 'ref' => 'PA-2555-007', 'for' => 'All staff', 'title' => 'Region 4 marks two years since the ceasefire', 'featured' => true,
           'photos' => array('parade' => 'The parade ground shortly before the minute\'s silence, 3 March.', 'mural' => 'The memorial wall on the upper terrace, where the wreath will stay until the end of the month.'),
           'body' => array(
-              'Staff of Region 4 joined the ceremony at the Elysium City parade ground on 3 March, two years after the ceasefire. About nine thousand people attended.',
+              'Staff of Region 4 joined the ceremony at the Port Calder parade ground on 3 March, two years after the ceasefire. About nine thousand people attended.',
               'A minute\'s silence was held at 1100. Offices in Buildings 2 to 4 were closed from 1000 to 1300; the Case Services line stayed open throughout.',
               'Two colleagues from Records laid the wreath for Region 4.',
+          )),
+    array('date' => '2555-02-28', 'from' => 'press', 'ref' => 'PA-2555-006', 'for' => 'All staff', 'title' => 'Spartan exhibition opens in May, guides wanted',
+          'body' => array(
+              '21 May is eight years since the SPARTAN program was made public. The Building 3 main hall will show one armor shell and twelve battlefield photographs for two weeks.',
+              'Visitors mostly ask guides who they are, where they come from and how old they were when they joined. The answer is "They are volunteers." Do not add to it, and there is no need to ask further up.',
+              'If you would like to be a guide, contact Human Resources, ext. 4610.',
           )),
     array('date' => '2555-02-27', 'from' => 'records', 'ref' => 'REC-2555-007', 'for' => 'Case Services, Records', 'title' => 'Adding documents to an existing case', 'pinned' => true,
           'body' => array(
               'Reminder: Case File Intake is the only channel for adding or amending documentation on an existing case. Records cannot act on paperwork received any other way.',
+          )),
+    array('date' => '2555-02-26', 'from' => 'records', 'ref' => 'REC-2555-006', 'for' => 'Case Services, duty desk', 'title' => 'Cases from colonies that no longer exist',
+          'body' => array(
+              'The colony in the index is the colony of origin, not the current address. These colonies no longer have an administration, and the entry stays as it is: Madrigal (since 2528), Eridanus II (since 2530), Emerald Cove (since 2542), Skopje (since 2547).',
+              'No medical files, physician registers or cemetery records were brought out. If someone asks for a medical file, for the physician who signed, or for a grave to be opened, reply that the originals no longer exist.',
+              'The resettlement office of each colony keeps in touch with its former residents.',
           )),
     array('date' => '2555-02-26', 'from' => 'press', 'ref' => 'PA-2555-005', 'for' => 'All staff', 'title' => 'Quarterly all-hands: parking, heating, terminals',
           'photos' => array('hall' => 'The main hall of Building 3 before the start, 25 February.'),
@@ -236,9 +248,9 @@ $NOTICES = array(
               'Case documents still travel by courier and may not be carried in hand luggage.',
           )),
     array('date' => '2555-02-12', 'from' => 'press', 'ref' => 'PA-2555-002', 'for' => 'All staff', 'title' => 'Green shuttle runs to the waterfront at weekends', 'featured' => true,
-          'photos' => array('city' => 'Elysium City and the ferry channel from the observation deck.'),
+          'photos' => array('city' => 'Port Calder and the ferry channel from the observation deck.'),
           'body' => array(
-              'Since 8 February the Green shuttle has continued from Elysium City centre to the waterfront on Saturdays and Sundays. The extra leg takes fourteen minutes.',
+              'Since 8 February the Green shuttle has continued from Port Calder centre to the waterfront on Saturdays and Sundays. The extra leg takes fourteen minutes.',
               'The stop is next to the ferry pier, below the observation deck. A staff badge is valid as a ticket.',
               'Weekday times are listed under Building Services.',
           )),
@@ -257,7 +269,7 @@ $CAMERAS = array(
 $SHUTTLES = array(
     array('line' => 'blue', 'route' => 'Blue', 'to' => 'Transit terminal', 'bay' => '1', 'every' => 20, 'offset' => 4, 'late' => 0),
     array('line' => 'blue', 'route' => 'Blue', 'to' => 'Lot C and Lot D', 'bay' => '2', 'every' => 15, 'offset' => 9, 'late' => 0),
-    array('line' => 'green', 'route' => 'Green', 'to' => 'Elysium City centre', 'bay' => '3', 'every' => 30, 'offset' => 12, 'late' => 6),
+    array('line' => 'green', 'route' => 'Green', 'to' => 'Port Calder centre', 'bay' => '3', 'every' => 30, 'offset' => 12, 'late' => 6),
     array('line' => 'grey', 'route' => 'Grey', 'to' => 'Spaceport, staff gate', 'bay' => '4', 'every' => 60, 'offset' => 41, 'late' => 0),
     array('line' => 'amber', 'route' => 'Amber', 'to' => 'Residential blocks 7 to 12', 'bay' => '1', 'every' => 45, 'offset' => 33, 'late' => 0),
 );
@@ -495,12 +507,13 @@ TEXT),
 $CASE_FILES = array(
     'OCPA-R4-11902' => array(array('Inquiry and reply', '2547-01-09', <<<'TEXT'
 RECEIVED 2547-01-08
-V. Dumont, Eridanus II Colonial Administration
+V. Dumont, Eridanus II Resettlement Office
 
-Following up for a resident on case OCPA-R4-11902. This office has been
-asked about this closed case for years. All we hold is the standard
-closure letter, and we have nothing else to give the resident. Please
-tell us who the right contact is if we are asked again.
+Following up for a former resident on case OCPA-R4-11902. She writes to
+you every year. All she wants is a card her child made while he was ill.
+She says she has never had an answer. Our files went with the colony and
+we only have the closure letter. Is the card still there, or who would
+know?
 
 
 REPLY 2547-01-09
@@ -511,11 +524,12 @@ this office has nothing further to add.
 TEXT)),
     'OCPA-R4-11944' => array(array('Inquiry and reply', '2547-01-15', <<<'TEXT'
 RECEIVED 2547-01-14
-J. Brandt, Madrigal Colonial Administration
+J. Brandt, Madrigal Resettlement Office
 
-Writing again about case OCPA-R4-11944. The family wrote to us last
-month with the same question as before: which doctor examined her. There
-is no answer in our files, so we are passing it on to you.
+Writing again about case OCPA-R4-11944. The family wrote last month. They
+ask what her father always asked: which doctor came to the house, and why
+she drew a house with her right hand that day. She was left-handed all
+her life. The colony is gone and we cannot check, so we are passing it on.
 
 
 REPLY 2547-01-15
@@ -532,8 +546,9 @@ $HANDOVER = array(
           'text' => array(
               'Dominic Farrow, Eli Okafor, Talia Wren. All three died of illness at six, all closed thirty-eight years ago. Records put that notice out again this morning: refer every question to them, and no tickets.',
               'It comes round every year. I have asked why these three and nobody could tell me. I put all three on the followed list. See for yourself.',
+              'I also looked up where they came from. Skopje, Eridanus II, Madrigal. None of the three is there any more. No medical files, no doctors, no graves. The paper we have here is all that is left of these children.',
           ),
-          'links' => array('Dominic Farrow' => '?page=search&case=OCPA-R4-11887', 'Eli Okafor' => '?page=search&case=OCPA-R4-11902', 'Talia Wren' => '?page=search&case=OCPA-R4-11944', 'Notice REC-2555-012' => '?page=notices&n=REC-2555-012')),
+          'links' => array('Dominic Farrow' => '?page=search&case=OCPA-R4-11887', 'Eli Okafor' => '?page=search&case=OCPA-R4-11902', 'Talia Wren' => '?page=search&case=OCPA-R4-11944', 'Notice REC-2555-012' => '?page=notices&n=REC-2555-012', 'Notice REC-2555-006' => '?page=notices&n=REC-2555-006')),
     array('icon' => 'user-round-pen', 'title' => 'Clara Nilsen: guardian change form is in', 'text' => array('Received yesterday at 16:10, not checked yet.'),
           'links' => array('Clara Nilsen' => '?page=search&case=OCPA-R4-17730')),
 );
@@ -689,7 +704,7 @@ $STR = array(
     'good_morning' => 'Good morning',
     'good_afternoon' => 'Good afternoon',
     'good_evening' => 'Good evening',
-    'weather' => 'Elysium City, 4 °C, snow after 1700',
+    'weather' => 'Port Calder, 4 °C, snow after 1700',
     'q_index' => 'Search the index',
     'q_ticket' => 'New ticket',
     'q_shuttles' => 'Shuttle times',

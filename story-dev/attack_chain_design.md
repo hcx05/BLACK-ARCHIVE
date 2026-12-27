@@ -251,7 +251,7 @@ SELECT * FROM service_accounts;
 `service_accounts` 共 **5 筆**，後三筆是純填充死線索。**第二十二輪硬化重點**：CAIRN Fileshare 這一筆的密碼欄現在存的是 archive passdb 的 **NT hash**（`094a…`），不是明文（備註寫「稽核後 plaintext 不再留在這裡，crack 它、或 pass-the-hash——legacy SMBv1 的 NTLM 認證還開著」）。要拿到可用的 SMB 密碼，得 `hashcat -m 1000 rockyou` 破出 `microfilm`，或直接拿 NT hash 做 pass-the-hash（見 4.2）。這組密碼**跟 webmail（`B2-4301-70122611`）、RELAY SSH（`Ldgr-Duty#4471`）都不一樣**——各主機一組，不再是「同一組密碼到處重複用」。Gateway Maintenance SSH 那筆是 `backup / bkp_9Vq2-Lr7Tz`（第二十二輪也從 `backup/backup` 改掉），明文，是獨立的次要 SSH 路徑。**這張表不給 CAIRN Records Terminal 的帳密**——那組要在下一步的 `sync.conf` 找。（第十三輪移除了原本的「CAIRN Cache」Redis 一筆。）
 
 ```sql
-SELECT * FROM dependent_case_index;   -- 背景資料，共 28 筆：Act I 公開搜尋能查到的 25 筆全部都在這裡，
+SELECT * FROM dependent_case_index;   -- 背景資料，共 31 筆：Act I 公開搜尋能查到的 25 筆全部都在這裡，
                                        -- 加上 3 筆只存在 DB 裡的（Samuel Voight 帶異常模式；
                                        -- Nadia Oyelaran / Kenji Park 純填充，無 transfer_ref）
 SELECT * FROM system_migration_log ORDER BY entry_date;
@@ -353,17 +353,17 @@ proxychains4 smbclient //cairn.internal/backups -U sysadmin%microfilm \
       get kade_m_separation_summary.txt; get castel_m_leave_record_2517.txt; get foia_review_2553.txt"
 ```
 - `kade_m_separation_summary.txt` / `castel_m_leave_record_2517.txt` — 純填充人事資料，時間點跟兩人既有的角色設定對得上（Castel 的假剛好接在 2517 年徵召期之後），但不需要新台詞就有效果。
-- `foia_review_2553.txt` — **帶線索，Naomi Okafor optional evidence chain 的延伸**。2553 年 N. Okafor 本人（Eli 的監護人身份）曾經走正規管道申請調閱 Eli 的完整案件資料，被 Compliance 官員 S. Andrade 引用 Disposition Order 2547-014 駁回；備註裡 Compliance 官員自己也注意到「這個名字跟 2547 年那個臨時協助遷移的人員同名」但判定無關——這解釋了 LONGSHORE 為什麼最後選擇找玩家這種非正規管道（她已經試過正規申請，行不通），也是系統內部「差一點自己就發現了」的呼應。
+- `foia_review_2553.txt` — **帶線索，Nneka Okafor optional evidence chain 的延伸**。2553 年 N. Okafor 本人（Eli 的監護人身份）曾經走正規管道申請調閱 Eli 的完整案件資料，被 Compliance 官員 S. Andrade 引用 Disposition Order 2547-014 駁回；備註裡 Compliance 官員自己也注意到「這個名字跟 2547 年那個臨時協助遷移的人員同名」但判定無關——這解釋了 LONGSHORE 為什麼最後選擇找玩家這種非正規管道（她已經試過正規申請，行不通），也是系統內部「差一點自己就發現了」的呼應。
 - `casualty_log_partial.txt` — 四筆 augmentation 結果（死亡/殘障/現役），**這一輪拿掉了姓名跟 Spartan 編號，只留 case_ref**——玩家要自己用 Act I/II 已經記下的 case_ref↔姓名對照表，才能認出這四筆分別是誰。第一次把 Act I/II 的案件跟「augmentation」這個詞連起來，但不會直接告訴玩家「誰」發生了什麼，見下方 4.2c。
 - `training_roster_fragment.txt` — **只給訓練代號 + 殖民地 + 年齡，不給姓名**，見 4.5 節。
-- `dependent_notification_fragment.txt` — 一份不該留在這個分享的次要送達紀錄殘存片段，指出 Eli Okafor 的通知送達對象是「Naomi Okafor, parent/guardian of record」——這是 LONGSHORE = Naomi Okafor 這條 optional evidence chain 的其中一環，見 `truth-map.md`。
-- `n.okafor_badge_photo.jpg` — 一張員工識別證照片，跟 relay `system_migration_log` 裡「Processed by: N. Okafor, Colonial Records Clerk」那筆紀錄對得上，也剛好跟同一個分享夾裡 `dependent_notification_fragment.txt` 提到的監護人同名同姓。純粹是「這張照片剛好也在這個備份資料夾裡」的巧合擺放，沒有任何文字說明特別指出兩者是同一人——玩家自己要注意到名字重複。這是刻意加強 Naomi Okafor 身份線索真實感的素材，不是必經節點。
+- `dependent_notification_fragment.txt` — 一份不該留在這個分享的次要送達紀錄殘存片段，指出 Eli Okafor 的通知送達對象是「Nneka Okafor, parent/guardian of record」——這是 LONGSHORE = Nneka Okafor 這條 optional evidence chain 的其中一環，見 `truth-map.md`。
+- `n.okafor_badge_photo.jpg` — 一張員工識別證照片，跟 relay `system_migration_log` 裡「Processed by: N. Okafor, Colonial Records Clerk」那筆紀錄對得上，也剛好跟同一個分享夾裡 `dependent_notification_fragment.txt` 提到的監護人同名同姓。純粹是「這張照片剛好也在這個備份資料夾裡」的巧合擺放，沒有任何文字說明特別指出兩者是同一人——玩家自己要注意到名字重複。這是刻意加強 Nneka Okafor 身份線索真實感的素材，不是必經節點。
 - `old_budget_q3_2546.txt` — 純填充，一份過季的預算摘要，跟劇情完全無關，放著只是因為「備份資料夾裡通常什麼都有」。
 
-**為什麼「LONGSHORE = Naomi Okafor」是合理的推論，不只是同名的巧合**：這條線完全是 optional evidence chain（不影響主線攻擊鏈，玩家不需要找到它也能過關），但既然遊戲把它放進去當作一條可選的推理節點，這裡的邏輯也要站得住腳：
-- **正面證據，三個獨立來源疊在同一個人身上**：(1) relay `system_migration_log` 的「N. Okafor, Colonial Records Clerk」在 2547 年處理的**正好是**包含 Eli 案件在內的那批 Eridanus II/Madrigal 重新索引作業；(2) `dependent_notification_fragment.txt` 顯示 Eli 案件的**登記監護人全名**是「Naomi Okafor」；(3) `foia_review_2553.txt` 顯示 2553 年提出申請的 N. Okafor，申請的對象**正好又是**同一筆 Eli 的案件。三個文件各自獨立存在（不同年份、不同系統、不同目的），但全部指向同一個案件編號，而且姓氏+職務／姓名的組合完全對得上——如果是三個互不相關的人，代表巧合疊了三層：一個無關的記錄員恰好處理到 Eli 的案子、一個無關的申請人恰好用同一個案件編號申請、監護人姓名又恰好跟前面兩者同名。單一解釋（三份文件講的是同一個人）需要的巧合遠比三個無關的人疊在一起少，這是最基本的證據權重判斷，不是「感覺對得上」。
+**為什麼「LONGSHORE = Nneka Okafor」是合理的推論，不只是同名的巧合**：這條線完全是 optional evidence chain（不影響主線攻擊鏈，玩家不需要找到它也能過關），但既然遊戲把它放進去當作一條可選的推理節點，這裡的邏輯也要站得住腳：
+- **正面證據，三個獨立來源疊在同一個人身上**：(1) relay `system_migration_log` 的「N. Okafor, Colonial Records Clerk」在 2547 年處理的**正好是**包含 Eli 案件在內的那批 Eridanus II/Madrigal 重新索引作業；(2) `dependent_notification_fragment.txt` 顯示 Eli 案件的**登記監護人全名**是「Nneka Okafor」；(3) `foia_review_2553.txt` 顯示 2553 年提出申請的 N. Okafor，申請的對象**正好又是**同一筆 Eli 的案件。三個文件各自獨立存在（不同年份、不同系統、不同目的），但全部指向同一個案件編號，而且姓氏+職務／姓名的組合完全對得上——如果是三個互不相關的人，代表巧合疊了三層：一個無關的記錄員恰好處理到 Eli 的案子、一個無關的申請人恰好用同一個案件編號申請、監護人姓名又恰好跟前面兩者同名。單一解釋（三份文件講的是同一個人）需要的巧合遠比三個無關的人疊在一起少，這是最基本的證據權重判斷，不是「感覺對得上」。
 - **為什麼「官方自己都說無關了」不能當作反證**：`foia_review_2553.txt` 裡 Compliance 官員 S. Andrade 的判定依據寫的是「per personnel records on file」——這是對照**人事系統**查有沒有正式登記的親屬關係，而監護人資格登記在**被扶養人案件系統**裡，兩套系統本來就不會自動互相參照（除非有人手動去查）。官員的「無關」判定是一次淺層的資料庫比對沒找到自動關聯，不是真的去比對過這兩個系統各自記載的實際內容——玩家手上同時握有這兩套系統各自的內容（案件系統的監護人姓名 + 人事/流程紀錄的記錄員姓名），官員沒有這個條件同時看到兩邊。
-- **這條線本身也誠實承認自己的極限**：`truth-map.md` 明講這是「不強制玩家發現」的身分揭露，遊戲從頭到尾不會用文字直接說「LONGSHORE 就是 Naomi Okafor」——因為就算證據權重上合理，這終究是循環佐證出來的推論而非鐵證（例如：真的存在極端巧合的可能性沒有被邏輯排除，只是機率極低）。這正是本節點該有的分寸：證據夠強，足以讓玩家自己下判斷，但遊戲不會替玩家把這個推論包裝成不容置疑的事實。
+- **這條線本身也誠實承認自己的極限**：`truth-map.md` 明講這是「不強制玩家發現」的身分揭露，遊戲從頭到尾不會用文字直接說「LONGSHORE 就是 Nneka Okafor」——因為就算證據權重上合理，這終究是循環佐證出來的推論而非鐵證（例如：真的存在極端巧合的可能性沒有被邏輯排除，只是機率極低）。這正是本節點該有的分寸：證據夠強，足以讓玩家自己下判斷，但遊戲不會替玩家把這個推論包裝成不容置疑的事實。
 
 ### 4.2c 【推理節點 0-archive】案件結果要跨兩個分享、兩輪資料比對才拼得出來
 
@@ -495,4 +495,4 @@ cat /root/cairn_disposition_review.txt
 
 ## 附錄 C：完整時間軸 / 真相
 
-遊戲現在時間點：**2555 年**。見 `timeline.md`、`truth-map.md`。簡述：SPARTAN-II 代號 2511 年起就在 Section III 內部使用，從一開始核心就是鎖定殖民地兒童、篩選累積出 150 名候選人 → 2516 年殖民地叛亂風險推估是對已在跑的計畫做內部再確認，不是起點 → 2517 年正式 Candidate Acquisition Directive 發出，從 150 人裡選出 75 人（候選人徵召時約 6 歲）→ 用 flash-clone 掩蓋兒童失蹤（當地醫師簽署死亡證明，Castel 在 ONI 端事後審核）→ Reach 訓練（Chief Mendez 主持，CPO Kade 是麾下訓練幹部之一）+ 2525 年 augmentation（死傷不一，Farrow 的結局有三份互相矛盾的來源，永遠不解答）→ 這批人至少從 2547 年起就已經是公開的英雄形象（UNSC 拿來做宣傳），2552 年戰爭結束後只是形象更普及，起源持續保密 → 2547 年舊系統 SPINDLE 退役，資料分流進 LEDGER（一般）與待轉移的 CAIRN staging mirror（機密），Petrov 正式授權整批資料「保留但不公開」，**同一時間他私自把 Farrow/07-B 的低溫懸置單位保管狀態改成「繼續、無需處理」，未經授權跳過了本該觸發的正式審查——這是遊戲真正的終局答案，不是 SPARTAN-II 本身** → LONGSHORE（Naomi Okafor）恰好在同一批 migration 中處理鄰近案件時意外發現 Eli 的異常，又找到一份顯示 Farrow 案在結案數十年後被重新處理過的 index 殘存片段，花約 8 年查證後於 2555 年聯絡玩家，要求玩家查出「誰動了 Farrow 的檔案、為什麼」。
+遊戲現在時間點：**2555 年**。見 `timeline.md`、`truth-map.md`。簡述：SPARTAN-II 代號 2511 年起就在 Section III 內部使用，從一開始核心就是鎖定殖民地兒童、篩選累積出 150 名候選人 → 2516 年殖民地叛亂風險推估是對已在跑的計畫做內部再確認，不是起點 → 2517 年正式 Candidate Acquisition Directive 發出，從 150 人裡選出 75 人（候選人徵召時約 6 歲）→ 用 flash-clone 掩蓋兒童失蹤（當地醫師簽署死亡證明，Castel 在 ONI 端事後審核）→ Reach 訓練（Chief Mendez 主持，CPO Kade 是麾下訓練幹部之一）+ 2525 年 augmentation（死傷不一，Farrow 的結局有三份互相矛盾的來源，永遠不解答）→ 這批人至少從 2547 年起就已經是公開的英雄形象（UNSC 拿來做宣傳），2552 年戰爭結束後只是形象更普及，起源持續保密 → 2547 年舊系統 SPINDLE 退役，資料分流進 LEDGER（一般）與待轉移的 CAIRN staging mirror（機密），Petrov 正式授權整批資料「保留但不公開」，**同一時間他私自把 Farrow/07-B 的低溫懸置單位保管狀態改成「繼續、無需處理」，未經授權跳過了本該觸發的正式審查——這是遊戲真正的終局答案，不是 SPARTAN-II 本身** → LONGSHORE（Nneka Okafor）恰好在同一批 migration 中處理鄰近案件時意外發現 Eli 的異常，又找到一份顯示 Farrow 案在結案數十年後被重新處理過的 index 殘存片段，花約 8 年查證後於 2555 年聯絡玩家，要求玩家查出「誰動了 Farrow 的檔案、為什麼」。

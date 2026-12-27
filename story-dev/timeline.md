@@ -11,11 +11,11 @@
 - **2517 之後（訓練期）**：候選人被送往 Reach，交由 Chief Mendez 主持的訓練體系。CPO Kade 是 Mendez 麾下的訓練幹部之一，負責名單裡一小群候選人，不是整個梯隊（CAIRN record 104 回顧視角）。
 - **2525：augmentation 階段**（候選人約 14 歲，貼近 canon 時間點）。Eli Okafor augmentation 失敗死亡；Talia Wren、Samuel Voight augmentation 成功並進入現役，分別編號 Spartan-108、Spartan-128（原創編號，避開 Cal-141、Edgar-150 等既有正史角色，見 `characters.md`）；Dominic Farrow 的結果**有爭議**——官方 casualty log 記為「augmentation 失敗、永久殘障、除役」，但 Kade 的備忘錄聲稱他親眼看到 Farrow 死亡，另外還有一份 2525 年的「07-B 低溫恢復艙轉移授權」（CAIRN record 106）記載他當時被判定「臨床上無法存活」而轉入低溫懸置、後續無追蹤記錄。三份來源互相不完全一致，遊戲**刻意不解答**哪一份才是真的。
 - **人類—星盟戰爭**：SPARTAN-II 至少從 2547 年起就已經是公開的存在，UNSC 拿他們的戰績做士氣宣傳跟招募素材；2552 年主要戰事結束、2553 年起 UNSC 進入戰後重建期後，這個英雄形象只是變得更普及，不是這時候才第一次公開。起源仍列機密。
-- **約 2547（SPINDLE 退役／migration 前後）**：LONGSHORE（真實身分 Naomi Okafor，殖民地 records clerk）在協助處理 SPINDLE 系統退役的資料遷移作業時，意外看到 Eli 的舊 case 被重新索引，且帶有一個不應存在的 `transfer_ref`。她沒有辦法直接存取限閱系統，但利用自己的 records 工作權限，花了數年時間安靜地用同樣的 pattern 交叉搜尋，才逐步找到 Wren、Farrow 的案例（Voight 的案例她並未查到，這也是為什麼 LONGSHORE 一開始只給玩家三個名字，不是四個）。
+- **約 2547（SPINDLE 退役／migration 前後）**：LONGSHORE（真實身分 Nneka Okafor，殖民地 records clerk）在協助處理 SPINDLE 系統退役的資料遷移作業時，意外看到 Eli 的舊 case 被重新索引，且帶有一個不應存在的 `transfer_ref`。她沒有辦法直接存取限閱系統，但利用自己的 records 工作權限，花了數年時間安靜地用同樣的 pattern 交叉搜尋，才逐步找到 Wren、Farrow 的案例（Voight 的案例她並未查到，這也是為什麼 LONGSHORE 一開始只給玩家三個名字，不是四個）。
 - **2547-02-11**：SPINDLE 系統正式退役，案件資料遷移至 LEDGER（一般案件）與 CAIRN（機密/歷史資料，此節點實際上是待轉移的 staging mirror，正式除役排程後來沒有真的執行完），Cmdr. Petrov 授權 Disposition Order 2547-014（relay `system_migration_log` / archive CAIRN record 101）。
-- **2547-02-11（同一天）**：SPINDLE 除役的標準檔案檢查把 07-B（Farrow）的低溫懸置單位列入「繼續保管或最終處置」審查清單。Cmdr. Petrov 在正式審查觸發前，私自把該案的保管狀態改成「繼續、無需處理」，跳過審查——這是玩家在 Act I/II 看到的 Farrow transfer_ref 異常「在 2547 年被重新處理過」的真正原因，也是 root 文件揭露的具體事件（見 `truth-map.md` 第 9 點）。這個動作本身沒有任何正式授權文書（root 審查表的授權編號空白），但 CAIRN 的系統存取紀錄剛好留下一筆技術性的 audit trail（`cairn_access_log_extract.txt`：`i.petrov CUSTODY_STATUS_SET 07-B`）——這不是一份正式決策紀錄，只是系統照樣記錄了「誰、什麼時候、動了哪個保管狀態欄位」，沒有解釋原因。同一天，records clerk N. Okafor（真實身分 Naomi Okafor，Eli 的母親）在處理同一批 migration 的 Eridanus II／Madrigal 案件重新索引時，意外看到 Eli 的舊 case 也帶有類似的異常 transfer_ref。
+- **2547-02-11（同一天）**：SPINDLE 除役的標準檔案檢查把 07-B（Farrow）的低溫懸置單位列入「繼續保管或最終處置」審查清單。Cmdr. Petrov 在正式審查觸發前，私自把該案的保管狀態改成「繼續、無需處理」，跳過審查——這是玩家在 Act I/II 看到的 Farrow transfer_ref 異常「在 2547 年被重新處理過」的真正原因，也是 root 文件揭露的具體事件（見 `truth-map.md` 第 9 點）。這個動作本身沒有任何正式授權文書（root 審查表的授權編號空白），但 CAIRN 的系統存取紀錄剛好留下一筆技術性的 audit trail（`cairn_access_log_extract.txt`：`i.petrov CUSTODY_STATUS_SET 07-B`）——這不是一份正式決策紀錄，只是系統照樣記錄了「誰、什麼時候、動了哪個保管狀態欄位」，沒有解釋原因。同一天，records clerk N. Okafor（真實身分 Nneka Okafor，Eli 的母親）在處理同一批 migration 的 Eridanus II／Madrigal 案件重新索引時，意外看到 Eli 的舊 case 也帶有類似的異常 transfer_ref。
 - **2547-02-14**：內部提醒禁止將 SPINDLE transfer reference 與現行 dependent status 交叉比對（relay migration log 第三筆）。
-- **2555（現在／玩家行動時間點）**：Naomi 花了約 8 年謹慎累積出三個案例、確認系統性 pattern 後，終於透過 LONGSHORE 這個代號聯絡玩家，提供這批看似普通的兒童死亡紀錄，聲稱其中至少幾筆是假的。她沒有提到自己是誰、也沒有提到 Eli 是她兒子。
+- **2555（現在／玩家行動時間點）**：Nneka 花了約 8 年謹慎累積出三個案例、確認系統性 pattern 後，終於透過 LONGSHORE 這個代號聯絡玩家，提供這批看似普通的兒童死亡紀錄，聲稱其中至少幾筆是假的。她沒有提到自己是誰、也沒有提到 Eli 是她兒子。
 
 ## 玩家實際會遇到的順序（技術面，非強制線性，但架構上大致如此）
 1. FRONTIER：首頁交接直接指向三筆案件；案件頁的附件缺頁給出進主機的理由；上傳頁不在側欄，由工單 SUP-3306 指出、只有 `.phar` 繞得過副檔名黑名單拿到 webshell；用 webshell 讀出 webmail 原始碼裡的無鹽 MD5 digest，配合從公開網站推出的登入卡格式，破出 webmail 密碼（`sysadmin/B2-4301-70122611`）；webmail 收件匣再洩漏通往 RELAY 的線索（含一個過期/錯誤的帳密紅鯡魚，真正可行的 RELAY SSH 密碼是 SYS-4419 那封信給的 `Ldgr-Duty#4471`——各主機密碼已不再重用，webmail／SSH／SMB 各一組）。
@@ -28,9 +28,23 @@
 - **2517-12-02、12-29**：R. Wren 兩次要求驗屍，回覆 C-1。
 - **2518-01-09**：10733、11887、11902、11944 四箱物品同日送達物品保管室，已封箱。
 - **2518-01-22 至 2531-08-14**：Ilse Farrow 四封信，第二封起的日期都是 Dominic 的生日。
-- **2518 至 2546，每年 3 月 2 日**：Naomi Okafor 來信，都是 Eli 的生日。2547 年 2 月她看到 `transfer_ref` 之後不再寫。
+- **2528／2530／2547**：Madrigal、Eridanus II、Skopje 先後失陷。寄往當地的回信，Wren 從 2530 年、Okafor 從 2531 年起全數退回。
+- **2518 至 2546，每年 3 月 2 日**：Nneka Okafor 來信，都是 Eli 的生日。2547 年 2 月她看到 `transfer_ref` 之後不再寫。
 - **2538-10-07**：L. Wren 接替過世的父親繼續來信；最後一封 2546-12-03 經 Madrigal 殖民地行政轉來，對應 2547-01-14 J. Brandt 的信。
 - **2547-02-06**：D. Halvorsen 搬遷前清點 2 號櫃。
+
+## 審查與第三個座位（第三十八輪）
+
+- **2515-10-02**：Dominic 左前臂縫九針，經手人 M. Tesfaye。
+- **2517-12-06 至 12-27**：Skopje 衛生所夜班紀錄。2518-02-05 抄本寄到第四區，後來轉到 Castel 手上。
+- **2525-04-30**：強化計畫退料單。懸置單位多一具，復健床位少一張。
+- **2529-01**：Spartan-108 申請查閱 Madrigal 罹難者名單，駁回。
+- **2531-04-11**：Achebe 最後一次借閱 07-B 強化艙報告。
+- **2540-11-02**：Kade 把備忘錄附進訓練檔案。
+- **2547-02-10 17:40**：N. Okafor 完成 R-05 批次（含 Skopje 結案案件）。
+- **2547-02-10 23:00**：CR-2547-0031 開立，三份通知排定隔天 12:00 寄出。
+- **2547-02-11 10:03、10:11、10:19**：Petrov 看 106、看審閱人名單、改狀態；通知撤回。
+- **2547-05-21**：SPARTAN 計畫對外公開（官方日期）。
 
 ## 三筆附件（第三十六輪）
 
