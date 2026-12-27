@@ -227,15 +227,15 @@ void main(){
 
   function crack(force){ return {at: rand(0.05, 0.8), span: rand(0.08, 0.3), creep: rand(-0.02, 0.008), force: force}; }
   function later(){
-    // long quiet stretches; the sync slips about twice a minute, snow about as often
+    // long quiet stretches; the sync slips about twice a minute, snow comes a fifth as often
     setTimeout(function(){
       if (document.hidden) return later();
       var side = Math.random() < 0.5 ? -1 : 1;
-      if (Math.random() < 0.5) lose({snow: 0.05, lasts: rand(600, 1050), rise: 70, fall: 260, bend: side * 0.05, lean: side, slant: side,
+      if (Math.random() < 5 / 6) lose({snow: 0.05, lasts: rand(600, 1050), rise: 70, fall: 260, bend: side * 0.05, lean: side, slant: side,
                                      breaks: Math.random() < 0.4 ? [crack(1), crack(0.7)] : [crack(1)], slips: Math.random() < 0.35});
       else lose({snow: rand(0.86, 0.97), lasts: rand(1500, 2600), rise: 260, fall: 520, bend: side * 0.04, lean: side * 0.5, slant: side * 0.5,
                  breaks: [crack(0.6)], slips: Math.random() < 0.5});
-    }, rand(8000, 18000));
+    }, rand(14000, 32000));
   }
   later();
 })();
