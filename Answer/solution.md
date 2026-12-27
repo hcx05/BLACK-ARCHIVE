@@ -141,10 +141,20 @@ relay 沒有映射任何 host port，但跟 frontier 在同一個 dmz 網段（1
 
 ## 三、RELAY
 
+### 登入後先看 `~/duty_log.txt`
+
+登入畫面就指向這份值班日誌。它給出這台要做的每件事的理由：
+
+- 前一晚 Records 打電話問有沒有人查過 `OCPA-R4-10733`。信箱裡的第四個編號，現在仍有人在盯。
+- 案件索引、遷移紀錄、來信登記簿都在本機的 MariaDB；API 只放四筆測試用，而且 Records 特別要求別放 10733。所以要查 10733，就查資料庫。
+- sandbox 與正式索引同一台伺服器、同一組 root。所以信箱那封「LEDGER sandbox」給的帳密可以用。
+- 同步設定在 `/etc/ledger/`，連帳密也寫在裡面。
+- 卷宗的其他內容送去 CAIRN，而且只有這台連得到。所以下一站是 CAIRN，要從這台轉過去。
+
 ### 4. LEDGER API
 
 ```bash
-curl http://127.0.0.1:3000/api/cases          # 只回摘要：id/name/colony（系統帳號只回 id/type）
+curl http://127.0.0.1:3000/api/cases          # 只回摘要，並註明這裡只有四筆、完整索引在資料庫
 curl http://127.0.0.1:3000/api/cases/1        # 完整紀錄：Eli Okafor，transfer_ref SPINDLE-7-0119
 curl http://127.0.0.1:3000/api/cases/2        # Talia Wren，SPINDLE-7-0142
 curl http://127.0.0.1:3000/api/cases/3        # Dominic Farrow，SPINDLE-7-0087
@@ -162,8 +172,8 @@ mariadb -h relay.internal -u root -p'S3cretDB!2024' --skip-ssl ledger
 ```
 
 **兩個容易打錯的地方**：
-- 主機要寫 `relay.internal`（或這台的 IP）。省略 `-h`、`localhost`、`127.0.0.1` 都會被當成 `root@localhost`，那個帳號不吃這組密碼（`ERROR 1698 Access denied`）；密碼是設在 `root@'%'` 上的。
-- 遠端連線預設會被要求 TLS（`ERROR 2026 ... SSL is required`），要加 `--skip-ssl`。
+- 在 RELAY 上直接 `mariadb -u root -p'S3cretDB!2024' ledger` 即可；`localhost`、`127.0.0.1`、`relay.internal` 都接受這組密碼。
+- 從攻擊機用新版 client 連線時，可能出現 `ERROR 2026 ... SSL is required`，加 `--skip-ssl`。
 
 ```sql
 SELECT * FROM service_accounts;
@@ -383,6 +393,14 @@ proxychains4 curl -b cairn_cookies.txt -X POST cairn.internal:8080/records/106 \
 **為什麼這三份來源沒有辦法互相裁決**：三份都是各自領域裡合理、可信的一手來源——官方 casualty log 是制度性紀錄（沒有明顯造假動機，但制度性紀錄本來就可能因行政便宜行事而失真）；Kade 是在場目擊者，事後多年才寫、明確標註「反正沒人會看」，沒有明顯說謊動機，但記憶跟情感投射本身不是絕對可靠的證據；低溫轉移授權是同批次的醫療行政文件，時間點吻合，但它自己都承認「recovery team 選擇直接進入懸置，未記錄正式的現場判定結果」——連它自己都不是一份完整、經過正式判定的紀錄。**三者互相牴觸，但沒有任何一份能被另外兩份證偽，也套不上多數決**（三份各說各話，不是兩份一致、一份不同）。
 
 root 審查表把相關的檔案列成附件 A、B、C，Petrov 在背面只寫他三份都看過、又分開歸回原處，**沒有寫內容，也沒有寫哪一份是真的**。這不是遊戲偷懶不給答案——是誠實反映「有些事在現有證據下就是查不出來」。**這裡沒有正確答案，接受它本來就沒有乾淨答案，就是正確的結論。**
+
+### 12b. 登入後：為什麼還要 root
+
+1. 106 附條說 07-B 的監測資料由這台每晚備份，還原金鑰在分享區。所以用金鑰登入，是為了看監測資料。
+2. `/var/backups/cairn/07-B/07-B_monitor.log`：設備正常，但對象頻道從 2525 年起就沒有接線。它不能證明生，也不能證明死。最後一行說保管狀態是 2547-02-11 10:19 人工設定的，見 `CR-2547-0031`；時間與存取紀錄節錄裡 `i.petrov` 那一筆相同。
+3. `~/vault_notes.txt`：`CR-2547-0031` 沒有結案，不能歸檔，正本在 `root` 的家目錄，這個帳號打不開。
+
+所以是「需要那張審查表 → 它只在 root 的家目錄 → 需要 root」。同一份備註也說每晚的快照用 sudo 執行，所以先看 `sudo -l`。
 
 ### 13. 本機提權（sudo tar 萬用字元注入，GTFOBins）
 

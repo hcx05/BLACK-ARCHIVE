@@ -99,6 +99,19 @@ RUN mkdir -p /var/backups/cairn \
     && chmod 440 /etc/sudoers.d/cairn-export \
     && visudo -cf /etc/sudoers.d/cairn-export
 
+# What the restore login sees first, and the nightly monitor copy that
+# record 106 mentions.
+COPY home/ /opt/home-en/
+COPY home-zh/ /opt/home-zh/
+COPY monitor/ /opt/monitor-en/
+COPY monitor-zh/ /opt/monitor-zh/
+RUN rm -f /etc/update-motd.d/* /etc/legal \
+    && install -m 644 /opt/home-${LANG}/motd /etc/motd \
+    && install -o sysadmin -g sysadmin -m 644 /opt/home-${LANG}/vault_notes.txt /home/sysadmin/vault_notes.txt \
+    && install -d -m 755 /var/backups/cairn/07-B \
+    && install -m 644 /opt/monitor-${LANG}/07-B_monitor.log /var/backups/cairn/07-B/ \
+    && rm -rf /opt/home-en /opt/home-zh /opt/monitor-en /opt/monitor-zh
+
 COPY config/supervisord.conf /etc/supervisor/conf.d/archive.conf
 RUN chown root:root /etc/supervisor/conf.d/archive.conf && chmod 644 /etc/supervisor/conf.d/archive.conf
 

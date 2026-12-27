@@ -14,7 +14,8 @@ module.exports = {
          internal_notes: "Automated nightly sync between LEDGER case index and CAIRN long-term archive. Do not disable - legal hold pending." },
   },
   str: {
-    case_not_found: "Case not found",
+    case_not_found: "Not on this interface. Look the case up in the ledger database, table dependent_case_index.",
+    index_note: "This interface carries four cases, for testing the sync job. The full case index is in the ledger database, table dependent_case_index.",
     api_name: "LEDGER Case Index API",
   },
 };

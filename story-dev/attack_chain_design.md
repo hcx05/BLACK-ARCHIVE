@@ -191,6 +191,8 @@ curl -c cookie.txt -X POST http://TARGET:8025/login --data "user=sysadmin&pass=B
 
 ## 3. ACT II — RELAY（dmz: 172.20.1.12 / internal: 10.10.0.12，無 host port）
 
+> 第三十七輪起，登入後先看到 `~/duty_log.txt`，下面每一步的理由都在裡面。資料庫從 `localhost` 也能用同一組密碼登入，API 會註明自己不完整，中文版的資料庫內容是中文。以下若有不同，以此為準。
+
 ### 設計意圖
 玩家第一次意識到「這不只是資料錯誤，是被刻意搬走的資料」。ONI Section III / Cmdr. Petrov 第一次出現。同時這裡也是「先攻破 frontier 才能碰到 relay」這個 pivot 動作真正發生的地方——relay 完全不對外開 port，SSH 只能從已經在 dmz 網段裡的機器（也就是 frontier）連進去。
 
@@ -284,6 +286,8 @@ RELAY 沒有本機 root 提權（第十三輪移除了原本的 SUID `spindle-le
 ---
 
 ## 4. ACT III — ARCHIVE（internal: 10.10.0.15 / cairn.internal，無任何 host port）
+
+> 第三十七輪起，SSH 登入後有 `~/vault_notes.txt` 與 `/var/backups/cairn/07-B/07-B_monitor.log`，兩者說明為什麼需要 root。以下若有不同，以此為準。
 
 ### 設計意圖
 真相的核心層。SPARTAN-II 名稱、flash-clone、augmentation、Halsey 書信片段都在這裡——這是一個重大世界觀 reveal，**但不是遊戲的最終答案**。玩家必須自己從好幾份不同來源拼出全貌，沒有單一「THE_TRUTH.txt」，而且拼出 SPARTAN-II 之後應該立刻意識到：這仍然沒有回答 LONGSHORE 開場真正問的問題——誰在 2547 年重新碰過 Farrow 的案件、為什麼。

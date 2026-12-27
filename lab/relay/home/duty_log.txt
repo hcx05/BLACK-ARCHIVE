@@ -1,0 +1,30 @@
+LEDGER GATEWAY - DUTY LOG
+Newest first. Keep it short.
+
+2555-03-19 22:40
+  Records on the phone again: had anyone looked up OCPA-R4-10733? I said
+  no. I had never heard of it. After the call I looked it up. There is a
+  name, a colony, a date of birth and the word closed. That is all we have.
+
+2555-03-19 06:05
+  Nightly sync fine. The file share on CAIRN still reports "degraded".
+  That makes eight years.
+
+2547-02-12 23:15
+  New sync job is running, ledger-cairn-sync, nightly, outbound only. Its
+  settings are in /etc/ledger/, login included. I said that was a bad idea.
+
+2547-02-11 19:30
+  Move finished. For whoever comes next:
+
+  - The case index is in the database on this machine (MariaDB, database
+    "ledger"). The migration log and the correspondence register went into
+    the same one.
+  - The "sandbox" is on that same server, under the same root login. So the
+    sandbox login opens the real index. I have reported it.
+  - The API on port 3000 has four cases on it, for testing the sync job.
+    To look somebody up, use the database. Records asked us to keep 10733
+    off the API and gave no reason.
+  - The index is only the index. Everything else in those files went to
+    CAIRN under the disposition order. CAIRN is on the inside network, so
+    it can be reached from this machine and from nowhere else.

@@ -1,0 +1,23 @@
+07-B SUSPENSION UNIT - NIGHTLY MONITOR BACKUP
+Unit count 1. Last 14 nights kept.
+
+  DATE         TEMP DEV   MAIN   BACKUP   SUBJECT
+  2555-03-06   +0.1 C     OK       OK       no signal
+  2555-03-07   +0.1 C     OK       OK       no signal
+  2555-03-08   +0.0 C     OK       OK       no signal
+  2555-03-09   +0.1 C     OK       OK       no signal
+  2555-03-10   +0.2 C     OK       OK       no signal
+  2555-03-11   +0.1 C     OK       OK       no signal
+  2555-03-12   +0.1 C     OK       OK       no signal
+  2555-03-13   +0.0 C     OK       OK       no signal
+  2555-03-14   +0.1 C     OK       OK       no signal
+  2555-03-15   +0.1 C     OK       TEST     no signal
+  2555-03-16   +0.1 C     OK       OK       no signal
+  2555-03-17   +0.0 C     OK       OK       no signal
+  2555-03-18   +0.1 C     OK       OK       no signal
+  2555-03-19   +0.1 C     OK       OK       no signal
+
+SUBJECT CHANNEL   not connected when the unit was moved in, 2525. The
+                  column is kept. It has never held a reading.
+LAST ASSESSMENT   none on file
+CUSTODY STATUS    set by hand, 2547-02-11 10:19. See CR-2547-0031.

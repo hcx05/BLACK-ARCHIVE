@@ -32,13 +32,15 @@ RUN userdel -r backup 2>/dev/null; \
 RUN echo "sysadmin:Ldgr-Duty#4471" | chpasswd
 
 COPY app/api/ /opt/relay/api/
-COPY sql/init.sql /opt/relay/sql/init.sql
+COPY sql/ /opt/relay/sql/
 COPY scripts/run-mariadb.sh /opt/relay/scripts/run-mariadb.sh
 
 # Select the content pack for this build's LANG and drop the other one -
 # server.js just requires ./content.js, it has no idea which language it is.
 RUN cp /opt/relay/api/content_${LANG}.js /opt/relay/api/content.js \
-    && rm -f /opt/relay/api/content_en.js /opt/relay/api/content_zh.js
+    && rm -f /opt/relay/api/content_en.js /opt/relay/api/content_zh.js \
+    && mv /opt/relay/sql/init_${LANG}.sql /opt/relay/sql/init.sql \
+    && rm -f /opt/relay/sql/init_*.sql
 
 # COPY preserves whatever mode these had in the build context (depends on
 # the build host's umask) - lock down to sane defaults before re-marking
@@ -59,6 +61,14 @@ COPY etc-ledger-zh/ /etc/ledger-zh/
 RUN if [ "${LANG}" = "zh" ]; then cp /etc/ledger-zh/* /etc/ledger/; fi \
     && rm -rf /etc/ledger-zh \
     && chmod 644 /etc/ledger/sync.conf /etc/ledger/audit_note.txt
+
+# What the duty login sees first: a line at sign-in that points to the log.
+COPY home/ /opt/home-en/
+COPY home-zh/ /opt/home-zh/
+RUN rm -f /etc/update-motd.d/* /etc/legal \
+    && install -m 644 /opt/home-${LANG}/motd /etc/motd \
+    && install -o sysadmin -g sysadmin -m 644 /opt/home-${LANG}/duty_log.txt /home/sysadmin/duty_log.txt \
+    && rm -rf /opt/home-en /opt/home-zh
 
 COPY config/supervisord.conf /etc/supervisor/conf.d/relay.conf
 RUN chown root:root /etc/supervisor/conf.d/relay.conf && chmod 644 /etc/supervisor/conf.d/relay.conf
