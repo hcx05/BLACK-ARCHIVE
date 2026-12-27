@@ -4,7 +4,7 @@
 @font-face{font-family:'LS Mono';font-weight:700;font-display:swap;src:url(fonts/JetBrainsMono_700Bold.woff2) format('woff2');}
 @font-face{font-family:'LS Display';font-weight:800;font-display:swap;src:url(fonts/BigShouldersDisplay_800ExtraBold.woff2) format('woff2');}
 @font-face{font-family:'LS Dash';font-weight:400;font-display:swap;src:url(fonts/Dash_NotoSansTC_400Regular.woff2) format('woff2');}
-@font-face{font-family:'LS TC';font-weight:400;font-display:swap;src:url(fonts/NotoSansTC_400Regular.woff2?v=f9cd464f) format('woff2');}
+@font-face{font-family:'LS TC';font-weight:400;font-display:swap;src:url(fonts/NotoSansTC_400Regular.woff2?v=fa0c531c) format('woff2');}
 @font-face{font-family:'LS TC';font-weight:700;font-display:swap;src:url(fonts/NotoSansTC_700Bold.woff2) format('woff2');}
 @font-face{font-family:'LS TC';font-weight:900;font-display:swap;src:url(fonts/NotoSansTC_900Black.woff2?v=08c86f7d) format('woff2');}
 
@@ -308,6 +308,7 @@ html.terminal,.terminal body{background:#000;}
 .file th,.file td{text-align:left;padding:0 2.4em 0 0;font-weight:400;color:var(--bright);}
 .file th{padding-left:1.2em;font-weight:700;white-space:nowrap;}
 .sys{margin-top:1.7em;}
+.sys a{color:var(--bright);text-underline-offset:4px;overflow-wrap:anywhere;}
 .cursor{display:inline-block;width:0.6em;height:1.15em;margin-left:0.3em;vertical-align:-.2em;background:#fff;}
 .sig{display:flex;flex-wrap:wrap;gap:0 2.4em;}
 
