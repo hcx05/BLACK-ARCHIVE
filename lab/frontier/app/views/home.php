@@ -1,3 +1,35 @@
+<section class="greet">
+  <div>
+    <h1 data-morning="<?= e($STR['good_morning']) ?>" data-afternoon="<?= e($STR['good_afternoon']) ?>" data-evening="<?= e($STR['good_evening']) ?>"><?= e($STR['account_name']) ?></h1>
+    <p class="with-icon"><?= icon('cloud-snow') ?> <?= e($STR['weather']) ?></p>
+  </div>
+  <p class="pills">
+    <a href="?page=search"><?= icon('folder-search') ?><?= e($STR['q_index']) ?></a>
+    <a href="?page=notes#queue"><?= icon('ticket') ?><?= e($STR['quicklink_notes']) ?></a>
+    <a href="?page=services#shuttles"><?= icon('bus') ?><?= e($STR['q_shuttles']) ?></a>
+    <a href="?page=services#directory"><?= icon('contact') ?><?= e($STR['q_directory']) ?></a>
+  </p>
+</section>
+
+<section class="card seal handover" id="handover">
+  <h2><?= e($STR['handover_heading']) ?></h2>
+  <p class="small"><?= e($STR['handover_from']) ?></p>
+  <ul>
+<?php foreach ($handover as $item): ?>
+    <li>
+      <span class="tile"><?= icon($item['icon']) ?></span>
+      <div>
+        <h3><?= e($item['title']) ?></h3>
+<?php foreach ($item['text'] as $line): ?>
+        <p><?= e($line) ?></p>
+<?php endforeach ?>
+        <p class="pills"><?php foreach ($item['links'] as $label => $href): ?><a href="<?= e($href) ?>"><?= e($label) ?></a><?php endforeach ?></p>
+      </div>
+    </li>
+<?php endforeach ?>
+  </ul>
+</section>
+
 <section class="hero" aria-roledescription="carousel" aria-label="<?= e($STR['hero_label']) ?>">
   <div class="track" tabindex="0" role="group" aria-label="<?= e($STR['hero_label']) ?>">
 <?php foreach ($featured as $i => $n): ?>
@@ -24,19 +56,6 @@
     <button type="button" class="round" data-step="1" aria-label="<?= e($STR['next']) ?>"><?= icon('chevron-right') ?></button>
   </div>
   <p class="unseen" role="status"></p>
-</section>
-
-<section class="greet">
-  <div>
-    <h1 data-morning="<?= e($STR['good_morning']) ?>" data-afternoon="<?= e($STR['good_afternoon']) ?>" data-evening="<?= e($STR['good_evening']) ?>"><?= e($STR['account_name']) ?></h1>
-    <p class="with-icon"><?= icon('cloud-snow') ?> <?= e($STR['weather']) ?></p>
-  </div>
-  <p class="pills">
-    <a href="?page=search"><?= icon('folder-search') ?><?= e($STR['q_index']) ?></a>
-    <a href="?page=notes#queue"><?= icon('ticket') ?><?= e($STR['quicklink_notes']) ?></a>
-    <a href="?page=services#shuttles"><?= icon('bus') ?><?= e($STR['q_shuttles']) ?></a>
-    <a href="?page=services#directory"><?= icon('contact') ?><?= e($STR['q_directory']) ?></a>
-  </p>
 </section>
 
 <section class="reveal">

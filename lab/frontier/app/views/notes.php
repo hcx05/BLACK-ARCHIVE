@@ -36,7 +36,7 @@
   <nav aria-labelledby="shared">
     <h2 id="shared"><?= e($STR['shared_notes']) ?></h2>
     <ul>
-<?php foreach (array('welcome.txt' => $STR['notes_link_welcome'], 'todo.txt' => $STR['notes_link_todo']) as $name => $label): ?>
+<?php foreach (array('welcome.txt' => $STR['notes_link_welcome'], 'todo.txt' => $STR['notes_link_todo'], 'accounts.txt' => $STR['notes_link_accounts']) as $name => $label): ?>
       <li><a href="?page=notes&amp;file=<?= e($name) ?>"<?= $file === $name ? ' aria-current="page"' : '' ?>><?= icon('file-text') ?><span><?= e($label) ?></span></a></li>
 <?php endforeach ?>
     </ul>

@@ -67,6 +67,24 @@ function with_file(array $rec, array $files): array {
     return $rec;
 }
 
+// What can be opened on the page of a case, as (name, date, text): answered
+// inquiries, the index card of its attachments, then letters and forms.
+function case_files(array $rec, array $own, array $letters, array $leaves, array $attached): array {
+    $fields = array('{ref}' => $rec['case_ref'], '{name}' => $rec['name'], '{colony}' => $rec['colony']);
+    $files = $own[$rec['case_ref']] ?? array();
+    if (isset($attached[$rec['case_ref']])) {
+        [$pages, $kept] = $attached[$rec['case_ref']];
+        $files[] = array($letters['attachments']['name'], '', strtr($letters['attachments']['text'], $fields + array('{pages}' => $pages, '{kept}' => $kept)));
+    }
+    foreach (array_reverse($rec['log']) as [$date, $code]) {
+        if (isset($leaves[$code])) {
+            $letter = $letters[$leaves[$code]];
+            $files[] = array($letter['name'], $date, strtr($letter['text'], $fields + array('{date}' => $date)));
+        }
+    }
+    return $files;
+}
+
 // Public cases per colony, for the chart on the home page and the search page.
 function colonies(array $index): array {
     $counts = array_count_values(array_column($index, 'colony'));
@@ -105,6 +123,7 @@ switch ($page) {
     case 'home':
         $view = 'home';
         $vars['services'] = $SERVICES;
+        $vars['handover'] = $HANDOVER;
         // News with photographs has its own places. Below it, the routine
         // notices: pinned first, then the newest.
         $vars['featured'] = array_values(array_filter($NOTICES, fn($n) => isset($n['featured'])));
@@ -153,7 +172,7 @@ switch ($page) {
             if ($rec['case_ref'] === $detail_ref) {
                 $view = 'record';
                 $vars['rec'] = $rec;
-                $vars += array('events' => $EVENTS, 'letters' => $LETTERS, 'leaves' => $LEAVES, 'is_followed' => in_array($rec['case_ref'], $FOLLOWED, true));
+                $vars += array('events' => $EVENTS, 'files' => case_files($rec, $CASE_FILES, $LETTERS, $LEAVES, $ATTACHED), 'born' => $BORN[$rec['case_ref']], 'is_followed' => in_array($rec['case_ref'], $FOLLOWED, true));
                 $vars['crumbs'] = array('?page=search' => $title);
                 $vars['title'] = $rec['name'];
                 break 2;

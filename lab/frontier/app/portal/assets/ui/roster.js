@@ -518,7 +518,7 @@ if (copy) {
   });
 }
 
-/* ---- file card: another try at reading the damaged photo ---- */
+/* ---- file card: read again. The photo is lost, the printed text is not ---- */
 const reread = $('#reread');
 if (reread) {
   const image = $('.scan img');
@@ -526,6 +526,7 @@ if (reread) {
   const BLOCKS = 96;
   // The damage is on the media, so a card always fails with the same count.
   const damaged = 41 + ([...reread.dataset.ref].reduce((n, c) => n * 31 + c.charCodeAt(0) >>> 0, 7) % 38);
+  const result = fill(reread.dataset.result, damaged).replace('%s', reread.dataset.born);
   reread.hidden = false;
   reread.addEventListener('click', () => {
     reread.disabled = true;
@@ -550,13 +551,13 @@ if (reread) {
       state.textContent = fill(reread.dataset.reading, Math.min(BLOCKS, 1 + Math.floor(done * BLOCKS)));
       if (done < 1) return requestAnimationFrame(step);
       canvas.remove();
-      state.textContent = fill(reread.dataset.failed, damaged);
+      state.textContent = result;
       reread.disabled = false;
     };
     if (moving) requestAnimationFrame(step);
     else {
       canvas.remove();
-      state.textContent = fill(reread.dataset.failed, damaged);
+      state.textContent = result;
       reread.disabled = false;
     }
   });

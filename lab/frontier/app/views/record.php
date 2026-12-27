@@ -34,17 +34,16 @@
     </section>
     <section class="card rosette">
       <h2><?= e($STR['case_letters']) ?></h2>
-<?php $on_file = array_reverse(array_filter($rec['log'], fn($entry) => isset($leaves[$entry[1]]))); ?>
-<?php if (!$on_file): ?>
+<?php if (!$files): ?>
       <p class="empty"><?= e($STR['case_letters_none']) ?></p>
 <?php else: ?>
       <ul class="files">
-<?php foreach ($on_file as $i => [$date, $code]): $letter = $letters[$leaves[$code]]; ?>
+<?php foreach ($files as $i => [$name, $date, $text]): ?>
         <li>
-          <button type="button" command="show-modal" commandfor="letter-<?= $i ?>"><?= icon('file-text') ?><span><strong><?= e($letter['name']) ?></strong> <?= e($date) ?></span></button>
-          <dialog class="paper" id="letter-<?= $i ?>" closedby="any" aria-label="<?= e($letter['name']) ?>">
+          <button type="button" command="show-modal" commandfor="letter-<?= $i ?>"><?= icon('file-text') ?><span><strong><?= e($name) ?></strong> <?= e($date) ?></span></button>
+          <dialog class="paper" id="letter-<?= $i ?>" closedby="any" aria-label="<?= e($name) ?>">
             <button type="button" class="round" command="close" commandfor="letter-<?= $i ?>" aria-label="<?= e($STR['close']) ?>"><?= icon('x') ?></button>
-            <pre tabindex="0"><?= e(strtr($letter['text'], array('{date}' => $date, '{ref}' => $rec['case_ref'], '{name}' => $rec['name'], '{colony}' => $rec['colony']))) ?></pre>
+            <pre tabindex="0"><?= e($text) ?></pre>
           </dialog>
         </li>
 <?php endforeach ?>
@@ -57,7 +56,7 @@
     <div class="scan">
       <a href="assets/<?= e($rec['image']) ?>"><img src="assets/<?= e($rec['image']) ?>" width="560" height="620" alt="<?= e($STR['file_card']) ?>"></a>
     </div>
-    <button type="button" class="chip" id="reread" data-ref="<?= e($rec['case_ref']) ?>" data-reading="<?= e($STR['scan_reading']) ?>" data-failed="<?= e($STR['scan_failed']) ?>" hidden><?= icon('refresh-cw') ?><?= e($STR['scan_reread']) ?></button>
+    <button type="button" class="chip" id="reread" data-ref="<?= e($rec['case_ref']) ?>" data-reading="<?= e($STR['scan_reading']) ?>" data-born="<?= e($born) ?>" data-result="<?= e($STR['scan_result']) ?>" hidden><?= icon('refresh-cw') ?><?= e($STR['scan_reread']) ?></button>
     <p id="reread-state" role="status"></p>
   </figure>
 </div>
