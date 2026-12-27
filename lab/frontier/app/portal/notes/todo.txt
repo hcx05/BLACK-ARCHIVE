@@ -18,4 +18,3 @@ RE: Open items
 - [ ] Rotate the sandbox DB password. Again.
 - [ ] Ask records about the leftover transfer references on some of the
       closed dependent cases. Probably a batch import artifact.
-- [ ] Stop asking that last one out loud.

@@ -203,7 +203,7 @@ $NOTICES = array(
     array('date' => '2555-02-28', 'from' => 'press', 'ref' => 'PA-2555-006', 'for' => 'All staff', 'title' => 'Spartan exhibition opens in May, guides wanted',
           'body' => array(
               '21 May is eight years since the SPARTAN program was made public. The Building 3 main hall will show one armor shell and twelve battlefield photographs for two weeks.',
-              'Visitors mostly ask guides who they are, where they come from and how old they were when they joined. The answer is "They are volunteers." Do not add to it, and there is no need to ask further up.',
+              'The panel texts come from the UNSC press office. If visitors ask about background, go by the panels: volunteers. Anything else goes to Public Affairs.',
               'If you would like to be a guide, contact Human Resources, ext. 4610.',
           )),
     array('date' => '2555-02-27', 'from' => 'records', 'ref' => 'REC-2555-007', 'for' => 'Case Services, Records', 'title' => 'Adding documents to an existing case', 'pinned' => true,
@@ -337,7 +337,7 @@ $TICKETS = array(
     )),
     array('id' => 'SUP-3306', 'date' => '2555-03-13', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => 'Case File Intake is not in the menu', 'log' => array(
         array('when' => '03-13 10:15', 'who' => 'cases', 'text' => 'The notice says documents can only be added through Case File Intake, but there is no such entry in the menu.'),
-        array('when' => '03-13 11:02', 'who' => 'systems', 'text' => 'It came off the menu after SEC-1188. The page is still there. Before it was renamed it was simply called Upload, and the address never changed; it opens the same way as every other page. Records use their old bookmark.'),
+        array('when' => '03-13 11:02', 'who' => 'systems', 'text' => 'It came off the menu after SEC-1188. The page is still there. It was renamed, but the address still has the old name, Upload. Records open it from an old bookmark.'),
     )),
     array('id' => 'SUP-3301', 'date' => '2555-03-12', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => 'Index search slow on Monday mornings', 'log' => array(
         array('when' => '03-12 08:58', 'who' => 'cases', 'text' => 'Eight to nine seconds per search before 0900.'),
@@ -364,8 +364,8 @@ $TICKETS = array(
         array('when' => '02-28 10:20', 'who' => 'systems', 'text' => 'The old intake program is a .phar file, and the update removed the setting that lets the web server run .phar. Put back. That setting has to stay until the program is replaced.'),
     )),
     array('id' => 'SUP-3266', 'date' => '2555-02-26', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => '2nd floor printer: output too light', 'log' => array(
-        array('when' => '02-26 10:41', 'who' => 'records', 'text' => 'All pages print light grey. The login card for our new starter reads B4-4120- and then eight digits nobody can make out.'),
-        array('when' => '02-27 09:05', 'who' => 'systems', 'text' => 'Replacement printer approved, ships in March. The digits are drawn at random for each card, so we cannot look them up. A new card is on its way.'),
+        array('when' => '02-26 10:41', 'who' => 'records', 'text' => 'All pages print light grey. The login card for our new starter reads B4-4120- and then eight characters too faint to read.'),
+        array('when' => '02-27 09:05', 'who' => 'systems', 'text' => 'Replacement printer approved, ships in March. The login card has been reprinted and sent.'),
     )),
     array('id' => 'SUP-3251', 'date' => '2555-02-20', 'state' => 'closed', 'team' => 'security', 'priority' => 'normal', 'title' => 'Badge reader, east stairwell', 'log' => array(
         array('when' => '02-20 07:48', 'who' => 'security', 'text' => 'Accepts and refuses the same badge.'),
@@ -376,7 +376,7 @@ $TICKETS = array(
 // Words for the event codes in data/cases.php.
 $EVENTS = array(
     'flagged' => 'Marked under REC-2555-012, inquiries go to Records',
-    'reprocessed' => 'Processed again after the migration, by an account not on this station\'s roster',
+    'reprocessed' => 'Processed again after the migration, external account',
     'migrated' => 'Record imported from the previous index',
     'indexed' => 'Index entry checked, no change',
     'opened' => 'Case opened',

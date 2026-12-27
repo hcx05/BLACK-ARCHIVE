@@ -202,7 +202,7 @@ $NOTICES = array(
     array('date' => '2555-02-28', 'from' => 'press', 'ref' => 'PA-2555-006', 'for' => '全體同仁', 'title' => 'SPARTAN 特展五月開幕，徵求導覽同仁',
           'body' => array(
               '5 月 21 日是 SPARTAN 計畫對外公開八週年。Building 3 大會議廳將展出一套裝甲外殼與十二張戰場照片，展期兩週。',
-              '導覽時最常被問到的是：他們是誰、從哪裡來、幾歲入伍。統一答覆為「他們是志願者」。請勿自行補充，也不必向上詢問。',
+              '展板文字由 UNSC 新聞處提供。訪客問起出身，請依展板答覆：志願者。其他問題請轉公共事務。',
               '有意擔任導覽的同仁請洽人資，分機 4610。',
           )),
     array('date' => '2555-02-27', 'from' => 'records', 'ref' => 'REC-2555-007', 'for' => '案件服務、Records', 'title' => '既有案件新增文件', 'pinned' => true,
@@ -336,7 +336,7 @@ $TICKETS = array(
     )),
     array('id' => 'SUP-3306', 'date' => '2555-03-13', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => '選單裡找不到案件檔案收件', 'log' => array(
         array('when' => '03-13 10:15', 'who' => 'cases', 'text' => '公告說補件只能走案件檔案收件，但選單裡沒有這一項。'),
-        array('when' => '03-13 11:02', 'who' => 'systems', 'text' => 'SEC-1188 之後從選單拿掉，頁面還在。那一頁改名之前就叫「上傳」，網址沒有跟著改，其他頁怎麼開，它就怎麼開。Records 用的是舊書籤。'),
+        array('when' => '03-13 11:02', 'who' => 'systems', 'text' => 'SEC-1188 之後從選單拿掉，頁面還在。改過名，網址仍是舊名「上傳」。Records 用舊書籤開。'),
     )),
     array('id' => 'SUP-3301', 'date' => '2555-03-12', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => '週一早上索引搜尋很慢', 'log' => array(
         array('when' => '03-12 08:58', 'who' => 'cases', 'text' => '0900 前每次搜尋需八至九秒。'),
@@ -363,8 +363,8 @@ $TICKETS = array(
         array('when' => '02-28 10:20', 'who' => 'systems', 'text' => '舊的收件程式是一個 .phar 檔，更新時把網頁伺服器執行 .phar 的設定拿掉了。已改回來。收件程式汰換之前，這項設定不能動。'),
     )),
     array('id' => 'SUP-3266', 'date' => '2555-02-26', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => '二樓印表機列印過淡', 'log' => array(
-        array('when' => '02-26 10:41', 'who' => 'records', 'text' => '所有頁面都印成淺灰色。新同事的登入卡只看得出 B4-4120-，後面八個數字沒人認得出來。'),
-        array('when' => '02-27 09:05', 'who' => 'systems', 'text' => '已核准更換新機，三月出貨。那八個數字是每張卡隨機抽的，我們也查不到。新的登入卡已經寄出。'),
+        array('when' => '02-26 10:41', 'who' => 'records', 'text' => '所有頁面都印成淺灰色。新同事的登入卡只看得出 B4-4120-，後面八碼看不清楚。'),
+        array('when' => '02-27 09:05', 'who' => 'systems', 'text' => '已核准更換新機，三月出貨。登入卡已重印寄出。'),
     )),
     array('id' => 'SUP-3251', 'date' => '2555-02-20', 'state' => 'closed', 'team' => 'security', 'priority' => 'normal', 'title' => '東側樓梯讀卡機', 'log' => array(
         array('when' => '02-20 07:48', 'who' => 'security', 'text' => '同一張證有時通過、有時拒絕。'),
@@ -375,7 +375,7 @@ $TICKETS = array(
 // Words for the event codes in data/cases.php.
 $EVENTS = array(
     'flagged' => '依 REC-2555-012 標示，詢問轉 Records',
-    'reprocessed' => '遷移後重新處理，經手帳號不在本站名冊',
+    'reprocessed' => '遷移後重新處理，外部帳號',
     'migrated' => '自舊索引匯入紀錄',
     'indexed' => '索引內容已核對，無變更',
     'opened' => '案件成立',

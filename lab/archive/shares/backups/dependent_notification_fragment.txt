@@ -2,8 +2,7 @@
 NEXT-OF-KIN NOTIFICATION LOG (FRAGMENT, BACKUP COPY)
 RE: Dependent case closures, batch NOK-2517-R4, partial
 
-This fragment should not be in this share. Flagging for cleanup, low
-priority.
+Source: 2547 migration backup.
 
 Case OCPA-R4-11902 (E. Okafor) - notification delivered to:
   Nneka Okafor, parent/guardian of record, Eridanus II colonial registry.
