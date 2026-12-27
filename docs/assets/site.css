@@ -309,7 +309,6 @@ html.terminal,.terminal body{background:#000;}
 .file th{padding-left:1.2em;font-weight:700;white-space:nowrap;}
 .sys{margin-top:1.7em;}
 .cursor{display:inline-block;width:0.6em;height:1.15em;margin-left:0.3em;vertical-align:-.2em;background:#fff;}
-.notes p + p{margin-top:1.7em;}
 .sig{display:flex;flex-wrap:wrap;gap:0 2.4em;}
 
 #screen-intro-2 .scan,#screen-intro-2 .kicker,#screen-intro-2 .aside,#screen-intro-2 .ends,#screen-intro-2 .skip{color:#d3dce2;}
