@@ -1,17 +1,10 @@
-<nav class="jump" aria-label="<?= e($STR['foot_services']) ?>">
-  <p><?= e($STR['services_intro']) ?></p>
-  <ul>
-<?php foreach (array('cameras' => array('cctv', 'cams_heading'), 'shuttles' => array('bus', 'shuttle_heading'), 'directory' => array('contact', 'dir_heading'), 'cafeteria' => array('utensils', 'menu_heading')) as $id => [$icon, $label]): ?>
-    <li><a href="#<?= $id ?>"><?= icon($icon) ?><?= e($STR[$label]) ?></a></li>
-<?php endforeach ?>
-  </ul>
-</nav>
-<section class="sec" id="cameras">
-  <header><h2><?= e($STR['cams_heading']) ?></h2><button type="button" class="motion plain" data-play="<?= e($STR['play_motion']) ?>" hidden><?= icon('pause') ?><span><?= e($STR['pause_motion']) ?></span></button></header>
+<p><?= e($STR['services_intro']) ?></p>
+<section class="card slate" id="cameras">
+  <div class="bar"><h2><?= e($STR['cams_heading']) ?></h2><button type="button" class="motion chip" data-play="<?= e($STR['play_motion']) ?>" hidden><?= icon('pause') ?><span><?= e($STR['pause_motion']) ?></span></button></div>
   <?= render('cameras', compact('STR', 'cameras')) ?>
 </section>
-<section class="sec" id="shuttles">
-  <header><h2><?= e($STR['shuttle_heading']) ?></h2></header>
+<section class="card routes" id="shuttles">
+  <h2><?= e($STR['shuttle_heading']) ?></h2>
   <table class="results shuttles" data-in="<?= e($STR['shuttle_in']) ?>" data-boarding="<?= e($STR['shuttle_boarding']) ?>" data-ontime="<?= e($STR['shuttle_ontime']) ?>" data-late="<?= e($STR['shuttle_late']) ?>">
     <thead>
       <tr><?php foreach (array('route', 'to', 'bay', 'every') as $c): ?><th scope="col"><?= e($STR["shuttle_$c"]) ?></th><?php endforeach ?><th scope="col" class="live" hidden><?= e($STR['shuttle_next']) ?></th><th scope="col" class="live" hidden><?= e($STR['shuttle_status']) ?></th></tr>
@@ -30,15 +23,13 @@
     </tbody>
   </table>
 </section>
-<section class="sec" id="directory">
-  <header>
+<div class="columns">
+  <section class="card eagle teal" id="directory">
     <h2><?= e($STR['dir_heading']) ?></h2>
-    <search class="stacked" hidden>
+    <search class="inline" hidden>
       <label for="dir"><?= e($STR['dir_filter']) ?></label>
       <input type="search" id="dir" autocomplete="off">
     </search>
-  </header>
-  <div>
     <table class="results directory">
       <thead><tr><?php foreach (array('field_name_dept', 'dir_ext', 'dir_where', 'dir_hours') as $c): ?><th scope="col"><?= e($STR[$c]) ?></th><?php endforeach ?></tr></thead>
       <tbody>
@@ -48,20 +39,20 @@
       </tbody>
     </table>
     <p class="empty" id="dir-none" hidden><?= e($STR['dir_none']) ?></p>
-  </div>
-</section>
-<section class="sec" id="cafeteria">
-  <header><h2><?= e($STR['menu_heading']) ?></h2></header>
-  <ul class="week">
+  </section>
+  <section class="card meal" id="cafeteria">
+    <h2><?= e($STR['menu_heading']) ?></h2>
+    <div class="folds">
 <?php $i = 0; foreach ($menu as $day => $dishes): ?>
-    <li<?= $i++ === STATION_WEEKDAY ? ' aria-current="date"' : '' ?>>
-      <h3><?= e($day) ?></h3>
-      <ul class="dishes">
+      <details name="menu"<?= $i++ === STATION_WEEKDAY ? ' open' : '' ?>>
+        <summary><span><?= e($day) ?></span><?= icon('chevron-down') ?></summary>
+        <ul>
 <?php foreach ($dishes as $dish): ?>
-        <li><?= e($dish) ?></li>
+          <li><?= e($dish) ?></li>
 <?php endforeach ?>
-      </ul>
-    </li>
+        </ul>
+      </details>
 <?php endforeach ?>
-  </ul>
-</section>
+    </div>
+  </section>
+</div>

@@ -1,9 +1,9 @@
-<section class="sec">
-  <p class="aside"><?= e($STR['search_intro']) ?></p>
+<section class="card seal">
+  <p><?= e($STR['search_intro']) ?></p>
   <?= render('search_form', compact('STR', 'query')) ?>
 </section>
 <?php if ($query === ''): ?>
-<section class="colonies">
+<section class="card colonies">
   <div>
     <h2><?= e($STR['browse']) ?></h2>
     <p><?= e($STR['map_help']) ?></p>
@@ -11,7 +11,7 @@
   <?= render('colonies', compact('STR', 'colonies')) ?>
 </section>
 <?php elseif (!$hits): ?>
-<p class="nothing"><?= icon('folder-search') ?><?= e($STR['search_no_results']) ?></p>
+<p class="card nothing rosette"><?= icon('folder-search') ?><?= e($STR['search_no_results']) ?></p>
 <?php else:
     // The transfer reference is blank on almost every case, so its column
     // only appears when something in the result set carries one.
@@ -19,6 +19,7 @@
     if (array_filter($hits, fn($rec) => isset($rec['transfer_ref']))) {
         $columns['field_transfer_ref'] = 'transfer_ref';
     } ?>
+<div class="card eagle">
 <table class="results sortable" data-sort="<?= e($STR['sort']) ?>">
   <caption><?= e($STR['search_results_for']) ?> <b><?= e($query) ?></b> (<?= count($hits) ?>)</caption>
   <thead>
@@ -35,4 +36,5 @@
 <?php endforeach ?>
   </tbody>
 </table>
+</div>
 <?php endif ?>

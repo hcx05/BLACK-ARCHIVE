@@ -1,6 +1,5 @@
-<section class="sec">
-<p class="aside"><?= e($STR['upload_intro']) ?></p>
-<div>
+<section class="card rosette">
+<p><?= e($STR['upload_intro']) ?></p>
 <?php if ($error !== null): ?>
 <p class="message error" role="alert"><?= e($error) ?></p>
 <?php elseif ($indexed !== null): ?>
@@ -11,5 +10,4 @@
   <input type="file" id="file" name="file" required>
   <button type="submit"><?= e($STR['upload_submit']) ?></button>
 </form>
-</div>
 </section>
