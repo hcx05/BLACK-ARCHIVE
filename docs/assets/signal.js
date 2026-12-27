@@ -158,8 +158,8 @@ void main(){
   // Where every scan line starts. A locked line pulls the error back by a tenth,
   // as the set's own correction does; an unlocked one lets it grow.
   var data = new Uint8Array(512 * 4);
-  function sync(e, W, count, power){
-    var error = 0, slant = e.slant;
+  function sync(e, W, count, power, roll){
+    var error = 0, slant = e.slant, off = 0, snow = 0;
     for (var i = 0; i < count; i++){
       var y = i / count, free = 0;
       e.breaks.forEach(function(b){
@@ -176,8 +176,12 @@ void main(){
       var noise = e.snow * power + free * 0.55 * (1 - e.snow * power) + 0.10 * power * Math.random();
       data[i * 4] = v >> 8;
       data[i * 4 + 1] = v & 255;
-      data[i * 4 + 2] = 255 * Math.max(0, Math.min(1, noise));
+      noise = Math.max(0, Math.min(1, noise));
+      data[i * 4 + 2] = 255 * noise;
+      off += Math.min(1, Math.abs(x) / W * 40);          // a line counts as torn once the eye sees it move
+      snow += noise;
     }
+    if (window.sound) window.sound.signal(power, snow / count, Math.min(1, off / count * 1.3 + 2 * roll * (1 - roll)));   // what is seen is heard
     gl.activeTexture(gl.TEXTURE1);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 512, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
   }
@@ -199,6 +203,7 @@ void main(){
       var t = now - began;
       if (t >= e.lasts || gl.isContextLost() || W !== window.innerWidth || H !== window.innerHeight){
         screen.remove();
+        if (window.sound) window.sound.clear();
         return later();
       }
       requestAnimationFrame(frame);
@@ -215,7 +220,7 @@ void main(){
         if (roll > 0.995) { roll = 0; e.slips = false; }
       }
       band = (band + 0.012) % 1.2;
-      sync(e, W, count, power);
+      sync(e, W, count, power, roll);
       gl.uniform1f(at.seed, Math.floor(rand(0, 900)));
       gl.uniform1f(at.weak, power);
       gl.uniform1f(at.roll, roll);

@@ -126,6 +126,7 @@
           continue;
         }
         at++;
+        if (window.sound && text[at - 1].trim()) window.sound.key(!!node.parentNode.closest('.msg'));
         node.data = text.slice(0, at);
         rest.textContent = text.slice(at);
         due += pace(text[at - 1]);
@@ -141,6 +142,7 @@
       if (e.detail) lang.blur();                 // Enter is for the text again
       show(page);
     }
+    else if (e.target.closest('.sound')) return;
     else if (busy) finish();
     else if (next.contains(e.target)) turn(1);
     else if (back.contains(e.target)) turn(-1);

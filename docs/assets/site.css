@@ -4,7 +4,7 @@
 @font-face{font-family:'LS Mono';font-weight:700;font-display:swap;src:url(fonts/JetBrainsMono_700Bold.woff2) format('woff2');}
 @font-face{font-family:'LS Display';font-weight:800;font-display:swap;src:url(fonts/BigShouldersDisplay_800ExtraBold.woff2) format('woff2');}
 @font-face{font-family:'LS Dash';font-weight:400;font-display:swap;src:url(fonts/Dash_NotoSansTC_400Regular.woff2) format('woff2');}
-@font-face{font-family:'LS TC';font-weight:400;font-display:swap;src:url(fonts/NotoSansTC_400Regular.woff2?v=a35ae246) format('woff2');}
+@font-face{font-family:'LS TC';font-weight:400;font-display:swap;src:url(fonts/NotoSansTC_400Regular.woff2?v=1b99fe30) format('woff2');}
 @font-face{font-family:'LS TC';font-weight:700;font-display:swap;src:url(fonts/NotoSansTC_700Bold.woff2) format('woff2');}
 @font-face{font-family:'LS TC';font-weight:900;font-display:swap;src:url(fonts/NotoSansTC_900Black.woff2?v=08c86f7d) format('woff2');}
 
@@ -290,6 +290,9 @@ html.terminal,.terminal body{background:#000;}
 
 /* type.js: blocks that have not arrived, and the rest of the current one */
 .wait,.away{display:none!important;}
+.sound:not([hidden]){position:absolute;top:20px;right:var(--pad);z-index:5;min-height:44px;margin-right:-12px;padding:0 12px;border:0;background:none;color:#949494;font:400 15px/1 var(--mono);cursor:pointer;}
+.sound:hover{color:#fff;}
+.sound.off .on,.sound:not(.off) .off{display:none;}
 main:focus{outline:none;}
 .terminal main{min-height:100vh;min-height:100svh;}
 .pager:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:0 2.4em;margin-top:1.7em;color:var(--dim);}

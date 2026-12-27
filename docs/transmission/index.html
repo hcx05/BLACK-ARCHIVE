@@ -9,7 +9,7 @@
 <meta property="og:description" content="BLACK ARCHIVE: a cyber investigation game">
 <meta property="og:image" content="https://hcx05.github.io/BLACK-ARCHIVE/images/banner.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090e13'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%233db8ff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/site.css?v=8a07f009">
+<link rel="stylesheet" href="../assets/site.css?v=7ae0f755">
 </head>
 <body class="lang-en">
 
@@ -17,6 +17,7 @@
   <button type="button" data-lang="en" lang="en">EN</button>
   <button type="button" data-lang="zh" lang="zh-Hant">中文</button>
 </div>
+<button type="button" class="sound" data-i18n="sound" hidden><span class="on">Sound: on</span><span class="off">Sound: off</span></button>
 
 <main tabindex="-1">
 <section class="wrap" id="screen-transmission">
@@ -55,6 +56,7 @@
     "trans_h1": "Incoming Transmission",
     "trans_subhead": "Channel Unknown &middot; Session Log",
     "log": "<div class=\"page\"><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>you were recommended. don't ask by who. I need a second opinion from someone who doesn't already believe the first answer they were given.</p></div><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>attaching three names. all closed the same year, all logged as deceased at six years old, in three colonies that have nothing to do with each other. no family relation.</p></div><table class=\"file\"><caption>[attachment: dependent_records_partial.csv]</caption><tbody><tr><th scope=\"row\">Eli Okafor</th><td>Eridanus II</td><td>closed, medical, age 6</td></tr><tr><th scope=\"row\">Talia Wren</th><td>Madrigal</td><td>closed, medical, age 6</td></tr><tr><th scope=\"row\">Dominic Farrow</th><td>Skopje</td><td>closed, medical, age 6</td></tr></tbody></table></div><div class=\"page\"><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>here's what I actually have, not a hunch. an old migration index fragment. it shows Farrow's file being reprocessed decades after his closure date. I don't think anyone still working there would admit it.</p></div><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>there's an old UNSC personnel/medical terminal still answering on the network. the office there uses it every day, but nobody's touched its access controls in years. that's your way in.</p></div></div><div class=\"page\"><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>there are four things I need you to find out.</p></div><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>one. what really happened to these three children. the record says illness. is that true.</p></div><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>two. what connects the three cases.</p></div><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>three. who touched Farrow's file, and what that person has to do with these three children.</p></div><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>four. what they're hiding, who they're hiding it from, and what all of it was for.</p></div></div><div class=\"page\"><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>the public pages only hold what they're willing to show. if you need to, you can use your skills to break into the back end and work your way through to their internal network. I'm formally hiring you to do that.</p></div><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>once you're inside, look and copy. don't change anything, don't delete anything. whatever you find, you tell me first. I have my reasons.</p></div><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>I have a guess, but I'm not sure of it myself. just look.</p></div><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>and one last question, the one I want answered most. for thirty years nobody needed Farrow's file. then one day somebody couldn't leave it alone. what would have happened if they had?</p></div><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>finding out who touched it is not enough. dig up the record for me - the one that left them no choice but to change his file. please.</p></div><p class=\"sys\">[channel closed by correspondent]<br>[no further contact information retained]<span class=\"cursor\"></span></p></div>",
+    "sound": "<span class=\"on\">Sound: on</span><span class=\"off\">Sound: off</span>",
     "next": "Press <b>Enter</b> to continue",
     "next_tap": "Tap to continue",
     "back": "<b>Esc</b> back",
@@ -76,6 +78,7 @@
     "trans_h1": "傳入電文",
     "trans_subhead": "頻道不明・工作階段紀錄",
     "log": "<div class=\"page\"><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>是透過熟人介紹找到你的。檔案上寫的內容，麻煩你多留個心眼，自己核對一遍。</p></div><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>先請你看看這三個名字。同一年結案，死亡登記都是六歲，來自三個不同的殖民地，彼此毫無親屬關係。</p></div><table class=\"file\"><caption>[附件：dependent_records_partial.csv]</caption><tbody><tr><th scope=\"row\">Eli Okafor</th><td>Eridanus II</td><td>結案，醫療原因，6歲</td></tr><tr><th scope=\"row\">Talia Wren</th><td>Madrigal</td><td>結案，醫療原因，6歲</td></tr><tr><th scope=\"row\">Dominic Farrow</th><td>Skopje</td><td>結案，醫療原因，6歲</td></tr></tbody></table></div><div class=\"page\"><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>真正讓我在意的是這個。我手邊有一份舊的遷移索引殘片，上面顯示 Farrow 的檔案在結案幾十年後又被動過。裡面現在還在做事的人肯定不會認帳。</p></div><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>外面目前還連得到一台舊的 UNSC 人事／醫療終端機。辦公室的人每天還在用，但存取權限好幾年沒人管了。你可以直接從那裡進去。</p></div></div><div class=\"page\"><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>我要你查清楚四件事。</p></div><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>第一，這三個孩子到底出了什麼事。紀錄寫的是病死，是不是真的。</p></div><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>第二，這三筆案件之間是什麼關係。</p></div><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>第三，是誰動了 Farrow 的檔案，跟這三個孩子又有什麼關係。</p></div><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>第四，他們在隱瞞什麼，瞞了誰，搞這些鬼是為了什麼。</p></div></div><div class=\"page\"><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>公開的頁面，只會有他們願意給人看的東西。如果有需要，你可以憑本事駭進後台，一路滲透到他們的內部網域。這是我正式委託你做的。</p></div><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>進去之後只看、只抄，別改也別刪。不管查到什麼，請你第一個先回報給我。這點我有我的考量。</p></div><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>我心裡有猜測，但我也拿不準，要由你親自確認。</p></div><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>最後還有一個問題，也是我最想知道的。Farrow 的檔案放了三十年都沒有人需要它，偏偏有一天，有人非動它不可。如果那天誰都沒去動它，會發生什麼事？</p></div><div class=\"msg\"><span class=\"who\">LONGSHORE&gt;</span><p>只查出是誰動的還不夠。幫我把逼得他們非改檔案不可的那份紀錄挖出來。拜託了。</p></div><p class=\"sys\">[頻道已由通訊對象關閉]<br>[未保留其他聯絡方式]<span class=\"cursor\"></span></p></div>",
+    "sound": "<span class=\"on\">音效：開</span><span class=\"off\">音效：關</span>",
     "next": "按 <b>Enter</b> 繼續",
     "next_tap": "點這裡繼續",
     "back": "<b>Esc</b> 上一頁",
@@ -87,8 +90,9 @@
   }
 }
 </script>
-<script src="../assets/site.js?v=3f518ec0"></script>
-<script src="../assets/type.js?v=912b3ea2"></script>
-<script src="../assets/signal.js?v=1769f1b7"></script>
+<script src="../assets/site.js?v=987cb393"></script>
+<script src="../assets/sound.js?v=b32ac7e0"></script>
+<script src="../assets/type.js?v=a2fa1db4"></script>
+<script src="../assets/signal.js?v=a2d2427d"></script>
 </body>
 </html>
