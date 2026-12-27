@@ -294,6 +294,12 @@ html.terminal,.terminal body{background:#000;}
 .crt-page{position:absolute;left:0;right:0;}
 .crt .wrap,.crt .cursor{animation:none;}
 .crt-bar{position:absolute;left:0;right:0;background:var(--streaks);opacity:.8;}
+.crt-blocks{position:absolute;left:0;top:0;image-rendering:pixelated;}
+
+/* type.js: blocks that have not arrived, and the rest of the current one */
+.wait{display:none!important;}
+.rest,.typing .cursor:not(.caret){visibility:hidden;}
+.wrap .caret{position:absolute;margin:.3em 0 0 .1em;animation:none;}
 .terminal .lang-switch{--text:#949494;--bright:#fff;--accent:#fff;font-family:var(--mono);}
 .terminal .lang-switch button{font:400 15px/1 var(--mono);}
 .wrap ::selection{background:#fff;color:#000;}
