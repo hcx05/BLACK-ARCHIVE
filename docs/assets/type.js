@@ -126,7 +126,7 @@
           continue;
         }
         at++;
-        if (window.sound) window.sound.key(!text[at - 1].trim());
+        if (window.sound) window.sound.key(!text[at - 1].trim(), at === text.length && !nodes.length && !!node.parentNode.closest('.msg'));
         node.data = text.slice(0, at);
         rest.textContent = text.slice(at);
         due += pace(text[at - 1]);
