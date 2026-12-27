@@ -1,11 +1,14 @@
-// The transmission arrives one character at a time. The text is already in the
-// page: each block waits its turn, and inside the current block the part that
-// has not arrived keeps its place, so no line ever rewraps. A click, or Enter,
-// Space or Escape, brings in the rest at once. With reduced motion set, or
-// without this script, the whole text is simply there.
+// The transmission is read a page at a time: Enter goes on, Escape goes back.
+// What stands before the log belongs to its first page, what follows it to the
+// last. A page arrives one character at a time. The text is already in place:
+// each block waits its turn, and inside the current block the part that has not
+// arrived keeps its room, so no line ever rewraps. A click, or Enter, Space or
+// Escape, brings in the rest at once. A page that was read before, or any page
+// with reduced motion set, is simply there. Without this script it is one page.
 (function(){
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var main = document.querySelector('main');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var main = document.querySelector('main'), pager = main.querySelector('.pager');
+  var next = pager.querySelector('.next'), back = pager.querySelector('.back'), page = 0, read = -1;
   var BLOCKS = '.meta span, .rule, h1, .subhead, .msg, .file, .sys, .sig span, .pagefooter';
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
@@ -23,13 +26,44 @@
     caret.remove();
     rest.remove();
   }
-  function finish(){
+  function stop(){
     join();
-    blocks.forEach(function(b){ b.classList.remove('wait'); });
+    main.querySelectorAll('.wait').forEach(function(b){ b.classList.remove('wait'); });
     main.querySelectorAll('.rest').forEach(function(s){ s.replaceWith(s.firstChild); });
     main.classList.remove('typing');
     busy = false;
     run++;
+  }
+  function finish(){
+    stop();
+    read = Math.max(read, page);
+    var end = atEnd();
+    next.hidden = page === pages().length - 1;
+    back.hidden = page === 0;
+    pager.hidden = false;
+    if (end) toEnd();
+  }
+  function atEnd(){ return window.scrollY > 0 && window.scrollY + window.innerHeight > document.documentElement.scrollHeight - 60; }
+  function toEnd(){ window.scrollTo(0, document.documentElement.scrollHeight); }
+
+  function pages(){ return main.querySelectorAll('.log .page'); }
+  function show(n){
+    var all = pages(), log = main.querySelector('.log'), after = false;
+    page = n;
+    all.forEach(function(p, i){ p.classList.toggle('away', i !== n); });
+    Array.from(log.parentNode.children).forEach(function(el){
+      if (el === log) after = true;
+      else if (el !== pager) el.classList.toggle('away', n !== (after ? all.length - 1 : 0));
+    });
+    pager.hidden = true;
+    pager.querySelector('.count').textContent = (n + 1) + '/' + all.length;
+    window.scrollTo(0, 0);
+    if (still || n <= read) finish(); else start();
+  }
+  function turn(by){
+    if (!pages()[page + by]) return;
+    show(page + by);
+    main.focus({preventScroll: true});
   }
 
   function pace(c){
@@ -76,7 +110,7 @@
 
   function start(){
     var mine = ++run;
-    blocks = Array.from(main.querySelectorAll(BLOCKS));
+    blocks = Array.from(main.querySelectorAll(BLOCKS)).filter(function(b){ return !b.closest('.away'); });
     blocks.forEach(function(b){ b.classList.add('wait'); });
     main.classList.add('typing');
     nodes = [];
@@ -101,14 +135,25 @@
   }
 
   document.addEventListener('click', function(e){
-    if (!busy) return;
-    if (e.target.closest('[data-lang]')){ join(); start(); }   // site.js has just put the other language in
-    else finish();
+    var lang = e.target.closest('[data-lang]');
+    if (lang){                                   // site.js has just put the other language in
+      stop();
+      if (e.detail) lang.blur();                 // Enter is for the text again
+      show(page);
+    }
+    else if (busy) finish();
+    else if (next.contains(e.target)) turn(1);
+    else if (back.contains(e.target)) turn(-1);
   });
   document.addEventListener('keydown', function(e){
-    if (!busy || e.target.closest('button') || !/^(Enter|Escape| )$/.test(e.key)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || !/^(Enter|Escape| )$/.test(e.key)) return;
+    if (e.key !== 'Escape' && e.target.closest('button, a')) return;
+    if (!busy && e.key === ' ') return;
     e.preventDefault();
-    finish();
+    if (e.repeat) return;
+    if (busy) finish();
+    else turn(e.key === 'Enter' ? 1 : -1);
   });
-  start();
+  main.addEventListener('click', function(){});  // Safari on a phone reports taps on plain text only then
+  show(0);
 })();
