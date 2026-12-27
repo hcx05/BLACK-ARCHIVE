@@ -10,6 +10,7 @@ re: audit service outage on the log volume.
   2547-02-11 09:31     administrator     RECORD_VIEW           102
   2547-02-11 10:02     i.petrov          LOGIN                 -
   2547-02-11 10:03     i.petrov          RECORD_VIEW           106
+  2547-02-11 10:11     i.petrov          READER_LIST_VIEW      CR-2547-0031
   2547-02-11 10:19     i.petrov          CUSTODY_STATUS_SET    07-B
   2547-02-11 10:21     i.petrov          LOGOUT                -
   2547-02-14 15:47     administrator     LOGIN                 -

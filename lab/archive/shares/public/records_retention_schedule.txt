@@ -20,7 +20,13 @@ the next such review indefinitely. This has created a significant
 backlog wherever a system goes a long time between migrations - Systems
 has raised it at three consecutive quarterly meetings.
 
-Disposition-hold records (see Disposition Order log) are exempt from
-routine purge scheduling, but remain subject to custodial-status review
-whenever the holding system is decommissioned or migrated, per standard
-procedure.
+4. CUSTODY REVIEW
+
+  4.1  Disposition-hold records (see Disposition Order log) are exempt from
+       routine purge scheduling, but remain subject to custody review
+       whenever the holding system is decommissioned or migrated.
+  4.2  Each distribution of the file provides one reader: the last person in
+       that distribution to have handled the file under their own name, as
+       of the time the worksheet is opened. Shared accounts do not count.
+       Temporary staff do.
+  4.3  Custody status may not be changed without a review.

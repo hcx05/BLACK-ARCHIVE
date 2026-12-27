@@ -260,6 +260,21 @@ EMAILS = [
               "--\n"
               "Facilities, Region 4\n"
               "Building 2, ground floor, ext. 4400, 0600-1800")},
+    {"from": "hr@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2547-05-21 08:30",
+     "subject": "Today 1200: broadcast in the lobby",
+     "body": ("Dear all,\n"
+              "\n"
+              "The UNSC will make the name of a program public at noon today. The lobby\n"
+              "screens will carry it and everyone is welcome. Most of us have seen the\n"
+              "people in armor on the news. From today we may call them Spartans.\n"
+              "\n"
+              "If visitors ask where they come from, use the text supplied by Records:\n"
+              "\n"
+              "  They are volunteers.\n"
+              "\n"
+              "--\n"
+              "Human Resources, Region 4\n"
+              "Building 3, floor 2, ext. 4610")},
     {"from": "hr@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2547-02-19 08:03",
      "subject": "Mandatory Annual Compliance Training - Due End of Month",
      "body": ("This is your second reminder. Records show 41% completion for Region 4.\n"
@@ -299,8 +314,9 @@ EMAILS = [
               "> Cmdr. Petrov's office, not in Compliance's remit to review further.\n"
               ">\n"
               "> > On 2547-02-12, N. Okafor (Records, temp. migration support) wrote:\n"
-              "> > Batch reindex complete for Eridanus II / Madrigal cases, migrated\n"
-              "> > to LEDGER. Couple of odd transfer-reference entries carried over\n"
+              "> > I finished the batch reindex of the closed Eridanus II / Madrigal /\n"
+              "> > Skopje cases on the evening of 10 February, moved to LEDGER the\n"
+              "> > next day. Couple of odd transfer-reference entries carried over\n"
               "> > from SPINDLE that don't resolve to anything current - flagged them\n"
               "> > in the ticket, was told it's a known migration artifact. Noting it\n"
               "> > here too in case anyone else asks later.\n"

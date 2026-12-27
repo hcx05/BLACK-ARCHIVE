@@ -120,6 +120,7 @@ RECORD_PHOTOS = {
     102: ("m_castel.jpg", "Dr. M. Castel"),
     104: ("m_kade.jpg", "CPO M. Kade"),
     105: ("r_achebe.jpg", "Dr. R. Achebe"),
+    112: ("r_achebe.jpg", "Dr. R. Achebe"),
 }
 
 

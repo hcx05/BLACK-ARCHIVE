@@ -13,9 +13,9 @@ $CASES = array(
     'OCPA-R4-11944' => array('state' => 'closed', 'desk' => 0, 'log' => array('2547-02-11 migrated', '2551-04-02 indexed', '2555-03-20 flagged')),
     'OCPA-R4-11887' => array('state' => 'closed', 'desk' => 0, 'log' => array('2547-02-11 migrated', '2547-02-11 reprocessed', '2551-04-02 indexed', '2555-03-20 flagged')),
     'OCPA-R4-12439' => array('state' => 'closed', 'desk' => 0, 'log' => array('2547-02-11 migrated', '2551-04-02 indexed')),
-    'OCPA-R4-12210' => array('state' => 'active', 'desk' => 2, 'log' => array('2547-02-11 migrated', '2553-01-19 review', '2554-01-18 review', '2555-01-17 review')),
-    'OCPA-R4-12551' => array('state' => 'active', 'desk' => 4, 'log' => array('2547-02-11 migrated', '2553-04-24 review', '2554-04-23 review')),
-    'OCPA-R4-12608' => array('state' => 'active', 'desk' => 4, 'log' => array('2547-02-11 migrated', '2553-09-05 review', '2554-09-04 review', '2554-09-11 phone')),
+    'OCPA-R4-12210' => array('state' => 'closed', 'desk' => 0, 'log' => array('2547-02-11 migrated', '2551-04-02 indexed')),
+    'OCPA-R4-12551' => array('state' => 'closed', 'desk' => 0, 'log' => array('2547-02-11 migrated', '2551-04-02 indexed')),
+    'OCPA-R4-12608' => array('state' => 'closed', 'desk' => 0, 'log' => array('2547-02-11 migrated', '2551-04-02 indexed')),
     'OCPA-R4-16577' => array('state' => 'closed', 'desk' => 4, 'log' => array('2547-02-11 migrated', '2551-08-10 review', '2552-05-08 notice18', '2552-08-08 aged')),
     'OCPA-R4-16894' => array('state' => 'closed', 'desk' => 1, 'log' => array('2547-02-11 migrated', '2552-03-27 review', '2552-12-26 notice18', '2553-03-26 aged')),
     'OCPA-R4-17212' => array('state' => 'closed', 'desk' => 3, 'log' => array('2547-02-11 migrated', '2553-11-02 review', '2554-07-30 notice18', '2554-10-30 aged')),
@@ -40,6 +40,7 @@ $CASES = array(
 // shown online: pages the file had, pages still there.
 $ATTACHED = array(
     'OCPA-R4-11887' => array(3, 1), 'OCPA-R4-11902' => array(3, 1), 'OCPA-R4-11944' => array(3, 1),
+    'OCPA-R4-12210' => array(1, 1), 'OCPA-R4-12551' => array(1, 1), 'OCPA-R4-12608' => array(1, 1),
     'OCPA-R4-12439' => array(2, 2), 'OCPA-R4-16577' => array(1, 1), 'OCPA-R4-16894' => array(1, 1), 'OCPA-R4-17212' => array(1, 1),
     'OCPA-R4-17306' => array(2, 2), 'OCPA-R4-18290' => array(2, 2), 'OCPA-R4-18811' => array(1, 1),
 );

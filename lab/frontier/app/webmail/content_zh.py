@@ -245,6 +245,20 @@ EMAILS = [
               "--\n"
               "設施，第四區\n"
               "Building 2 一樓，分機 4400，0600-1800")},
+    {"from": "hr@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2547-05-21 08:30",
+     "subject": "今天 1200：大廳轉播",
+     "body": ("各位同仁：\n"
+              "\n"
+              "UNSC 將於今天中午公開一項計畫的名稱。大廳螢幕會同步轉播，歡迎前往觀看。\n"
+              "很多人在新聞畫面上看過那些穿裝甲的人，從今天起可以叫他們 SPARTAN 了。\n"
+              "\n"
+              "如有訪客問起他們的出身，請依 Records 提供的文字答覆：\n"
+              "\n"
+              "  他們是志願者。\n"
+              "\n"
+              "--\n"
+              "人資，第四區\n"
+              "Building 3 二樓，分機 4610")},
     {"from": "hr@ocpa.unsc.mil", "to": "all-staff@ocpa.unsc.mil", "date": "2547-02-19 08:03",
      "subject": "年度強制合規訓練 - 本月底截止",
      "body": ("這是第二次提醒。第四區目前完成率僅 41%。這個課程大約需要 25 分鐘，\n"
@@ -279,8 +293,9 @@ EMAILS = [
               "> 範圍內。\n"
               ">\n"
               "> > 2547-02-12，N. Okafor（Records，臨時遷移支援）寫道：\n"
-              "> > Eridanus II / Madrigal 案件的批次重新索引已完成，已遷移到\n"
-              "> > LEDGER。有幾筆從 SPINDLE 帶過來的 transfer reference 對不到\n"
+              "> > Eridanus II / Madrigal / Skopje 結案案件的批次重新索引，我在\n"
+              "> > 2 月 10 日傍晚做完了，隔天已遷移到 LEDGER。\n"
+              "> > 有幾筆從 SPINDLE 帶過來的 transfer reference 對不到\n"
               "> > 任何現行紀錄——已經在工單裡標記過，上級說是已知的遷移假影。\n"
               "> > 這裡也記一下，以防之後有人問。\n"
               "> >\n"
