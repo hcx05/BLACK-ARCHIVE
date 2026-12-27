@@ -504,3 +504,26 @@
 - 沒有任何文件寫出是誰讓信件組固定回 C-2。
 
 **順手修正**：解答裡的 `mariadb -h 127.0.0.1` 實測會被拒（`ERROR 1698`），改為 `relay.internal`。這是文件錯誤，靶機沒有改。
+
+## 第三十一輪：把模擬的功能做成真的
+
+使用者的要求：信箱收發、系統狀態、支援工單、登入逾時與登出、檔案存取紀錄，從前端演出改成伺服器真的執行。漏洞、帳密、劇情文件都沒有改。前面幾輪寫的「只存在瀏覽器裡」對信箱與工單已不成立；追蹤名單、通知已讀、版面設定仍存在瀏覽器。
+
+| 功能 | 現在怎麼運作 | 檔案 |
+|---|---|---|
+| 信箱 | 寄信經 `127.0.0.1:25` 的 SMTP 閘道排隊投遞；草稿、星號、已讀、刪除存 `/var/lib/webmail/mail.db`，換瀏覽器看得到 | `frontier/app/webmail/{webmail,gateway,store}.py` |
+| 退信 | 閘道依收件者決定，原因是真的 SMTP 回應 | `gateway.py` 的 `route()` |
+| 系統狀態 | `monitor` 帳號每 5 秒實測四個服務，首頁讀結果；停掉服務就會顯示離線 | `frontier/monitor/statusd.py`、`app/data/status.php` |
+| 支援工單 | 存 `/var/lib/roster/roster.db`，編號從 SUP-3319 起 | `app/data/tickets.php` |
+| 登入 | 信箱閒置 20 分鐘失效，背景收信不算活動；兩台終端機的登出都會讓伺服器端 session 失效 | `webmail.py`、`admin_panel.py` |
+| 存取紀錄 | CAIRN 的登入、登出、開啟文件，以及 SMB 的檔案讀寫，都記進 `/var/log/cairn/access.log`，首頁列最近 12 筆 | `admin_panel.py`、`archive/audit/smb_audit.py` |
+
+**守住的界線**
+- 寄給個人信箱一律得到同一句退信，不論這個人存不存在，不能拿來查誰還在職。沒有任何角色會回信。
+- `statusd.py` 寫有 LEDGER 的位址，只有 `monitor` 讀得到；webshell（www-data）與 `?page=status` 都看不到位址。
+- session 只在記憶體裡，資料庫只有玩家自己寫的東西，webshell 讀了不會跳過破密碼那一步。
+- 「案件檔案收件」維持降級，因為 SUP-3315 還沒結案，不是探測出來的。
+- 存取紀錄 sysadmin 只能讀，不能改。它只記玩家自己的動作，跟 `cairn_access_log_extract.txt` 那份 2547 年的摘錄無關。
+- 資料都在容器裡，`./lab.sh reset` 會清空。
+
+**驗證**：中英文映像以測試容器實測信箱、退信、逾時、狀態、工單與存取紀錄；主線在英文版重跑（`.phar`、信箱、LEDGER API、MariaDB、SMB 密碼與 NT hash、SSH key、CAIRN 101 到 106、`sudo tar`）。relay 映像在開發環境無法重建（npm 憑證），用的是既有映像加新的 `init.sql`。

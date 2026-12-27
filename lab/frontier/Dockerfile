@@ -9,6 +9,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     nginx \
     php-fpm \
     php-mysql \
+    php-sqlite3 \
     php-xml \
     php-curl \
     python3-jinja2 \
@@ -32,6 +33,7 @@ COPY app/portal/ /var/www/html/portal/
 COPY app/views/ /opt/roster/views/
 COPY app/data/ /opt/roster/data/
 COPY app/webmail/ /opt/webmail/
+COPY monitor/ /opt/status/
 COPY config/nginx.conf /etc/nginx/sites-available/default
 
 # A stray personal note, left on a backups mount that was never web-served
@@ -73,6 +75,16 @@ RUN chown -R root:root /var/www/html/portal /opt/roster /opt/webmail /var/backup
 # here: root on this box wouldn't unlock anything past what the foothold
 # already gives, so there isn't one to find.
 RUN chmod -R 777 /var/www/html/portal/uploads
+
+# What the services on this host keep: tickets (ROSTER), mail (webmail and the
+# mail gateway) and the measured service states. None of it is in the web root
+# and none of it survives a new container - ./lab.sh reset starts clean.
+# statusd.py knows the address of LEDGER, so only its own account can read it;
+# the result it writes for the portal has no addresses in it.
+RUN useradd -r -M -s /usr/sbin/nologin monitor \
+    && install -d -o www-data -g www-data -m 750 /var/lib/roster /var/lib/webmail \
+    && install -d -o monitor -g monitor -m 755 /var/lib/status \
+    && chown -R root:monitor /opt/status && chmod 750 /opt/status && chmod 640 /opt/status/statusd.py
 
 
 # Host-published webmail port, so the portal's own "Webmail" quicklink

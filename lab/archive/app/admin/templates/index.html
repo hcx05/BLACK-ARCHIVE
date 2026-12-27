@@ -24,7 +24,7 @@
         {% for label, value in status %}
         <div><dt>{{ label }}</dt> <dd>{{ value }}</dd></div>
         {% endfor %}
-        <div id="uptime" hidden><dt>{{ ui.uptime }}</dt> <dd></dd></div>
+        <div id="uptime" data-opened="{{ opened }}" hidden><dt>{{ ui.uptime }}</dt> <dd></dd></div>
       </dl>
     </section>
     <section class="climate" hidden>
@@ -36,5 +36,19 @@
       <p>{{ ui.climate_note }}</p>
     </section>
   </div>
+  <section class="access">
+    <h2>{{ icon("film") }}{{ ui.access_log }}</h2>
+    <div tabindex="0">
+      <table>
+        <thead><tr>{% for key in ["log_time", "log_user", "log_source", "log_action", "log_item"] %}<th scope="col">{{ ui[key] }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for entry in access %}
+          <tr>{% for part in entry %}<td>{{ part }}</td>{% endfor %}</tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p>{{ ui.access_note }}</p>
+  </section>
 </main>
 {% endblock %}

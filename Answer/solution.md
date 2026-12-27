@@ -78,6 +78,8 @@ curl -c cookie.txt -X POST "http://TARGET:8025/login" --data "user=sysadmin&pass
 curl -b cookie.txt "http://TARGET:8025/inbox"
 ```
 
+閒置 20 分鐘會自動登出，`/inbox` 回 302 就是要重新登入。
+
 沒有 `/debug` 環境變數洩漏可以抄捷徑，也沒有繞過登入直接讀信箱的路——讀信箱唯一的路就是上面推出來的密碼。
 
 33 封信裡 7 封跟劇情有關，關鍵的幾封：

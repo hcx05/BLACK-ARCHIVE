@@ -1,10 +1,9 @@
 // Reading mail works without this file: rows link to #m1, #m2, ... and CSS
 // shows the one that is targeted. This adds the rest of a mail client. What
-// the reader does (stars, trash, drafts, sent mail) is kept in this browser.
+// the reader does (stars, trash, drafts, sent mail) is kept by the gateway.
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const ui = JSON.parse($('#words').textContent);
-const ME = 'sysadmin@ocpa.unsc.mil';
 const TODAY = '2555-03-20';
 const list = $('#messages');
 const filter = $('#filter');
@@ -12,20 +11,26 @@ const nothing = $('#nothing');
 const main = $('main');
 const baseTitle = document.title;
 const put = (text, ...values) => values.reduce((t, v) => t.replace(/%[sd]/, () => v), text);
-const now = () => `${TODAY} ${new Date().toTimeString().slice(0, 5)}`;
+const stamp = (at) => `${TODAY} ${new Date(at * 1000).toTimeString().slice(0, 5)}`;
 
-const KEY = 'ocpa-mail';
-const store = { read: [], star: [], trash: [], own: [], ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
-const save = () => localStorage.setItem(KEY, JSON.stringify(store));
+let store = JSON.parse($('#state').textContent);
+let calls = 0;
+// Answers carry the whole state, so a page left open catches up as well.
+async function call(path, data) {
+  calls++;
+  const reply = await fetch(`/mail/${path}`, data && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).catch(() => null);
+  calls--;
+  if (reply?.status === 401) location.assign('/login?expired');
+  return reply;
+}
 const has = (set, id) => store[set].includes(id);
 const flag = (set, id, on) => {
   store[set] = store[set].filter((other) => other !== id);
   if (on) store[set].push(id);
-  save();
+  call('flag', { set, id, on }).then((reply) => reply?.ok || say(ui.failed));
 };
 let folder = 'inbox';
 let label = '';
-let arrived = false;
 
 /* ---- rows and messages ---- */
 const rows = () => [...list.children];
@@ -42,26 +47,35 @@ function build(mail) {
   document.getElementById(mail.id)?.remove();
   const row = $('#t-row').content.cloneNode(true).firstElementChild;
   row.dataset.id = mail.id;
+  row.dataset.label = mail.label;
   if (mail.folder === 'inbox') row.dataset.unread = '';
   $('a', row).setAttribute('href', `#${mail.id}`);
   const who = mail.folder === 'inbox' ? mail.from : mail.to || '-';
   $('.from', row).textContent = who.split('@')[0];
   $('.snippet', row).textContent = mail.body.trim().replace(/\s+/g, ' ').slice(0, 160);
-  $('time', row).textContent = mail.date.slice(11);
+  $('time', row).textContent = stamp(mail.at).slice(11);
   $('.subject', row).textContent = mail.subject || ui.no_subject;
-  list.prepend(row);
+  // Newest first; the archive below is older than anything kept here.
+  const older = rows().find((other) => !own(other.dataset.id) || own(other.dataset.id).at <= mail.at && other.dataset.id !== mail.id);
+  list.insertBefore(row, older ?? null);
   const article = $('#t-article').content.cloneNode(true).firstElementChild;
   article.id = mail.id;
   $('h2', article).textContent = mail.subject || ui.no_subject;
+  if (mail.label) $('h2', article).append(' ', Object.assign(document.createElement('span'), { className: `tag ${mail.label}`, textContent: ui[`l_${mail.label}`] }));
   for (const [badge, name] of [[$('.avatar', row), who], [$('.avatar', article), mail.from]]) {
     badge.textContent = name[0].toUpperCase();
-    badge.style.setProperty('--hue', [...name].reduce((sum, c) => sum * 31 + c.charCodeAt() >>> 0, 0) % 360);
+    badge.style.setProperty('--hue', mail.hue);
   }
   $('.f', article).textContent = mail.from;
   $('.t', article).textContent = mail.to;
-  $('.date', article).textContent = mail.date;
-  $('.run', article).textContent = mail.body;
+  $('.date', article).textContent = stamp(mail.at);
+  $('.body', article).append(...mail.runs.map(([depth, text]) => {
+    const run = Object.assign(document.createElement('div'), { className: 'run', textContent: text });
+    run.dataset.quote = depth;
+    return run;
+  }));
   if (mail.folder !== 'drafts') $('[data-do="edit"]', article).remove();
+  if (mail.folder !== 'inbox' || mail.from.startsWith('mailer-daemon')) $('[data-do="reply"]', article).remove();
   main.append(article);
   dress(row, article);
 }
@@ -81,14 +95,12 @@ function refresh() {
     const place = where(row);
     const unread = 'unread' in row.dataset && !has('read', id);
     const starred = has('star', id);
-    const waiting = 'late' in row.dataset && !arrived && !has('read', id) && !has('trash', id);
     row.classList.toggle('unread', unread);
     $('.star', row).setAttribute('aria-pressed', starred);
-    row.hidden = waiting || !(folder === 'starred' ? starred && place !== 'trash' : place === folder)
+    row.hidden = !(folder === 'starred' ? starred && place !== 'trash' : place === folder)
       || (label && row.dataset.label !== label)
       || !document.getElementById(id).textContent.toLowerCase().includes(query);
     if (!row.hidden) shown++;
-    if (waiting) continue;
     if (place === 'inbox' ? unread : true) totals[place]++;
     if (starred && place !== 'trash') totals.starred++;
   }
@@ -102,7 +114,7 @@ function refresh() {
 
 function select() {
   const open = $('article:target');
-  if (open) flag('read', open.id, true);
+  if (open && !has('read', open.id)) flag('read', open.id, true);
   for (const row of rows()) {
     const link = $('a', row);
     if (open && row.dataset.id === open.id) {
@@ -161,35 +173,36 @@ function write({ id = null, to = '', subject = '', body = '' } = {}) {
   (to ? $('#c-body') : $('#c-to')).focus();
   $('#c-body').setSelectionRange(0, 0);
 }
-function keep(mail) {
-  store.own = store.own.filter((other) => other.id !== mail.id);
-  store.own.push(mail);
-  save();
-  build(mail);
-}
-function drop(id) {
-  store.own = store.own.filter((mail) => mail.id !== id);
-  for (const set of ['read', 'star', 'trash']) flag(set, id, false);
-  $(`li[data-id="${id}"]`, list)?.remove();
-  document.getElementById(id)?.remove();
-}
-compose.addEventListener('close', () => {
-  const how = compose.returnValue;
-  const mail = { id: editing ?? `w${Date.now()}`, from: ME, to: $('#c-to').value, subject: $('#c-subject').value, body: $('#c-body').value, date: now() };
-  if (how === 'draft') {
-    keep({ ...mail, folder: 'drafts' });
-    say(ui.saved);
-  } else if (how === 'send') {
-    keep({ ...mail, folder: 'sent' });
-    say(ui.sent);
-    setTimeout(() => {
-      keep({ id: `b${Date.now()}`, folder: 'inbox', from: 'mailer-daemon@ocpa.unsc.mil', to: ME, date: now(),
-        subject: put(ui.bounce_subject, mail.subject || ui.no_subject), body: put(ui.bounce_body, mail.to) });
-      say(`${ui.new_mail} mailer-daemon`);
-      select();
-    }, 4000);
+// Bring the page in line with what the gateway holds.
+function take(state) {
+  const before = store;
+  store = state;
+  for (const { id } of before.own) {
+    if (own(id)) continue;
+    $(`li[data-id="${id}"]`, list)?.remove();
+    document.getElementById(id)?.remove();
   }
+  const added = store.own.filter(({ id }) => !before.own.some((mail) => mail.id === id));
+  added.forEach(build);
+  // A message named in the address may only exist from here on.
+  if (added.some(({ id }) => id === location.hash.slice(1))) location.replace(location.hash);
   select();
+  return added;
+}
+compose.addEventListener('close', async () => {
+  const how = compose.returnValue;
+  if (how !== 'draft' && how !== 'send') return;
+  const mail = { id: editing, to: $('#c-to').value, subject: $('#c-subject').value, body: $('#c-body').value };
+  const reply = await call(how, mail);
+  if (reply?.ok) {
+    take(await reply.json());
+    say(how === 'send' ? ui.sent : ui.saved);
+    if (how === 'send') setTimeout(look, 4500);
+    return;
+  }
+  // Nothing written is lost: the window opens again with the text in it.
+  write(mail);
+  say(reply?.status === 502 ? ui.gateway_down : reply?.status === 400 ? ui.bad_address : ui.failed);
 });
 
 const actions = {
@@ -198,12 +211,12 @@ const actions = {
   reply(article) {
     const [from, , date] = $$('header dd', article).map((dd) => dd.textContent);
     const quoted = $$('.run', article).flatMap((run) => run.textContent.split('\n').map((line) => `>${'>'.repeat(run.dataset.quote)} ${line}`));
-    const subject = $('h2', article).textContent;
+    const subject = $('h2', article).firstChild.textContent.trim();
     write({ to: from, subject: /^re:/i.test(subject) ? subject : `RE: ${subject}`, body: `\n\n${put(ui.quote, date, from)}\n${quoted.join('\n')}` });
   },
   trash(article) {
     const back = has('trash', article.id);
-    if (!back && own(article.id)?.folder === 'drafts') drop(article.id);
+    if (!back && own(article.id)?.folder === 'drafts') call('drop', { id: article.id }).then(async (reply) => (reply?.ok ? take(await reply.json()) : say(ui.failed)));
     else flag('trash', article.id, !back);
     if (!back) say(ui.deleted);
     location.hash = 'messages';
@@ -242,10 +255,6 @@ for (const button of $$('button[data-label]')) button.addEventListener('click', 
   refresh();
 });
 $('#new').addEventListener('click', () => write());
-$('#sign-out').addEventListener('click', () => {
-  document.cookie = 'roster_session=; Path=/; Max-Age=0';
-  location.assign('/');
-});
 filter.addEventListener('input', refresh);
 addEventListener('hashchange', select);
 addEventListener('keydown', (event) => {
@@ -263,21 +272,27 @@ addEventListener('keydown', (event) => {
 });
 
 /* ---- start ---- */
-filter.closest('search').hidden = $('#new').hidden = $('#sign-out').hidden = $('#labels').hidden = $('.labels').hidden = false;
+filter.closest('search').hidden = $('#new').hidden = $('#labels').hidden = $('.labels').hidden = false;
 for (const row of rows()) dress(row, document.getElementById(row.dataset.id));
-const late = $('[data-late]', list);
-list.prepend(late);
 for (const mail of store.own) build(mail);
+// :target was settled before these messages were on the page.
+if (own(location.hash.slice(1))) location.replace(location.hash);
 select();
 
-// One more message comes in while the inbox is open.
-if (!has('read', late.dataset.id) && !has('trash', late.dataset.id)) setTimeout(() => {
-  arrived = true;
-  const time = now();
-  $('time', late).textContent = time.slice(11);
-  $('.date', document.getElementById(late.dataset.id)).textContent = time;
-  list.prepend(late);
-  refresh();
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) late.animate([{ opacity: 0, translate: '0 -1rem' }, { opacity: 1, translate: '0 0' }], { duration: 300, easing: 'ease-out' });
-  say(`${ui.new_mail} ${$('.from', late).textContent}`);
-}, 35000);
+/* ---- new mail ---- */
+// Asking does not keep the session open. Only somebody at the page does.
+let present = false;
+for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, () => { present = true; }, { passive: true });
+async function look() {
+  if (calls) return;
+  const reply = await call(present ? 'state' : 'state?idle');
+  if (!reply?.ok) return;
+  present = false;
+  const state = await reply.json();
+  if (calls) return; // something changed meanwhile, the next look is current
+  const [mail] = take(state).filter(({ folder }) => folder === 'inbox');
+  if (!mail) return;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) $(`li[data-id="${mail.id}"]`, list).animate([{ opacity: 0, translate: '0 -1rem' }, { opacity: 1, translate: '0 0' }], { duration: 300, easing: 'ease-out' });
+  say(`${ui.new_mail} ${mail.from.split('@')[0]}`);
+}
+setInterval(look, 8000);

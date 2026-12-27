@@ -227,28 +227,13 @@ for (const canvas of $$('.feed.down canvas')) {
   onMotion.push(() => moving && requestAnimationFrame(draw));
 }
 
-/* ---- service status: response times over the last two minutes ---- */
+/* ---- service status: response times over the last three minutes ---- */
+// Measured by the terminal itself; this only draws what it has.
 const services = $('.services');
 if (services) {
-  const N = 40;
-  const STEP = 3000;
   const NS = 'http://www.w3.org/2000/svg';
-  // A sample depends only on its time slot, so the history is still there
-  // after a reload or on another page.
-  const noise = (slot, salt) => {
-    let h = Math.imul(slot ^ salt * 0x9e3779b1, 0x85ebca6b);
-    h = Math.imul(h ^ h >>> 13, 0xc2b2ae35);
-    return ((h ^ h >>> 16) >>> 0) / 2 ** 32;
-  };
-  for (const row of $$('[data-latency]', services)) {
-    const base = +row.dataset.latency;
-    const rough = $('.degraded', row) ? 0.55 : 0.16;
-    const sample = (slot) => Math.round(base * (1 + (noise(slot, base) - 0.4) * rough) * (noise(slot, base + 1) < 0.06 ? 1.7 : 1));
-    const history = () => {
-      const last = Math.floor(Date.now() / STEP);
-      return Array.from({ length: N }, (_, i) => sample(last - N + 1 + i));
-    };
-    let points = history();
+  const time = (ms) => (ms === null ? '-' : `${ms < 10 ? ms.toFixed(1) : Math.round(ms)} ms`);
+  const panels = Object.fromEntries($$('[data-service]', services).map((row) => {
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', '0 0 120 28');
     svg.setAttribute('preserveAspectRatio', 'none');
@@ -258,29 +243,41 @@ if (services) {
     const value = document.createElement('span');
     value.className = 'ms';
     row.append(svg, value);
+    let points = [];
     let hover = null;
     const draw = () => {
-      const top = Math.max(...points, base * 1.6);
-      const at = (i) => [2 + i * (114 / (N - 1)), 25 - (points[i] / top) * 21];
-      const i = hover ?? N - 1;
-      line.setAttribute('points', points.map((_, n) => at(n).join()).join(' '));
-      for (const n of [1, 2]) { dot.setAttribute(`x${n}`, at(i)[0]); dot.setAttribute(`y${n}`, at(i)[1]); }
-      value.textContent = `${points[i]} ms`;
-      svg.setAttribute('aria-label', `${services.dataset.label}: ${points[N - 1]} ms`);
+      const top = Math.max(5, ...points) * 1.25;
+      const at = (i) => [2 + i * (114 / Math.max(1, points.length - 1)), 25 - (points[i] / top) * 21];
+      const i = Math.min(hover ?? Infinity, points.length - 1);
+      const answered = points.map((ms, n) => (ms === null ? null : at(n).join())).filter(Boolean);
+      line.setAttribute('points', answered.join(' '));
+      dot.style.display = points[i] == null ? 'none' : '';
+      if (points[i] != null) for (const n of [1, 2]) { dot.setAttribute(`x${n}`, at(i)[0]); dot.setAttribute(`y${n}`, at(i)[1]); }
+      value.textContent = time(points[i] ?? null);
+      svg.setAttribute('aria-label', `${services.dataset.label}: ${time(points.at(-1) ?? null)}`);
     };
     svg.addEventListener('pointermove', (event) => {
       const box = svg.getBoundingClientRect();
-      hover = Math.max(0, Math.min(N - 1, Math.round(((event.clientX - box.left) / box.width) * (N - 1))));
+      hover = Math.max(0, Math.min(points.length - 1, Math.round(((event.clientX - box.left) / box.width) * (points.length - 1))));
       draw();
     });
     svg.addEventListener('pointerleave', () => { hover = null; draw(); });
-    draw();
-    setInterval(() => {
-      if (document.hidden) return;
-      points = history();
+    const state = $('.state', row);
+    return [row.dataset.service, ({ ms, state: name, label }) => {
+      points = ms;
+      if (state.textContent !== label) state.textContent = label;
+      state.className = `state ${name}`;
       draw();
-    }, STEP);
-  }
+    }];
+  }));
+  const update = async () => {
+    if (document.hidden) return;
+    const reply = await fetch('?page=status').then((r) => r.json()).catch(() => null);
+    for (const [id, show] of Object.entries(panels)) if (reply?.[id]) show(reply[id]);
+  };
+  update();
+  setInterval(update, 5000);
+  document.addEventListener('visibilitychange', update);
 }
 
 /* ---- colony chart: the list of links, placed on a chart that turns ---- */
@@ -484,52 +481,15 @@ for (const table of $$('.sortable')) {
   });
 }
 
-/* ---- tickets: opened from a link, or written here ---- */
+/* ---- tickets: opened from a link ---- */
 const queue = $('#tickets');
 if (queue) {
-  const form = $('#ticket-form');
-  const mine = JSON.parse(localStorage.getItem('tickets') ?? '[]');
-  const names = Object.fromEntries($$('option', form).map((option) => [option.value, option]));
-  // Same shape as the rows the server sends; text only ever goes in as text.
-  const add = (ticket) => {
-    const model = $('details[data-state="open"]', queue) ?? $('details', queue);
-    const row = model.cloneNode(true);
-    const [tile, words] = $$('summary > span', row);
-    row.id = ticket.id;
-    row.open = false;
-    row.dataset.state = 'open';
-    $('.high', row)?.remove();
-    tile.className = `tile ${ticket.team}`;
-    $('use', tile).setAttribute('href', `assets/ui/icons.svg#${names[ticket.team].dataset.icon}`);
-    $('strong', words).textContent = ticket.title;
-    $('small', words).textContent = `${ticket.id}, ${names[ticket.team].textContent}, ${clock.dataset.date}`;
-    const entry = $('.log li', row);
-    const log = [[form.dataset.you, ticket.text], [names[ticket.team].textContent, form.dataset.auto]].map(([who, text]) => {
-      const item = entry.cloneNode(true);
-      $('strong', item).textContent = who;
-      $('time', item).textContent = ticket.when;
-      $('p', item).textContent = text;
-      return item;
-    });
-    $('.log', row).replaceChildren(...log);
-    queue.prepend(row);
-    return row;
-  };
-  for (const ticket of mine) add(ticket);
   $('#ticket-new').hidden = false;
-  form.addEventListener('close', () => {
-    if (form.returnValue !== 'send') return;
-    const [title, team, text] = ['#t-title', '#t-team', '#t-text'].map((id) => $(id).value);
-    const now = new Date();
-    const ticket = { id: `SUP-${3319 + mine.length}`, title, team, text, when: `${clock.dataset.date.slice(5)} ${pad(now.getHours())}:${pad(now.getMinutes())}` };
-    mine.push(ticket);
-    localStorage.setItem('tickets', JSON.stringify(mine));
-    add(ticket).open = true;
-    $('form', form).reset();
-    form.returnValue = '';
-    document.dispatchEvent(new CustomEvent('tickets'));
-    say(form.dataset.done.replace('%s', ticket.id));
-  });
+  // Tickets written here are stamped with the reader's time, as the clock is.
+  for (const time of $$('[data-at]', queue)) {
+    const at = new Date(time.dataset.at * 1000);
+    time.textContent = `${clock.dataset.date.slice(5)} ${pad(at.getHours())}:${pad(at.getMinutes())}`;
+  }
   const reveal = () => {
     const target = location.hash.startsWith('#SUP-') && document.getElementById(location.hash.slice(1));
     if (target) { target.open = true; target.scrollIntoView({ block: 'center' }); }

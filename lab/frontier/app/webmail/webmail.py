@@ -1,14 +1,22 @@
 #!/usr/bin/env python3
 """ROSTER Webmail — OCPA Region 4 internal correspondence gateway."""
 import hashlib
+import json
+import os
 import pathlib
+import re
 import secrets
+import smtplib
+import threading
+import time
 import zlib
+from email.message import EmailMessage
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import parse_qs, urlparse
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
+import store
 from content import EMAILS, LATE_MAIL, UI
 
 # Account store migrated from the old provisioning script after the last
@@ -24,16 +32,109 @@ USERS = {
 # In-memory session store, same pattern as the CAIRN Records Terminal on
 # archive. /inbox only renders once /login has actually accepted a
 # password - reading it isn't a separate, unauthenticated path.
-VALID_SESSIONS = set()
+# token -> [account, time of the last request a person made]
+SESSIONS = {}
+IDLE = int(os.environ.get("SESSION_IDLE", 20 * 60))
+DOMAIN = "ocpa.unsc.mil"
 
 
-def has_valid_session(handler):
+def token_of(handler):
     cookie_header = handler.headers.get("Cookie", "")
     for part in cookie_header.split(";"):
         part = part.strip()
         if part.startswith("roster_session="):
-            return part[len("roster_session="):] in VALID_SESSIONS
-    return False
+            return part[len("roster_session="):]
+    return ""
+
+
+def session_user(handler, active=True):
+    """The account signed in here, or None. A session ends after IDLE seconds
+    without use; the page asking for new mail by itself is not use."""
+    token = token_of(handler)
+    session = SESSIONS.get(token)
+    if session is None:
+        return None
+    if time.monotonic() - session[1] > IDLE:
+        SESSIONS.pop(token, None)
+        return None
+    if active:
+        session[1] = time.monotonic()
+    return session[0]
+
+
+ADDRESS = re.compile(r"[A-Za-z0-9._+-]{1,64}@[A-Za-z0-9.-]{1,190}")
+REFERENCE = re.compile(r"[mx][0-9]{1,9}")
+
+
+def submit(sender, recipients, to, subject, body):
+    """Hand a message to the mail gateway."""
+    message = EmailMessage()
+    message["From"], message["To"], message["Subject"] = sender, to, subject
+    message.set_content(body)
+    with smtplib.SMTP("127.0.0.1", 25, timeout=10) as smtp:
+        smtp.send_message(message, sender, recipients)
+
+
+def late_mail():
+    """One staff mail that goes out shortly after the first login of the day."""
+    try:
+        submit(LATE_MAIL["from"], [LATE_MAIL["to"]], LATE_MAIL["to"], LATE_MAIL["subject"], LATE_MAIL["body"])
+    except (OSError, smtplib.SMTPException):
+        store.release("late mail")
+
+
+def own_mail(user):
+    """What this mailbox keeps, in the shape mail.js builds it from."""
+    return [{"id": f"x{m['id']}", "folder": m["folder"], "from": m["sender"], "to": m["recipients"], "subject": m["subject"],
+             "body": m["body"], "at": m["at"], "label": label(m["sender"]) if m["folder"] == "inbox" else "",
+             "hue": hue(m["sender"] if m["folder"] == "inbox" else m["recipients"]), "runs": quote_runs(m["body"])}
+            for m in store.messages(user)]
+
+
+def state(user):
+    return {"me": f"{user}@{DOMAIN}", "own": own_mail(user), **store.flags(user)}
+
+
+def one_line(value, width):
+    return " ".join(str(value).split())[:width]
+
+
+def save(user, data, folder):
+    """Write a draft, or a sent message once the gateway has taken it."""
+    to, subject, body = one_line(data.get("to", ""), 600), one_line(data.get("subject", ""), 200), str(data.get("body", ""))[:60000]
+    sender = f"{user}@{DOMAIN}"
+    if folder == "sent":
+        recipients = [part.strip() for part in to.split(",") if part.strip()]
+        if not 0 < len(recipients) <= 10 or not all(ADDRESS.fullmatch(r) for r in recipients):
+            return 400
+        try:
+            submit(sender, recipients, to, subject, body)
+        except (OSError, smtplib.SMTPException):
+            return 502
+    if store.put(user, folder, sender, to, subject, body) is None:
+        return 507
+    editing = str(data.get("id") or "")
+    if REFERENCE.fullmatch(editing) and editing[0] == "x":
+        store.drop_draft(user, int(editing[1:]))
+    return 200
+
+
+def act(user, path, data):
+    """Everything the page can ask for. Returns an HTTP status."""
+    if path == "/mail/send":
+        return save(user, data, "sent")
+    if path == "/mail/draft":
+        return save(user, data, "drafts")
+    ref = str(data.get("id", ""))
+    if not REFERENCE.fullmatch(ref):
+        return 400
+    if path == "/mail/flag" and data.get("set") in store.FLAGS:
+        store.flag(user, data["set"], ref, bool(data.get("on")))
+        return 200
+    if path == "/mail/drop" and ref[0] == "x":
+        store.drop_draft(user, int(ref[1:]))
+        return 200
+    return 404
 
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -131,17 +232,23 @@ class WebmailHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
-            self.wfile.write(page("login.html", failed_user=None))
+            self.wfile.write(page("login.html", failed_user=None, expired=parsed.query == "expired"))
+        elif parsed.path == "/mail/state":
+            # ?idle: the page is only looking for new mail, nobody is there.
+            user = session_user(self, active=parsed.query != "idle")
+            self.send_json(*((200, state(user)) if user else (401, {})))
         elif parsed.path == "/inbox":
-            if not has_valid_session(self):
+            user = session_user(self)
+            if not user:
                 self.send_response(302)
-                self.send_header("Location", "/")
+                self.send_header("Location", "/login?expired" if token_of(self) else "/")
                 self.end_headers()
                 return
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
             self.end_headers()
-            self.wfile.write(page("inbox.html", emails=EMAILS + [LATE_MAIL], late=LATE_MAIL, photos=PHOTOS, labels=list(LABELS)))
+            self.wfile.write(page("inbox.html", emails=EMAILS, user=user, state=state(user), photos=PHOTOS, labels=list(LABELS)))
         elif parsed.path in STATIC:
             path, ctype = STATIC[parsed.path]
             try:
@@ -158,9 +265,42 @@ class WebmailHandler(BaseHTTPRequestHandler):
             self.send_response(404)
             self.end_headers()
 
+    def send_json(self, status, data):
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(json.dumps(data).encode())
+
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
-        body = self.rfile.read(length).decode()
+        if length > 256 * 1024:
+            self.send_json(413, {})
+            return
+        body = self.rfile.read(length).decode("utf-8", "replace")
+        if self.path.startswith("/mail/"):
+            user = session_user(self)
+            if not user:
+                self.send_json(401, {})
+                return
+            try:
+                data = json.loads(body)
+            except ValueError:
+                data = None
+            # Forms on other sites cannot send this type.
+            if not isinstance(data, dict) or self.headers.get_content_type() != "application/json":
+                self.send_json(400, {})
+                return
+            status = act(user, self.path, data)
+            self.send_json(status, state(user) if status == 200 else {})
+            return
+        if self.path == "/logout":
+            SESSIONS.pop(token_of(self), None)
+            self.send_response(302)
+            self.send_header("Location", "/")
+            self.send_header("Set-Cookie", "roster_session=; Path=/; Max-Age=0")
+            self.end_headers()
+            return
         params = parse_qs(body)
         if self.path == "/login":
             user = params.get("user", [""])[0]
@@ -168,19 +308,25 @@ class WebmailHandler(BaseHTTPRequestHandler):
             # Vulnerable: no rate limiting, no account lockout
             if user in USERS and USERS[user] == hashlib.md5(pw.encode()).hexdigest():
                 token = secrets.token_hex(16)
-                VALID_SESSIONS.add(token)
+                SESSIONS[token] = [user, time.monotonic()]
+                if store.claim("late mail"):
+                    threading.Timer(35, late_mail).start()
                 self.send_response(302)
                 self.send_header("Location", "/inbox")
-                self.send_header("Set-Cookie", f"roster_session={token}; Path=/")
+                self.send_header("Set-Cookie", f"roster_session={token}; Path=/; HttpOnly; SameSite=Lax")
                 self.end_headers()
             else:
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
                 self.end_headers()
-                self.wfile.write(page("login.html", failed_user=user))
+                self.wfile.write(page("login.html", failed_user=user, expired=False))
+        else:
+            self.send_response(404)
+            self.end_headers()
 
 
 if __name__ == "__main__":
+    store.setup()
     server = ThreadingHTTPServer(("0.0.0.0", 8025), WebmailHandler)
     print("ROSTER webmail running on port 8025")
     server.serve_forever()

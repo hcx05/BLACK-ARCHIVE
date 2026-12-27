@@ -34,7 +34,7 @@
 
 ### 6. 破 webmail 密碼 + 登入 + 收件匣
 - 發現：`webmail.py` 的 `USERS` 這一輪不存明文、改存**無鹽 MD5**：`sysadmin` = `7c6fcedd3e8c1b6e7f52391ed9aaa4d9`（`devuser` 的 digest 是死線索，已輪替）；登入檢查是 `md5(pw)==digest`
-- 測試：`hashcat -m 0 -a 0 h.txt rockyou.txt`（或 `john --format=raw-md5`）→ `7c6fcedd…:sierra117`；再 `curl -c cookie.txt -X POST TARGET:8025/login --data "user=sysadmin&pass=sierra117"`，帶 cookie GET `/inbox`（`/inbox` 沒有效 cookie 一律 302，沒有 `/debug` 或裸讀信箱的捷徑）
+- 測試：`hashcat -m 0 -a 0 h.txt rockyou.txt`（或 `john --format=raw-md5`）→ `7c6fcedd…:sierra117`；再 `curl -c cookie.txt -X POST TARGET:8025/login --data "user=sysadmin&pass=sierra117"`，帶 cookie GET `/inbox`（`/inbox` 沒有效 cookie 一律 302，沒有 `/debug` 或裸讀信箱的捷徑；閒置 20 分鐘 cookie 失效，要重新登入）
 - 成功：`sysadmin/sierra117` 登入成功（**這組只開 webmail，各主機密碼不再重用**）；33 封信裡挑出關鍵的幾封：**"LEDGER Terminal Access"（SYS-4419）給 RELAY 的值班 SSH `sysadmin/Ldgr-Duty#4471`**（同一封信先丟一個死線索 `svc-relay/R3lay!Access9`）、`root/S3cretDB!2024`（LEDGER sandbox DB）、多部門引言串提到 N. Okafor 跟 transfer_ref 異常、兩封殖民地行政單位問 Okafor（OCPA-R4-11902）跟 Wren（OCPA-R4-11944）案子被 Records 用幾乎同一套話打發、還提到「不是第一次問了」
 - 下一步：【推理節點 0，非必經但建立懷疑】把這幾封信跟 `welcome.txt`/`todo.txt`/"New Case Handler Onboarding"/"you're not going to believe this" 的「這只是遷移假影」說法放在一起看——同一種說法出現在太多互不相關的地方，其中「已知的遷移假影」連字句都一樣、剛好黏著 LONGSHORE 名單裡至少兩個名字、黏了好幾年，這時候還沒有鐵證，但應該已經不信官方說法。拿 `Ldgr-Duty#4471` 往 RELAY pivot，但 RELAY 沒映射 SSH port，得先在 FRONTIER 把 webshell 升級成互動式 shell（見 7.）
 

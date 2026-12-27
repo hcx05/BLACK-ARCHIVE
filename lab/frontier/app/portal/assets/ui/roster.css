@@ -455,6 +455,7 @@
     &::before { content: ""; display: inline-block; inline-size: .5rem; block-size: .5rem; margin-inline-end: .5rem; border-radius: 50%; background: var(--tone, var(--muted)); }
     &:is(.ok, .active) { --tone: var(--success); }
     &:is(.degraded, .follow) { --tone: var(--caution); }
+    &.down { --tone: var(--error); }
   }
   .empty { color: var(--muted); }
   .nothing { justify-items: center; max-inline-size: none; padding-block: 3rem; text-align: center; color: var(--muted); & .icon { inline-size: 2.5rem; block-size: 2.5rem; } }

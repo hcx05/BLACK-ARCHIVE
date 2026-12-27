@@ -15,7 +15,7 @@
 <header>
   <img src="/assets/oni_seal.webp" width="480" height="480" alt="">
   <p><strong>{{ ui.login_title }}</strong> {{ ui.owner }}</p>
-  {% block session %}<button type="button" id="sign-out" hidden>{{ icon("log-out") }}{{ ui.sign_out }}</button>{% endblock %}
+  {% block session %}<form method="POST" action="/logout"><button>{{ icon("log-out") }}{{ ui.sign_out }}</button></form>{% endblock %}
 </header>
 {% block main %}{% endblock %}
 <p class="marking">{{ ui.classbar }}</p>

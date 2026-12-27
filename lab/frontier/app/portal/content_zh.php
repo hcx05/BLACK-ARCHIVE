@@ -72,12 +72,13 @@ $UNLISTED = array(
     'upload' => '案件檔案收件',
 );
 
-// base is the typical response time in ms that the status chart varies around.
+// Measured live (data/status.php). An open ticket named as incident keeps the
+// service on degraded until it is closed.
 $SERVICES = array(
-    array('name' => 'ROSTER Terminal', 'status' => 'ok', 'base' => 38),
-    array('name' => 'Webmail Gateway', 'status' => 'ok', 'base' => 52),
-    array('name' => 'LEDGER Sync', 'status' => 'ok', 'base' => 117),
-    array('name' => '案件檔案收件', 'status' => 'degraded', 'base' => 640),
+    array('id' => 'roster', 'name' => 'ROSTER Terminal'),
+    array('id' => 'webmail', 'name' => 'Webmail Gateway'),
+    array('id' => 'ledger', 'name' => 'LEDGER Sync'),
+    array('id' => 'intake', 'name' => '案件檔案收件', 'incident' => 'SUP-3315'),
 );
 
 $TIPS = array(
@@ -479,6 +480,8 @@ $STR = array(
     'stats_heading' => '案件統計',
     'status_ok' => '正常',
     'status_degraded' => '降級',
+    'status_down' => '離線',
+    'status_unknown' => '無資料',
     'field_name' => '姓名',
     'file_card' => '檔案卡',
     'search_label' => '姓名、殖民地或案件編號',
@@ -546,7 +549,7 @@ $STR = array(
     'map_case' => '件',
     'map_cases' => '件',
     'browse' => '依殖民地瀏覽',
-    'latency' => '最近兩分鐘回應時間',
+    'latency' => '最近三分鐘回應時間',
     'cams_heading' => '園區攝影機',
     'cams_all' => '查看全部攝影機',
     'cam' => '攝影機',
@@ -662,7 +665,8 @@ $STR = array(
     'cancel' => '取消',
     'ticket_done' => '已建立工單 %s。',
     'ticket_auto' => '已收到。工單於上班日 0800 至 1700 處理。',
-    'ticket_you' => '值班台',
+    'ticket_failed' => '工單無法儲存，請檢查欄位後再試一次。',
+    'who_you' => '值班台',
     'prio_high' => '高',
     'prio_normal' => '一般',
     'prio_low' => '低',
