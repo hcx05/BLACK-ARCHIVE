@@ -6,7 +6,7 @@
 (function(){
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var main = document.querySelector('main');
-  var BLOCKS = '.meta span, .rule, h1, .subhead, .msg, .file, .sys, .notes p, .sig span, .pagefooter';
+  var BLOCKS = '.meta span, .rule, h1, .subhead, .msg, .file, .sys, .sig span, .pagefooter';
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   function rand(a, b){ return a + Math.random() * (b - a); }
@@ -67,7 +67,7 @@
     node.data = '';
     rest.textContent = text;
     node.after(caret, rest);
-    if (node.parentNode.closest('.notes, .sig, .pagefooter')){   // the channel is closed by then,
+    if (node.parentNode.closest('.sig, .pagefooter')){   // the channel is closed by then,
       caret.remove();                                            // its own cursor stays behind
       main.classList.remove('typing');
     }
