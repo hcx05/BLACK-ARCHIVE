@@ -119,6 +119,16 @@
     margin-block-start: 1rem;
     & section { display: grid; gap: .5rem; align-content: start; }
   }
+  .access {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .5rem;
+    & div { overflow-x: auto; }
+    & table { inline-size: 100%; border-spacing: 0; font-size: .875rem; font-variant-numeric: tabular-nums; }
+    & :is(th, td) { padding: .375rem 1.5rem .375rem 0; text-align: start; white-space: nowrap; border-block-end: 1px solid var(--rule); }
+    & th { color: var(--muted); font-weight: 400; }
+    & p { font-size: .875rem; color: var(--muted); }
+  }
   .climate {
     & dl div { grid-template-columns: 9rem 1fr auto; align-items: center; }
     & div > svg { inline-size: 100%; block-size: 1.75rem; }

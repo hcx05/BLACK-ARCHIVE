@@ -5,17 +5,6 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const settings = { positive: false, zoom: 1, grain: true, ...JSON.parse(localStorage.getItem('reader') ?? '{}') };
 const remember = (change) => localStorage.setItem('reader', JSON.stringify(Object.assign(settings, change)));
 
-/* ---- session ---- */
-const signOut = $('#sign-out');
-if (signOut) {
-  signOut.hidden = false;
-  signOut.addEventListener('click', () => {
-    document.cookie = 'cairn_session=; Path=/; Max-Age=0';
-    sessionStorage.removeItem('opened');
-    location.assign('/');
-  });
-}
-
 /* ---- index: find and sort ---- */
 const filter = $('#filter');
 if (filter) {
@@ -44,11 +33,10 @@ if (filter) {
     });
   });
 
-  const opened = +(sessionStorage.getItem('opened') ?? Date.now());
-  sessionStorage.setItem('opened', opened);
   const uptime = $('#uptime');
+  const opened = uptime.dataset.opened * 1000;
   uptime.hidden = false;
-  const clock = () => { $('dd', uptime).textContent = new Date(Date.now() - opened).toISOString().slice(11, 19); };
+  const clock = () => { $('dd', uptime).textContent = new Date(Math.max(0, Date.now() - opened)).toISOString().slice(11, 19); };
   clock();
   setInterval(clock, 1000);
 

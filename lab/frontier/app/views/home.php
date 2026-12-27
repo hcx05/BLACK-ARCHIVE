@@ -85,7 +85,7 @@
       <h2><?= e($STR['rail_system_status']) ?></h2>
       <dl class="services" data-label="<?= e($STR['latency']) ?>">
 <?php foreach ($services as $svc): ?>
-        <div data-latency="<?= e($svc['base']) ?>"><dt><?= e($svc['name']) ?></dt> <dd class="state <?= e($svc['status']) ?>"><?= e($STR['status_' . $svc['status']]) ?></dd></div>
+        <div data-service="<?= e($svc['id']) ?>"><dt><?= e($svc['name']) ?></dt> <dd class="state <?= e($svc['status']) ?>"><?= e($STR['status_' . $svc['status']]) ?></dd></div>
 <?php endforeach ?>
       </dl>
     </section>

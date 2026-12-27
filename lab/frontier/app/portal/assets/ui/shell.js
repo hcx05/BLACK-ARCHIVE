@@ -163,11 +163,6 @@ density.checked = recall('compact', false);
 const setDensity = () => root.classList.toggle('compact', density.checked);
 setDensity();
 density.addEventListener('change', () => { remember('compact', density.checked); setDensity(); });
-const tickets = $('.menu .count');
-const base = +tickets.textContent;
-const total = () => { tickets.textContent = base + recall('tickets', []).length; };
-document.addEventListener('tickets', total);
-total();
 
 /* ---- a news photograph travels between its card and its page ---- */
 // Either address may name the item: the one being left or the one opened.

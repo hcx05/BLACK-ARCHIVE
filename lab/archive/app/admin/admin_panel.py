@@ -6,6 +6,7 @@ import pwd
 import re
 import secrets
 import sqlite3
+import time
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import parse_qs, urlparse
 
@@ -15,18 +16,44 @@ from content import RECORDS, UI
 
 DB_PATH = "/opt/admin/admin.db"
 
+# Every login, logout and document opened here goes in this file; file access
+# on the shares is added to it by audit/smb_audit.py.
+ACCESS_LOG = "/var/log/cairn/access.log"
+STATION_DATE = "2555-03-20"
+
 # In-memory session store. A successful login (legitimate creds, checked
 # via a parameterized query) is what gates /dashboard and /records/*.
-VALID_SESSIONS = set()
+# token -> (account, time of login)
+SESSIONS = {}
 
 
-def has_valid_session(handler):
+def token_of(handler):
     cookie_header = handler.headers.get("Cookie", "")
     for part in cookie_header.split(";"):
         part = part.strip()
         if part.startswith("cairn_session="):
-            return part[len("cairn_session="):] in VALID_SESSIONS
-    return False
+            return part[len("cairn_session="):]
+    return ""
+
+
+def session_of(handler):
+    return SESSIONS.get(token_of(handler))
+
+
+def log_access(handler, user, action, item="-"):
+    user = "".join(c if c.isprintable() else "?" for c in user)[:20] or "-"
+    with open(ACCESS_LOG, "a") as f:
+        f.write(f"{STATION_DATE} {time.strftime('%H:%M:%S')}  {user:<20}  {handler.client_address[0]:<15}  {action:<14}  {item}\n")
+
+
+def recent_access(count):
+    """The last entries, newest first, as (time, user, source, action, item)."""
+    with open(ACCESS_LOG, "rb") as f:
+        f.seek(max(0, os.fstat(f.fileno()).st_size - 16384))
+        lines = f.read().decode("utf-8", "replace").splitlines()
+    rows = [re.match(r"(\S+ \S+)  (.{20,}?)  (\S+) *  (\S+) *  (.+)$", line) for line in lines]
+    return [[part.strip() for part in row.groups()] for row in rows if row][:-count - 1:-1]
+
 
 def init_db():
     conn = sqlite3.connect(DB_PATH)
@@ -109,7 +136,8 @@ class AdminHandler(BaseHTTPRequestHandler):
                 self.send_response(404)
                 self.end_headers()
         elif parsed.path == "/dashboard":
-            if not has_valid_session(self):
+            session = session_of(self)
+            if not session:
                 self.send_response(302)
                 self.send_header("Location", "/")
                 self.end_headers()
@@ -117,14 +145,15 @@ class AdminHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
-            self.wfile.write(page("index.html", status=[
+            self.wfile.write(page("index.html", opened=session[1], access=recent_access(12), status=[
                 (UI["status_hostname"], os.uname().nodename),
                 (UI["status_user"], pwd.getpwuid(os.getuid()).pw_name),
                 (UI["status_role"], UI["status_role_value"]),
                 (UI["status_decommission"], UI["status_decommission_value"]),
             ]))
         elif parsed.path.startswith("/records/"):
-            if not has_valid_session(self):
+            session = session_of(self)
+            if not session:
                 self.send_response(302)
                 self.send_header("Location", "/")
                 self.end_headers()
@@ -134,6 +163,7 @@ class AdminHandler(BaseHTTPRequestHandler):
             except ValueError:
                 rid = -1
             record = record_by_id(rid)
+            log_access(self, session[0], "RECORD_VIEW" if record else "RECORD_MISSING", rid if record else "-")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
@@ -145,8 +175,17 @@ class AdminHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
-        body = self.rfile.read(length).decode()
+        body = self.rfile.read(length).decode("utf-8", "replace")
         params = parse_qs(body)
+        if self.path == "/logout":
+            session = SESSIONS.pop(token_of(self), None)
+            if session:
+                log_access(self, session[0], "LOGOUT")
+            self.send_response(302)
+            self.send_header("Location", "/")
+            self.send_header("Set-Cookie", "cairn_session=; Path=/; Max-Age=0")
+            self.end_headers()
+            return
         if self.path == "/login":
             username = params.get("username", [""])[0]
             password = params.get("password", [""])[0]
@@ -157,12 +196,14 @@ class AdminHandler(BaseHTTPRequestHandler):
             conn.close()
             if result:
                 token = secrets.token_hex(16)
-                VALID_SESSIONS.add(token)
+                SESSIONS[token] = (username, int(time.time()))
+                log_access(self, username, "LOGIN")
                 self.send_response(302)
                 self.send_header("Location", "/dashboard")
                 self.send_header("Set-Cookie", f"cairn_session={token}; Path=/")
                 self.end_headers()
             else:
+                log_access(self, username, "LOGIN_DENIED")
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
                 self.end_headers()

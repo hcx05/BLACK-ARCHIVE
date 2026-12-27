@@ -66,6 +66,13 @@ RUN chown -R root:root /opt/admin \
     && chown root:www-data /opt/admin \
     && chmod 1775 /opt/admin
 
+# Access log of the terminal and the shares. The terminal appends to it, the
+# share audit (root) does too; sysadmin can read it.
+COPY audit/smb_audit.py /opt/audit/smb_audit.py
+RUN chown -R root:root /opt/audit && chmod 700 /opt/audit \
+    && install -d -m 755 /var/log/cairn \
+    && install -o www-data -g sysadmin -m 640 /dev/null /var/log/cairn/access.log
+
 # Final root-gated disposition summary
 COPY root/cairn_disposition_review.txt /root/cairn_disposition_review.txt
 COPY root-zh/cairn_disposition_review.txt /root/cairn_disposition_review_zh.txt

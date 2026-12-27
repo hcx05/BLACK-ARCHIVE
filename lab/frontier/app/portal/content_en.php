@@ -73,12 +73,13 @@ $UNLISTED = array(
     'upload' => 'Case File Intake',
 );
 
-// base is the typical response time in ms that the status chart varies around.
+// Measured live (data/status.php). An open ticket named as incident keeps the
+// service on degraded until it is closed.
 $SERVICES = array(
-    array('name' => 'ROSTER Terminal', 'status' => 'ok', 'base' => 38),
-    array('name' => 'Webmail Gateway', 'status' => 'ok', 'base' => 52),
-    array('name' => 'LEDGER Sync', 'status' => 'ok', 'base' => 117),
-    array('name' => 'Case File Intake', 'status' => 'degraded', 'base' => 640),
+    array('id' => 'roster', 'name' => 'ROSTER Terminal'),
+    array('id' => 'webmail', 'name' => 'Webmail Gateway'),
+    array('id' => 'ledger', 'name' => 'LEDGER Sync'),
+    array('id' => 'intake', 'name' => 'Case File Intake', 'incident' => 'SUP-3315'),
 );
 
 $TIPS = array(
@@ -480,6 +481,8 @@ $STR = array(
     'stats_heading' => 'Caseload',
     'status_ok' => 'Online',
     'status_degraded' => 'Degraded',
+    'status_down' => 'Offline',
+    'status_unknown' => 'No data',
     'field_name' => 'Name',
     'file_card' => 'File card',
     'search_label' => 'Name, colony or case reference',
@@ -547,7 +550,7 @@ $STR = array(
     'map_case' => 'case',
     'map_cases' => 'cases',
     'browse' => 'Browse by colony',
-    'latency' => 'Response time, last two minutes',
+    'latency' => 'Response time, last three minutes',
     'cams_heading' => 'Site cameras',
     'cams_all' => 'All site cameras',
     'cam' => 'Camera',
@@ -663,7 +666,8 @@ $STR = array(
     'cancel' => 'Cancel',
     'ticket_done' => 'Ticket %s created.',
     'ticket_auto' => 'Received. Tickets are read on business days between 0800 and 1700.',
-    'ticket_you' => 'Duty desk',
+    'ticket_failed' => 'The ticket could not be saved. Please check the fields and try again.',
+    'who_you' => 'Duty desk',
     'prio_high' => 'High',
     'prio_normal' => 'Normal',
     'prio_low' => 'Low',

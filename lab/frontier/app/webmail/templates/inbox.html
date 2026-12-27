@@ -6,8 +6,8 @@
 {%- else %}<span class="avatar" style="--hue:{{ addr | hue }}" aria-hidden="true">{{ addr | initials }}</span>
 {%- endif %}
 {% endmacro %}
-{% macro row(id, addr, date, subject, body, unread=false, files=false, late=false) %}
-<li data-id="{{ id }}" data-label="{{ addr | label }}"{% if unread %} data-unread{% endif %}{% if late %} data-late hidden{% endif %}><a href="#{{ id }}">
+{% macro row(id, addr, date, subject, body, unread=false, files=false) %}
+<li data-id="{{ id }}" data-label="{{ addr | label }}"{% if unread %} data-unread{% endif %}><a href="#{{ id }}">
         {{ avatar(addr) }}
         <span class="from">{{ addr.split("@")[0] }}</span>
         <time datetime="{{ date }}">{{ date | short_date }}</time>
@@ -35,18 +35,18 @@
     </ul>
     <div class="storage"><meter min="0" max="4" high="3.2" optimum="0" value="3.4">{{ ui.storage }}</meter><p>{{ ui.storage }}</p></div>
     <div class="account">
-      {{ avatar("sysadmin@ocpa.unsc.mil") }}
-      <p><strong>sysadmin</strong>{{ ui.account_kind }}</p>
-      <button type="button" id="sign-out" title="{{ ui.sign_out }}" aria-label="{{ ui.sign_out }}" hidden>{{ icon("log-out") }}</button>
+      {{ avatar(state.me) }}
+      <p><strong>{{ user }}</strong>{{ ui.account_kind }}</p>
+      <form method="POST" action="/logout"><button id="sign-out" title="{{ ui.sign_out }}" aria-label="{{ ui.sign_out }}">{{ icon("log-out") }}</button></form>
     </div>
   </nav>
 
   <section class="list" aria-labelledby="folder-name">
     <search hidden>{{ icon("search") }}<input type="search" id="filter" aria-label="{{ ui.filter }}" placeholder="{{ ui.filter }}"></search>
-    <header><h1 id="folder-name">{{ ui.folder_inbox }}</h1><p>{{ ui.messages }}: <output id="count">{{ emails | length - 1 }}</output></p></header>
+    <header><h1 id="folder-name">{{ ui.folder_inbox }}</h1><p>{{ ui.messages }}: <output id="count">{{ emails | length }}</output></p></header>
     <ol id="messages">
       {% for m in emails %}
-      {{ row("m%d" % loop.index, m.from, m.date, m.subject, m.body, m.unread is defined, m.files | default(false), m is sameas late) }}
+      {{ row("m%d" % loop.index, m.from, m.date, m.subject, m.body, m.unread is defined, m.files | default(false)) }}
       {% endfor %}
     </ol>
     <p id="nothing" data-empty="{{ ui.empty_folder }}" data-no-match="{{ ui.no_match }}" hidden></p>
@@ -64,7 +64,7 @@
         {{ tool("printer", ui.print, "print") }}
         <span class="gap"></span>
         {% if not loop.first %}<a class="step" href="#m{{ loop.index - 1 }}" rel="prev">{{ icon("chevron-left") }}<span class="label">{{ ui.previous }}</span></a>{% endif %}
-        {% if loop.revindex > 2 %}<a class="step" href="#m{{ loop.index + 1 }}" rel="next">{{ icon("chevron-right") }}<span class="label">{{ ui.next }}</span></a>{% endif %}
+        {% if loop.revindex > 1 %}<a class="step" href="#m{{ loop.index + 1 }}" rel="next">{{ icon("chevron-right") }}<span class="label">{{ ui.next }}</span></a>{% endif %}
       </div>
       <header>
         <h2 id="s{{ loop.index }}">{{ m.subject }}{% if m.from | label %} <span class="tag {{ m.from | label }}">{{ ui["l_" + (m.from | label)] }}</span>{% endif %}</h2>
@@ -108,13 +108,14 @@
   <dialog id="viewer"><form method="dialog"><button title="{{ ui.close }}" aria-label="{{ ui.close }}">{{ icon("x") }}</button></form><img alt=""></dialog>
   <div id="toast" popover="manual" role="status"></div>
 
-  {# Mail written in this browser is built from these. #}
+  {# Mail this mailbox keeps itself is built from these. #}
   <template id="t-row">{{ row("", "", "", "", "") }}</template>
   <template id="t-article">
     <article tabindex="-1">
       <div class="toolbar">
         <a class="back" href="#messages">{{ icon("arrow-left") }}<span class="label">{{ ui.back_to_list }}</span></a>
         {{ tool("pencil", ui.edit, "edit") }}
+        {{ tool("reply", ui.reply, "reply") }}
         {{ tool("trash-2", ui.delete, "trash") }}
       </div>
       <header>
@@ -126,10 +127,11 @@
           <div><dt>{{ ui.label_date }}</dt> <dd class="date"></dd></div>
         </dl>
       </header>
-      <div class="body"><div class="run" data-quote="0"></div></div>
+      <div class="body"></div>
     </article>
   </template>
   <script type="application/json" id="words">{{ ui | tojson }}</script>
+  <script type="application/json" id="state">{{ state | tojson }}</script>
   <script type="module" src="/ui/mail.js"></script>
 </body>
 {% endblock %}

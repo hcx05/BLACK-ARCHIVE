@@ -19,6 +19,8 @@ const STATION_WEEKDAY = 3; // Thursday, as an index into $MENU
 // on other systems entirely.
 require __DIR__ . '/content.php';
 require DATA . '/cases.php';
+require DATA . '/tickets.php';
+require DATA . '/status.php';
 
 function e(string|int $text): string {
     return htmlspecialchars((string) $text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -86,11 +88,20 @@ $webmail_url = "http://$request_host:" . (getenv('WEBMAIL_PORT') ?: '8025');
 $index = array_map(fn($rec) => with_file($rec, $CASES), $DEPENDENT_INDEX);
 $followed = array_values(array_filter($index, fn($rec) => in_array($rec['case_ref'], $FOLLOWED, true)));
 usort($followed, fn($a, $b) => strcmp($b['changed'], $a['changed']));
+$TICKETS = array_merge(tickets_written($STR['ticket_auto']), $TICKETS);
+$SERVICES = service_states($SERVICES, $TICKETS);
 $open_tickets = count(array_filter($TICKETS, fn($t) => $t['state'] === 'open'));
 
 $vars = compact('STR', 'NAV', 'page', 'title', 'webmail_url', 'followed', 'open_tickets') + array('crumbs' => array(), 'alerts' => $ALERTS);
 
 switch ($page) {
+    case 'status':
+        // The status panel asks for this every few seconds.
+        header('Content-Type: application/json');
+        header('Cache-Control: no-store');
+        echo json_encode(array_column(array_map(fn($svc) => array('id' => $svc['id'], 'state' => $svc['status'], 'label' => $STR['status_' . $svc['status']], 'ms' => $svc['ms']), $SERVICES), null, 'id'));
+        exit;
+
     case 'home':
         $view = 'home';
         $vars['services'] = $SERVICES;
@@ -209,6 +220,17 @@ switch ($page) {
 
     case 'notes':
         $view = 'notes';
+        $failed = false;
+        if ($is_post) {
+            $id = ticket_write(param($_POST, 'team'), param($_POST, 'title'), param($_POST, 'text'));
+            if ($id !== null) {
+                header("Location: ?page=notes&created=$id#$id", true, 303);
+                exit;
+            }
+            $failed = true;
+        }
+        $created = param($_GET, 'created');
+        $created = in_array($created, array_column($TICKETS, 'id'), true) ? $created : null;
         $file = param($_GET, 'file', 'welcome.txt');
         // basename() strips any directory component, so ../ traversal
         // collapses to a lookup inside notes/ instead of escaping it.
@@ -216,7 +238,7 @@ switch ($page) {
         $reyes_files = array('welcome.txt', 'todo.txt', 'accounts.txt', 't_reyes_annual_review_2546.txt');
         $by_reyes = in_array($file, $reyes_files, true);
         $text = is_file($filepath) ? file_get_contents($filepath) : null;
-        $vars += compact('file', 'by_reyes', 'text') + array('tickets' => $TICKETS);
+        $vars += compact('file', 'by_reyes', 'text', 'created', 'failed') + array('tickets' => $TICKETS);
         break;
 
     case 'services':

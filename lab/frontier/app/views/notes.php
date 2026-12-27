@@ -5,6 +5,11 @@
     <label class="check"><span><?= e($STR['queue_only_open']) ?></span><input type="checkbox" class="switch"></label>
     <button type="button" id="ticket-new" command="show-modal" commandfor="ticket-form" hidden><?= icon('plus') ?><?= e($STR['ticket_new']) ?></button>
   </div>
+<?php if ($failed): ?>
+  <p class="message error" role="alert"><?= e($STR['ticket_failed']) ?></p>
+<?php elseif ($created !== null): ?>
+  <p class="message success" role="status"><?= e(sprintf($STR['ticket_done'], $created)) ?></p>
+<?php endif ?>
   <div class="folds" id="tickets">
 <?php foreach ($tickets as $t): ?>
     <details id="<?= e($t['id']) ?>" name="ticket" data-state="<?= e($t['state']) ?>">
@@ -20,7 +25,7 @@
       </summary>
       <ol class="log">
 <?php foreach ($t['log'] as $entry): ?>
-        <li><strong><?= e($who($entry['who'])) ?></strong> <time><?= e($entry['when']) ?></time> <p><?= e($entry['text']) ?></p></li>
+        <li><strong><?= e($who($entry['who'])) ?></strong> <time<?= isset($entry['at']) ? ' data-at="' . e($entry['at']) . '"' : '' ?>><?= e($entry['when'] ?? substr(STATION_DATE, 5) . gmdate(' H:i', $entry['at'])) ?></time> <p><?= e($entry['text']) ?></p></li>
 <?php endforeach ?>
       </ol>
     </details>
@@ -50,22 +55,22 @@
 <?php endif ?>
   </article>
 </section>
-<dialog id="ticket-form" aria-labelledby="ticket-heading" data-done="<?= e($STR['ticket_done']) ?>" data-auto="<?= e($STR['ticket_auto']) ?>" data-you="<?= e($STR['ticket_you']) ?>">
-  <form method="dialog" class="stacked">
+<dialog id="ticket-form" aria-labelledby="ticket-heading">
+  <form method="POST" action="?page=notes" class="stacked">
     <h2 id="ticket-heading"><?= e($STR['ticket_new']) ?></h2>
     <label for="t-title"><?= e($STR['ticket_title']) ?></label>
-    <input type="text" id="t-title" maxlength="80" autocomplete="off" required>
+    <input type="text" id="t-title" name="title" maxlength="80" autocomplete="off" required>
     <label for="t-team"><?= e($STR['ticket_team']) ?></label>
-    <select id="t-team">
-<?php foreach (array('facilities', 'systems', 'security') as $team): ?>
-      <option value="<?= $team ?>" data-icon="<?= TEAM_ICONS[$team] ?>"><?= e($STR["nf_$team"]) ?></option>
+    <select id="t-team" name="team">
+<?php foreach (TICKET_TEAMS as $team): ?>
+      <option value="<?= $team ?>"><?= e($STR["nf_$team"]) ?></option>
 <?php endforeach ?>
     </select>
     <label for="t-text"><?= e($STR['ticket_text']) ?></label>
-    <textarea id="t-text" rows="5" required></textarea>
+    <textarea id="t-text" name="text" rows="5" maxlength="2000" required></textarea>
     <div class="actions">
-      <button type="submit" value="send"><?= e($STR['ticket_send']) ?></button>
-      <button type="submit" value="" class="chip" formnovalidate><?= e($STR['cancel']) ?></button>
+      <button type="submit"><?= e($STR['ticket_send']) ?></button>
+      <button type="submit" class="chip" formmethod="dialog" formnovalidate><?= e($STR['cancel']) ?></button>
     </div>
   </form>
 </dialog>

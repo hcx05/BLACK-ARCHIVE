@@ -75,6 +75,7 @@
       &:hover { background: oklch(from var(--action) calc(l + .06) c h); }
     }
     & .error { padding: .5rem .75rem; border: 1px solid; border-radius: .625rem; color: var(--error); overflow-wrap: anywhere; }
+    & .notice { padding: .5rem .75rem; border-radius: .625rem; background: var(--menu); }
     & .banner { margin-block-start: .5rem; text-align: center; }
   }
 }
