@@ -266,6 +266,59 @@ $NOTICES = array(
           )),
 );
 
+// Older than twelve months and kept by the section that issued them.
+$PAST_NOTICES = array(
+    array('date' => '2553-06-03', 'from' => 'hr', 'ref' => 'HR-2553-031', 'for' => '全體同仁', 'title' => '週五 1100：默哀一分鐘',
+          'body' => array(
+              '第四區將於週五當地時間 1100 與其他區處同步默哀一分鐘，該分鐘內電話會關閉。',
+              '那天早上想待在別處的同仁，不需要說明理由。',
+          )),
+    array('date' => '2548-07-15', 'from' => 'facilities', 'ref' => 'FAC-2548-052', 'for' => '全體同仁', 'title' => 'C 停車場路面整修，第一期',
+          'body' => array(
+              'C 停車場路面整修自 7 月 22 日（一）起施工，工期預計兩週。',
+              '期間持停車證者可使用 A、B 停車場。週一 0600 後仍停放於 C 停車場的車輛將予移置。',
+              '第二期另行公告。',
+          )),
+    array('date' => '2547-05-21', 'from' => 'hr', 'ref' => 'HR-2547-026', 'for' => '全體同仁', 'title' => '今天 1200：大廳轉播',
+          'body' => array(
+              'UNSC 將於今天中午公開一項計畫的名稱。大廳螢幕會同步轉播，歡迎前往觀看。',
+              '很多人在新聞畫面上看過那些穿裝甲的人，從今天起可以叫他們 SPARTAN 了。',
+              '如有訪客問起出身，請依新聞稿答覆：志願者。',
+          )),
+    array('date' => '2547-03-20', 'from' => 'records', 'ref' => 'REC-2547-011', 'for' => '值班台、案件服務', 'title' => '三筆結案案件：詢問一律轉 Records',
+          'body' => array(
+              '有關 OCPA-R4-11887、OCPA-R4-11902、OCPA-R4-11944 的來函、來電與內部詢問，一律轉 Records（分機 4120）。值班台請勿自行答覆，也不需開立工單。',
+              '三案的附件存放於案件檔案收件，不提供線上閱覽，亦不受理調閱。',
+              '本公告每年重新發布。',
+          )),
+    array('date' => '2547-02-18', 'from' => 'facilities', 'ref' => 'FAC-2547-014', 'for' => 'Building 4', 'title' => 'Building 4 停水，週二 0600-0900',
+          'body' => array(
+              '維護人員要更換三樓一個閥件。Building 4（含休息室與兩間廁所）0600 到約 0900 之間停水。',
+              'Building 2 不受影響，可以過去使用。',
+          )),
+    array('date' => '2547-02-10', 'from' => 'records', 'ref' => 'REC-2547-006', 'for' => '全體同仁', 'title' => '已結案案件的舊參照編號',
+          'body' => array(
+              '被扶養人狀態索引裡，仍有一些舊 SPINDLE 遷移留下的參照編號。',
+              '如果一筆已結案的案件引用的參照編號對不到現行系統裡的任何東西，這是正常現象，不用開工單。',
+          )),
+    array('date' => '2547-02-09', 'from' => 'systems', 'ref' => 'SYS-2547-009', 'for' => '全體同仁', 'title' => 'SPINDLE 於 2 月 11 日下午關機，最後通知',
+          'body' => array(
+              'SPINDLE 硬體將於 2 月 11 日下午正式關機。案件紀錄當天匯入新索引，先前的處理歷程不匯入。',
+              '關機後，舊系統上的資料無法再讀取。還需要核對或取用的單位，請在關機前完成。',
+              '這是第三次，也是最後一次通知。',
+          )),
+    array('date' => '2547-02-08', 'from' => 'systems', 'ref' => 'SYS-2547-008', 'for' => '全體同仁', 'title' => '排定修補時段：今晚終端機將重啟',
+          'body' => array(
+              'ROSTER 與 Webmail 今晚 0100-0200 之間會自動重啟，進行例行安全性修補。請在下班前存檔。',
+              '今晚沒有登入使用者，不需要採取任何動作。',
+          )),
+    array('date' => '2547-01-30', 'from' => 'security', 'ref' => 'SEC-2547-004', 'for' => 'Building 4', 'title' => 'Building 4 門禁卡：臨時承包商權限暫停',
+          'body' => array(
+              'Building 4 的承包商門禁卡權限暫停，等候年度存取審查完成。一般員工門禁卡不受影響。',
+              '期間需要進樓層的承包商請由專人陪同，並在前台登記。',
+          )),
+);
+
 // Site cameras, looped recordings under assets/ui. No file: camera is down.
 $CAMERAS = array(
     array('file' => 'cam_lobby', 'name' => 'Building 2 大廳', 'no' => '02'),
@@ -733,7 +786,7 @@ $STR = array(
     'notice_date' => '日期',
     'notice_newer' => '較新',
     'notice_older' => '較舊',
-    'notice_foot' => '對本公告有疑問請洽發布單位，勿洽服務台。公告保留十二個月。',
+    'notice_foot' => '對本公告有疑問請洽發布單位，勿洽服務台。',
     // home, press
     'nf_press' => '公共事務',
     'hero_label' => '重點報導',
@@ -789,7 +842,9 @@ $STR = array(
     'handover_signed' => '已簽收',
     'search_elsewhere' => '這裡只查案件。其他請看：',
     'case_missing' => '目前索引裡沒有 %s。',
-    'notice_missing' => '找不到公告 %s。公告保留十二個月。',
+    'notice_missing' => '找不到公告 %s。滿十二個月的公告，各單位未留存者已移除。',
+    'past_heading' => '歷年公告',
+    'past_note' => '公告滿十二個月後，由發布單位決定是否留存。',
     'case_contact' => '監護人電話',
     'case_contact_text' => '不在線上顯示，請向承辦索取',
     'case_next' => '下一步',

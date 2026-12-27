@@ -267,6 +267,59 @@ $NOTICES = array(
           )),
 );
 
+// Older than twelve months and kept by the section that issued them.
+$PAST_NOTICES = array(
+    array('date' => '2553-06-03', 'from' => 'hr', 'ref' => 'HR-2553-031', 'for' => 'All staff', 'title' => 'Friday 1100: minute of silence',
+          'body' => array(
+              'Region 4 will observe a minute\'s silence on Friday at 1100 local, with the other regional offices. Phones will be off for that minute.',
+              'Staff who would rather be elsewhere that morning do not need to give a reason.',
+          )),
+    array('date' => '2548-07-15', 'from' => 'facilities', 'ref' => 'FAC-2548-052', 'for' => 'All staff', 'title' => 'Lot C resurfacing, phase one',
+          'body' => array(
+              'Resurfacing of Lot C begins on Monday 22 July and is expected to take two weeks.',
+              'Permit holders may use Lots A and B during this time. Vehicles left in Lot C after 0600 on Monday will be moved.',
+              'Phase two will be announced separately.',
+          )),
+    array('date' => '2547-05-21', 'from' => 'hr', 'ref' => 'HR-2547-026', 'for' => 'All staff', 'title' => 'Today 1200: broadcast in the lobby',
+          'body' => array(
+              'The UNSC will make the name of a program public at noon today. The lobby screens will carry it and everyone is welcome.',
+              'Most of us have seen the people in armor on the news. From today we may call them Spartans.',
+              'If visitors ask about their background, the press sheet says volunteers.',
+          )),
+    array('date' => '2547-03-20', 'from' => 'records', 'ref' => 'REC-2547-011', 'for' => 'Duty desk, Case Services', 'title' => 'Three closed cases: refer all inquiries to Records',
+          'body' => array(
+              'Letters, calls and internal questions about OCPA-R4-11887, OCPA-R4-11902 and OCPA-R4-11944 are to be referred to Records (ext. 4120). The duty desk is not to answer them, and no ticket is needed.',
+              'The attachments to these cases are held at Case File Intake. They are not shown online and are not issued on request.',
+              'This notice will be reissued every year.',
+          )),
+    array('date' => '2547-02-18', 'from' => 'facilities', 'ref' => 'FAC-2547-014', 'for' => 'Building 4', 'title' => 'Building 4 water shutoff, Tuesday 0600-0900',
+          'body' => array(
+              'Maintenance is replacing a valve on the third floor. There will be no water in Building 4, including the break room and both restrooms, from 0600 to about 0900.',
+              'Building 2 is not affected if you need to go there.',
+          )),
+    array('date' => '2547-02-10', 'from' => 'records', 'ref' => 'REC-2547-006', 'for' => 'All staff', 'title' => 'Old reference numbers on closed cases',
+          'body' => array(
+              'The Dependent Status Index still shows some reference numbers left over from the old SPINDLE migration.',
+              'If a closed case cites a reference that does not resolve to anything in the current system, that is expected and needs no ticket.',
+          )),
+    array('date' => '2547-02-09', 'from' => 'systems', 'ref' => 'SYS-2547-009', 'for' => 'All staff', 'title' => 'SPINDLE powers down on the afternoon of 11 February, final notice',
+          'body' => array(
+              'The SPINDLE hardware will be powered down for good on the afternoon of 11 February. Case records are carried over to the new index that day. Their earlier history is not.',
+              'Nothing on the old system can be read after that. Sections that still need to check or take something from it should finish before then.',
+              'This is the third and last notice.',
+          )),
+    array('date' => '2547-02-08', 'from' => 'systems', 'ref' => 'SYS-2547-008', 'for' => 'All staff', 'title' => 'Scheduled patch window: terminals restart tonight',
+          'body' => array(
+              'ROSTER and Webmail will restart automatically between 0100 and 0200 tonight for routine security patches. Save your work before the end of the day.',
+              'No action is needed if you are not logged in overnight.',
+          )),
+    array('date' => '2547-01-30', 'from' => 'security', 'ref' => 'SEC-2547-004', 'for' => 'Building 4', 'title' => 'Building 4 badges: contractor access suspended',
+          'body' => array(
+              'Contractor badge access to Building 4 is suspended until the annual access review is finished. Regular staff badges are not affected.',
+              'Contractors who need to be on the floor in the meantime should be escorted and signed in at the front desk.',
+          )),
+);
+
 // Site cameras, looped recordings under assets/ui. No file: camera is down.
 $CAMERAS = array(
     array('file' => 'cam_lobby', 'name' => 'Building 2 lobby', 'no' => '02'),
@@ -739,7 +792,7 @@ $STR = array(
     'notice_date' => 'Date',
     'notice_newer' => 'Newer',
     'notice_older' => 'Older',
-    'notice_foot' => 'Questions about this notice go to the issuing section, not to the helpdesk. Notices are kept for twelve months.',
+    'notice_foot' => 'Questions about this notice go to the issuing section, not to the helpdesk.',
     // home, press
     'nf_press' => 'Public Affairs',
     'hero_label' => 'Highlights',
@@ -795,7 +848,9 @@ $STR = array(
     'handover_signed' => 'Signed off',
     'search_elsewhere' => 'This searches cases only. For the rest, see:',
     'case_missing' => '%s is not in the current index.',
-    'notice_missing' => 'There is no notice %s. Notices are kept for twelve months.',
+    'notice_missing' => 'There is no notice %s. After twelve months a notice is removed, unless its section keeps it.',
+    'past_heading' => 'Earlier notices',
+    'past_note' => 'After twelve months the issuing section decides whether a notice is kept.',
     'case_contact' => 'Guardian phone',
     'case_contact_text' => 'Not shown online, ask the desk',
     'case_next' => 'Next step',
