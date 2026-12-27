@@ -1,6 +1,6 @@
 // What the transmission sounds like: the hum of the set, someone typing on a
-// mechanical keyboard, and the bad reception. All of it is made here, there are no
-// recordings. signal.js says with every picture how weak the signal is, how
+// mechanical keyboard, and the bad reception. The keyboard is a recording, cut into
+// single presses; the rest is made here. signal.js says with every picture how weak the signal is, how
 // much snow is on it and how far the lines have slipped, and the noise follows
 // those numbers, so it starts, swells and stops with what is on the screen.
 // Browsers keep a page silent until the first click or key.
@@ -8,7 +8,18 @@
   var KEY = 'ba-longshore-sound', Audio = window.AudioContext || window.webkitAudioContext;
   var button = document.querySelector('.sound');
   if (!Audio || !button) return;
-  var on = true, ac, out, hiss, crackle, tear, down = [], up = [], bar, struck = 0;
+  // where each press starts in the recording and how long it is, in seconds
+  var CUTS = {
+    keys: [[0.0,0.1457],[0.1557,0.1447],[0.3103,0.1477],[0.468,0.1556],[0.6337,0.1537],[0.7973,0.162],[0.9693,0.1566],[1.1359,0.1487],[1.2946,0.1447],[1.4493,0.1576],[1.6169,0.1507],[1.7776,0.162],[1.9496,0.1666],[2.1262,0.1656],[2.3018,0.1447],[2.4565,0.1586],[2.6251,0.1566],[2.7918,0.162],[2.9638,0.1497],[3.1234,0.1616],[3.2951,0.1517],[3.4567,0.1626],[3.6293,0.1507],[3.79,0.162],[3.962,0.1038],[4.0758,0.1307],[4.2165,0.173],[4.3995,0.173],[4.5824,0.173],[4.7654,0.1297],[4.9051,0.1227],[5.0379,0.173],[5.2209,0.1297],[5.3606,0.1257],[5.4963,0.173],[5.6793,0.173],[5.8623,0.173],[6.0453,0.173],[6.2283,0.1048],[6.343,0.1157],[6.4688,0.173],[6.6517,0.1626],[6.8244,0.173],[7.0074,0.173]],
+    space: [[7.1904,0.1556],[7.356,0.1646],[7.5306,0.1616],[7.7023,0.1606],[7.8729,0.1746],[8.0575,0.1537],[8.2212,0.1566],[8.3878,0.1586]],
+    enter: [[8.5564,0.1636],[8.7301,0.1656],[8.9057,0.1566],[9.0723,0.1646],[9.247,0.1776]]
+  };
+  var typed, bytes = fetch(new URL('keys.flac?v=3e3a4e60', document.currentScript.src)).then(function(r){
+    if (!r.ok) throw r.status;
+    return r.arrayBuffer();
+  });
+  bytes.catch(function(){});
+  var on = true, ac, out, hiss, crackle, tear, struck = 0, last;
   try { on = localStorage.getItem(KEY) !== 'off'; } catch (e) {}
 
   function gain(value, to){ var g = ac.createGain(); g.gain.value = value; g.connect(to); return g; }
@@ -46,11 +57,9 @@
     tear = gain(0, out);
     loop(arc(4), filter('highpass', 2000, 0.7, filter('highpass', 1600, 0.7, filter('peaking', 4300, 1, tear, 8))));
 
-    for (var n = 0; n < 10; n++){
-      down.push(stroke(0.085, 1, 1));
-      up.push(stroke(0.05, 0.38, 1.45));
-    }
-    bar = stroke(0.13, 1.15, 0.62);
+    bytes.then(function(b){
+      ac.decodeAudioData(b, function(sound){ typed = sound; }, function(){});
+    }).catch(function(){});
   }
 
   function arc(seconds){
@@ -69,31 +78,15 @@
     });
   }
 
-  // One movement of a key: the click of the switch, then the cap landing on the
-  // plate, which rings for a moment at a few pitches of its own.
-  function stroke(seconds, force, pitch){
-    var rate = ac.sampleRate, land = 0.004 + Math.random() * 0.004, low = 0;
-    var rings = [[310, 0.011, 0.50], [720, 0.009, 0.42], [1480, 0.007, 0.34], [2650, 0.005, 0.30], [4300, 0.0035, 0.22]].map(function(r){
-      return [6.2832 * r[0] * pitch * (0.93 + Math.random() * 0.14), r[1] * (0.85 + Math.random() * 0.3), r[2] * (0.7 + Math.random() * 0.6)];
-    });
-    return noise(seconds, function(i){
-      var t = i / rate, s = t - land, n = Math.random() * 2 - 1, v = 0;
-      v += n * 0.45 * Math.exp(-t / 0.0007);                       // the switch
-      low += (n - low) * 0.35;
-      if (s > 0){
-        v += (n * 0.55 + low * 0.5) * Math.exp(-s / 0.0035);        // plastic on plastic
-        rings.forEach(function(r){ v += r[2] * Math.sin(r[0] * s) * Math.exp(-s / r[1]); });
-      }
-      return v * force * 0.5 * Math.min(1, (seconds - t) / 0.01);
-    });
-  }
-  function hit(sound, when, level){
-    var s = ac.createBufferSource();
-    s.buffer = sound;
-    s.playbackRate.value = 0.95 + Math.random() * 0.1;
-    var g = gain(level, out);
+  function press(kind, when){
+    var some = CUTS[kind], n;
+    do n = Math.floor(Math.random() * some.length); while (some[n] === last);      // never the same one twice
+    last = some[n];
+    var s = ac.createBufferSource(), g = gain(0.42 + Math.random() * 0.2, out);
+    s.buffer = typed;
+    s.playbackRate.value = 0.97 + Math.random() * 0.06;
     s.connect(g);
-    s.start(when);
+    s.start(when, last[0], last[1]);
     s.onended = function(){ g.disconnect(); };
   }
 
@@ -142,14 +135,14 @@
       [hiss, crackle, tear].forEach(function(g){ to(g.gain, 0, 0.02); });
     },
     // a character arrives. Text can run faster than fingers do, so some go unheard
-    key: function(space){
-      if (!live()) return;
+    key: function(space, end){
+      if (!live() || !typed) return;
       var t = ac.currentTime;
-      if (t < struck) return;
-      struck = t + 0.06 + Math.random() * 0.06;
-      var level = 0.30 + Math.random() * 0.14;
-      hit(space ? bar : down[Math.floor(Math.random() * down.length)], t, level);
-      hit(up[Math.floor(Math.random() * up.length)], t + 0.07 + Math.random() * 0.04, level);
+      if (t >= struck){
+        struck = t + 0.075 + Math.random() * 0.06;
+        press(space ? 'space' : 'keys', t);
+      }
+      if (end) press('enter', t + 0.2 + Math.random() * 0.12);      // sent
     }
   };
 })();
