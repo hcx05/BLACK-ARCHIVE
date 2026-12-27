@@ -13,6 +13,7 @@
 - 測試：點開三筆案件，再點幾筆其他結案案件對照
 - 成功：只有這三筆有 `SPINDLE-7-xxxx`；Farrow 在 2547-02-11 多一次重新處理；Okafor、Wren 的來函得到一字不差的回覆，日期早於遷移；三筆附件目錄卡都是 3 頁剩 1 頁，存放在 `roster` 的 `/var/backups/roster/intake/`
 - 不用技術也能多知道的：死亡結案規定只有 2 頁（REC-2555-007）；標示作業 4 筆只找到 3 筆（SUP-3316）；有專收結案案件物品的保管室（分機表）
+- 可以平行做的：用公告頁最下面的「歷年公告」（2547 年六則）對照案件歷程排時間線，先列出進信箱後要找哪幾天的信
 - 下一步：需要附件。公告 REC-2555-007 說收件處是唯一管道，但選單沒有這一頁
 
 ### 3. 找到收件頁
@@ -35,7 +36,7 @@
 ### 6. 破 webmail 密碼 + 登入 + 收件匣
 - 發現：`webmail.py` 的 `USERS` 這一輪不存明文、改存**無鹽 MD5**：`sysadmin` = `5c7da212ccd2405e03e3857b5223e504`（`devuser` 的 digest 是死線索，已輪替）；登入檢查是 `md5(pw)==digest`
 - 測試：先用瀏覽器推出格式：`accounts.txt` 寫明範本是「大樓-分機-八個隨機數字」，並說 `sysadmin` 是服務台的共用帳號；通訊錄上服務台在 Building 2，分機 4301。所以密碼是 `B2-4301-` 加八個數字；再 `hashcat -m 0 -a 3 h.txt 'B2-4301-?d?d?d?d?d?d?d?d'`→ `5c7da212ccd2405e03e3857b5223e504:B2-4301-70122611`；再 `curl -c cookie.txt -X POST TARGET:8025/login --data "user=sysadmin&pass=B2-4301-70122611"`，帶 cookie GET `/inbox`（`/inbox` 沒有效 cookie 一律 302，沒有 `/debug` 或裸讀信箱的捷徑；閒置 20 分鐘 cookie 失效，要重新登入）
-- 成功：`sysadmin/B2-4301-70122611` 登入成功（**這組只開 webmail，各主機密碼不再重用**）；33 封信裡挑出關鍵的幾封：**"LEDGER Terminal Access"（SYS-4419）給 RELAY 的值班 SSH `sysadmin/Ldgr-Duty#4471`**（同一封信先丟一個死線索 `svc-relay/R3lay!Access9`）、`root/S3cretDB!2024`（LEDGER sandbox DB）、多部門引言串提到 N. Okafor 跟 transfer_ref 異常、**2547-02-11 08:40 的抽頁指示（四筆，多一個公開索引沒有的 `OCPA-R4-10733`，資料改由 LEDGER 保存）**、2547-01-07 規定三筆案件固定回覆文字的信
+- 成功：`sysadmin/B2-4301-70122611` 登入成功（**這組只開 webmail，各主機密碼不再重用**）；28 封信裡挑出關鍵的幾封：**"LEDGER Terminal Access"（SYS-4419）給 RELAY 的值班 SSH `sysadmin/Ldgr-Duty#4471`**（同一封信先丟一個死線索 `svc-relay/R3lay!Access9`）、`root/S3cretDB!2024`（LEDGER sandbox DB）、多部門引言串提到 N. Okafor 跟 transfer_ref 異常、**2547-02-11 08:40 的抽頁指示（四筆，多一個公開索引沒有的 `OCPA-R4-10733`，資料改由 LEDGER 保存）**、2547-01-07 規定三筆案件固定回覆文字的信
 - 下一步：【推理節點 0】口徑統一已由 1 月 7 日的信證實，「遷移假影」已被 2517 年的紙本移轉單推翻；還不知道是誰、為什麼，也不知道 10733 是誰，要去 LEDGER 查。拿 `Ldgr-Duty#4471` 往 RELAY pivot，但 RELAY 沒映射 SSH port，得先在 FRONTIER 把 webshell 升級成互動式 shell（見 7.）
 
 ---

@@ -177,14 +177,16 @@ switch ($page) {
     case 'notices':
         $view = 'notices';
         $vars['notices'] = $NOTICES;
+        $vars['past'] = $PAST_NOTICES;
+        $every = array_merge($NOTICES, $PAST_NOTICES);
         $ref = param($_GET, 'n');
         $vars['missing'] = $ref;
-        foreach ($NOTICES as $i => $n) {
+        foreach ($every as $i => $n) {
             if ($n['ref'] === $ref) {
                 $view = 'notice';
                 $vars['n'] = $n;
-                $vars['newer'] = $NOTICES[$i - 1] ?? null;
-                $vars['older'] = $NOTICES[$i + 1] ?? null;
+                $vars['newer'] = $every[$i - 1] ?? null;
+                $vars['older'] = $every[$i + 1] ?? null;
                 $vars['crumbs'] = array('?page=notices' => $title);
                 $vars['title'] = $n['title'];
                 break;

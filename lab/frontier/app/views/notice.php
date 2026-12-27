@@ -21,7 +21,7 @@
 <?php endforeach ?>
   </ul>
 <?php endif ?>
-  <p class="small"><?= e($STR['notice_foot']) ?></p>
+  <p class="small"><?= e($STR['notice_foot']) ?> <a href="?page=notices#past"><?= e($STR['past_heading']) ?></a></p>
 </article>
 <?php if (isset($n['photos'])): ?>
 <dialog class="viewer" id="viewer" closedby="any" aria-label="<?= e($n['title']) ?>">
