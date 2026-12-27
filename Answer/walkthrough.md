@@ -6,10 +6,10 @@
 - 發現：`nmap -sC -sV -p- TARGET` → 只有 8080/tcp http、8025/tcp http 兩個 port，沒有其他東西——relay、archive 都沒有映射任何 host port，這次掃描完全看不到
 - 測試：直接瀏覽 `http://TARGET:8080/`
 - 成功：ROSTER Terminal 首頁，側欄有 Home / Notices / Dependent Status Index / Support Tickets / Building Services / Network Diagnostics（**沒有案件檔案收件**，見 3.）
-- 下一步：看首頁最上方的值班交接
+- 下一步：用電文的三個名字搜尋索引，並看首頁的值班交接
 
-### 2. 首頁的值班交接（只用瀏覽器）
-- 發現：首頁第一塊就是交接：Farrow、Okafor、Wren 三筆舊案，有人問起先不要回答；公告 REC-2555-012 每年重發
+### 2. 索引與值班交接（只用瀏覽器）
+- 發現：搜尋 Farrow、Okafor、Wren 得到案號；交接 07:20 那一行說這三個案號的來電轉 Records、不用開單；公告 REC-2555-012 每年重發
 - 測試：點開三筆案件，再點幾筆其他結案案件對照
 - 成功：只有這三筆有 `SPINDLE-7-xxxx`；Farrow 在 2547-02-11 多一次重新處理；Okafor、Wren 的來函得到一字不差的回覆，日期早於遷移；三筆附件目錄卡都是 3 頁剩 1 頁，存放在 `roster` 的 `/var/backups/roster/intake/`
 - 下一步：需要附件。公告 REC-2555-007 說收件處是唯一管道，但選單沒有這一頁

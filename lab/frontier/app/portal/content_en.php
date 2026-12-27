@@ -542,15 +542,10 @@ TEXT)),
 
 // Left by the previous shift, at the top of the home page.
 $HANDOVER = array(
-    array('icon' => 'folder-search', 'title' => 'If anyone asks about three old cases, do not answer yet',
-          'text' => array(
-              'Dominic Farrow, Eli Okafor, Talia Wren. All three died of illness at six, all closed thirty-eight years ago. Records put that notice out again this morning: refer every question to them, and no tickets.',
-              'It comes round every year. I have asked why these three and nobody could tell me. I put all three on the followed list. See for yourself.',
-              'I also looked up where they came from. Skopje, Eridanus II, Madrigal. None of the three is there any more. No medical files, no doctors, no graves. The paper we have here is all that is left of these children.',
-          ),
-          'links' => array('Dominic Farrow' => '?page=search&case=OCPA-R4-11887', 'Eli Okafor' => '?page=search&case=OCPA-R4-11902', 'Talia Wren' => '?page=search&case=OCPA-R4-11944', 'Notice REC-2555-012' => '?page=notices&n=REC-2555-012', 'Notice REC-2555-006' => '?page=notices&n=REC-2555-006')),
-    array('icon' => 'user-round-pen', 'title' => 'Clara Nilsen: guardian change form is in', 'text' => array('Received yesterday at 16:10, not checked yet.'),
-          'links' => array('Clara Nilsen' => '?page=search&case=OCPA-R4-17730')),
+    array('when' => 'Yesterday 16:10', 'text' => 'Guardian change form for Clara Nilsen is in. Not checked yet.', 'ref' => 'OCPA-R4-17730', 'href' => '?page=search&case=OCPA-R4-17730'),
+    array('when' => '22:10', 'text' => 'Loading dock camera still has no picture, waiting for the new unit. Security walked the dock tonight.', 'ref' => 'SUP-3318', 'href' => '?page=notes#SUP-3318'),
+    array('when' => '06:30', 'text' => 'Second letter to Emre Yildiz came back. Please try the guardian by phone again during the day.', 'ref' => 'OCPA-R4-17488', 'href' => '?page=search&case=OCPA-R4-17488'),
+    array('when' => '07:20', 'text' => 'Records sent their notice round again, same one as last year. Calls about 11887, 11902 and 11944 go to ext. 4120, no ticket.', 'ref' => 'REC-2555-012', 'href' => '?page=notices&n=REC-2555-012'),
 );
 
 $ALERTS = array(
@@ -747,6 +742,7 @@ $STR = array(
     'copy' => 'Copy reference',
     'copied' => 'Copied',
     'case_details' => 'Details',
+    'colony_gone' => 'No administration since %d',
     'case_desk' => 'Handled by',
     'case_desk_n' => 'Case Services, desk %d',
     'case_desk_0' => 'Records, closed files',

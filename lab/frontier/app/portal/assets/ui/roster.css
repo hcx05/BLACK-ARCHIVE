@@ -548,12 +548,12 @@
   .greet { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; & h1 { font-size: 1.625rem; } & .with-icon { color: var(--muted); } }
 
   .handover {
-    & ul { display: grid; gap: 1rem; margin-block-start: .75rem; padding: 0; list-style: none; }
-    & li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .875rem; }
-    & li + li { padding-block-start: 1rem; border-block-start: 1px solid var(--rule); }
-    & li > div { display: grid; gap: .375rem; }
-    & li:first-child h3 { font-size: 1.1875rem; }
-    & .pills { margin-block-start: .25rem; }
+    & ul { margin-block-start: .75rem; padding: 0; list-style: none; }
+    & li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .125rem 1rem; padding-block: .625rem; font-size: .9375rem; }
+    & li + li { border-block-start: 1px solid var(--rule); }
+    & time { color: var(--muted); font-variant-numeric: tabular-nums; }
+    & a { white-space: nowrap; }
+    @media (width < 40rem) { & li { grid-template-columns: minmax(0, 1fr); } }
   }
   .reveal { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-block-start: 1.25rem; & > h2, & > .bar h2 { font-size: 1.375rem; } }
   .zoom { display: block; overflow: hidden; & img { inline-size: 100%; block-size: 100%; object-fit: cover; } }

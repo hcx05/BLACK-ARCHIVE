@@ -74,8 +74,11 @@ $BORN = array(
     'OCPA-R4-21163' => '2552-10-12',
 );
 
-// Cases the duty desk follows until the reader changes the list.
-$FOLLOWED = array('OCPA-R4-11887', 'OCPA-R4-11902', 'OCPA-R4-11944', 'OCPA-R4-17730', 'OCPA-R4-17488', 'OCPA-R4-20077', 'OCPA-R4-21163');
+// Colonies of origin without an administration, and since when (REC-2555-006).
+$COLONIES_GONE = array('Madrigal' => 2528, 'Eridanus II' => 2530, 'Emerald Cove' => 2542, 'Skopje' => 2547);
+
+// Open cases the duty desk follows until the reader changes the list.
+$FOLLOWED = array('OCPA-R4-17730', 'OCPA-R4-17488', 'OCPA-R4-20077', 'OCPA-R4-21163');
 
 // Events that leave a letter or form on file, and which one.
 $LEAVES = array('address_sent' => 'address', 'review' => 'review', 'school' => 'school', 'guardian_form' => 'guardian', 'notice18' => 'notice18');

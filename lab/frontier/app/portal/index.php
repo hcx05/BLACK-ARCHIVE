@@ -174,6 +174,7 @@ switch ($page) {
                 $vars['rec'] = $rec;
                 $vars += array('events' => $EVENTS, 'files' => case_files($rec, $CASE_FILES, $LETTERS, $LEAVES, $ATTACHED), 'born' => $BORN[$rec['case_ref']], 'is_followed' => in_array($rec['case_ref'], $FOLLOWED, true));
                 $vars['crumbs'] = array('?page=search' => $title);
+                $vars['gone_since'] = $COLONIES_GONE[$rec['colony']] ?? null;
                 $vars['title'] = $rec['name'];
                 break 2;
             }

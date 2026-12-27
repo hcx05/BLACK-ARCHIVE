@@ -536,15 +536,10 @@ TEXT)),
 
 // Left by the previous shift, at the top of the home page.
 $HANDOVER = array(
-    array('icon' => 'folder-search', 'title' => '有人問起三筆舊案，先不要回答',
-          'text' => array(
-              'Dominic Farrow、Eli Okafor、Talia Wren。三個都是六歲病逝，結案三十八年了。Records 今天早上又發了那則公告，要我們把詢問轉過去，也不要開工單。',
-              '這則公告每年都來一次。我問過為什麼是這三筆，沒有人說得出來。我把三筆都放進追蹤清單了，你自己看。',
-              '我還查了原籍。Skopje、Eridanus II、Madrigal，三個地方都已經不在了。病歷、醫師、墳墓，什麼都沒有留下。關於這三個孩子，剩下的只有我們這裡的紙。',
-          ),
-          'links' => array('Dominic Farrow' => '?page=search&case=OCPA-R4-11887', 'Eli Okafor' => '?page=search&case=OCPA-R4-11902', 'Talia Wren' => '?page=search&case=OCPA-R4-11944', '公告 REC-2555-012' => '?page=notices&n=REC-2555-012', '公告 REC-2555-006' => '?page=notices&n=REC-2555-006')),
-    array('icon' => 'user-round-pen', 'title' => 'Clara Nilsen 的監護人變更表到了', 'text' => array('昨天 16:10 收到，還沒核對。'),
-          'links' => array('Clara Nilsen' => '?page=search&case=OCPA-R4-17730')),
+    array('when' => '昨天 16:10', 'text' => 'Clara Nilsen 的監護人變更表收到了，還沒核對。', 'ref' => 'OCPA-R4-17730', 'href' => '?page=search&case=OCPA-R4-17730'),
+    array('when' => '22:10', 'text' => '裝卸碼頭攝影機還是沒有畫面，要等新機。保全今晚改用巡的。', 'ref' => 'SUP-3318', 'href' => '?page=notes#SUP-3318'),
+    array('when' => '06:30', 'text' => 'Emre Yildiz 的信第二次退回，監護人的電話請白天再打一次。', 'ref' => 'OCPA-R4-17488', 'href' => '?page=search&case=OCPA-R4-17488'),
+    array('when' => '07:20', 'text' => 'Records 重發公告，跟去年同一份。11887、11902、11944 的來電轉分機 4120，不用開單。', 'ref' => 'REC-2555-012', 'href' => '?page=notices&n=REC-2555-012'),
 );
 
 $ALERTS = array(
@@ -741,6 +736,7 @@ $STR = array(
     'copy' => '複製案號',
     'copied' => '已複製',
     'case_details' => '基本資料',
+    'colony_gone' => '%d 年起無行政單位',
     'case_desk' => '承辦',
     'case_desk_n' => '案件服務 %d 號櫃台',
     'case_desk_0' => 'Records 結案檔案',
