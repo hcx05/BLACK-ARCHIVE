@@ -72,6 +72,7 @@
   }
   var last = 0;
   function draw(now){
+    if (!scene.isConnected) return;               // another page has taken its place
     var dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     ctx.clearRect(0, 0, W, H);
@@ -90,6 +91,7 @@
   }
   resize();
   window.addEventListener('resize', function(){
+    if (!scene.isConnected) return;
     if (scene.clientWidth !== W || scene.clientHeight !== H) resize();
   });
   requestAnimationFrame(draw);

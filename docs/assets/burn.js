@@ -95,6 +95,7 @@ void main(){
   // The style sheet decides which picture is used and where; follow it.
   var phone = window.matchMedia('(max-width:860px)'), img = null, dead = false, last = -1e9;
   function load(){
+    if (!box.isConnected) return;
     var url = getComputedStyle(box).backgroundImage.slice(5, -2), next = new Image();
     next.onload = function(){
       try {
@@ -113,7 +114,7 @@ void main(){
     next.src = url;
   }
   function layout(){
-    if (!img) return;
+    if (!img || dead || !box.clientWidth) return;
     var W = box.clientWidth, H = box.clientHeight, iw = img.naturalWidth, ih = img.naturalHeight;
     var small = phone.matches, s = small ? Math.min(H, 900) / ih : Math.max(W / iw, H / ih);
     // no finer than the screen, the picture itself, or about two million pixels
@@ -125,8 +126,14 @@ void main(){
     gl.uniform3f(at.globe, 2190 / 1440 - (small ? 0.75 : 0), 1690 / 1440, 1640 / 1440);
     last = -1e9;
   }
+  function leave(){                               // another page has taken its place
+    dead = true;
+    var free = gl.getExtension('WEBGL_lose_context');
+    if (free) free.loseContext();
+  }
   function draw(now){
     if (dead) return;
+    if (!box.isConnected) return leave();
     requestAnimationFrame(draw);
     if (now - last < 30) return;                  // about 30 frames a second is plenty
     last = now;

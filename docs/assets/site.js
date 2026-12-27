@@ -1,7 +1,7 @@
 (function(){
   var KEY = 'ba-longshore-lang';
   var TERMINAL = 'ba-longshore-terminal';
-  var copy = JSON.parse(document.getElementById('copy').textContent);
+  var copy;
 
   // The address of the terminal is not published here. Whoever runs the lab puts
   // it at the end of the link they share, #100.x.y.z or #100.x.y.z:port, on any
@@ -53,19 +53,27 @@
   document.querySelectorAll('[data-lang]').forEach(function(b){
     b.addEventListener('click', function(){
       try { localStorage.setItem(KEY, b.dataset.lang); } catch (e) {}
-      apply(b.dataset.lang);
+      apply(lang = b.dataset.lang);
     });
   });
 
   var lang = null;
   try { lang = localStorage.getItem(KEY); } catch (e) {}
   if (lang !== 'en' && lang !== 'zh') lang = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
-  apply(lang);
-  window.addEventListener('hashchange', function(){ location.reload(); });
+  window.showPage = function(){                   // also called by pages.js for every page it brings in
+    copy = JSON.parse(document.getElementById('copy').textContent);
+    apply(lang);
+    count();
+  };
+  window.showPage();
+  window.addEventListener('hashchange', function(e){   // a new address typed on this page, not a step back to another
+    if (new URL(e.oldURL).pathname === new URL(e.newURL).pathname) location.reload();
+  });
 
   // the war-years figure counts up once on load
-  var years = document.getElementById('warYears');
-  if (years && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  function count(){
+    var years = document.getElementById('warYears');
+    if (!years || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var total = Number(years.textContent), start = null;
     years.textContent = 0;
     requestAnimationFrame(function step(ts){
