@@ -232,6 +232,16 @@ WIDE = {
     "airfield": ("HTV_Unbound_D77410.jpg", (0, 90, 1920)),
     "hangar": ("Nightfall_ColonialPelican.png", (0, 0, 1276)),
     "city": ("HTV_Unbound_Reachpretty.jpg", (0, 20, 1920)),
+    # pictures made for these notices, not film stills
+    "keeper": ("1-ai.webp", (0, 9, 1493)),
+    "chip": ("2-chip.webp", (0, 4, 1493)),
+    "consent": ("3-consent.webp", (0, 9, 1493)),
+    "armor": ("4-armor.webp", (0, 9, 1493)),
+    "field": ("5-field.webp", (0, 9, 1493)),
+    "wall": ("6-wall.webp", (0, 9, 1493)),
+    "neural": ("7-neural.webp", (0, 0, 1493)),
+    "glass": ("8-glass.webp", (0, 9, 1493)),
+    "bay": ("9-bay.webp", (0, 9, 1493)),
 }
 PORTRAITS = {
     "director": ("H4FUD_ColonelMehaffey.jpg", (110, 0, 488)),

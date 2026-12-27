@@ -27,7 +27,7 @@
     <article class="slide" role="group" aria-roledescription="<?= e($STR['slide']) ?>" aria-label="<?= e(sprintf($STR['slide_of'], $i + 1, count($featured))) ?>">
       <div class="frame" data-photo="<?= e($n['ref']) ?>"><?= photo(array_key_first($n['photos']), '(width >= 64rem) 75vw, 170vw', '', $i ? 'fetchpriority="low"' : 'fetchpriority="high"') ?></div>
       <div class="caption">
-        <p class="small"><?= e($STR['nf_press']) ?> <time datetime="<?= e($n['date']) ?>"><?= e($n['date']) ?></time></p>
+        <p class="small"><?= e($STR['nf_' . $n['from']]) ?> <time datetime="<?= e($n['date']) ?>"><?= e($n['date']) ?></time></p>
         <h2><a href="?page=notices&amp;n=<?= e($n['ref']) ?>"><?= e($n['title']) ?></a></h2>
         <p><?= e($n['body'][0]) ?></p>
         <span class="more" aria-hidden="true"><?= e($STR['read_more']) ?><?= icon('arrow-right') ?></span>
