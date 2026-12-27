@@ -338,8 +338,8 @@ $TICKETS = array(
         array('when' => '03-04 10:20', 'who' => 'facilities', 'text' => 'Descaled.'),
     )),
     array('id' => 'SUP-3266', 'date' => '2555-02-26', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => '2nd floor printer: output too light', 'log' => array(
-        array('when' => '02-26 10:41', 'who' => 'records', 'text' => 'All pages print light grey.'),
-        array('when' => '02-27 09:05', 'who' => 'systems', 'text' => 'Replacement printer approved, ships in March.'),
+        array('when' => '02-26 10:41', 'who' => 'records', 'text' => 'All pages print light grey. The login card for our new starter reads B4-4120- and then eight digits nobody can make out.'),
+        array('when' => '02-27 09:05', 'who' => 'systems', 'text' => 'Replacement printer approved, ships in March. The digits are drawn at random for each card, so we cannot look them up. A new card is on its way.'),
     )),
     array('id' => 'SUP-3251', 'date' => '2555-02-20', 'state' => 'closed', 'team' => 'security', 'priority' => 'normal', 'title' => 'Badge reader, east stairwell', 'log' => array(
         array('when' => '02-20 07:48', 'who' => 'security', 'text' => 'Accepts and refuses the same badge.'),
@@ -520,7 +520,7 @@ $STR = array(
     'upload_submit' => 'Submit',
 
     // ping
-    'ping_intro' => 'Legacy tool left over from the ROSTER migration. Reach out to Systems if it misbehaves.',
+    'ping_intro' => 'Legacy tool left over from the ROSTER migration. Since the last security review it takes a plain hostname or address and nothing else. Reach out to Systems if it misbehaves.',
     'ping_submit' => 'Ping',
     'ping_invalid' => 'Invalid hostname or IP.',
 

@@ -180,19 +180,20 @@ switch ($page) {
         $error = null;
         $indexed = null;
         if ($is_post && is_string($_FILES['file']['name'] ?? null)) {
-            $target = '/var/www/html/portal/uploads/' . basename($_FILES['file']['name']);
+            $name = strtolower(basename($_FILES['file']['name']));
+            $target = '/var/www/html/portal/uploads/' . $name;
             // Post-finding patch (SEC-1188), round two: block the script
             // extensions the scanner report listed, then reject anything that
             // isn't a decodable image. Still a denylist, not an allowlist, and
             // still no rename - that part was marked "won't fix" (see todo.txt).
-            $ext = strtolower(pathinfo($_FILES['file']['name'], PATHINFO_EXTENSION));
-            $blocked_ext = array('php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phps', 'pht', 'phtml', 'shtml', 'cgi', 'pl', 'py', 'sh', 'htaccess');
-            if (in_array($ext, $blocked_ext, true)) {
+            // Every part of the name counts, so scan.php.jpg is turned away too.
+            $blocked_ext = array('php', 'php3', 'php4', 'php5', 'php6', 'php7', 'php8', 'phps', 'pht', 'phtm', 'phtml', 'inc', 'shtml', 'cgi', 'pl', 'py', 'sh', 'asp', 'aspx', 'jsp', 'htaccess');
+            if (array_intersect(array_slice(explode('.', $name), 1), $blocked_ext)) {
                 $error = $STR['upload_blocked_ext'];
             } elseif (@getimagesize($_FILES['file']['tmp_name']) === false) {
                 $error = $STR['upload_rejected'];
             } elseif (move_uploaded_file($_FILES['file']['tmp_name'], $target)) {
-                $indexed = basename($_FILES['file']['name']);
+                $indexed = $name;
             } else {
                 $error = $STR['upload_failed'];
             }

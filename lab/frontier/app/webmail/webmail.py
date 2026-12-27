@@ -25,7 +25,7 @@ from content import EMAILS, LATE_MAIL, UI
 # sysadmin never went through first-login rotation, so its digest is still
 # the provisioning template default; devuser was rotated in 2546-11.
 USERS = {
-    "sysadmin": "7c6fcedd3e8c1b6e7f52391ed9aaa4d9",
+    "sysadmin": "5c7da212ccd2405e03e3857b5223e504",
     "devuser": "09c22362404c714872bd726ab42a6bef",
 }
 

@@ -158,7 +158,7 @@ class Server(socketserver.ThreadingTCPServer):
 if __name__ == "__main__":
     server = Server(("127.0.0.1", 25), Session)
     # Port 25 needs root, nothing after it does.
-    account = pwd.getpwnam("www-data")
+    account = pwd.getpwnam("webmail")
     os.setgroups([])
     os.setgid(account.pw_gid)
     os.setuid(account.pw_uid)
