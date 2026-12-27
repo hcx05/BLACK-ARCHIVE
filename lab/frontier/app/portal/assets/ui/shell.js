@@ -7,6 +7,23 @@ const root = document.documentElement;
 const recall = (key, otherwise) => JSON.parse(localStorage.getItem(key) ?? 'null') ?? otherwise;
 const remember = (key, value) => localStorage.setItem(key, JSON.stringify(value));
 
+/* ---- dialogs, for browsers without `command` and `closedby` ---- */
+// Firefox has them since 144; the long-term release before that does not.
+if (!('commandForElement' in HTMLButtonElement.prototype)) {
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[commandfor]');
+    const dialog = button && document.getElementById(button.getAttribute('commandfor'));
+    if (dialog) button.getAttribute('command') === 'close' ? dialog.close() : dialog.showModal();
+  });
+}
+if (!('closedBy' in HTMLDialogElement.prototype)) {
+  document.addEventListener('click', (event) => {
+    if (!event.target.matches('dialog[open][closedby="any"]')) return;
+    const box = event.target.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) event.target.close();
+  });
+}
+
 /* ---- sidebar ---- */
 const side = $('#side');
 const toggle = $('#side-toggle');
