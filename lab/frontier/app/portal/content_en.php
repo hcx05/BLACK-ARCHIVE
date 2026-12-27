@@ -209,6 +209,7 @@ $NOTICES = array(
     array('date' => '2555-02-27', 'from' => 'records', 'ref' => 'REC-2555-007', 'for' => 'Case Services, Records', 'title' => 'Adding documents to an existing case', 'pinned' => true,
           'body' => array(
               'Reminder: Case File Intake is the only channel for adding or amending documentation on an existing case. Records cannot act on paperwork received any other way.',
+              'Sets have been arriving with pages missing, so please count them before scanning. Attachments to a closed case: one page if the dependent aged out or the file was a duplicate, two if the family relocated or a guardian was reinstated, two for a death (closure letter, certificate of the local physician). Incomplete sets go back to the sender.',
           )),
     array('date' => '2555-02-26', 'from' => 'records', 'ref' => 'REC-2555-006', 'for' => 'Case Services, duty desk', 'title' => 'Cases from colonies that no longer exist',
           'body' => array(
@@ -286,6 +287,7 @@ $DIRECTORY = array(
     array('name' => 'Case Services', 'ext' => '4100', 'where' => 'Building 4, 1st floor', 'hours' => '0730-1800'),
     array('name' => 'Records', 'ext' => '4120', 'where' => 'Building 4, 2nd floor', 'hours' => '0800-1700'),
     array('name' => 'Records Compliance', 'ext' => '4128', 'where' => 'Building 4, 2nd floor', 'hours' => '0800-1600'),
+    array('name' => 'Property Room (closed cases)', 'ext' => '4126', 'where' => 'Building 3, ground floor', 'hours' => '0900-1500'),
     array('name' => 'Systems', 'ext' => '4300', 'where' => 'Building 4, basement', 'hours' => '0800-1700'),
     array('name' => 'Helpdesk', 'ext' => '4301', 'where' => 'Building 2, ground floor', 'hours' => '0700-1900'),
     array('name' => 'Facilities', 'ext' => '4400', 'where' => 'Building 2, ground floor', 'hours' => '0600-1800'),
@@ -322,6 +324,10 @@ $TICKETS = array(
     array('id' => 'SUP-3317', 'date' => '2555-03-18', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => 'Second monitor, desk 12', 'log' => array(
         array('when' => '03-18 08:44', 'who' => 'cases', 'text' => 'Requesting a second monitor. Approved by head of section.'),
         array('when' => '03-18 14:20', 'who' => 'systems', 'text' => 'Delivered and connected.'),
+    )),
+    array('id' => 'SUP-3316', 'date' => '2555-03-17', 'state' => 'closed', 'team' => 'systems', 'priority' => 'low', 'title' => 'REC-2555-012 reissue on Thursday, trial run', 'log' => array(
+        array('when' => '03-17 14:20', 'who' => 'systems', 'text' => 'Result of the trial run: 1 notice, 4 cases to flag, 3 done, 1 not found.'),
+        array('when' => '03-17 15:05', 'who' => 'records', 'text' => 'Same as last year. Go ahead.'),
     )),
     array('id' => 'SUP-3315', 'date' => '2555-03-17', 'state' => 'open', 'team' => 'systems', 'priority' => 'normal', 'title' => 'Intake scanner jams on wide-format paper', 'log' => array(
         array('when' => '03-17 10:02', 'who' => 'records', 'text' => 'Third time this week. Tray sensor then reports empty.'),

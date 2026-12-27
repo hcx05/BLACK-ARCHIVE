@@ -10,6 +10,10 @@ Newest first. Keep it short.
   Nightly sync fine. The file share on CAIRN still reports "degraded".
   That makes eight years.
 
+2554-02-11 06:10
+  CAIRN's yearly reminder bounced again, CR-2547-0031. The mailbox it goes
+  to is closed. Asked them to switch the reminder off.
+
 2547-02-12 23:15
   New sync job is running, ledger-cairn-sync, nightly, outbound only. Its
   settings are in /etc/ledger/, login included. Still to be fixed.
