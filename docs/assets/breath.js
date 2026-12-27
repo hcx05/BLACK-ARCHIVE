@@ -97,14 +97,21 @@ void main(){
     gl.uniform1i(gl.getUniformLocation(prog, name), unit);
   }
   function layout(){
+    if (dead || !box.clientWidth) return;
     var w = Math.min(box.clientWidth * (window.devicePixelRatio || 1), 1672 * 1.25);
     canvas.width = Math.round(w);
     canvas.height = Math.round(w * 941 / 1672);
     gl.viewport(0, 0, canvas.width, canvas.height);
   }
   var dead = false, last = 0, shoulders = 0, head = 0;
+  function leave(){                               // another page has taken its place
+    dead = true;
+    var free = gl.getExtension('WEBGL_lose_context');
+    if (free) free.loseContext();
+  }
   function draw(ms){
     if (dead) return;
+    if (!box.isConnected) return leave();
     requestAnimationFrame(draw);
     var now = ms / 1000, dt = Math.min(0.1, now - last), chest = air(now);
     last = now;

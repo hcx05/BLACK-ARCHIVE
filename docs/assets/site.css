@@ -350,6 +350,7 @@ main:focus{outline:none;}
   .split,.split .text{display:contents;}
   .split .aside{order:3;}
   .split .nav{order:4;}
+  .split .music-by{order:5;}
   .split .object{order:2;margin-top:32px;}
   #screen-intro-2 .content,#screen-intro-3 .content{display:flex;flex-direction:column;align-items:stretch;gap:0;}
   .war{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;column-gap:18px;}

@@ -1,7 +1,7 @@
-// The music under the first three pages. It is one loop that carries on from
-// page to page: every page leaves behind where it was, and the next one takes it
-// up there. Browsers keep a page silent until the first click or key; most let
-// the next page begin at once. Without the file there is no music and no switch.
+// The music under the first three pages, one loop. pages.js turns those pages
+// without a new load, so it plays on. After a real load, such as a refresh, it is
+// taken up where it was. Browsers keep a page silent until the first click or
+// key. Without the file there is no music and no switch.
 (function(){
   var KEY = 'ba-longshore-sound', PLACE = 'ba-longshore-music', FROM = 0.2, LONG = 28.80000;   // seconds into the file, length of the loop
   var Audio = window.AudioContext || window.webkitAudioContext, button = document.querySelector('.sound');
@@ -61,7 +61,7 @@
     document.addEventListener(type, function(e){ if (!button.contains(e.target)) wake(); }, true);
   });
   document.addEventListener('click', function(e){
-    if (!e.target.closest('main .nav a') || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.defaultPrevented || !e.target.closest('main .nav a') || e.ctrlKey || e.metaKey || e.shiftKey) return;
     leaving = true;
     volume(0.2);
   });
