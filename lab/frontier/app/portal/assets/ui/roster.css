@@ -946,7 +946,8 @@
     :is(button, .chip, .pills a) { transition: background .15s, scale .12s; &:active { scale: .96; } }
     :is(.menu a, .notices li, .people a, .folds summary, .files button, .side a, .sheet li > *) { transition: background .15s; }
     .zoom img { transition: scale .6s cubic-bezier(.2, .7, .2, 1); }
-    :is(li:hover > .zoom, .zoom:hover) img { scale: 1.05; }
+    /* not the buildings: that picture is not a link */
+    :is(li:hover > .zoom, .zoom:not(li):hover) img { scale: 1.05; }
     .more .icon { transition: translate .25s; }
     :is(.more:hover, .slide:hover .more, .leaders li:hover .more) .icon { translate: .3rem 0; }
 
