@@ -15,7 +15,7 @@
 - Okafor/Wren/Farrow 三筆案件卡各自帶有一個其他案件都沒有的欄位：`Internal transfer ref`（`SPINDLE-7-xxxx`）——這是玩家在查委託信給的三個名字時自己第一手看到的異常，不是被工單或郵件告知的。
 - Support ticket 提到「SPINDLE」是一個舊系統名稱，並確認這個 transfer ref 欄位是整個索引裡唯一還有值的已結案案件（其他已結案案件全部是空的）。
 - 有一個內部系統叫 LEDGER，可能保存更完整的紀錄。
-- 一組 webmail 憑證（`sysadmin/@PW@`）。密碼不是任何文件直接寫出來的——`accounts.txt` 只說 `sysadmin` 還在用登入卡上的範本預設值。真正拿到密碼的路是：先拿到 webshell，讀出 webmail 原始碼 `/opt/webmail/webmail.py` 裡存的無鹽 MD5 digest，再用從工單、待辦筆記與通訊錄推出的格式做 mask 破解（`hashcat -m 0 -a 3`），得到 `@PW@`。各主機密碼不再重用，這組只開 webmail。
+- 一組 webmail 憑證（`sysadmin/B2-4301-70122611`）。密碼不是任何文件直接寫出來的——`accounts.txt` 只說 `sysadmin` 還在用登入卡上的範本預設值。真正拿到密碼的路是：先拿到 webshell，讀出 webmail 原始碼 `/opt/webmail/webmail.py` 裡存的無鹽 MD5 digest，再用從工單、待辦筆記與通訊錄推出的格式做 mask 破解（`hashcat -m 0 -a 3`），得到 `B2-4301-70122611`。各主機密碼不再重用，這組只開 webmail。
 - （**拿到 shell 後才讀得到，不在 webroot 底下**）T. Reyes 自己的私人筆記，把整個索引比對過一輪，確認這 3 筆案件的異常是真的、且他自己也注意到了但沒有深究。
 - **（推理，非證據）** 「這只是遷移假影」這句官方說法，在好幾個互不相關的來源裡反覆出現，問到的人得到的字句完全一樣，而且兩個殖民地行政單位分別為 Okafor、Wren 的案子反覆詢問過好幾年，每次都被同一套說法打發。玩家此時應該開始懷疑這句話，但手上沒有任何能反駁它的實質證據。
 仍不知道：候選人／transfer reference 的意義、ONI 涉入這起案件、Section III 這個內部單位、案件跟 SPARTAN-II 之間有沒有關係、官方說法到底哪裡不對。

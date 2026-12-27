@@ -18,7 +18,7 @@
 - **2555（現在／玩家行動時間點）**：Naomi 花了約 8 年謹慎累積出三個案例、確認系統性 pattern 後，終於透過 LONGSHORE 這個代號聯絡玩家，提供這批看似普通的兒童死亡紀錄，聲稱其中至少幾筆是假的。她沒有提到自己是誰、也沒有提到 Eli 是她兒子。
 
 ## 玩家實際會遇到的順序（技術面，非強制線性，但架構上大致如此）
-1. FRONTIER：發現 Dependent Status Index 有異常、Support Tickets 提到 SPINDLE 這個名字；上傳頁藏起來（不在側欄，要 ffuf 掃）、只有 `.phar` 繞得過副檔名黑名單拿到 webshell；用 webshell 讀出 webmail 原始碼裡的無鹽 MD5 digest，配合從公開網站推出的登入卡格式，破出 webmail 密碼（`sysadmin/@PW@`）；webmail 收件匣再洩漏通往 RELAY 的線索（含一個過期/錯誤的帳密紅鯡魚，真正可行的 RELAY SSH 密碼是 SYS-4419 那封信給的 `Ldgr-Duty#4471`——各主機密碼已不再重用，webmail／SSH／SMB 各一組）。
+1. FRONTIER：發現 Dependent Status Index 有異常、Support Tickets 提到 SPINDLE 這個名字；上傳頁藏起來（不在側欄，要 ffuf 掃）、只有 `.phar` 繞得過副檔名黑名單拿到 webshell；用 webshell 讀出 webmail 原始碼裡的無鹽 MD5 digest，配合從公開網站推出的登入卡格式，破出 webmail 密碼（`sysadmin/B2-4301-70122611`）；webmail 收件匣再洩漏通往 RELAY 的線索（含一個過期/錯誤的帳密紅鯡魚，真正可行的 RELAY SSH 密碼是 SYS-4419 那封信給的 `Ldgr-Duty#4471`——各主機密碼已不再重用，webmail／SSH／SMB 各一組）。
 2. RELAY：透過 SSH 或 API exploit 進入，發現 case index 裡「已結案死亡」卻帶有 transfer reference 的紀錄，找到通往 CAIRN 的 sync service 設定檔與 migration log（第一次出現 ONI Section III / Cmdr. Petrov 名字，以及一則跟玩家自己發現互相矛盾的官方稽核結論）。
 3. ARCHIVE：透過 relay 洩漏的憑證 pivot 進入，合法密碼取得 records terminal 存取權，讀到 Halsey 書信片段、Medical Annex、Kade 備忘錄、醫療簽署紀錄、低溫轉移授權；Samba share 洩漏 acquisition directive（**SPARTAN-II 首次正式出現，重大世界觀 reveal，但不是最終答案**）與遺留在 backups share 的 casualty log、訓練名冊；root privesc 後讀到的最終文件回答 LONGSHORE 真正委託的具體問題——**誰在 2547 年重新碰過 Farrow 的案件、為什麼**——而不是重述整個 acquisition/掩蓋陰謀，玩家此時應該已經自己從其他文件拼出那部分了。
 
