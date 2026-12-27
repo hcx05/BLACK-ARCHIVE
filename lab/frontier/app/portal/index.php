@@ -85,6 +85,28 @@ function case_files(array $rec, array $own, array $letters, array $leaves, array
     return $files;
 }
 
+// What the desk has to do next on an open case, and by when: (code, date).
+// Letters are answered within fourteen days, a change of guardian starts on the
+// first of the month after the form was checked, a review comes once a year.
+function next_step(array $rec): ?array {
+    if ($rec['state'] === 'closed') {
+        return null;
+    }
+    [$date, $code] = end($rec['log']);
+    $due = fn(string $from, string $wait): string => date('Y-m-d', strtotime("$from $wait"));
+    if ($code === 'returned') {
+        return array('call', $due($date, '+14 days'));
+    }
+    if ($code === 'address_sent') {
+        return array('reply', $due($date, '+14 days'));
+    }
+    if ($code === 'guardian_back') {
+        return array('check', $due($date, 'last day of this month'));
+    }
+    $reviews = array_filter($rec['log'], fn($line) => $line[1] === 'review');
+    return array('review', $due(end($reviews)[0] ?? $rec['log'][0][0], '+1 year'));
+}
+
 // Public cases per colony, for the chart on the home page and the search page.
 function colonies(array $index): array {
     $counts = array_count_values(array_column($index, 'colony'));
@@ -121,7 +143,13 @@ switch ($page) {
         exit;
 
     case 'home':
+        if ($is_post) {
+            handover_sign(param($_POST, 'sign'), array_column($HANDOVER, 'ref'));
+            header('Location: ?page=home#handover', true, 303);
+            exit;
+        }
         $view = 'home';
+        $vars['signed'] = handover_signed();
         $vars['services'] = $SERVICES;
         $vars['handover'] = $HANDOVER;
         // News with photographs has its own places. Below it, the routine
@@ -134,9 +162,9 @@ switch ($page) {
         $vars += array('leaders' => $LEADERS, 'buildings' => $BUILDINGS, 'desks' => array_column($DIRECTORY, 'name', 'ext'));
         $states = array_count_values(array_column($index, 'state'));
         $vars['stats'] = array(
-            array('id-card', 'stat_listed', count($index), '?page=search'),
-            array('users', 'stat_active', $states['active'] + $states['follow'], '?page=search'),
-            array('mail-warning', 'stat_follow', $states['follow'], '?page=search'),
+            array('id-card', 'stat_listed', count($index), '?page=search&state=all'),
+            array('users', 'stat_active', $states['active'] + $states['follow'], '?page=search&state=active'),
+            array('mail-warning', 'stat_follow', $states['follow'], '?page=search&state=follow'),
             array('ticket', 'stat_tickets', $open_tickets, '?page=notes#queue'),
         );
         $vars['shuttles'] = $SHUTTLES;
@@ -150,6 +178,7 @@ switch ($page) {
         $view = 'notices';
         $vars['notices'] = $NOTICES;
         $ref = param($_GET, 'n');
+        $vars['missing'] = $ref;
         foreach ($NOTICES as $i => $n) {
             if ($n['ref'] === $ref) {
                 $view = 'notice';
@@ -172,6 +201,7 @@ switch ($page) {
             if ($rec['case_ref'] === $detail_ref) {
                 $view = 'record';
                 $vars['rec'] = $rec;
+                $vars['next'] = next_step($rec);
                 $vars += array('events' => $EVENTS, 'files' => case_files($rec, $CASE_FILES, $LETTERS, $LEAVES, $ATTACHED), 'born' => $BORN[$rec['case_ref']], 'is_followed' => in_array($rec['case_ref'], $FOLLOWED, true));
                 $vars['crumbs'] = array('?page=search' => $title);
                 $vars['gone_since'] = $COLONIES_GONE[$rec['colony']] ?? null;
@@ -192,7 +222,15 @@ switch ($page) {
                 }
             }
         }
-        $vars += compact('query', 'hits') + array('colonies' => colonies($DEPENDENT_INDEX));
+        // The figures on the home page lead to the cases they count.
+        $lists = array('all' => 'stat_listed', 'active' => 'stat_active', 'follow' => 'stat_follow');
+        $state = $needle === '' ? param($_GET, 'state') : '';
+        $listed = $lists[$state] ?? null;
+        if ($listed !== null) {
+            $wanted = array('all' => array('active', 'follow', 'closed'), 'active' => array('active', 'follow'), 'follow' => array('follow'))[$state];
+            $hits = array_values(array_filter($index, fn($rec) => in_array($rec['state'], $wanted, true)));
+        }
+        $vars += compact('query', 'hits', 'listed') + array('missing' => $detail_ref, 'colonies' => colonies($DEPENDENT_INDEX));
         break;
 
     case 'upload':
@@ -231,7 +269,7 @@ switch ($page) {
             // filter: validate against a hostname/IP shape instead of
             // blacklisting separators, then still pass through escapeshellarg.
             if (preg_match('/^[a-zA-Z0-9.\-]+$/', $host)) {
-                $output = (string) shell_exec("ping -c 3 " . escapeshellarg($host));
+                $output = (string) shell_exec("ping -c 3 " . escapeshellarg($host) . ' 2>&1');
             } else {
                 $error = $STR['ping_invalid'];
             }

@@ -16,7 +16,13 @@
   <p class="small"><?= e($STR['handover_from']) ?></p>
   <ul>
 <?php foreach ($handover as $item): ?>
-    <li><time><?= e($item['when']) ?></time> <p><?= e($item['text']) ?> <a href="<?= e($item['href']) ?>"><?= e($item['ref']) ?></a></p></li>
+    <li><time><?= e($item['when']) ?></time> <p><?= e($item['text']) ?> <a href="<?= e($item['href']) ?>"><?= e($item['ref']) ?></a></p>
+<?php if (isset($signed[$item['ref']])): ?>
+      <p class="small"><?= icon('check') ?><?= e($STR['handover_signed']) ?> <time data-at="<?= e($signed[$item['ref']]) ?>"><?= e(substr(STATION_DATE, 5) . gmdate(' H:i', $signed[$item['ref']])) ?></time></p>
+<?php else: ?>
+      <form method="POST" action="?page=home"><button type="submit" class="chip" name="sign" value="<?= e($item['ref']) ?>" aria-label="<?= e($STR['handover_sign'] . ' ' . $item['ref']) ?>"><?= e($STR['handover_sign']) ?></button></form>
+<?php endif ?>
+    </li>
 <?php endforeach ?>
   </ul>
 </section>

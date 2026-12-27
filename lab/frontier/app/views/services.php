@@ -17,7 +17,7 @@
         <td data-label="<?= e($STR['shuttle_bay']) ?>"><?= e($s['bay']) ?></td>
         <td data-label="<?= e($STR['shuttle_every']) ?>"><?= e(sprintf($STR['shuttle_every_n'], $s['every'])) ?></td>
         <td data-label="<?= e($STR['shuttle_next']) ?>" class="live next" hidden></td>
-        <td data-label="<?= e($STR['shuttle_status']) ?>" class="live" hidden></td>
+        <td data-label="<?= e($STR['shuttle_status']) ?>" class="live" hidden><span></span></td>
       </tr>
 <?php endforeach ?>
     </tbody>
@@ -34,7 +34,7 @@
       <thead><tr><?php foreach (array('field_name_dept', 'dir_ext', 'dir_where', 'dir_hours') as $c): ?><th scope="col"><?= e($STR[$c]) ?></th><?php endforeach ?></tr></thead>
       <tbody>
 <?php foreach ($directory as $d): ?>
-        <tr id="ext-<?= e($d['ext']) ?>"><th scope="row"><?= e($d['name']) ?></th><td data-label="<?= e($STR['dir_ext']) ?>"><?= e($d['ext']) ?></td><td data-label="<?= e($STR['dir_where']) ?>"><?= e($d['where']) ?></td><td data-label="<?= e($STR['dir_hours']) ?>"><?= e($d['hours']) ?></td></tr>
+        <tr id="ext-<?= e($d['ext']) ?>"><th scope="row"><?= e($d['name']) ?><?php if (isset($d['about'])): ?> <small><?= e($d['about']) ?></small><?php endif ?></th><td data-label="<?= e($STR['dir_ext']) ?>"><?= e($d['ext']) ?></td><td data-label="<?= e($STR['dir_where']) ?>"><?= e($d['where']) ?></td><td data-label="<?= e($STR['dir_hours']) ?>"><?= e($d['hours']) ?></td></tr>
 <?php endforeach ?>
       </tbody>
     </table>

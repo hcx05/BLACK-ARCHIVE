@@ -16,16 +16,28 @@ function say(text) {
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
 /* ---- clock: Region 4's date, the reader's time of day ---- */
+// The day shift starts at 0730 and today's papers run to 0802, so for a reader
+// who is up before nine the station is nine hours ahead.
+function stationTime(at = Date.now()) {
+  const time = new Date(at);
+  if (time.getHours() < 9) time.setHours(time.getHours() + 9);
+  return time;
+}
 const clock = $('#clock');
 clock.hidden = false;
 const stamps = [$('time', clock), ...$$('.feed time')];
 function tick() {
-  const now = new Date();
+  const now = stationTime();
   const time = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
   for (const el of stamps) el.textContent = `${clock.dataset.date} ${time}`;
   setTimeout(tick, 1000 - now.getMilliseconds());
 }
 tick();
+// So is whatever was written at this terminal.
+for (const time of $$('[data-at]')) {
+  const at = stationTime(time.dataset.at * 1000);
+  time.textContent = `${clock.dataset.date.slice(5)} ${pad(at.getHours())}:${pad(at.getMinutes())}`;
+}
 
 /* ---- motion switch: one state for video, chart and static ---- */
 let moving = !calm.matches && localStorage.getItem('motion') !== 'off';
@@ -399,14 +411,14 @@ if (chart && matchMedia('(width >= 48rem)').matches) {
 /* ---- greeting ---- */
 const greeting = $('.greet h1');
 if (greeting) {
-  const hour = new Date().getHours();
+  const hour = stationTime().getHours();
   greeting.textContent = greeting.dataset[hour < 5 || hour >= 18 ? 'evening' : hour < 12 ? 'morning' : 'afternoon'];
 }
 
 /* ---- shuttles ---- */
 // Minutes until the next departure, and the time it leaves.
 function departure({ every, offset, late }) {
-  const now = new Date();
+  const now = stationTime();
   const minute = now.getHours() * 60 + now.getMinutes();
   const wait = ((+offset + +late - minute) % every + +every) % every;
   const leaves = (minute + wait) % 1440;
@@ -436,9 +448,9 @@ if (shuttles) {
       const late = +row.dataset.late;
       const [wait, at] = departure(row.dataset);
       show($('.next', row), `${at} (${fill(words.in, wait)})`);
-      const state = row.cells[row.cells.length - 1];
+      const state = $('span', row.cells[row.cells.length - 1]);
       show(state, wait <= 1 ? words.boarding : late ? fill(words.late, late) : words.ontime);
-      state.className = `live state ${wait <= 1 ? 'ok' : late ? 'degraded' : 'active'}`;
+      state.className = `state ${wait <= 1 ? 'ok' : late ? 'degraded' : 'active'}`;
     }
   };
   update();
@@ -485,11 +497,6 @@ for (const table of $$('.sortable')) {
 const queue = $('#tickets');
 if (queue) {
   $('#ticket-new').hidden = false;
-  // Tickets written here are stamped with the reader's time, as the clock is.
-  for (const time of $$('[data-at]', queue)) {
-    const at = new Date(time.dataset.at * 1000);
-    time.textContent = `${clock.dataset.date.slice(5)} ${pad(at.getHours())}:${pad(at.getMinutes())}`;
-  }
   const reveal = () => {
     const target = location.hash.startsWith('#SUP-') && document.getElementById(location.hash.slice(1));
     if (target) { target.open = true; target.scrollIntoView({ block: 'center' }); }

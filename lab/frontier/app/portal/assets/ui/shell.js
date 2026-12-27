@@ -39,7 +39,7 @@ side.addEventListener('toggle', (event) => {
   const open = event.newState === 'open';
   for (const part of rest) part.inert = open;
   open ? side.setAttribute('aria-modal', 'true') : side.removeAttribute('aria-modal');
-  open ? $('a', side).focus() : toggle.focus();
+  open ? $('a', side).focus() : toggle.focus({ preventScroll: true }); // a link may be scrolling the page
 });
 document.addEventListener('click', (event) => {
   if (side.matches(':popover-open') && (!side.contains(event.target) || event.target.closest('a')) && !toggle.contains(event.target)) side.hidePopover();

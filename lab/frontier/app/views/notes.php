@@ -25,7 +25,7 @@
       </summary>
       <ol class="log">
 <?php foreach ($t['log'] as $entry): ?>
-        <li><strong><?= e($who($entry['who'])) ?></strong> <time<?= isset($entry['at']) ? ' data-at="' . e($entry['at']) . '"' : '' ?>><?= e($entry['when'] ?? substr(STATION_DATE, 5) . gmdate(' H:i', $entry['at'])) ?></time> <p><?= e($entry['text']) ?></p></li>
+        <li><strong><?= e($who($entry['who'])) ?><?= isset($entry['at']) ? '' : e(' ' . STAFF[$entry['who']]) ?></strong> <time<?= isset($entry['at']) ? ' data-at="' . e($entry['at']) . '"' : '' ?>><?= e($entry['when'] ?? substr(STATION_DATE, 5) . gmdate(' H:i', $entry['at'])) ?></time> <p><?= e($entry['text']) ?></p></li>
 <?php endforeach ?>
       </ol>
     </details>
