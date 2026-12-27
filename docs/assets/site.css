@@ -4,7 +4,7 @@
 @font-face{font-family:'LS Mono';font-weight:700;font-display:swap;src:url(fonts/JetBrainsMono_700Bold.woff2) format('woff2');}
 @font-face{font-family:'LS Display';font-weight:800;font-display:swap;src:url(fonts/BigShouldersDisplay_800ExtraBold.woff2) format('woff2');}
 @font-face{font-family:'LS Dash';font-weight:400;font-display:swap;src:url(fonts/Dash_NotoSansTC_400Regular.woff2) format('woff2');}
-@font-face{font-family:'LS TC';font-weight:400;font-display:swap;src:url(fonts/NotoSansTC_400Regular.woff2?v=1b99fe30) format('woff2');}
+@font-face{font-family:'LS TC';font-weight:400;font-display:swap;src:url(fonts/NotoSansTC_400Regular.woff2?v=0f9f32a3) format('woff2');}
 @font-face{font-family:'LS TC';font-weight:700;font-display:swap;src:url(fonts/NotoSansTC_700Bold.woff2) format('woff2');}
 @font-face{font-family:'LS TC';font-weight:900;font-display:swap;src:url(fonts/NotoSansTC_900Black.woff2?v=08c86f7d) format('woff2');}
 
@@ -62,6 +62,10 @@ p{text-wrap:pretty;}
 }
 .lang-switch button.active{color:var(--bright);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:7px;}
 .lang-switch button:hover{color:var(--bright);}
+.music-by{margin-top:26px;font-size:14px;color:var(--dim);}
+.music-by a{color:inherit;text-underline-offset:4px;}
+.music-by a:hover{color:var(--bright);}
+
 /* sound switch, beside the languages; opposite them on the terminal */
 .sound{position:absolute;top:20px;left:calc(var(--pad) + 104px);z-index:5;min-height:44px;padding:0 12px;border:0;border-radius:6px;background:none;color:var(--text);font:600 15px/1 var(--sans);cursor:pointer;}
 .sound[hidden]{display:none;}

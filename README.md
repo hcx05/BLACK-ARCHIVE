@@ -91,6 +91,7 @@ The code and original text are released under the [MIT License](LICENSE). Parts 
 The MIT License does not cover third-party material in this repository:
 
 - **Halo artwork, names and emblems** belong to Microsoft. This is an unofficial fan project, not affiliated with or endorsed by Microsoft or Halo Studios.
+- **Music** on the opening site is by [Soundridemusic](https://www.youtube.com/@soundridemusic), who keeps the copyright. Do not reuse the file without checking their terms.
 - **Fonts** are under the SIL Open Font License 1.1. The license texts sit next to the font files.
 - **Icons** are from [Lucide](https://lucide.dev), under the ISC License.
 

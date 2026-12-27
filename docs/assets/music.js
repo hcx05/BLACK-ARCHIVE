@@ -3,10 +3,10 @@
 // up there. Browsers keep a page silent until the first click or key; most let
 // the next page begin at once. Without the file there is no music and no switch.
 (function(){
-  var KEY = 'ba-longshore-sound', PLACE = 'ba-longshore-music', FROM = 0.2, LONG = 83;   // seconds into the file, length of the loop
+  var KEY = 'ba-longshore-sound', PLACE = 'ba-longshore-music', FROM = 0.2, LONG = 28.80000;   // seconds into the file, length of the loop
   var Audio = window.AudioContext || window.webkitAudioContext, button = document.querySelector('.sound');
   if (!Audio || !button) return;
-  var file = new URL('music.mp3', document.currentScript.src).href;
+  var file = new URL('music.mp3?v=a9049901', document.currentScript.src).href;
   var on = true, ac, out, track, began, place = 0, leaving = false;
   try {
     on = localStorage.getItem(KEY) !== 'off';
@@ -61,7 +61,7 @@
     document.addEventListener(type, function(e){ if (!button.contains(e.target)) wake(); }, true);
   });
   document.addEventListener('click', function(e){
-    if (!e.target.closest('main a') || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (!e.target.closest('main .nav a') || e.ctrlKey || e.metaKey || e.shiftKey) return;
     leaving = true;
     volume(0.2);
   });
