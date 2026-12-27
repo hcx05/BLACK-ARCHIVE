@@ -34,10 +34,10 @@
 
   function pace(c){
     var chinese = document.body.className === 'lang-zh';
-    if (!node.parentNode.closest('.msg')) return chinese ? 16 : 7;   // printed by the machine
-    if (/[.?。？]/.test(c)) return rand(220, 420);                    // typed by a person
-    if (/[,，、：-]/.test(c)) return rand(80, 170);
-    return chinese ? rand(35, 85) : rand(10, 34);
+    if (!node.parentNode.closest('.msg')) return chinese ? 30 : 14;   // printed by the machine
+    if (/[.?。？]/.test(c)) return rand(350, 650);                    // typed by a person
+    if (/[,，、：-]/.test(c)) return rand(140, 280);
+    return chinese ? rand(70, 150) : rand(20, 60);
   }
 
   // Next piece of text, opening the next block when this one is complete.
@@ -48,7 +48,7 @@
       var end = window.scrollY + window.innerHeight > document.documentElement.scrollHeight - 60;
       var b = blocks.shift(), walk = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
       while (walk.nextNode()) if (walk.currentNode.data.trim()) nodes.push(walk.currentNode);
-      due += b.matches('.msg') ? rand(450, 1100) : b.matches('.meta span') ? 40 : 260;
+      due += b.matches('.msg') ? rand(800, 1700) : b.matches('.meta span') ? 80 : 420;
       if (b.matches('.msg')) nodes.shift();       // the name is there first, then the words
       nodes.forEach(function(n){
         var s = document.createElement('span');
