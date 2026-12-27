@@ -14,7 +14,8 @@ module.exports = {
          internal_notes: "LEDGER 案件索引與 CAIRN 長期檔案庫之間的每夜自動同步作業。不要停用 - 有法務保留（legal hold）中。" },
   },
   str: {
-    case_not_found: "查無此案件",
+    case_not_found: "這個介面沒有這筆案件。請查 ledger 資料庫的 dependent_case_index 資料表。",
+    index_note: "這個介面只放四筆案件，供同步作業測試用。完整案件索引在 ledger 資料庫的 dependent_case_index 資料表。",
     api_name: "LEDGER 案件索引 API",
   },
 };

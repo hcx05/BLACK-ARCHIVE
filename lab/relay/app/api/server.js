@@ -26,7 +26,7 @@ app.get('/api/cases', (req, res) => {
   const summaries = Object.values(cases).map((r) => (
     r.type === 'system' ? { id: r.id, type: r.type } : { id: r.id, name: r.name, colony: r.colony }
   ));
-  res.json(summaries);
+  res.json({ note: str.index_note, records: summaries });
 });
 
 // Health check exposes internal info - but only that a downstream

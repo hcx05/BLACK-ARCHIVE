@@ -16,4 +16,7 @@ if [ ! -d /var/lib/mysql/ledger ]; then
     wait "$tmp_pid" || true
 fi
 
-exec /usr/sbin/mariadbd --user=mysql --bind-address=0.0.0.0
+# Always answer in UTF-8. A shell without a locale makes the client ask for
+# latin1, and Chinese text would then come back as question marks.
+exec /usr/sbin/mariadbd --user=mysql --bind-address=0.0.0.0 \
+    --character-set-server=utf8mb4 --skip-character-set-client-handshake

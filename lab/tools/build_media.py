@@ -84,7 +84,7 @@ def seal():
 def cards():
     """A card for each public case that has none yet: the blank form from an
     existing card, its own scan damage, and the row from the LEDGER data."""
-    rows = re.findall(r"\('([^']+)', '([^']+)', '(\d{4}-\d\d-\d\d)', '[^']+', '(OCPA-R4-\d+)'", (LAB / "relay/sql/init.sql").read_text("utf-8"))
+    rows = re.findall(r"\('([^']+)', '([^']+)', '(\d{4}-\d\d-\d\d)', '[^']+', '(OCPA-R4-\d+)'", (LAB / "relay/sql/init_en.sql").read_text("utf-8"))
     public = (ASSETS.parent / "content_en.php").read_text("utf-8")
     base = Image.open(ASSETS / "case_anand.png").convert("L")
     originals = {"okafor", "wren", "farrow", "anand", "webb", "song", "alvarez"}
