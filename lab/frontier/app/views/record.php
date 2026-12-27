@@ -2,13 +2,13 @@
   <?= avatar($rec['name']) ?>
   <p><span class="state <?= e($rec['state']) ?>"><?= e($rec['status']) ?></span></p>
   <div class="actions" hidden>
-    <button type="button" class="chip" id="follow" aria-pressed="<?= $is_followed ? 'true' : 'false' ?>" data-ref="<?= e($rec['case_ref']) ?>" data-name="<?= e($rec['name']) ?>" data-changed="<?= e($rec['changed']) ?>" data-on="<?= e($STR['following']) ?>" data-off="<?= e($STR['follow']) ?>"><?= icon('star') ?><span><?= e($STR[$is_followed ? 'following' : 'follow']) ?></span></button>
-    <button type="button" class="chip" id="copy" data-text="<?= e($rec['case_ref']) ?>" data-done="<?= e($STR['copied']) ?>"><?= icon('copy') ?><span><?= e($STR['copy']) ?></span></button>
+    <button type="button" class="plain" id="follow" aria-pressed="<?= $is_followed ? 'true' : 'false' ?>" data-ref="<?= e($rec['case_ref']) ?>" data-name="<?= e($rec['name']) ?>" data-changed="<?= e($rec['changed']) ?>" data-on="<?= e($STR['following']) ?>" data-off="<?= e($STR['follow']) ?>"><?= icon('star') ?><span><?= e($STR[$is_followed ? 'following' : 'follow']) ?></span></button>
+    <button type="button" class="plain" id="copy" data-text="<?= e($rec['case_ref']) ?>" data-done="<?= e($STR['copied']) ?>"><?= icon('copy') ?><span><?= e($STR['copy']) ?></span></button>
   </div>
 </div>
 <div class="record">
   <div>
-    <section class="card seal">
+    <section>
       <h2><?= e($STR['case_details']) ?></h2>
       <dl class="fields">
 <?php foreach (array('field_case_ref' => 'case_ref', 'field_colony' => 'colony', 'field_status' => 'status', 'field_transfer_ref' => 'transfer_ref') as $label => $key): ?>
@@ -21,18 +21,18 @@
         <div><dt><?= e($STR['case_changed']) ?></dt> <dd><?= e($rec['changed']) ?></dd></div>
       </dl>
     </section>
-    <section class="card contours teal">
+    <section>
       <h2><?= e($STR['case_history']) ?></h2>
       <ol class="timeline">
 <?php foreach (array_reverse($rec['log']) as [$date, $code]): ?>
-        <li><span class="tile"><?= icon(EVENT_ICONS[$code]) ?></span><span><?= e($events[$code]) ?></span> <time datetime="<?= e($date) ?>"><?= e($date) ?></time></li>
+        <li><time datetime="<?= e($date) ?>"><?= e($date) ?></time> <?= icon(EVENT_ICONS[$code]) ?><span><?= e($events[$code]) ?></span></li>
 <?php endforeach ?>
       </ol>
 <?php if ($rec['log'][0][1] === 'migrated'): ?>
       <p class="small"><?= e($STR['case_history_note']) ?></p>
 <?php endif ?>
     </section>
-    <section class="card rosette">
+    <section>
       <h2><?= e($STR['case_letters']) ?></h2>
 <?php if (!$files): ?>
       <p class="empty"><?= e($STR['case_letters_none']) ?></p>
@@ -42,7 +42,7 @@
         <li>
           <button type="button" command="show-modal" commandfor="letter-<?= $i ?>"><?= icon('file-text') ?><span><strong><?= e($name) ?></strong> <?= e($date) ?></span></button>
           <dialog class="paper" id="letter-<?= $i ?>" closedby="any" aria-label="<?= e($name) ?>">
-            <button type="button" class="round" command="close" commandfor="letter-<?= $i ?>" aria-label="<?= e($STR['close']) ?>"><?= icon('x') ?></button>
+            <button type="button" class="key" command="close" commandfor="letter-<?= $i ?>" aria-label="<?= e($STR['close']) ?>"><?= icon('x') ?></button>
             <pre tabindex="0"><?= e($text) ?></pre>
           </dialog>
         </li>
@@ -51,12 +51,12 @@
 <?php endif ?>
     </section>
   </div>
-  <figure class="card weave">
+  <figure>
     <h2><?= e($STR['file_card']) ?></h2>
     <div class="scan">
       <a href="assets/<?= e($rec['image']) ?>"><img src="assets/<?= e($rec['image']) ?>" width="560" height="620" alt="<?= e($STR['file_card']) ?>"></a>
     </div>
-    <button type="button" class="chip" id="reread" data-ref="<?= e($rec['case_ref']) ?>" data-reading="<?= e($STR['scan_reading']) ?>" data-born="<?= e($born) ?>" data-result="<?= e($STR['scan_result']) ?>" hidden><?= icon('refresh-cw') ?><?= e($STR['scan_reread']) ?></button>
+    <button type="button" class="plain" id="reread" data-ref="<?= e($rec['case_ref']) ?>" data-reading="<?= e($STR['scan_reading']) ?>" data-born="<?= e($born) ?>" data-result="<?= e($STR['scan_result']) ?>" hidden><?= icon('refresh-cw') ?><?= e($STR['scan_reread']) ?></button>
     <p id="reread-state" role="status"></p>
   </figure>
 </div>

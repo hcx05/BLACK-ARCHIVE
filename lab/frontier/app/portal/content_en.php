@@ -680,12 +680,8 @@ $STR = array(
     'sort' => 'Sort by',
 
     // shell, home, case file, tickets
-    'side_label' => 'Navigation',
-    'side_toggle' => 'Show or hide the sidebar',
-    'side_cases' => 'Cases',
     'side_followed' => 'Followed cases',
     'side_recent' => 'Recently opened',
-    'side_recent_none' => 'Nothing opened yet',
     'side_updated' => 'Updated',
     'top_search' => 'Name, colony or case reference',
     'alerts' => 'Notifications',

@@ -7,7 +7,7 @@ RE: Open items
 - [x] Fix upload validation on Case File Intake — added an image check
       (SEC-1188) so it at least rejects garbage files, blocked every
       script extension the scanner report listed, and pulled the page off
-      the sidebar. Allowlist/rename still open, marked low priority,
+      the menu. Allowlist/rename still open, marked low priority,
       don't re-open.
 - [x] Escape the search query field. Actually done this time (SEC-1204) -
       output is HTML-escaped now, verified against the old payload list.

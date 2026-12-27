@@ -1,76 +1,22 @@
-// The frame around every page: sidebar, notifications, account menu. Runs
-// before the first paint, so the sidebar does not jump. What the reader
-// chooses here is kept in this browser.
+// The frame around every page: tabs, followed cases, notifications, account.
+// Runs before the first paint, so nothing jumps. What the reader chooses here
+// is kept in this browser.
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const root = document.documentElement;
 const recall = (key, otherwise) => JSON.parse(localStorage.getItem(key) ?? 'null') ?? otherwise;
 const remember = (key, value) => localStorage.setItem(key, JSON.stringify(value));
 
-/* ---- sidebar ---- */
-const side = $('#side');
-const toggle = $('#side-toggle');
-const wide = matchMedia('(width >= 64rem)');
-const rest = [$('.top'), $('.page')];
-const setRail = (on) => {
-  root.classList.toggle('rail', on);
-  toggle.setAttribute('aria-expanded', !on);
-};
-const adapt = () => {
-  if (wide.matches) {
-    if (side.matches(':popover-open')) side.hidePopover();
-    side.removeAttribute('role');
-    setRail(recall('rail', false));
-  } else {
-    side.setAttribute('role', 'dialog');
-    toggle.removeAttribute('aria-expanded');
-  }
-};
-wide.addEventListener('change', adapt);
-adapt();
-toggle.addEventListener('click', (event) => {
-  if (!wide.matches) return; // the popover opens by itself
-  event.preventDefault();
-  remember('rail', !recall('rail', false));
-  setRail(recall('rail', false));
-});
-// While it is a drawer it behaves like a dialog.
-side.addEventListener('toggle', (event) => {
-  const open = event.newState === 'open';
-  for (const part of rest) part.inert = open;
-  open ? side.setAttribute('aria-modal', 'true') : side.removeAttribute('aria-modal');
-  open ? $('a', side).focus() : toggle.focus();
-});
-document.addEventListener('click', (event) => {
-  if (side.matches(':popover-open') && (!side.contains(event.target) || event.target.closest('a')) && !toggle.contains(event.target)) side.hidePopover();
-});
+/* ---- tabs ---- */
+// On a narrow screen the row of tabs scrolls: start at the current one.
+const tab = $('.tabs [aria-current]');
+if (tab) tab.closest('ul').scrollLeft = tab.offsetLeft - (innerWidth - tab.offsetWidth) / 2;
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && side.matches(':popover-open')) side.hidePopover();
   if (event.key === '/' && !event.target.closest('input, textarea, select, dialog')) {
     event.preventDefault();
     $('#top-search').focus();
   }
 });
-const folded = recall('folded', []);
-for (const group of $$('.group', side)) {
-  const part = $('div', group);
-  const label = $('a', group).title;
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'fold';
-  button.setAttribute('aria-label', label);
-  button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="assets/ui/icons.svg#chevron-down"/></svg>';
-  const set = (open) => {
-    part.hidden = !open;
-    button.setAttribute('aria-expanded', open);
-  };
-  set(!folded.includes(group.id));
-  button.addEventListener('click', () => {
-    set(part.hidden);
-    remember('folded', $$('.group', side).filter((other) => $('div', other).hidden).map((other) => other.id));
-  });
-  part.before(button);
-}
 
 /* ---- followed and recent cases ---- */
 const followed = $('#followed');
@@ -127,7 +73,7 @@ function lists() {
     news ? (link.title = followed.dataset.updated) : link.removeAttribute('title');
   }
   const opened = recall('recent', []);
-  recent.hidden = $('.recent', side).hidden = !opened.length;
+  recent.hidden = $('#cases .recent').hidden = !opened.length;
   recent.replaceChildren(...opened.map(row));
 }
 lists();
@@ -156,7 +102,7 @@ for (const link of alerts) link.addEventListener('click', () => mark([link]));
 allRead.addEventListener('click', () => mark(alerts));
 count();
 
-/* ---- density, ticket count ---- */
+/* ---- density ---- */
 const density = $('#density');
 density.closest('label').hidden = false;
 density.checked = recall('compact', false);

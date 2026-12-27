@@ -1,5 +1,6 @@
-<section class="card weave">
-<p><?= e($STR['ping_intro']) ?></p>
+<section class="sec">
+<p class="aside"><?= e($STR['ping_intro']) ?></p>
+<div>
 <form method="POST" class="inline">
   <label for="host"><?= e($STR['ping_label']) ?></label>
   <input type="text" id="host" name="host" value="<?= e($host) ?>" autocapitalize="none" spellcheck="false" required>
@@ -10,4 +11,5 @@
 <?php elseif ($output !== null): ?>
 <pre class="output stream" tabindex="0"><?= e($output) ?></pre>
 <?php endif ?>
+</div>
 </section>

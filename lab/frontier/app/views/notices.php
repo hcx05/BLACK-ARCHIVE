@@ -1,5 +1,5 @@
-<section class="card seal">
-  <fieldset class="chips">
+<section class="sec">
+  <fieldset class="filter">
     <legend><?= e($STR['notice_filter']) ?></legend>
 <?php foreach (array('all', 'facilities', 'systems', 'hr', 'security', 'records', 'press') as $from): ?>
     <label><input type="radio" name="from" value="<?= $from ?>"<?= $from === 'all' ? ' checked' : '' ?>><?= e($STR["nf_$from"]) ?></label>
