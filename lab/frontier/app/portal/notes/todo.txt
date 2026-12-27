@@ -13,6 +13,8 @@ RE: Open items
       output is HTML-escaped now, verified against the old payload list.
 - [x] Pull the /debug endpoint off the webmail box. A year late, but
       it's gone. /inbox needs a real session now too while I was in there.
+- [ ] Chase Security about sysadmin. It was set up as the Helpdesk's
+      shared login and still runs on the card they were given.
 - [ ] Rotate the sandbox DB password. Again.
 - [ ] Ask records about the leftover transfer references on some of the
       closed dependent cases. Probably a batch import artifact.

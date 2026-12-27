@@ -48,7 +48,7 @@ COPY private-zh/ /var/backups/roster-zh/
 RUN cp /var/www/html/portal/content_${LANG}.php /var/www/html/portal/content.php \
     && rm -f /var/www/html/portal/content_en.php /var/www/html/portal/content_zh.php \
     && cp /opt/webmail/content_${LANG}.py /opt/webmail/content.py \
-    && rm -f /opt/webmail/content_en.py /opt/webmail/content_zh.py \
+    && rm -rf /opt/webmail/content_en.py /opt/webmail/content_zh.py /opt/webmail/__pycache__ \
     && if [ -d "/var/www/html/portal/notes-${LANG}" ]; then \
          rm -rf /var/www/html/portal/notes && mv /var/www/html/portal/notes-${LANG} /var/www/html/portal/notes; \
        fi \
@@ -81,8 +81,14 @@ RUN chmod -R 777 /var/www/html/portal/uploads
 # and none of it survives a new container - ./lab.sh reset starts clean.
 # statusd.py knows the address of LEDGER, so only its own account can read it;
 # the result it writes for the portal has no addresses in it.
+# The mail archive (content.py) and the attachments are for the webmail account
+# only: the web server's account can read the login code, but not the mail.
 RUN useradd -r -M -s /usr/sbin/nologin monitor \
-    && install -d -o www-data -g www-data -m 750 /var/lib/roster /var/lib/webmail \
+    && useradd -r -M -s /usr/sbin/nologin webmail \
+    && install -d -o www-data -g www-data -m 750 /var/lib/roster \
+    && install -d -o webmail -g webmail -m 750 /var/lib/webmail \
+    && chown -R root:webmail /opt/webmail/content.py /opt/webmail/files \
+    && chmod 640 /opt/webmail/content.py /opt/webmail/files/* && chmod 750 /opt/webmail/files \
     && install -d -o monitor -g monitor -m 755 /var/lib/status \
     && chown -R root:monitor /opt/status && chmod 750 /opt/status && chmod 640 /opt/status/statusd.py
 

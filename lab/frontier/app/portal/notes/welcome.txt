@@ -22,8 +22,8 @@ onboarding packet:
     pass: S3cretDB!2024
   (This is the sandbox copy only. Don't use it against anything live.)
 - Every new terminal/webmail account still gets provisioned from the same
-  account-setup template until someone forces a rotation on it. I'm not
-  writing the template default in a note again after last audit - if you
-  need it, you're supposed to get it from Systems in person.
+  account-setup template until someone forces a rotation on it: the desk
+  it was set up for, then a number the script draws. I'm not writing one
+  out in a note again after last audit - yours is on your login card.
 
 — T.R.

@@ -21,21 +21,21 @@
 - 下一步：讀這幾份 notes，再去打 upload 頁
 
 ### 4. 讀 notes：密碼不在裡面
-- 發現：`accounts.txt` 說 `sysadmin` 從沒 first-login 輪替、還在用「字典單字＋幾個數字」的範本預設值（devuser 已輪替、deploy 已停用，死線索），但**不寫密碼值**；`welcome.txt` 這一輪連範本預設值都不寫了（「需要的話親自來 Systems 拿」）；`todo.txt` 只說「有些已結案案件還留著 transfer reference，可能是批次匯入假影」，不說是哪幾筆，也不說只有那幾筆，要靠 2. 的搜尋結果自己對
-- 測試：讀完三份——得到「要找的帳號是 `sysadmin`、密碼是字典字+數字」，但沒有任何一份給出明文
+- 發現：`accounts.txt` 說 `sysadmin` 從沒 first-login 輪替、還在用登入卡上的範本預設值（devuser 已輪替、deploy 已停用，死線索），但**不寫密碼值**；`welcome.txt` 只說預設值是「帳號開給哪個單位，再接一個抽出來的號碼」；`todo.txt` 只說「有些已結案案件還留著 transfer reference，可能是批次匯入假影」，不說是哪幾筆，也不說只有那幾筆，要靠 2. 的搜尋結果自己對
+- 測試：讀完三份——得到「要找的帳號是 `sysadmin`、密碼印在服務台的登入卡上」，但沒有任何一份給出明文
 - 成功：確認密碼不是從文件直接讀到的，要靠後面拿到 webmail 原始碼裡的 hash 來破（見 6.）
 - 下一步：先打 upload 頁拿 shell
 
 ### 5. Upload（只有 `.phar` 繞得過；拿 shell + 故事事實 + 原始碼）
 - 發現：`?page=upload` 有副檔名黑名單（`php/php3/php4/php5/php7/php8/phps/pht/phtml/shtml/cgi/pl/py/sh/htaccess` 全擋），`getimagesize()` 檢查還在；頁面文字明講這是案件結案後唯一還能補件的管道
-- 測試：純 `.php`（擋）、各種變形（`.phtml`/`.pht`/`.php8` 擋；`.phtm`/`.inc`/`.php.jpg` 能上傳但 nginx 當靜態檔不執行）；最後用 GIF89a 檔頭 + PHP payload 的 polyglot 存成 **`.phar`**——黑名單漏了它，而 nginx handler `\.(php|phtml|phar)$` 會交給 php-fpm 執行
+- 測試：純 `.php`（擋）、各種變形（`.phtml`/`.pht`/`.php8`/`.phtm`/`.inc`/`.php.jpg` 全擋）；最後用 GIF89a 檔頭 + PHP payload 的 polyglot 存成 **`.phar`**——黑名單漏了它，而 nginx handler `\.(php|phtml|phar)$` 會交給 php-fpm 執行
 - 成功：`GET /uploads/shell.phar?c=id` 回傳 `uid=33(www-data)`
 - 下一步：用這個 shell 讀兩樣東西——(a) `/var/backups/roster/reyes_scratch.txt`（不在 webroot、LFI 的 `basename()` 碰不到，只有 RCE 讀得到；T. Reyes 的私人筆記，只有三筆編號跟三次一樣的回答；是否只有這 3 筆有 transfer_ref，要自己搜尋驗證）；(b) `cat /opt/webmail/webmail.py`，拿裡面存的密碼 hash
 
 ### 6. 破 webmail 密碼 + 登入 + 收件匣
-- 發現：`webmail.py` 的 `USERS` 這一輪不存明文、改存**無鹽 MD5**：`sysadmin` = `7c6fcedd3e8c1b6e7f52391ed9aaa4d9`（`devuser` 的 digest 是死線索，已輪替）；登入檢查是 `md5(pw)==digest`
-- 測試：`hashcat -m 0 -a 0 h.txt rockyou.txt`（或 `john --format=raw-md5`）→ `7c6fcedd…:sierra117`；再 `curl -c cookie.txt -X POST TARGET:8025/login --data "user=sysadmin&pass=sierra117"`，帶 cookie GET `/inbox`（`/inbox` 沒有效 cookie 一律 302，沒有 `/debug` 或裸讀信箱的捷徑；閒置 20 分鐘 cookie 失效，要重新登入）
-- 成功：`sysadmin/sierra117` 登入成功（**這組只開 webmail，各主機密碼不再重用**）；33 封信裡挑出關鍵的幾封：**"LEDGER Terminal Access"（SYS-4419）給 RELAY 的值班 SSH `sysadmin/Ldgr-Duty#4471`**（同一封信先丟一個死線索 `svc-relay/R3lay!Access9`）、`root/S3cretDB!2024`（LEDGER sandbox DB）、多部門引言串提到 N. Okafor 跟 transfer_ref 異常、兩封殖民地行政單位問 Okafor（OCPA-R4-11902）跟 Wren（OCPA-R4-11944）案子被 Records 用幾乎同一套話打發、還提到「不是第一次問了」
+- 發現：`webmail.py` 的 `USERS` 這一輪不存明文、改存**無鹽 MD5**：`sysadmin` = `@MD5@`（`devuser` 的 digest 是死線索，已輪替）；登入檢查是 `md5(pw)==digest`
+- 測試：先用瀏覽器推出格式：登入卡的格式：工單 SUP-3266 裡一張 Records 的卡印著 `B4-4120-` 加八個數字，對照通訊錄（Records 在 Building 4，分機 4120）就知道是「大樓-分機-八位隨機數字」。`todo.txt` 說 `sysadmin` 是開給服務台共用的帳號、還在用當初那張卡；服務台在 Building 2，分機 4301。所以密碼是 `B2-4301-` 加八個數字；再 `hashcat -m 0 -a 3 h.txt 'B2-4301-?d?d?d?d?d?d?d?d'`→ `@MD5@:@PW@`；再 `curl -c cookie.txt -X POST TARGET:8025/login --data "user=sysadmin&pass=@PW@"`，帶 cookie GET `/inbox`（`/inbox` 沒有效 cookie 一律 302，沒有 `/debug` 或裸讀信箱的捷徑；閒置 20 分鐘 cookie 失效，要重新登入）
+- 成功：`sysadmin/@PW@` 登入成功（**這組只開 webmail，各主機密碼不再重用**）；33 封信裡挑出關鍵的幾封：**"LEDGER Terminal Access"（SYS-4419）給 RELAY 的值班 SSH `sysadmin/Ldgr-Duty#4471`**（同一封信先丟一個死線索 `svc-relay/R3lay!Access9`）、`root/S3cretDB!2024`（LEDGER sandbox DB）、多部門引言串提到 N. Okafor 跟 transfer_ref 異常、兩封殖民地行政單位問 Okafor（OCPA-R4-11902）跟 Wren（OCPA-R4-11944）案子被 Records 用幾乎同一套話打發、還提到「不是第一次問了」
 - 下一步：【推理節點 0，非必經但建立懷疑】把這幾封信跟 `welcome.txt`/`todo.txt`/"New Case Handler Onboarding"/"you're not going to believe this" 的「這只是遷移假影」說法放在一起看——同一種說法出現在太多互不相關的地方，其中「已知的遷移假影」連字句都一樣、剛好黏著 LONGSHORE 名單裡至少兩個名字、黏了好幾年，這時候還沒有鐵證，但應該已經不信官方說法。拿 `Ldgr-Duty#4471` 往 RELAY pivot，但 RELAY 沒映射 SSH port，得先在 FRONTIER 把 webshell 升級成互動式 shell（見 7.）
 
 ---
@@ -44,7 +44,7 @@
 
 ### 7. Pivot 進 RELAY（不再能從攻擊機直接 SSH）
 - 發現：`nmap -p- TARGET` 只看得到 frontier 的兩個 port，relay 沒有映射任何 port 出來——但它跟 frontier 在同一個 dmz 網段（172.20.1.0/24），container 間互通
-- 測試：先用 5. 的 webshell 開一個 bash reverse shell 回自己的 nc listener，再用 `python3 -c 'import pty; pty.spawn("/bin/bash")'` 升級成真正的互動式 TTY（否則 ssh 密碼提示打不進去），然後在這個真終端機裡打 `ssh sysadmin@172.20.1.12`，密碼 `Ldgr-Duty#4471`（webmail SYS-4419 那封信給的，**不是** webmail 的 sierra117——各主機一組）
+- 測試：先用 5. 的 webshell 開一個 bash reverse shell 回自己的 nc listener，再用 `python3 -c 'import pty; pty.spawn("/bin/bash")'` 升級成真正的互動式 TTY（否則 ssh 密碼提示打不進去），然後在這個真終端機裡打 `ssh sysadmin@172.20.1.12`，密碼 `Ldgr-Duty#4471`（webmail SYS-4419 那封信給的，**不是** webmail 的 @PW@——各主機一組）
 - 成功：拿到 RELAY 上 sysadmin 的 shell
 - 下一步：這台是 dual-homed，掃內部服務（`3000` API、`3306` MariaDB）
 

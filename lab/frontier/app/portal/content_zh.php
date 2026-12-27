@@ -337,8 +337,8 @@ $TICKETS = array(
         array('when' => '03-04 10:20', 'who' => 'facilities', 'text' => '已除垢。'),
     )),
     array('id' => 'SUP-3266', 'date' => '2555-02-26', 'state' => 'closed', 'team' => 'systems', 'priority' => 'normal', 'title' => '二樓印表機列印過淡', 'log' => array(
-        array('when' => '02-26 10:41', 'who' => 'records', 'text' => '所有頁面都印成淺灰色。'),
-        array('when' => '02-27 09:05', 'who' => 'systems', 'text' => '已核准更換新機，三月出貨。'),
+        array('when' => '02-26 10:41', 'who' => 'records', 'text' => '所有頁面都印成淺灰色。新同事的登入卡只看得出 B4-4120-，後面八個數字沒人認得出來。'),
+        array('when' => '02-27 09:05', 'who' => 'systems', 'text' => '已核准更換新機，三月出貨。那八個數字是每張卡隨機抽的，我們也查不到。新的登入卡已經寄出。'),
     )),
     array('id' => 'SUP-3251', 'date' => '2555-02-20', 'state' => 'closed', 'team' => 'security', 'priority' => 'normal', 'title' => '東側樓梯讀卡機', 'log' => array(
         array('when' => '02-20 07:48', 'who' => 'security', 'text' => '同一張證有時通過、有時拒絕。'),
@@ -519,7 +519,7 @@ $STR = array(
     'upload_submit' => '送出',
 
     // ping
-    'ping_intro' => 'ROSTER 舊系統遷移時留下的工具。如果異常請聯絡 Systems。',
+    'ping_intro' => 'ROSTER 舊系統遷移時留下的工具。上次安全檢查之後，只接受單純的主機名稱或位址。如果異常請聯絡 Systems。',
     'ping_submit' => 'Ping',
     'ping_invalid' => '主機名稱或 IP 格式不正確。',
 

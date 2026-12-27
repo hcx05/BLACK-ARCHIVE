@@ -12,6 +12,8 @@ RE: 待辦事項
       已經跳脫，拿舊的 payload 清單重測過確認擋下來了。
 - [x] 把 webmail 那台的 /debug 端點拔掉。晚了一年，但終於拔了。順手
       發現 /inbox 也需要補一個真的 session 驗證。
+- [ ] 催 Security 處理 sysadmin。那是當初開給服務台共用的帳號，到現在
+      還在用發給他們的那張登入卡。
 - [ ] 再一次輪替 sandbox DB 密碼。
 - [ ] 問一下 records，有些已結案的被扶養人案件還留著 transfer
       reference 是什麼原因。可能只是批次匯入假影。

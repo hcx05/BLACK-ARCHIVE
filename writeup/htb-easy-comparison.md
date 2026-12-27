@@ -16,7 +16,7 @@ Each row gives the English note first, then the Traditional-Chinese note.
 |---|---|---|
 | Content discovery | hidden `?page=upload`, `/notes/` & `/uploads/` return 403, ffuf the `page` parameter | gobuster/ffuf for an unlinked dir or vhost — standard easy-box opener |
 | Upload bypass | extension **denylist** (not allowlist) + `getimagesize()`; only `.phar` passes, via a `GIF89a` polyglot | classic "upload a web shell" — easy boxes usually block `.php` and expect `.phtml`/`.phar`/`.pht`; here only `.phar` is left open |
-| Credential handling | **unsalted MD5** in webmail source → crack with rockyou (`-m 0`) | offline hash cracking is a textbook easy-box skill |
+| Credential handling | **unsalted MD5** in webmail source → mask attack (`-m 0 -a 3`), with the mask worked out from the public site | offline hash cracking is a textbook easy-box skill; here it needs the investigation half too |
 | Lateral creds | per-host passwords, read from a webmail note / DB row, **no reuse** | easy boxes often reuse one password; this removes that shortcut (see §2) |
 | SMB | SMB share (SMB1 still enabled), NT hash in DB → crack (`-m 1000`) **or** pass-the-hash | PtH and `smbclient` are standard; offering both paths is slightly above baseline |
 | Privesc | sudo rule for `tar` + wildcard → GTFOBins `--checkpoint-action` | sudo-GTFOBins is the single most common easy-box root; `tar` is a canonical entry |
@@ -25,9 +25,9 @@ Each row gives the English note first, then the Traditional-Chinese note.
 
 ## 2. Where it is deliberately harder than baseline / 刻意比基準難的地方
 
-**EN — No single reused password.** The biggest easy-box shortcut is password reuse: crack or find one credential and spray it everywhere. BLACK ARCHIVE gives webmail, SSH and SMB each a **distinct** credential (`sierra117` / `Ldgr-Duty#4471` / `microfilm`), and changed the backup account off `backup/backup`. The old all-`admin123` path is now a documented red herring. The player must earn each credential from its own source rather than reuse one.
+**EN — No single reused password.** The biggest easy-box shortcut is password reuse: crack or find one credential and spray it everywhere. BLACK ARCHIVE gives webmail, SSH and SMB each a **distinct** credential (`@PW@` / `Ldgr-Duty#4471` / `microfilm`), and changed the backup account off `backup/backup`. The old all-`admin123` path is now a documented red herring. The player must earn each credential from its own source rather than reuse one.
 
-**ZH — 沒有單一可重用的密碼。** easy box 最大的捷徑就是密碼重用：破解或找到一組密碼後到處噴。BLACK ARCHIVE 讓 webmail、SSH、SMB 各自一組**獨立**憑證（`sierra117`／`Ldgr-Duty#4471`／`microfilm`），backup 帳號也從 `backup/backup` 改掉。舊的全部 `admin123` 路線現在是明確的紅鯡魚。玩家必須從各自來源賺到每一組憑證，不能靠重用。
+**ZH — 沒有單一可重用的密碼。** easy box 最大的捷徑就是密碼重用：破解或找到一組密碼後到處噴。BLACK ARCHIVE 讓 webmail、SSH、SMB 各自一組**獨立**憑證（`@PW@`／`Ldgr-Duty#4471`／`microfilm`），backup 帳號也從 `backup/backup` 改掉。舊的全部 `admin123` 路線現在是明確的紅鯡魚。玩家必須從各自來源賺到每一組憑證，不能靠重用。
 
 **EN — Hashes, not plaintext.** Secrets are stored the way a real audited system stores them: an unsalted MD5 in the webmail source and an NT hash in the DB row. The player recovers a hash through a legitimate channel, then cracks it offline (or passes it). This is still not online password guessing — brute-forcing a login page is not an intended path on any stage.
 
