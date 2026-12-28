@@ -8,9 +8,9 @@ Sources (all SIL OFL, from github.com/google/fonts, folder ofl/):
     publicsans/PublicSans[wght].ttf          ROSTER
     roboto/Roboto[wdth,wght].ttf             webmail
     ibmplexsans/IBMPlexSans[wdth,wght].ttf   CAIRN
-    courierprime/CourierPrime-Regular.ttf    CAIRN documents
+    courierprime/CourierPrime-Regular.ttf    ROSTER forms, CAIRN documents
     notosanstc/NotoSansTC[wght].ttf          zh, all three
-    notoseriftc/NotoSerifTC[wght].ttf        zh, CAIRN documents
+    notoseriftc/NotoSerifTC[wght].ttf        zh, ROSTER forms, CAIRN documents
 
 The lab networks have no route to a font CDN, so everything is served
 locally. The Noto TC fonts are cut down to the characters the zh content really
@@ -19,6 +19,7 @@ back to whatever CJK font the player's machine has.
 """
 import io
 import pathlib
+import re
 import sys
 
 from fontTools import subset
@@ -76,8 +77,8 @@ def unkern_space(font):
     return font
 
 
-def cjk(globs):
-    used = {ord(c) for g in globs for f in LAB.glob(g) for c in f.read_text("utf-8")}
+def cjk(globs, part=r".*"):
+    used = {ord(c) for g in globs for f in LAB.glob(g) for c in re.search(part, f.read_text("utf-8"), re.S)[0]}
     return {c for c in used if c >= 0x2E80} | {0x2014, 0x2026} | set(range(0x3000, 0x3020)) | set(range(0xFF01, 0xFF5F))
 
 
@@ -86,7 +87,10 @@ TEXT_WEIGHTS = {"wght": (400, 700)}
 build(unkern_space(pin(src / "PublicSans[wght].ttf", TEXT_WEIGHTS)), LATIN, FRONTIER / "public-sans.woff2")
 build(pin(src / "Roboto[wdth,wght].ttf", {"wdth": 100, **TEXT_WEIGHTS}), LATIN, FRONTIER / "roboto.woff2")
 build(pin(src / "IBMPlexSans[wdth,wght].ttf", {"wdth": 100, **TEXT_WEIGHTS}), LATIN, ARCHIVE / "plex-sans.woff2")
-build(TTFont(src / "CourierPrime-Regular.ttf"), LATIN, ARCHIVE / "courier-prime.woff2")
+for site in (FRONTIER, ARCHIVE):
+    build(TTFont(src / "CourierPrime-Regular.ttf"), LATIN, site / "courier-prime.woff2")
 build(pin(src / "NotoSansTC[wght].ttf", TEXT_WEIGHTS), cjk(FRONTIER_TEXT), FRONTIER / "noto-sans-tc.woff2")
 build(pin(src / "NotoSansTC[wght].ttf", TEXT_WEIGHTS), cjk(ARCHIVE_TEXT), ARCHIVE / "noto-sans-tc.woff2")
+# only the forms on the case page are set in it
+build(pin(src / "NotoSerifTC[wght].ttf", TEXT_WEIGHTS), cjk(FRONTIER_TEXT[:1], r"\$LETTERS = array\(.*?\n\);"), FRONTIER / "noto-serif-tc.woff2")
 build(pin(src / "NotoSerifTC[wght].ttf", {"wght": 400}), cjk(ARCHIVE_TEXT), ARCHIVE / "noto-serif-tc.woff2")

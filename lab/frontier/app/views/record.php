@@ -1,3 +1,10 @@
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <filter id="ink" x="-2%" y="-2%" width="104%" height="104%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="2" seed="9"/>
+    <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 0 0 0 .42" result="wear"/>
+    <feComposite in="SourceGraphic" in2="wear" operator="in"/>
+  </filter>
+</svg>
 <div class="case-head">
   <?= avatar($rec['name']) ?>
   <p><span class="state <?= e($rec['state']) ?>"><?= e($rec['status']) ?></span></p>
@@ -51,7 +58,8 @@
 <?php if ($scan): ?>
             <img src="assets/letters/<?= e($scan) ?>" width="1084" height="1446" loading="lazy" alt="<?= e($text) ?>">
 <?php else: ?>
-            <pre tabindex="0"><?= e($text) ?></pre>
+            <?php [$head, $body] = explode("\n", $text, 2) ?>
+            <pre tabindex="0"><b><?= e($head) ?></b><?= e($body) ?></pre>
 <?php endif ?>
           </dialog>
         </li>

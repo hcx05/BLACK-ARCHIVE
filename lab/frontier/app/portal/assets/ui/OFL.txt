@@ -1,8 +1,10 @@
-Public Sans, Roboto, Noto Sans TC: SIL Open Font License 1.1
+Public Sans, Roboto, Noto Sans TC, Noto Serif TC, Courier Prime: SIL Open Font License 1.1
 
 Public Sans: Copyright 2015 The Public Sans Project Authors (https://github.com/uswds/public-sans)
 Roboto: Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)
 Noto Sans TC: (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Noto Serif TC: (c) 2017-2024 Adobe (http://www.adobe.com/).
+Courier Prime: Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime).
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 
