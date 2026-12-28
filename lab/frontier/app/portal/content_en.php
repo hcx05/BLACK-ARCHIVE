@@ -586,54 +586,37 @@ $CASE_FILES = array(
 RECEIVED 2547-01-08
 V. Dumont, Eridanus II Resettlement Office
 
-Following up for a former resident on case OCPA-R4-11902. She writes to
-you every year. All she wants is a card her child made that November,
-when he had just fallen ill. She says she has never had an answer. Our
-files went with the colony and we only have the closure letter. Is the
-card still there, or who would know?
+Following up for a former resident on case OCPA-R4-11902. She writes to you every year. All she wants is a card her child made that November, when he had just fallen ill. She says she has never had an answer. Our files went with the colony and we only have the closure letter. Is the card still there, or who would know?
 
 
 REPLY 2547-01-09
 Records, OCPA Region 4
 
-This case is closed. The matter raised is a known migration artifact and
-this office has nothing further to add.
+This case is closed. The matter raised is a known migration artifact and this office has nothing further to add.
 TEXT)),
     'OCPA-R4-11944' => array(array('Inquiry and reply', '2547-01-15', <<<'TEXT'
 RECEIVED 2547-01-14
 J. Brandt, Madrigal Resettlement Office
 
-Writing again about case OCPA-R4-11944. The family wrote last month. They
-ask what her father always asked. She was well until that October. Which
-doctor came to the house, and why did she draw a house with her right hand
-that day? She was left-handed all her life. The colony is gone and we
-cannot check, so we are passing it on.
+Writing again about case OCPA-R4-11944. The family wrote last month. They ask what her father always asked. She was well until that October. Which doctor came to the house, and why did she draw a house with her right hand that day? She was left-handed all her life. The colony is gone and we cannot check, so we are passing it on.
 
 
 REPLY 2547-01-15
 Records, OCPA Region 4
 
-This case is closed. The matter raised is a known migration artifact and
-this office has nothing further to add.
+This case is closed. The matter raised is a known migration artifact and this office has nothing further to add.
 TEXT)),
     'OCPA-R4-11887' => array(array('Inquiry and reply', '2554-09-18', <<<'TEXT'
 RECEIVED 2554-09-16
 T. Radcliffe, Skopje Resettlement Office
 
-We are putting up a wall with the names of the people buried in Skopje,
-now that the cemetery is gone. The stone for case OCPA-R4-11887 is paid
-for by the children he went to kindergarten with. They are in their
-forties. They say he was the fastest, and that he always got to the
-corner first and then stood there until everyone caught up. They called
-him Dom and do not know if his family did. We cannot find the family.
-Which name should go on the wall?
+We are putting up a wall with the names of the people buried in Skopje, now that the cemetery is gone. The stone for case OCPA-R4-11887 is paid for by the children he went to kindergarten with. They are in their forties. They say he was the fastest, and that he always got to the corner first and then stood there until everyone caught up. They called him Dom and do not know if his family did. We cannot find the family. Which name should go on the wall?
 
 
 REPLY 2554-09-18
 Records, OCPA Region 4
 
-This case is closed. The matter raised is a known migration artifact and
-this office has nothing further to add.
+This case is closed. The matter raised is a known migration artifact and this office has nothing further to add.
 TEXT)),
 );
 
