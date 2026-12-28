@@ -9,6 +9,9 @@
 @font-face { font-family: "Noto Sans TC Lab"; src: url(noto-sans-tc.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+2E80-FFEF; }
 /* zh only: dashes and ellipses join up in the CJK face, not in the Latin one. */
 @font-face { font-family: "TC Dashes"; src: url(noto-sans-tc.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+2014, U+2026; }
+/* Printed forms on the case page: typewriter, with a Ming face for zh. */
+@font-face { font-family: "Courier Prime Lab"; src: url(courier-prime.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif TC Lab"; src: url(noto-serif-tc.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+2E80-FFEF; }
 
 @layer base {
   :root {
@@ -890,6 +893,9 @@
     color: oklch(0.29 0.012 260);
     background: oklch(0.93 0.004 95) url(paper.webp) 0 0 / 100% 100% local;
     & .round { position: absolute; inset: .625rem .625rem auto auto; color: inherit; &:hover { background: oklch(0 0 0 / .1); } }
+    /* fed in a little crooked, and the ribbon is not new */
+    & pre { font: 500 .875rem/1.65 "Courier Prime Lab", "Noto Serif TC Lab", var(--mono); rotate: -.35deg; filter: url(#ink); mix-blend-mode: multiply; @media (width >= 40rem) { font-size: 1rem; } }
+    & b { display: block; margin-block-end: .5rem; padding-block-end: .5rem; border-block-end: 1px solid; font-weight: 700; @media (width >= 40rem) { font-size: 1.25em; } }
     /* a letter that was scanned brings its own sheet */
     &.scanned { min-block-size: 0; padding: 0; background: none; & img { display: block; inline-size: 100%; block-size: auto; } }
   }
