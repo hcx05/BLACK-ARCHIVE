@@ -53,6 +53,7 @@ RUN cp /var/www/html/portal/content_${LANG}.php /var/www/html/portal/content.php
          rm -rf /var/www/html/portal/notes && mv /var/www/html/portal/notes-${LANG} /var/www/html/portal/notes; \
        fi \
     && rm -rf /var/www/html/portal/notes-en /var/www/html/portal/notes-zh \
+    && find /var/www/html/portal/assets/letters -name '*.webp' ! -name "${LANG}-*" -delete \
     && if [ -d "/var/backups/roster-${LANG}" ]; then \
          rm -rf /var/backups/roster && mv /var/backups/roster-${LANG} /var/backups/roster; \
        fi \

@@ -43,12 +43,16 @@
       <p class="empty"><?= e($STR['case_letters_none']) ?></p>
 <?php else: ?>
       <ul class="files">
-<?php foreach ($files as $i => [$name, $date, $text]): ?>
+<?php foreach ($files as $i => $file): [$name, $date, $text] = $file; $scan = $file[3] ?? null ?>
         <li>
           <button type="button" command="show-modal" commandfor="letter-<?= $i ?>"><?= icon('file-text') ?><span><strong><?= e($name) ?></strong> <?= e($date) ?></span></button>
-          <dialog class="paper" id="letter-<?= $i ?>" closedby="any" aria-label="<?= e($name) ?>">
+          <dialog class="<?= $scan ? 'paper scanned' : 'paper' ?>" id="letter-<?= $i ?>" closedby="any" aria-label="<?= e($name) ?>">
             <button type="button" class="round" command="close" commandfor="letter-<?= $i ?>" aria-label="<?= e($STR['close']) ?>"><?= icon('x') ?></button>
+<?php if ($scan): ?>
+            <img src="assets/letters/<?= e($scan) ?>" width="1084" height="1446" loading="lazy" alt="<?= e($text) ?>">
+<?php else: ?>
             <pre tabindex="0"><?= e($text) ?></pre>
+<?php endif ?>
           </dialog>
         </li>
 <?php endforeach ?>
