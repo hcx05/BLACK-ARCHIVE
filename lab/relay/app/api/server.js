@@ -1,6 +1,7 @@
 // LEDGER — internal case-index API for OCPA Region 4 / RELAY node
 // nosemgrep
 const express = require('express');
+const fs = require('fs');
 const app = express();
 const { cases, str } = require('./content.js');
 
@@ -30,9 +31,19 @@ app.get('/api/cases', (req, res) => {
 });
 
 // Health check exposes internal info - but only that a downstream
-// dependency is unwell, not its address. The hostname itself is only
-// meant to come from /etc/ledger/sync.conf and the service_accounts
-// table, both of which require actually landing on this host first.
+// dependency is unwell and when that was last checked, not its address.
+// The time moves with every round of scripts/check-share.sh, which is what
+// shows that something on this host keeps asking.
+const STATION_DATE = '2555-03-20';
+
+function shareStatus() {
+  try {
+    const [state, time] = fs.readFileSync('/run/ledger/share-status', 'utf8').trim().split(' ');
+    if (time) return { status: state, last_checked: `${STATION_DATE} ${time}` };
+  } catch { /* no round finished yet */ }
+  return { status: 'degraded', last_checked: null };
+}
+
 app.get('/api/health', (req, res) => {
   res.json({
     status: "ok",
@@ -42,7 +53,7 @@ app.get('/api/health', (req, res) => {
     uptime: process.uptime(),
     env: process.env.NODE_ENV || "development",
     internal_services: {
-      archive_fileshare: "degraded"
+      archive_fileshare: shareStatus()
     }
   });
 });

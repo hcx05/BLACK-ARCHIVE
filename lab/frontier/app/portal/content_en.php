@@ -105,11 +105,11 @@ $NOTICES = array(
               'Until further notice, drivers should use the intercom at the dock door. Deliveries are not to be left unattended.',
               'Progress is recorded in ticket SUP-3318.',
           )),
-    array('date' => '2555-03-19', 'from' => 'hr', 'ref' => 'HR-2555-018', 'for' => 'All staff', 'title' => 'Annual badge photographs, 24 to 28 March',
+    array('date' => '2555-03-19', 'from' => 'records', 'ref' => 'REC-2555-011', 'for' => 'All staff', 'title' => 'Yearly review of retained files: notices go out from April',
           'body' => array(
-              'Badge photographs for the 2555/56 period will be taken from Monday 24 to Friday 28 March, 0900-1130 and 1330-1600, at the Facilities desk, Building 2.',
-              'Staff whose badge number ends in 0 to 4 should attend on Monday or Tuesday. Staff whose badge number ends in 5 to 9 should attend on Wednesday or Thursday. Friday is reserved for staff who were on leave.',
-              'Badges with a photograph older than 36 months will stop opening doors on 1 May.',
+              'Notices for this year\'s review of retained files go out in batches from April. Each file goes to the last person who handled it under their own name. This includes staff who have moved or left, and temporary staff.',
+              'Most people who get a notice no longer remember the file. That does not matter for the review. Please do not ask someone else to read it for you.',
+              'When you log a file, put your own name in the "handled by" box. Entries under a shared login do not count, and we go back to the person before.',
           )),
     array('date' => '2555-03-19', 'from' => 'press', 'ref' => 'PA-2555-012', 'for' => 'All staff', 'title' => 'Regional directors review first-quarter caseload',
           'photos' => array('council' => 'The council room on the top floor of Building 2 during the opening session, 18 March.'),
@@ -143,10 +143,11 @@ $NOTICES = array(
               'The new form adds clause 7: an AI modelled on the brain of a donor is not a relative, does not carry the name of the donor, and is not available for visits.',
               'Last quarter two callers recognized a voice and asked to stay on the line. If this happens, answer according to clause 7 and offer an appointment in the counselling room, ext. 4700.',
           )),
-    array('date' => '2555-03-14', 'from' => 'facilities', 'ref' => 'FAC-2555-038', 'for' => 'All staff', 'title' => 'Cafeteria closed for cleaning, Thursday 1100-1400',
+    array('date' => '2555-03-14', 'from' => 'medical', 'ref' => 'MED-2555-007', 'for' => 'Staff with a grown replacement hand', 'title' => 'Replacement hands: writing class starts in April',
           'body' => array(
-              'The cafeteria in Building 2 will close at 1100 on Thursday 20 March for a scheduled deep clean and will reopen on Friday at 0630.',
-              'Soup and cold sandwiches are available until 1100. Vending machines on the 2nd and 4th floors are not affected.',
+              'The writing class for staff with a grown replacement hand starts on 7 April, Mondays and Wednesdays at 1000, Building 3, 1st floor. Ten places per class.',
+              'The hand is grown quickly from your own cells, so your body will accept it. It will not know how to do anything your old hand did. Buttons, spoons and handwriting all have to be learned again, which takes about three months. Some people use the other hand in the meantime.',
+              'Your yearly signature sample can wait until the class is over. Sign up with the Medical Office, extension 4700.',
           )),
     array('date' => '2555-03-14', 'from' => 'press', 'ref' => 'PA-2555-011', 'for' => 'All staff', 'title' => 'North mast back in service after winter repairs',
           'photos' => array('mast' => 'The mast and the east dish on the first clear morning after the repairs.', 'campus' => 'The site from the survey aircraft. The mast stands at the northern edge of the courtyard.'),
@@ -232,10 +233,11 @@ $NOTICES = array(
               'Parking, the heating in Building 4 and the age of the terminals took up most of the question time. Facilities expects to finish work on Lot C in early March. There is no date for new terminals.',
               'The next all-hands is planned for 27 May.',
           )),
-    array('date' => '2555-02-24', 'from' => 'security', 'ref' => 'SEC-2555-008', 'for' => 'All staff, visitors', 'title' => 'Visitor lanyards from 1 March',
+    array('date' => '2555-02-24', 'from' => 'records', 'ref' => 'REC-2555-005', 'for' => 'Case Services', 'title' => 'Cryo travel: how to count a dependent\'s age',
           'body' => array(
-              'Visitor lanyards will be green from 1 March. Blue lanyards are no longer valid after that date.',
-              'Hand in blue lanyards at the front desk of Building 2 or Building 4.',
+              'Time spent in a cryo pod does not count towards age. Dependent status goes by the years a person has actually grown, not by date of birth. Leave the date of birth as it was registered.',
+              'The index closes cases by date of birth. Last year it closed two by mistake, and both have been reopened. One of the two was born in 2519. The ship was missing for twenty-one years before it was found, and the dependent is now fifteen.',
+              'If the date of birth and the age do not match, check for a travel record first, then pass the case to Records, extension 4120.',
           )),
     array('date' => '2555-02-20', 'from' => 'press', 'ref' => 'PA-2555-004', 'for' => 'All staff', 'title' => 'Courtyard pool filled again',
           'photos' => array('court' => 'The courtyard on 20 February, looking towards Building 4.'),
@@ -585,10 +587,10 @@ RECEIVED 2547-01-08
 V. Dumont, Eridanus II Resettlement Office
 
 Following up for a former resident on case OCPA-R4-11902. She writes to
-you every year. All she wants is a card her child made while he was ill.
-She says she has never had an answer. Our files went with the colony and
-we only have the closure letter. Is the card still there, or who would
-know?
+you every year. All she wants is a card her child made that November,
+when he had just fallen ill. She says she has never had an answer. Our
+files went with the colony and we only have the closure letter. Is the
+card still there, or who would know?
 
 
 REPLY 2547-01-09
@@ -602,12 +604,32 @@ RECEIVED 2547-01-14
 J. Brandt, Madrigal Resettlement Office
 
 Writing again about case OCPA-R4-11944. The family wrote last month. They
-ask what her father always asked: which doctor came to the house, and why
-she drew a house with her right hand that day. She was left-handed all
-her life. The colony is gone and we cannot check, so we are passing it on.
+ask what her father always asked. She was well until that October. Which
+doctor came to the house, and why did she draw a house with her right hand
+that day? She was left-handed all her life. The colony is gone and we
+cannot check, so we are passing it on.
 
 
 REPLY 2547-01-15
+Records, OCPA Region 4
+
+This case is closed. The matter raised is a known migration artifact and
+this office has nothing further to add.
+TEXT)),
+    'OCPA-R4-11887' => array(array('Inquiry and reply', '2554-09-18', <<<'TEXT'
+RECEIVED 2554-09-16
+T. Radcliffe, Skopje Resettlement Office
+
+We are putting up a wall with the names of the people buried in Skopje,
+now that the cemetery is gone. The stone for case OCPA-R4-11887 is paid
+for by the children he went to kindergarten with. They are in their
+forties. They say he was the fastest, and that he always got to the
+corner first and then stood there until everyone caught up. They called
+him Dom and do not know if his family did. We cannot find the family.
+Which name should go on the wall?
+
+
+REPLY 2554-09-18
 Records, OCPA Region 4
 
 This case is closed. The matter raised is a known migration artifact and

@@ -273,8 +273,8 @@ RECORDS = [
      "  Total         75\n"
      "\n"
      "  RECEIVED BY\n"
-     "  Rehabilitation    beds, 11\n"
-     "  Medical           suspension units, 30\n"
+     "  Rehabilitation    beds, 11 used, 11 signed for\n"
+     "  Medical           suspension units, 31 used, 30 signed for\n"
      "\n"
      "  (pencil) Please count again. - R.A.\n"
      "  (typed)  Total is correct. Closed."),
