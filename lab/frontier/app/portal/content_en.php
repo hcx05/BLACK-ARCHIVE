@@ -580,44 +580,100 @@ Case Services, extension 4100
 TEXT),
 );
 
-// Inquiries on file for a single case, with the answer that was sent.
+// Letters on file for a single case, newest first: name, date, text, scan.
 $CASE_FILES = array(
-    'OCPA-R4-11902' => array(array('Inquiry and reply', '2547-01-09', <<<'TEXT'
-RECEIVED 2547-01-08
-V. Dumont, Eridanus II Resettlement Office
+    'OCPA-R4-11902' => array(
+        array('Reply (copy)', '2547-01-09', <<<'TEXT'
+OFFICE OF COLONIAL POPULATION AFFAIRS
+Region 4, Records   2547-01-09
 
-Following up for a former resident on case OCPA-R4-11902. She writes to you every year. All she wants is a card her child made that November, when he had just fallen ill. She says she has never had an answer. Our files went with the colony and we only have the closure letter. Is the card still there, or who would know?
-
-
-REPLY 2547-01-09
-Records, OCPA Region 4
+To: Eridanus II Resettlement Office
+Subject: Your ERO-47-0021
 
 This case is closed. The matter raised is a known migration artifact and this office has nothing further to add.
-TEXT)),
-    'OCPA-R4-11944' => array(array('Inquiry and reply', '2547-01-15', <<<'TEXT'
-RECEIVED 2547-01-14
-J. Brandt, Madrigal Resettlement Office
 
-Writing again about case OCPA-R4-11944. The family wrote last month. They ask what her father always asked. She was well until that October. Which doctor came to the house, and why did she draw a house with her right hand that day? She was left-handed all her life. The colony is gone and we cannot check, so we are passing it on.
+Records
 
+COPY
+TEXT, 'en-11902-out.webp'),
+        array('Inquiry', '2547-01-08', <<<'TEXT'
+ERIDANUS II RESETTLEMENT OFFICE
+2547-01-06   Ref. ERO-47-0021
 
-REPLY 2547-01-15
-Records, OCPA Region 4
+To: Records, OCPA Region 4
+Subject: Case OCPA-R4-11902
+
+Following up for a former resident. She writes to you every year. All she wants is a card her child made that November, when he had just fallen ill. She says she has never had an answer.
+
+Our files went with the colony and we only have the closure letter. Is the card still there, or who would know?
+
+V. Dumont
+
+RECEIVED / 2547-01-08 / OCPA REGION 4
+TEXT, 'en-11902-in.webp'),
+    ),
+    'OCPA-R4-11944' => array(
+        array('Reply (copy)', '2547-01-15', <<<'TEXT'
+OFFICE OF COLONIAL POPULATION AFFAIRS
+Region 4, Records   2547-01-15
+
+To: Madrigal Resettlement Office
+Subject: Your MRO-47-0038
 
 This case is closed. The matter raised is a known migration artifact and this office has nothing further to add.
-TEXT)),
-    'OCPA-R4-11887' => array(array('Inquiry and reply', '2554-09-18', <<<'TEXT'
-RECEIVED 2554-09-16
-T. Radcliffe, Skopje Resettlement Office
 
-We are putting up a wall with the names of the people buried in Skopje, now that the cemetery is gone. The stone for case OCPA-R4-11887 is paid for by the children he went to kindergarten with. They are in their forties. They say he was the fastest, and that he always got to the corner first and then stood there until everyone caught up. They called him Dom and do not know if his family did. We cannot find the family. Which name should go on the wall?
+Records
 
+COPY
+TEXT, 'en-11944-out.webp'),
+        array('Inquiry', '2547-01-14', <<<'TEXT'
+MADRIGAL RESETTLEMENT OFFICE
+2547-01-12   Ref. MRO-47-0038
 
-REPLY 2554-09-18
-Records, OCPA Region 4
+To: Records, OCPA Region 4
+Subject: Case OCPA-R4-11944, second inquiry
 
-This case is closed. The matter raised is a known migration artifact and this office has nothing further to add.
-TEXT)),
+The family wrote last month. They ask what her father always asked. She was well until that October. Which doctor came to the house, and why did she draw a house with her right hand that day? She was left-handed all her life.
+
+The colony is gone and we cannot check, so we are passing it on.
+
+J. Brandt
+
+RECEIVED / 2547-01-14 / OCPA REGION 4
+TEXT, 'en-11944-in.webp'),
+    ),
+    'OCPA-R4-11887' => array(
+        array('Reply (copy)', '2554-09-30', <<<'TEXT'
+OFFICE OF COLONIAL POPULATION AFFAIRS
+Region 4, Records   2554-09-30
+
+To: Skopje Resettlement Office
+Subject: Your SRO-54-1183
+
+List checked. 411 names are correct.
+
+For no. 287 please call extension 4120.
+
+Records
+
+COPY
+TEXT, 'en-11887-out.webp'),
+        array('Inquiry', '2554-09-16', <<<'TEXT'
+SKOPJE RESETTLEMENT OFFICE
+2554-09-12   Ref. SRO-54-1183
+
+To: Records, OCPA Region 4
+Subject: Memorial wall, check of names, batch 3
+
+Enclosed is a list of 412 names. Please check the spelling and reply by 31 October.
+
+No. 287, Dominic Farrow (OCPA-R4-11887): no family found. Four people from his kindergarten have called separately and all ask for "Dom". We can only use the registered name. Please confirm the spelling.
+
+T. Radcliffe
+
+RECEIVED / 2554-09-16 / OCPA REGION 4
+TEXT, 'en-11887-in.webp'),
+    ),
 );
 
 // Left by the previous shift, at the top of the home page.
