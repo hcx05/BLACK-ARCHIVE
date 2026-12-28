@@ -19,7 +19,7 @@
 | relay API record id 5 | LEDGER-CAIRN sync 服務帳號 | 首次讓玩家知道存在 CAIRN，但不直接說「archive」；這筆記錄現在會在 `/etc/ledger/sync.conf`（見下）得到真正的憑證印證，而不是自己就直接給密碼 |
 | relay `dependent_case_index` 表 | 背景案件資料 | 提供更多同模式案例（Samuel Voight），強化「這不是單一個案」 |
 | relay `service_accounts` 表 | CAIRN Fileshare（存 SMB 的 **NT hash**，非明文）+ relay 自身備份帳號（`backup/bkp_9Vq2-Lr7Tz`）+ 印表機死線索 | lateral movement 的一部分，但**不再是「SELECT * 拿到下一關全部鑰匙」**——CAIRN Records Terminal 的帳密已移出這張表（改到 `/etc/ledger/sync.conf`），且 CAIRN Fileshare 這列第二十二輪改成只存 NT hash（`094a00b344f30bd97254e4626887f893`），玩家要嘛離線用 hashcat -m 1000 + rockyou 還原成 `microfilm`，要嘛直接拿這個 hash 對 SMB 做 pass-the-hash；backup 帳號密碼也改掉了，不再是 `backup/backup` |
-| relay `/etc/ledger/sync.conf`（檔案系統，非 DB） | `ledger-cairn-sync` 服務的真實設定檔，內含 CAIRN Records Terminal 的帳密 | 把「下一關鑰匙」從一次乾淨的 SQL SELECT 改成「environment relationship → 找 config 檔 → 才發現憑證」，更貼近真實 pentest 的 credential discovery，也呼應 API record id 5 已經先告訴玩家這個 sync 服務存在 |
+| relay `/etc/ledger/sync.conf`（檔案系統，非 DB；第五十六輪起值班帳號讀不到，改看檢查作業的行程參數） | `ledger-cairn-sync` 服務的真實設定檔，內含 CAIRN Records Terminal 的帳密 | 把「下一關鑰匙」從一次乾淨的 SQL SELECT 改成「environment relationship → 找 config 檔 → 才發現憑證」，更貼近真實 pentest 的 credential discovery，也呼應 API record id 5 已經先告訴玩家這個 sync 服務存在 |
 | relay `system_migration_log` 表 | SPINDLE 退役紀錄 | 第一次點名 ONI Section III / Cmdr. Petrov，把「資料異常」升級成「classified operation」 |
 | archive Samba `public/welcome.txt` | CAIRN 使用須知 | 建立場景真實感，非關鍵 |
 | archive Samba `confidential/legacy_service_credentials.txt` | 舊帳密清單（`admin123`/`devuser2024`/`backup`/`deploy!` 等） | 第二十二輪後這些值**全部失效**，整份改成稽核軌跡／紅鯡魚：呈現「這批帳號曾經共用弱密碼、後來才各自輪替」的歷史，強化主題但不再提供任何可用登入；玩家若照抄會全部失敗 |
@@ -818,3 +818,22 @@ root 審查表背面原本手寫列出 A、B、C 各自的說法，最後一行�
 - 字出現時播放，不連續用同一段；字太快時略過一些，約每秒 7 到 10 下；一句話打完時播 Enter。
 - 空白鍵與 Enter 是依音色判斷的。使用者試聽後同意發布。
 - **驗證**：Chromium 錄下實際輸出，Firefox 140 無錯誤。
+
+## 第五十六輪：難度重新分配，第一台補伏筆
+
+使用者看過六種難度的健康檢查後決定：不加高難技術，不加 IDOR；第二台技術適量增加，只用資訊洩漏；高難推理往前挪；第一個技術點之前要有更多世界觀、懷疑與伏筆。計畫見 `story-dev/round56_plan.md`。
+
+| 位置 | 改動 | 作用 |
+|---|---|---|
+| RELAY `sync.conf` | 只有 `ledger-sync` 能讀；新增 `check-share.sh`，帳密出現在行程參數；`/api/health` 加 `last_checked`；日誌加 2547-03-04 一則 | 中等技術，取代直接 `cat`，步數不變 |
+| FRONTIER Dumont、Brandt 來函 | 各補半句發病月份 | 移轉早於生病：第一台的高難推理 |
+| CAIRN 112 第 4 頁 | 簽收欄並列使用數 | 高難降為中等，結論仍不寫 |
+| 公告 MED-2555-007（取代 FAC-2555-038 餐廳清潔） | 培養手掌要重學寫字 | 世界觀與案子相接 |
+| 公告 REC-2555-005（取代 SEC-2555-008 訪客掛繩） | 冷凍期間不計年齡 | 106 的伏筆 |
+| 公告 REC-2555-011（取代 HR-2555-018 識別證拍照） | 保留檔案由最後經手的人審閱 | 第三個座位的伏筆 |
+| Farrow 案件頁 | 2554 年來函：紀念牆該刻哪個名字 | 讓人在意他，沒有新線索 |
+
+- **洩漏的三個問題**：Systems 留下的；檢查作業要用同一組帳密，直接寫進指令；稽核只看檔案權限，沒有人看執行中的行程。
+- **守住的界線**：三則公告不提案件、系統名稱、Section III，也不提審閱是一起開會。手掌那則不提疤痕，那是夜班紀錄的證據。全部漏看也能走完主線。
+- **`curl` 會抹掉 `-u` 的帳密**，所以作業用 `-d`。檢查的網址回 404，不會寫進 CAIRN 存取紀錄，也不影響 106 的暫停調閱。
+- **驗證**：三台中英文映像都從頭建置（RELAY 在測試環境要另外指定代理才能下載套件，專案的 `Dockerfile` 沒有這項設定）。從 FRONTIER 以值班帳號登入 RELAY，等到下一輪作業後看到帳密；`sysadmin`、`backup`、`mysql`、`www-data` 都搜不到同一組帳密；用它登入 CAIRN、讀 112、調閱 106 正常。入口網站各爬 70 頁沒有死連結、版面溢出或錯誤，`.phar` 可執行，信箱可登入。SMB 與 root 提權沒有改，沒有重測。沒有真人試玩過。

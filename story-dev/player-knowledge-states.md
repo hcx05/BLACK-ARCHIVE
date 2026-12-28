@@ -25,6 +25,7 @@
 - 信箱（`sysadmin/B2-4301-70122611`）：固定回覆文字的指示、抽頁指示，以及第四個案號 `OCPA-R4-10733`。
 - 資料改存 LEDGER，還有進 RELAY 的帳密。
 - 三個原籍地都已失陷，除了紙本沒有別的可查。
+- **（推理）** 移轉單早於生病，所以死亡是事先安排的。是孩子先走還是單據先備好，還分不出來。
 - 強烈懷疑孩子被換掉：Wren 是左撇子，看診那天用右手。此時沒有證據。
 仍不知道：移轉到哪裡、給誰、10733 是誰、ONI 涉入、Section III、案件跟 SPARTAN-II 有沒有關係。
 
@@ -33,7 +34,7 @@
 - relay 的 case index 用完全獨立的資料來源（DB，不是 frontier 的公開搜尋介面）印證了 frontier 案件卡上那個 `transfer_ref` 欄位的確切值——同一個異常，第二個獨立來源確認，不再只是 frontier 單一系統裡看到的東西。
 - 這些孩子在系統內被稱為某種「candidate」，且與一般案件分開處理。
 - 存在一個叫 CAIRN 的更高機密系統，以及一次由 ONI Section III（Cmdr. Petrov）授權的資料遷移/限閱決定。
-- CAIRN Fileshare 的 SMB 憑證——`service_accounts` 表裡這筆現在存的是 **NT hash**（`094a…`）而不是明文，要用 hashcat（`-m 1000`）破出 `microfilm`，或直接拿這個 NT hash pass-the-hash。各主機密碼不再重用，這組跟 webmail／RELAY SSH 都不一樣。CAIRN Records Terminal 的憑證要另外在 relay 檔案系統的 `/etc/ledger/sync.conf` 才找得到，DB 裡不直接給。
+- CAIRN Fileshare 的 SMB 憑證——`service_accounts` 表裡這筆現在存的是 **NT hash**（`094a…`）而不是明文，要用 hashcat（`-m 1000`）破出 `microfilm`，或直接拿這個 NT hash pass-the-hash。各主機密碼不再重用，這組跟 webmail／RELAY SSH 都不一樣。CAIRN Records Terminal 的憑證要從 relay 執行中的狀態檢查作業才看得到，DB 裡不直接給。
 - relay 自己的官方稽核紀錄（2540 年）說這些異常「只是批次匯入的假影」——與 FRONTIER 的紙本移轉單矛盾，玩家可以指出它是錯的，但分不出是失職還是刻意。
 - 確定病床上的是頂替的人（夜班紀錄：記憶是他的，疤不在）。
 - 四筆待遇不同，差別在有沒有人來信。

@@ -249,6 +249,6 @@ sudo /usr/bin/tar -czf /var/backups/cairn/records-x.tgz /srv/share/public \
 | RELAY MariaDB `root` | `S3cretDB!2024` | webmail "Sandbox DB migration" mail | unchanged |
 | ARCHIVE SMB `sysadmin` | `microfilm` (NT `094a00b…`) | MariaDB `service_accounts` NT hash | `hashcat -m 1000` or PtH |
 | ARCHIVE SSH | key `cairn_backup_key`, passphrase `VLT-7730-quarry-ember-52` | SMB `confidential` share; sealed record 106 | password auth is off |
-| CAIRN Records Terminal `administrator` | `Records!Access99` | `/etc/ledger/sync.conf` on RELAY | unchanged |
+| CAIRN Records Terminal `administrator` | `Records!Access99` | process list on RELAY while the share check runs (`ps -eo user:12,args`, a round every three minutes); `/etc/ledger/sync.conf` is no longer readable | unchanged |
 
 **Red herrings (do not work) / 紅鯡魚（無效）:** `admin123`, `backup/backup`, `svc-relay/R3lay!Access9`, and everything in `legacy_service_credentials.txt` (`devuser2024`, `deploy!`, …). The `notes/accounts.txt` + `welcome.txt` default-password derivation now yields a value that fails SSH.

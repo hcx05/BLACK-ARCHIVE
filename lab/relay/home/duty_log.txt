@@ -14,6 +14,12 @@ Newest first. Keep it short.
   CAIRN's yearly reminder bounced again, CR-2547-0031. The mailbox it goes
   to is closed. Asked them to switch the reminder off.
 
+2547-03-04 22:10
+  Audit says the settings file must not be readable by everyone.
+  /etc/ledger/sync.conf is now for the sync account only, so we cannot
+  open it either. To see how CAIRN is doing, use /api/health on port
+  3000. It updates every few minutes.
+
 2547-02-12 23:15
   New sync job is running, ledger-cairn-sync, nightly, outbound only. Its
   settings are in /etc/ledger/, login included. Still to be fixed.

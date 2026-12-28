@@ -15,6 +15,8 @@
 
 ---
 
+> **第五十六輪起**：3.3b 節的 `sync.conf` 改為只有 `ledger-sync` 能讀，帳密改從狀態檢查作業的行程參數取得。本文件寫到直接 `cat` 的段落是之前的紀錄，現況見 `../Answer/solution.md` 第 6 步。
+
 > **第二十八輪起**：root 文件、CAIRN 102／104／105、`spartan_designation_crosscheck.txt`、`foia_review_2553.txt`、`reyes_scratch.txt`、`todo.txt` 與 Reyes 的抱怨信都已改寫，不再替玩家說出結論。本文件引用的這些原文若與遊戲內容不同，以遊戲內容與 `../Answer/evidence-map.md` 第二十八輪為準。
 
 ## 0. 架構總覽

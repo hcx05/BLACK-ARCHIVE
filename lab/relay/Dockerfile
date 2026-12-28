@@ -12,6 +12,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     mariadb-server \
     nodejs \
     npm \
+    procps \
     && rm -rf /var/lib/apt/lists/*
 
 # This node is dual-homed (DMZ + Internal) - LEDGER gateway + case API + DB
@@ -33,7 +34,7 @@ RUN echo "sysadmin:Ldgr-Duty#4471" | chpasswd
 
 COPY app/api/ /opt/relay/api/
 COPY sql/ /opt/relay/sql/
-COPY scripts/run-mariadb.sh /opt/relay/scripts/run-mariadb.sh
+COPY scripts/ /opt/relay/scripts/
 
 # Select the content pack for this build's LANG and drop the other one -
 # server.js just requires ./content.js, it has no idea which language it is.
@@ -51,6 +52,13 @@ RUN chown -R root:root /opt/relay \
     && chmod +x /opt/relay/scripts/run-mariadb.sh \
     && cd /opt/relay/api && npm install --production --no-audit --no-fund
 
+# The account of the sync job. Only it can read the job's settings and the
+# script that uses them; the way to the login is the running check itself.
+RUN useradd -r -M -s /usr/sbin/nologin ledger-sync \
+    && chown root:ledger-sync /opt/relay/scripts/check-share.sh \
+    && chmod 750 /opt/relay/scripts/check-share.sh \
+    && install -d -o ledger-sync -g ledger-sync -m 755 /run/ledger
+
 RUN mkdir -p /run/mysqld && chown mysql:mysql /run/mysqld
 
 # ledger-cairn-sync service config (backs the account referenced in the
@@ -60,7 +68,9 @@ COPY etc-ledger/ /etc/ledger/
 COPY etc-ledger-zh/ /etc/ledger-zh/
 RUN if [ "${LANG}" = "zh" ]; then cp /etc/ledger-zh/* /etc/ledger/; fi \
     && rm -rf /etc/ledger-zh \
-    && chmod 644 /etc/ledger/sync.conf /etc/ledger/audit_note.txt
+    && chmod 644 /etc/ledger/audit_note.txt \
+    && chown root:ledger-sync /etc/ledger/sync.conf \
+    && chmod 640 /etc/ledger/sync.conf
 
 # What the duty login sees first: a line at sign-in that points to the log.
 COPY home/ /opt/home-en/
